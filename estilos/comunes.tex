@@ -26,7 +26,7 @@
 \newcommand{\codigo}[2][]{\lstinputlisting[style=mypython,#1]{#2}}
 
 % --- Caja de definición ---
-\newcounter{definition}
+\ifcsname c@definition\endcsname\else\newcounter{definition}\fi  % TeX Live 2026 (Overleaf) ya lo define
 \newcommand{\insertdefinitionnumber}{\arabic{definition}}
 \newtcolorbox{definicionbox}[1][]{colback=ColorPrimario!5!white,
   colframe=ColorPrimario!75!black,
