@@ -1,0 +1,155 @@
+% ==================================================================
+\section{Aproximaciones y errores}
+% ==================================================================
+
+\subsection{Motivación}
+Un resultado numérico sin una estimación de su error no sirve para tomar decisiones de ingeniería. El
+diseñador necesita saber si la velocidad calculada del paracaidista es correcta a 1~m/s o a 10~m/s, o si la
+tensión en un condensador está dentro de la tolerancia del componente. Este capítulo define cómo medir el
+error y cuándo detener un cálculo iterativo.
+
+\subsection{Fuentes de error}
+\begin{itemize}[nosep]
+  \item \textbf{Truncamiento:} se reemplaza un procedimiento matemático exacto por uno aproximado, por ejemplo,
+        una serie infinita por unos pocos términos o una derivada por un cociente de diferencias (capítulos 3 y 4).
+  \item \textbf{Redondeo:} la computadora guarda los números con una cantidad finita de dígitos
+        (material adicional \emph{Punto flotante y errores de redondeo}).
+  \item \textbf{Modelo y datos:} el modelo simplifica la realidad (resistencia del aire lineal) y los datos medidos
+        tienen incertidumbre (capítulo 5).
+  \item \textbf{Equivocaciones:} errores de programación o de transcripción; se evitan verificando con casos conocidos.
+\end{itemize}
+
+\subsection{Cifras significativas, exactitud y precisión}
+Las \textbf{cifras significativas} de un número son los dígitos que se pueden usar con confianza. Los ceros que solo
+ubican el punto decimal no cuentan: $0.00001845$ tiene 4 cifras significativas. En $45\,300$ no se sabe si los ceros
+son significativos; la notación científica lo aclara: $4.53\times10^4$ (3 cifras) o $4.5300\times10^4$ (5 cifras).
+
+\begin{definicion}{Exactitud y precisión}
+\textbf{Exactitud:} qué tan cerca está un valor calculado o medido del valor verdadero.\\
+\textbf{Precisión:} qué tan cerca están entre sí varios valores calculados o medidos del mismo dato.
+\end{definicion}
+Un instrumento mal calibrado puede ser preciso (lecturas repetibles) y a la vez inexacto (todas desplazadas).
+
+\subsection{Definiciones de error}
+\begin{definicion}{Error verdadero y error relativo porcentual verdadero}
+\[
+E_t=\text{valor verdadero}-\text{valor aproximado},
+\]
+\[
+\varepsilon_t=\frac{\text{valor verdadero}-\text{valor aproximado}}{\text{valor verdadero}}\times100\,\%.
+\]
+\end{definicion}
+
+En la práctica casi nunca se conoce el valor verdadero. En un método iterativo se usa la mejor aproximación disponible:
+\begin{definicion}{Error relativo porcentual aproximado}
+\[
+\varepsilon_a=\frac{\text{aproximación actual}-\text{aproximación anterior}}{\text{aproximación actual}}\times100\,\%.
+\]
+\end{definicion}
+
+\begin{definicion}{Criterio de parada}
+Se itera hasta que $|\varepsilon_a|<\varepsilon_s$. Si se quiere que el resultado sea correcto en al menos $n$ cifras
+significativas, se toma (Scarborough, 1966, citado en Chapra y Canale)
+\[
+\varepsilon_s=\left(0.5\times10^{\,2-n}\right)\%.
+\]
+\end{definicion}
+
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$n$ (cifras) & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$\varepsilon_s$ (\%) & 5 & 0.5 & 0.05 & 0.005 & 0.0005 & 0.00005\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{ejemplo}{Ejemplo 2.1. Error absoluto frente a error relativo}
+\textbf{Enunciado.} Se mide la longitud de un puente y la de un remache y se obtienen 9\,999~cm y 9~cm.
+Los valores verdaderos son 10\,000~cm y 10~cm. Calcule el error verdadero y el error relativo porcentual verdadero.
+
+\textbf{Paso 1. Error verdadero.}
+Puente: $E_t=10\,000-9\,999=1$~cm. \quad Remache: $E_t=10-9=1$~cm.
+
+\textbf{Paso 2. Error relativo.}
+Puente: $\varepsilon_t=\dfrac{1}{10\,000}\times100=0.01\,\%$. \quad Remache: $\varepsilon_t=\dfrac{1}{10}\times100=10\,\%$.
+
+\textbf{Interpretación.} Ambos errores son de 1~cm, pero la medición del puente es buena y la del remache es mala.
+El error relativo es el que permite comparar.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.2. Serie de Maclaurin de $e^{0.5}$ con criterio de parada}
+\textbf{Enunciado.} Use $e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ para estimar $e^{0.5}=1.648721\ldots$
+Agregue términos hasta que el resultado tenga al menos 3 cifras significativas.
+
+\textbf{Paso 1. Tolerancia.} $\varepsilon_s=(0.5\times10^{2-3})\%=0.05\,\%$.
+
+\textbf{Paso 2. Primer término.} $e^{0.5}\approx1$. \quad
+$\varepsilon_t=\dfrac{1.648721-1}{1.648721}\times100=39.3\,\%$. Todavía no hay $\varepsilon_a$.
+
+\textbf{Paso 3. Segundo término.} $e^{0.5}\approx1+0.5=1.5$.
+\[
+\varepsilon_t=\frac{1.648721-1.5}{1.648721}\times100=9.02\,\%,\qquad
+\varepsilon_a=\frac{1.5-1}{1.5}\times100=33.3\,\%>0.05\,\%.
+\]
+
+\textbf{Paso 4. Tercer término.} $1.5+\dfrac{0.5^2}{2!}=1.5+0.125=1.625$.
+\[
+\varepsilon_t=1.44\,\%,\qquad \varepsilon_a=\frac{1.625-1.5}{1.625}\times100=7.69\,\%>0.05\,\%.
+\]
+
+\textbf{Paso 5. Términos siguientes.} Cada término nuevo es el anterior multiplicado por $x/n$:
+$\frac{0.5^3}{3!}=0.020833$, $\frac{0.5^4}{4!}=0.002604$, $\frac{0.5^5}{5!}=0.000260$.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Términos & Resultado & $\varepsilon_t$ (\%) & $\varepsilon_a$ (\%)\\
+\midrule
+1 & 1.000000 & 39.3    & ---\\
+2 & 1.500000 & 9.02    & 33.3\\
+3 & 1.625000 & 1.44    & 7.69\\
+4 & 1.645833 & 0.175   & 1.27\\
+5 & 1.648438 & 0.0172  & 0.158\\
+6 & 1.648698 & 0.00142 & 0.0158\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 6. Conclusión.} Con 6 términos, $\varepsilon_a=0.0158\,\%<0.05\,\%$ y el resultado es $1.648698$.
+De hecho, $\varepsilon_t=0.00142\,\%$: el resultado tiene 5 cifras correctas, más de las 3 pedidas.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+La función de \texttt{serie\_exponencial.py} calcula cada término a partir del anterior (\texttt{termino *= x / n}),
+lo que evita calcular potencias y factoriales grandes:
+\codigo[firstline=7,lastline=29]{serie_exponencial.py}
+Al ejecutar el programa completo con $x=0.5$ y tolerancia $0.05$:
+\begin{salida}
+Valor real: e^0.5 ≈ 1.64872127
+Aproximación final: 1.64869792
+
+Iteraciones:
+ n   estimación       εa (%)     εt (%)
+---------------------------------------------
+ 0   1.00000000        ---   39.34693
+ 1   1.50000000   33.33333    9.02040
+ 2   1.62500000    7.69231    1.43877
+ 3   1.64583333    1.26582    0.17516
+ 4   1.64843750    0.15798    0.01721
+ 5   1.64869792    0.01580    0.00142
+\end{salida}
+En el programa, $n$ es el exponente del último término sumado; por eso $n=5$ corresponde a 6 términos.
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item En la tabla, $\varepsilon_a$ siempre es mayor que $\varepsilon_t$. El criterio de parada es conservador:
+        cuando $\varepsilon_a$ cae por debajo de $\varepsilon_s$, el error verdadero suele ser bastante menor.
+        No es una garantía; el capítulo~3 da una cota rigurosa con el residuo de Lagrange.
+  \item El error relativo no se puede usar si el valor verdadero es cero (división por cero). En ese caso se usa el error absoluto.
+  \item Sumar más términos no siempre mejora el resultado. Con $x=-20$ la misma serie da
+        $6.15\times10^{-9}$ en vez de $e^{-20}=2.06\times10^{-9}$: un error del 198\,\% causado por el redondeo,
+        no por el truncamiento. El material adicional \emph{Punto flotante y errores de redondeo} explica por qué
+        y cómo evitarlo.
+\end{itemize}

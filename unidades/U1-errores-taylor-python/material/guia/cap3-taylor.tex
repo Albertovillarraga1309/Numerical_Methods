@@ -1,0 +1,162 @@
+% ==================================================================
+\section{Serie de Taylor y error de truncamiento}
+% ==================================================================
+
+\subsection{Motivación}
+Casi todos los métodos numéricos del curso se deducen de la serie de Taylor: la fórmula de Euler, las diferencias
+finitas, el método de Newton-Raphson (Unidad~2) y los métodos de Runge-Kutta (Unidad~6). La serie también dice
+\emph{cuánto} se equivoca cada método, que es lo que permite elegir el paso o el número de términos.
+
+\subsection{Fundamento matemático}
+\begin{definicion}{Teorema de Taylor}
+Si $f$ y sus primeras $n+1$ derivadas son continuas en un intervalo que contiene a $x_i$ y $x_{i+1}=x_i+h$, entonces
+\[
+f(x_{i+1})=f(x_i)+f'(x_i)\,h+\frac{f''(x_i)}{2!}h^2+\cdots+\frac{f^{(n)}(x_i)}{n!}h^n+R_n,
+\]
+y el residuo (error de truncamiento) tiene la \textbf{forma de Lagrange}
+\[
+R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}\,h^{n+1}\qquad\text{para algún }\xi\text{ entre }x_i\text{ y }x_{i+1}.
+\]
+\end{definicion}
+
+Las diapositivas deducen la forma de Lagrange a partir de la forma integral del residuo y del teorema del valor medio.
+Para el uso práctico basta con tres consecuencias:
+\begin{enumerate}[nosep]
+  \item \textbf{Orden del error.} Si $h$ es pequeño, $R_n$ es proporcional a $h^{n+1}$; se escribe $R_n=O(h^{n+1})$.
+        Dividir $h$ entre 2 divide el error aproximadamente entre $2^{n+1}$.
+  \item \textbf{Polinomios.} Si $f$ es un polinomio de grado $n$, $f^{(n+1)}=0$ y la serie de orden $n$ es exacta.
+  \item \textbf{Cota del error.} Aunque no se conoce $\xi$, si se conoce una cota $M\ge|f^{(n+1)}|$ en el intervalo,
+        \[
+        |R_n|\le\frac{M\,|h|^{n+1}}{(n+1)!}.
+        \]
+\end{enumerate}
+
+\begin{ejemplo}{Ejemplo 3.1. Aproximación de un polinomio}
+\textbf{Enunciado.} Aproxime $f(1)$ para $f(x)=-0.1x^4-0.15x^3-0.5x^2-0.25x+1.2$ con series de Taylor de orden 0 a 4
+centradas en $x_i=0$ ($h=1$). El valor exacto es $f(1)=0.2$.
+
+\textbf{Paso 1. Derivadas en $x_i=0$.}
+\[
+\begin{aligned}
+f(0)&=1.2,\\
+f'(x)&=-0.4x^3-0.45x^2-x-0.25 &&\Rightarrow\ f'(0)=-0.25,\\
+f''(x)&=-1.2x^2-0.9x-1 &&\Rightarrow\ f''(0)=-1,\\
+f'''(x)&=-2.4x-0.9 &&\Rightarrow\ f'''(0)=-0.9,\\
+f^{(4)}(x)&=-2.4 &&\Rightarrow\ f^{(4)}(0)=-2.4,\\
+f^{(5)}(x)&=0.
+\end{aligned}
+\]
+
+\textbf{Paso 2. Aproximaciones sucesivas.} Cada orden suma el término $\frac{f^{(k)}(0)}{k!}h^k$:
+
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Orden & Término nuevo & $f(1)\approx$ & $E_t=0.2-f(1)$\\
+\midrule
+0 & $1.2$ & 1.20 & $-1.00$\\
+1 & $-0.25(1)$ & 0.95 & $-0.75$\\
+2 & $\frac{-1}{2}(1)^2=-0.5$ & 0.45 & $-0.25$\\
+3 & $\frac{-0.9}{6}(1)^3=-0.15$ & 0.30 & $-0.10$\\
+4 & $\frac{-2.4}{24}(1)^4=-0.1$ & 0.20 & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 3. Conclusión.} La serie de orden 4 es exacta porque $R_4=\dfrac{f^{(5)}(\xi)}{5!}h^5=0$.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.2. Serie de Taylor de $\cos x$ alrededor de $\pi/4$}
+\textbf{Enunciado.} Aproxime $\cos(\pi/3)=0.5$ con series de orden 0 a 6 centradas en $x_i=\pi/4$.
+
+\textbf{Paso 1. Datos.} $h=\pi/3-\pi/4=\pi/12=0.261799$. Las derivadas de $\cos x$ se repiten cada cuatro:
+$\cos x,\ -\sin x,\ -\cos x,\ \sin x,\dots$, y en $\pi/4$ todas valen $\pm0.707107$.
+
+\textbf{Paso 2. Orden 1.}
+\[
+\cos\tfrac{\pi}{3}\approx\cos\tfrac{\pi}{4}-\sin\tfrac{\pi}{4}\left(\tfrac{\pi}{12}\right)
+=0.707107-0.707107(0.261799)=0.521987,
+\]
+\[
+\varepsilon_t=\frac{0.5-0.521987}{0.5}\times100=-4.40\,\%.
+\]
+
+\textbf{Paso 3. Tabla.} Los demás órdenes se obtienen sumando un término a la vez. La última columna es la cota
+$|R_n|\le h^{n+1}/(n+1)!$, válida porque $|\sin|$ y $|\cos|$ nunca superan 1.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Orden $n$ & $f(\pi/3)\approx$ & $\varepsilon_t$ (\%) & $|R_n|$ real & Cota $h^{n+1}/(n+1)!$\\
+\midrule
+0 & 0.707106781 & $-41.4$ & $2.07\times10^{-1}$ & $2.62\times10^{-1}$\\
+1 & 0.521986659 & $-4.40$ & $2.20\times10^{-2}$ & $3.43\times10^{-2}$\\
+2 & 0.497754491 & $0.449$ & $2.25\times10^{-3}$ & $2.99\times10^{-3}$\\
+3 & 0.499869147 & $2.62\times10^{-2}$ & $1.31\times10^{-4}$ & $1.96\times10^{-4}$\\
+4 & 0.500007551 & $-1.51\times10^{-3}$ & $7.55\times10^{-6}$ & $1.03\times10^{-5}$\\
+5 & 0.500000304 & $-6.08\times10^{-5}$ & $3.04\times10^{-7}$ & $4.47\times10^{-7}$\\
+6 & 0.499999988 & $2.44\times10^{-6}$ & $1.22\times10^{-8}$ & $1.67\times10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 4. Conclusión.} El error real queda siempre por debajo de la cota. Como $h=0.26<1$, cada término nuevo
+es mucho menor que el anterior y la serie converge rápido.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.3. ¿Cuántos términos se necesitan?}
+\textbf{Enunciado.} ¿Cuántos términos de la serie de Maclaurin de $e^x$ garantizan que el error al calcular
+$e=e^1$ sea menor que $10^{-6}$?
+
+\textbf{Paso 1. Cota de la derivada.} $f^{(n+1)}(x)=e^x$. Para $0<\xi<1$, $e^\xi<e<3$; el programa usa $M=e^1$.
+
+\textbf{Paso 2. Condición.} Se busca el menor $n$ con $\dfrac{e\cdot1^{n+1}}{(n+1)!}<10^{-6}$, es decir,
+$(n+1)!>e\times10^{6}=2\,718\,282$.
+
+\textbf{Paso 3. Factoriales.} $9!=362\,880$ no alcanza y $10!=3\,628\,800$ sí. Entonces $n+1=10$, $n=9$:
+se necesitan 10 términos (hasta $x^9/9!$).
+
+\textbf{Paso 4. Comprobación en Python.}
+\codigo[firstline=6,lastline=29]{taylor_cota.py}
+\begin{salida}
+Orden necesario n = 9 (10 términos)
+Cota de Lagrange  = 7.491e-07
+Error real        = 3.029e-07
+\end{salida}
+La cota garantiza el resultado \emph{antes} de calcular la serie, algo que el criterio $\varepsilon_a<\varepsilon_s$
+del capítulo~2 no hace.
+\end{ejemplo}
+
+\subsection{El error del método de Euler}
+La serie de Taylor de $v(t)$ alrededor de $t_i$, truncada después del término lineal, es
+\[
+v(t_{i+1})=v(t_i)+v'(t_i)\,\Delta t+\frac{v''(\xi)}{2!}\Delta t^2 .
+\]
+Euler conserva solo los dos primeros términos. En cada paso comete un \textbf{error local} $\dfrac{v''(\xi)}{2}\Delta t^2=O(\Delta t^2)$.
+Para llegar a un tiempo final $T$ se dan $T/\Delta t$ pasos, y los errores se acumulan: el \textbf{error global}
+es del orden de $\dfrac{T}{\Delta t}\cdot\Delta t^2=O(\Delta t)$. Esto explica la tabla del capítulo~1: al dividir el paso
+entre 2, el error en $t=12$~s se divide aproximadamente entre 2.
+
+\subsection{Implementación en Python}
+El programa \texttt{serie\_coseno.py} de las diapositivas suma la serie de Maclaurin de $\cos x$ (centrada en 0) hasta
+cumplir una tolerancia. Para reproducir el Ejemplo~3.2, centrado en $\pi/4$, basta con sumar los términos
+$\frac{f^{(k)}(\pi/4)}{k!}h^k$ con las derivadas cíclicas del Paso~1:
+\begin{lstlisting}[style=mypython]
+import math
+a, x = math.pi / 4, math.pi / 3
+h = x - a
+derivadas = [math.cos(a), -math.sin(a), -math.cos(a), math.sin(a)]   # se repiten cada 4
+suma = 0.0
+for n in range(7):
+    suma += derivadas[n % 4] * h**n / math.factorial(n)
+    print(n, f"{suma:.9f}", f"{(0.5 - suma) / 0.5 * 100:.2e} %")
+\end{lstlisting}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item La serie converge más rápido cuanto más cerca está el punto de evaluación del centro ($h$ pequeño).
+  \item La forma de Lagrange no da el error exacto, porque $\xi$ es desconocido, pero sí una cota segura.
+  \item Para funciones como $e^x$ o $\cos x$ la serie converge para cualquier $x$, pero si $|h|$ es grande se necesitan
+        muchos términos y aparecen problemas de redondeo (material adicional).
+  \item La notación $O(h^{n+1})$ describe cómo cambia el error cuando $h$ cambia, no su valor.
+\end{itemize}

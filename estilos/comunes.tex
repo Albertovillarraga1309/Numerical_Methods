@@ -22,6 +22,12 @@
   breaklines=true, tabsize=4, showstringspaces=false,
   inputencoding=utf8, extendedchars=true
 }
+% Símbolos que la fuente monoespaciada no tiene (aparecen en los .py):
+% se escriben en modo matemático en el código y en el texto
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
 % Uso: \codigo{unidades/U2-raices/codigo/biseccion.py}
 \newcommand{\codigo}[2][]{\lstinputlisting[style=mypython,#1]{#2}}
 
