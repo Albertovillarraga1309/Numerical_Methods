@@ -42,6 +42,7 @@ unidades/U#-tema/   ← diapositivas.tex, img/, codigo/ (.py), material/
 - Cada unidad: `diapositivas.tex` + `img/` + `codigo/` + `material/`.
 - El código de las diapositivas vive en `codigo/*.py` y se inserta con `\codigo[firstline=..,lastline=..]{ruta}`; así el mismo archivo se ejecuta y se proyecta.
 - En las unidades se usa `ColorPrimario` en lugar de `blue`/`red` para que el color siga a la universidad.
+- Documento completo de la organización: [docs/organizacion.md](docs/organizacion.md).
 - Evaluaciones y soluciones **no** van aquí: este repositorio es público.
 - `ColorPrimario`: USTA `#004387` (tomado del escudo oficial), Unillanos RGB 227,6,29 (Pantone 485C, manual MN-COM-02 v03).
 - Los colores `blue`/`red` que quedan en las unidades son de series de gráficas, no institucionales.
