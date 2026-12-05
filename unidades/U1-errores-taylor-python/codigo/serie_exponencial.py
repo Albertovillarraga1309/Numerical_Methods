@@ -40,5 +40,5 @@ print("\nIteraciones:")
 print(" n   estimación       εa (%)     εt (%)")
 print("-" * 45)
 for n, val, ea, et in pasos:
-    ea_str = "---     0.5" if ea is None else f"{ea:8.5f}"
+    ea_str = "     ---" if ea is None else f"{ea:8.5f}"
     print(f"{n:2d}   {val:.8f}   {ea_str}   {et:8.5f}")
