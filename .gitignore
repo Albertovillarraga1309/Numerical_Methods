@@ -1,0 +1,14 @@
+build/
+pdf/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+__pycache__/
+.ipynb_checkpoints/

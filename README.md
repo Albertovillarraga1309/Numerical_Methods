@@ -1,0 +1,56 @@
+# Métodos Numéricos · Diapositivas y código Python
+
+Material común para **Universidad Santo Tomás (Villavicencio)** y **Universidad de los Llanos**.
+El contenido es el mismo; solo cambian logo, colores y datos de la portada.
+
+## Cambiar de universidad (Overleaf)
+1. Abrir `config.tex`.
+2. Cambiar `\providecommand{\universidad}{USTA}` por `UNILLANOS` (o al revés).
+3. Elegir las unidades en `\providecommand{\unidades}{2}` (p. ej. `1,2,3`).
+4. La primera vez: Menu → Main document = `curso.tex`, Compiler = **XeLaTeX**.
+5. Recompilar.
+
+## Compilar en el computador (ambas universidades a la vez)
+```bash
+./compilar.sh                  # USTA y UNILLANOS → pdf/curso-USTA.pdf, pdf/curso-UNILLANOS.pdf
+./compilar.sh UNILLANOS 1,2,3  # solo Unillanos, unidades 1 a 3
+```
+
+## Estructura
+```
+config.tex          ← interruptor: universidad y unidades
+curso.tex           ← documento principal
+estilos/            ← preámbulo, estilos comunes, un archivo por universidad, logos
+unidades/U#-tema/   ← diapositivas.tex, img/, codigo/ (.py), material/
+```
+
+## Temario unificado (7 unidades)
+| # | Carpeta | Tema |
+|---|---------|------|
+| 1 | `U1-errores-taylor-python` | Errores, serie de Taylor e introducción a Python |
+| 2 | `U2-raices` | Raíces de ecuaciones |
+| 3 | `U3-sistemas-lineales` | Sistemas de ecuaciones lineales |
+| 4 | `U4-ajuste-interpolacion` | Ajuste de curvas e interpolación |
+| 5 | `U5-derivacion-integracion` | Derivación e integración numérica |
+| 6 | `U6-edo` | Ecuaciones diferenciales ordinarias |
+| 7 | `U7-edp` | Ecuaciones diferenciales parciales |
+| X | `extra-optimizacion` | Optimización (complementaria) |
+
+## Convenciones
+- Carpetas y archivos en minúscula, sin espacios ni tildes, palabras con guion: `exactitud-precision.png`.
+- Excepción: los `.py` usan guion bajo para poder importarlos: `newton_raphson.py`.
+- Cada unidad: `diapositivas.tex` + `img/` + `codigo/` + `material/`.
+- El código de las diapositivas vive en `codigo/*.py` y se inserta con `\codigo[firstline=..,lastline=..]{ruta}`; así el mismo archivo se ejecuta y se proyecta.
+- En las unidades se usa `ColorPrimario` en lugar de `blue`/`red` para que el color siga a la universidad.
+- Documento completo de la organización: [docs/organizacion.md](docs/organizacion.md).
+- Evaluaciones y soluciones **no** van aquí: este repositorio es público.
+- `ColorPrimario`: USTA `#004387` (tomado del escudo oficial), Unillanos RGB 227,6,29 (Pantone 485C, manual MN-COM-02 v03).
+- Los colores `blue`/`red` que quedan en las unidades son de series de gráficas, no institucionales.
+
+## Python
+```bash
+pip install -r requirements.txt
+python unidades/U2-raices/codigo/biseccion.py
+```
+
+Algunos programas de la unidad 1 piden datos con `input()`. `extra-optimizacion/codigo/estudio_caso.py` es un esquema y no se ejecuta solo.
