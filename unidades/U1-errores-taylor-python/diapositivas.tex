@@ -3,12 +3,12 @@
 
 \begin{document}
 
-\section{Mathematical Modeling, Numerical Methods, and Problem Solving }
+\section{Modelos matemáticos, métodos numéricos y solución de problemas}
 
 %--------------------------------------------------
 % Diapositiva 1
 %--------------------------------------------------
-\subsection{Modeling, Computers, and Error Analysis}
+\subsection{Modelación, computadoras y análisis del error}
 \begin{frame}{Motivation}
 \begin{block}{Por qué recurrir a los métodos numéricos?}
 \vspace{0.2cm}
@@ -34,7 +34,7 @@ Los métodos numéricos transforman problemas matemáticos en operaciones aritm�
 %\footnotesize
 \begin{enumerate}
   \item \textbf{Soluciones analíticas exactas}: útiles para modelos lineales y geometrías simples; limitadas ante la complejidad real.
-  \item \textbf{Soluciones gráficas}: empleo de gráficas/monogramas; baja precisión, tediosas sin computadora y restringidas a ≤3~dimensiones.
+  \item \textbf{Soluciones gráficas}: empleo de gráficas/monogramas; baja precisión, tediosas sin computadora y restringidas a \(\le 3\)~dimensiones.
   \item \textbf{Cálculos manuales de métodos numéricos}: con calculadoras o reglas de cálculo; lentos, propensos a errores y consumen gran esfuerzo.
 \end{enumerate}
 
@@ -181,7 +181,7 @@ Un \textbf{modelo matemático} es una formulación o ecuación que representa la
 
 \begin{block}{Ejemplo: Segunda ley de Newton}
 \begin{itemize}
-  \item Ignora efectos relativistas: válida para condiciones cercanas a la Tierra.
+  \item Ignora efectos relativistas: válida para velocidades mucho menores que la de la luz y escalas macroscópicas, como las de la ingeniería cotidiana.
   \item Permite predecir aceleración a partir de masa y fuerza.
 \end{itemize}
 \end{block}
@@ -219,7 +219,6 @@ Un \textbf{modelo matemático} es una formulación o ecuación que representa la
      \centering
      \includegraphics[width=0.5\linewidth]{unidades/U1-errores-taylor-python/img/paracaidista.png}
      \caption{Paracaidista}
-     \label{fig:enter-label}
  \end{figure}
 %    \scriptsize Ilustración del equilibrio de fuerzas sobre el paracaidista.
   \end{column}
@@ -284,11 +283,12 @@ v(t) = \frac{gm}{c}\left(1 - e^{-\frac{c}{m}t}\right)
   \item \(m, c\): parámetros.
   \item \(g\): función de fuerza.
   \item Es un modelo más avanzado que requiere técnicas de cálculo integral.
+  \item Desarrollo paso a paso: \texttt{material/resolucion-paracaidista.tex}.
 \end{itemize}
 \end{frame}
 
 
-\begin{frame}[c]{Ejemplo: Paracaidista que cae}
+\begin{frame}[c]{Ejemplo 1: Paracaidista que cae (solución analítica)}
 %\footnotesize
 \begin{block}{Planteamiento}
 Un paracaidista con masa \(m = 68.1~\text{kg}\) salta de un globo aerostático. Se desea calcular la velocidad antes de abrir el paracaídas usando:
@@ -370,7 +370,7 @@ Realizar tabla de datos de 0 hasta 12 de dos en dos.
 Muchos modelos no pueden resolverse analíticamente. En estos casos, se aplican métodos numéricos que aproximan la solución mediante cálculos aritméticos.
 \end{block}
 
-\begin{block}{Ejemplo 1: derivada como cociente de diferencias}
+\begin{block}{Idea: derivada como cociente de diferencias}
 \vspace{0.2cm}
 \[
 \frac{dv}{dt} \approx \frac{v_{i+1} - v_i}{t_{i+1} - t_i}
@@ -403,11 +403,11 @@ v_{i+1} = v_i + \left(g - \frac{c}{m}v_i\right)\Delta t
 \text{valor nuevo} = \text{valor anterior} + \text{pendiente} \times \Delta t
 \]
 \end{frame}
-\begin{frame}[c]{Ejemplo: Solución numérica del paracaidista}
+\begin{frame}[c]{Ejemplo 2: Solución numérica del paracaidista}
 %\footnotesize
 \begin{block}{Planteamiento}
 \vspace{0.2cm}
-Resolver el mismo problema del Ejemplo  usando el método de Euler:
+Resolver el mismo problema del Ejemplo 1 usando el método de Euler:
 \[
 v_{i+1} = v_i + \left(g - \frac{c}{m}v_i\right)\Delta t
 \]
@@ -550,7 +550,7 @@ mg = cv \Rightarrow v = \frac{mg}{c}
 \end{block}
 \end{frame}
 
-\begin{frame}[c]{Importancia }
+\begin{frame}[c]{Importancia}
 %\footnotesize
 \begin{block}{Aplicaciones de ingeniería}
 \begin{itemize}
@@ -607,12 +607,11 @@ mg = cv \Rightarrow v = \frac{mg}{c}
 \end{columns}
 \end{frame}
 
-\begin{frame}{exactitud y precisión }
+\begin{frame}{Exactitud y precisión}
     \begin{figure}
         \centering
         \includegraphics[width=0.48\linewidth]{unidades/U1-errores-taylor-python/img/exactitud-precision.png}
         \caption{Conceptos de exactitud y precisión}
-        \label{fig:enter-label}
     \end{figure}
 \end{frame}
 
@@ -642,7 +641,7 @@ mg = cv \Rightarrow v = \frac{mg}{c}
 \end{itemize}
 \end{frame}
 
-\begin{frame}[c]{Ejemplo: Cálculo de errores}
+\begin{frame}[c]{Ejemplo 3: Cálculo de errores}
 \footnotesize
 \begin{block}{Puente vs. remache}
 Suponga que se tiene que medir la longitud de un puente y la de
@@ -688,7 +687,7 @@ E_t = 10\,000 - 9\,999 = 1~\text{cm}, \quad E_t = 10 - 9 = 1~\text{cm}
   \]
   \item Se relaciona la tolerancia con cifras significativas:
   \[
-  \boxed{ \varepsilon_s = 0.5 \times 10^{2 - n}\%} \quad \text{(Scarborough, 1966)}
+  \boxed{ \varepsilon_s = 0.5 \times 10^{2 - n}\%} \quad \text{(Scarborough, 1966, citado en Chapra y Canale)}
   \]
   \item Donde:
   \begin{itemize}
@@ -698,7 +697,7 @@ E_t = 10\,000 - 9\,999 = 1~\text{cm}, \quad E_t = 10 - 9 = 1~\text{cm}
 \end{itemize}
 \end{frame}
 
-\begin{frame}[c]{Ejemplo:  Estimación del error iterativo}
+\begin{frame}[c]{Ejemplo 4: Estimación del error iterativo}
 %\footnotesize
 \begin{block}{Planteamiento}
 \begin{itemize}
@@ -732,25 +731,25 @@ E_t = 10\,000 - 9\,999 = 1~\text{cm}, \quad E_t = 10 - 9 = 1~\text{cm}
   \varepsilon_a &= \frac{1.625 - 1.5}{1.625} \times 100 \approx 7.69\%
 \end{align*}
 
-\textbf{Término 4:} \( 1.625 + \frac{0.5^3}{3!} = 1.645833... \)
+\textbf{Término 4:} \( 1.625 + \frac{0.5^3}{3!} = 1.645833 \)
 \begin{align*}
-  \varepsilon_t &\approx 0.22\% \\
-  \varepsilon_a &\approx 1.21\%
+  \varepsilon_t &= \frac{1.648721 - 1.645833}{1.648721} \times 100 \approx 0.175\% \\
+  \varepsilon_a &= \frac{1.645833 - 1.625}{1.645833} \times 100 \approx 1.27\%
 \end{align*}
 \end{frame}
 
 \begin{frame}[c]{Paso 3: Término 5 y 6}
 %\footnotesize
-\textbf{Término 5:} \( 1.645833 + \frac{0.5^4}{4!} = 1.647604 \)
+\textbf{Término 5:} \( 1.645833 + \frac{0.5^4}{4!} = 1.648438 \)
 \begin{align*}
-  \varepsilon_t &\approx 0.01\% \\
-  \varepsilon_a &\approx 0.12\%
+  \varepsilon_t &\approx 0.0172\% \\
+  \varepsilon_a &\approx 0.158\% > 0.05\% \Rightarrow \text{se continúa}
 \end{align*}
 
-\textbf{Término 6:} \( 1.648438 + \frac{0.5^5}{5!} = 1.64786 \)
+\textbf{Término 6:} \( 1.648438 + \frac{0.5^5}{5!} = 1.648698 \)
 \begin{align*}
-  \varepsilon_t &\approx 0.052\% \\
-  \varepsilon_a &\approx 0.015\% < 0.05\% \Rightarrow \textbf{criterio cumplido}
+  \varepsilon_t &\approx 0.00142\% \\
+  \varepsilon_a &\approx 0.0158\% < 0.05\% \Rightarrow \textbf{criterio cumplido}
 \end{align*}
 \end{frame}
 
@@ -776,18 +775,18 @@ E_t = 10\,000 - 9\,999 = 1~\text{cm}, \quad E_t = 10 - 9 = 1~\text{cm}
 
 
 % ---------- Diapositiva 1: Entrada simulada y función ----------
-\begin{frame}[fragile]{Definición de función y entrada de datos}
+\begin{frame}[fragile]{Serie de \(e^x\) en Python (1/3): función}
 
 \codigo[firstline=5,lastline=15]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
-\begin{frame}[fragile]{Cálculo iterativo y errores}
+\begin{frame}[fragile]{Serie de \(e^x\) en Python (2/3): ciclo y criterio de parada}
 \codigo[firstline=16,lastline=29]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
-\begin{frame}[fragile]{Cálculo iterativo y errores}
+\begin{frame}[fragile]{Serie de \(e^x\) en Python (3/3): entrada y resultados}
 \codigo[firstline=30,lastline=44]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
@@ -966,7 +965,7 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
 
 
 
-\begin{frame}{Ejemplo 5 Aproximación de un polinomio}
+\begin{frame}{Ejemplo 5: Aproximación de un polinomio}
 %\footnotesize
 \textbf{Función:} \(f(x) = -0.1x^4 - 0.15x^3 - 0.5x^2 - 0.25x + 1.2\)
 \begin{itemize}
@@ -999,12 +998,25 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
   f(1) \approx 1.2 - 0.25 - 0.5 = 0.45
 \]
 \textbf{Error:} \(E_t = 0.2 - 0.45 = -0.25\)
+\end{frame}
+
+\begin{frame}{Órdenes 3 y 4}
+\[
+  f'''(x) = -2.4x - 0.9 \Rightarrow f'''(0) = -0.9
+  \qquad
+  f(1) \approx 0.45 + \frac{-0.9}{3!}(1)^3 = 0.30, \quad E_t = -0.10
+\]
+\[
+  f^{(4)}(x) = -2.4 \Rightarrow f^{(4)}(0) = -2.4
+  \qquad
+  f(1) \approx 0.30 + \frac{-2.4}{4!}(1)^4 = 0.20, \quad E_t = 0
+\]
 \[
   f(1) = 1.2 - 0.25(1) - 0.5(1)^2 - 0.15(1)^3 - 0.1(1)^4 = 0.2
 \]
 \begin{itemize}
-  \item El resultado coincide con el valor exacto
-  \item El residuo de orden 5 es cero porque la derivada quinta de un polinomio de grado 4 es cero
+  \item El resultado de orden 4 coincide con el valor exacto
+  \item \(R_4 = 0\) porque \(f^{(5)}(x) = 0\): la derivada quinta de un polinomio de grado 4 es cero
 \end{itemize}
 \end{frame}
 
@@ -1020,7 +1032,9 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
     ylabel = $f(x)$,
     xmin=-0.5, xmax=1.5,
     ymin=-0.5, ymax=1.5,
-    xtick={-1,1},
+    xtick={0,1},
+    hide obscured x ticks=false,
+    legend style={font=\tiny, at={(axis cs:1.06,0.85)}, anchor=north west},
     xticklabels={$x_i=0$,$x_{i+1}=1$},
     ytick={0,0.2,0.45,0.95,1.2},
     yticklabels={0,0.2,0.45,0.95,1.2},
@@ -1035,7 +1049,7 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
     color=blue,
     thick
 ] {-0.1*x^4 - 0.15*x^3 - 0.5*x^2 - 0.25*x + 1.2};
-\node at (0.7,0.4) [anchor=west, blue] {Verdadeiro};
+\addlegendentry{Verdadero}
 
 % Orden 0 (constante)
 \addplot [
@@ -1045,7 +1059,7 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
     thick,
     dashed
 ] {1.2};
-\node at (0.7,1.1) [anchor=west, red] {Ordem 0};
+\addlegendentry{Orden 0}
 
 % Orden 1 (lineal)
 \addplot [
@@ -1055,7 +1069,7 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
     thick,
     dashed
 ] {1.2 - 0.25*x};
-\node at (0.7,0.8) [anchor=west, green] {Ordem 1};
+\addlegendentry{Orden 1}
 
 % Orden 2 (parabólica)
 \addplot [
@@ -1065,10 +1079,10 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
     thick,
     dashed
 ] {1.2 - 0.25*x - 0.5*x^2};
-\node at (0.7,0.5) [anchor=west, orange] {Ordem 2};
+\addlegendentry{Orden 2}
 
 % Puntos importantes
-\addplot[only marks, mark=*, mark size=3pt] coordinates {
+\addplot[only marks, mark=*, mark size=3pt, forget plot] coordinates {
     (0,1.2)
     (1,0.2)
     (1,1.2)
@@ -1199,7 +1213,7 @@ f^{(4)}(x) &= \cos x \\
 \begin{block}{Orden 6}
 \[ -\frac{\cos\left(\frac{\pi}{4}\right)}{6!}\left(\frac{\pi}{12}\right)^6 \]
 \[ = 0.499999988 \]
-\[ \varepsilon_t = 2.40 \times 10^{-6}\% \]
+\[ \varepsilon_t = 2.44 \times 10^{-6}\% \]
 \end{block}
 \end{columns}
 \end{frame}
@@ -1217,7 +1231,7 @@ f^{(4)}(x) &= \cos x \\
 3 & 0.499869147 & $2.62 \times 10^{-2}$ & 17$\times$ \\
 4 & 0.500007551 & $-1.51 \times 10^{-3}$ & 17$\times$ \\
 5 & 0.500000304 & $-6.08 \times 10^{-5}$ & 25$\times$ \\
-6 & 0.499999988 & $2.40 \times 10^{-6}$ & 25$\times$ \\
+6 & 0.499999988 & $2.44 \times 10^{-6}$ & 25$\times$ \\
 \bottomrule
 \end{tabular}
 
@@ -1225,7 +1239,7 @@ f^{(4)}(x) &= \cos x \\
 \begin{itemize}
 \item Cada término adicional mejora la aproximación
 \item La mayor mejora relativa ocurre en los primeros órdenes
-\item Con 6 términos se alcanza error $< 0.000003\%$
+\item Con el orden 6 (7 términos) se alcanza error $< 0.000003\%$
 \item La serie converge pero nunca se hace exacta (requeriría infinitos términos)
 \end{itemize}
 \end{block}
@@ -1233,34 +1247,34 @@ f^{(4)}(x) &= \cos x \\
 
 
 % ---------- Diapositiva 1: Entrada simulada y función ----------
-\begin{frame}[fragile]{Definición de función y entrada de datos}
+\begin{frame}[fragile]{Serie de \(\cos x\) en Python (1/3): función}
 
 \codigo[firstline=5,lastline=13]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
-\begin{frame}[fragile]{Cálculo iterativo y errores}
+\begin{frame}[fragile]{Serie de \(\cos x\) en Python (2/3): ciclo y criterio de parada}
 \codigo[firstline=14,lastline=28]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
-\begin{frame}[fragile]{Cálculo iterativo y errores}
+\begin{frame}[fragile]{Serie de \(\cos x\) en Python (3/3): entrada y resultados}
 \codigo[firstline=29,lastline=42]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 
 %------------------------------------------------------------
 \begin{frame}{Teorema de Taylor y término de resto}
-\small          % texto ligeramente más compacto
+\footnotesize          % texto ligeramente más compacto
 
 \begin{columns}[c]
 
 % ---------- Columna de la explicación ----------------------
 \column{0.58\textwidth}
 
-Sea \(h = x_{i+1}-x_i\). El desarrollo de Taylor hasta el término lineal y su resto es
+Sea \(h = x_{i+1}-x_i\). La aproximación de orden cero y su resto es
 \[
-f(x_i+h)\;=\;f(x_i) \;+\; f'(x_i)\,h \;+\; R_0,
+f(x_i+h)\;=\;f(x_i) \;+\; R_0,
 \]
 donde, aplicando el teorema del valor medio,
 \[
@@ -1268,9 +1282,9 @@ donde, aplicando el teorema del valor medio,
 \]
 
 \medskip
-\textbf{Extensión: resto de primer orden}
+\textbf{Extensión: aproximación de primer orden}
 \[
-f(x_i+h)\;=\;f(x_i)+f'(x_i)\,h+\frac{f''(x_i)}{2!}\,h^{2}+R_1,
+f(x_i+h)\;=\;f(x_i)+f'(x_i)\,h+R_1,
 \]
 con
 \[
@@ -1308,20 +1322,18 @@ v(t_{i+1}) = v(t_i)
 \]
 \end{block}
 \footnotesize
-Truncando después del término lineal:
+Truncando después del término lineal, \(v(t_{i+1}) = v(t_i) + v'(t_i)\,\Delta t + R_1\), y despejando:
 \[
-v(t_{i+1}) = v(t_i) + v'(t_i)\,\Delta t + R_1
+v'(t_i) = \dfrac{v(t_{i+1})-v(t_i)}{\Delta t} - \dfrac{R_1}{\Delta t},
+\quad\text{con}\quad
+\dfrac{R_1}{\Delta t} = \dfrac{v''(\xi_1)}{2!}\,\Delta t
 \]
 
 \[
 \boxed{\,v'(t_i) \;\approx\;
-       \dfrac{v(t_{i+1})-v(t_i)}{\Delta t}\,}
-\quad\text{con}\quad
-R_1 = -\dfrac{v''(\xi_1)}{2!}\,\Delta t
-\]
-
-\[
-|R_1| = \mathcal{O}\!\bigl(\,\Delta t\,\bigr)
+       \dfrac{v(t_{i+1})-v(t_i)}{\Delta t}\,},
+\qquad
+\text{error de truncamiento } \dfrac{R_1}{\Delta t} = \mathcal{O}\!\bigl(\,\Delta t\,\bigr)
 \]
 
 \medskip
@@ -1345,32 +1357,28 @@ Representación gráfica del error de truncamiento
 
 \begin{frame}{Comparación de residuos}
 \centering
+\footnotesize
 \begin{tikzpicture}
 \begin{axis}[
-    title={Comportamiento del residuo},
+    width=0.6\linewidth, height=3.9cm,
+    title={Residuo del Ejemplo 6: $\cos(\pi/3)$ desde $\pi/4$, $h=\pi/12$},
     xlabel={Orden de aproximación ($n$)},
-    ylabel={Magnitud del residuo},
-    ymin=0,
+    ylabel={$|R_n|$},
     xmin=0, xmax=6,
     xtick={0,1,2,3,4,5,6},
     grid=major,
-    legend pos=north east,
     ymode=log
 ]
 
 \addplot[blue, mark=*] coordinates {
-    (0, 1)
-    (1, 0.1)
-    (2, 0.01)
-    (3, 0.001)
-    (4, 0.0001)
-    (5, 0.00001)
-    (6, 0.000001)
+    (0, 2.071e-1)
+    (1, 2.199e-2)
+    (2, 2.246e-3)
+    (3, 1.309e-4)
+    (4, 7.551e-6)
+    (5, 3.040e-7)
+    (6, 1.220e-8)
 };
-\addlegendentry{$R_n$ (ejemplo típico)}
-
-\addplot[red, dashed] {10^(-x)};
-\addlegendentry{Tendencia $O(h^{n+1})$}
 \end{axis}
 \end{tikzpicture}
 
@@ -1378,7 +1386,7 @@ Representación gráfica del error de truncamiento
 \[ R_n = O(h^{n+1}) \]
 \begin{itemize}
 \item El error disminuye rápidamente al aumentar el orden
-\item Para $h < 1$, términos superiores contribuyen menos
+\item Para $h < 1$ ($h = \pi/12 \approx 0.26$), términos superiores contribuyen menos
 \end{itemize}
 \end{block}
 \end{frame}
@@ -1422,8 +1430,7 @@ f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2h}
 \begin{figure}
     \centering
     \includegraphics[width=0.8\linewidth]{unidades/U1-errores-taylor-python/img/aproximacion-derivadas.png}
-    \caption{Enter Caption(a) Adelante, (b) Atrás, (c) Centrada.}
-    \label{fig:enter-label}
+    \caption{(a) Adelante, (b) atrás, (c) centrada.}
 \end{figure}
 
 \end{columns}
@@ -1502,9 +1509,9 @@ f'(0.5) \approx \frac{f(1.0) - f(0)}{1.0}
 \textbf{Valor exacto:} \( f'(0.5) = -0.9125 \)
 
 \begin{itemize}
-  \item Hacia adelante: \(|\frac{-0.9125- -1.45}{-0.925}| = 0.581\)
-  \item Hacia atrás:\(|\frac{-0.9125- -0.65}{-0.925}| = 0.28378\)
-  \item Centrada: \(|\frac{-0.9125- -1.05}{-0.925}| = 0.14865\)
+  \item Hacia adelante: \(\left|\frac{-0.9125-(-1.45)}{-0.9125}\right| \times 100 = 58.9\%\)
+  \item Hacia atrás: \(\left|\frac{-0.9125-(-0.55)}{-0.9125}\right| \times 100 = 39.7\%\)
+  \item Centrada: \(\left|\frac{-0.9125-(-1)}{-0.9125}\right| \times 100 = 9.6\%\)
 \end{itemize}
 
 \textbf{Conclusión:} la diferencia centrada es la más precisa.
@@ -1536,19 +1543,19 @@ Los valores fueron calculados evaluando la función \(f(x)\) en cada punto.
 \textbf{Hacia adelante:}
 \[
 f'(0.5) \approx \frac{f(0.75) - f(0.5)}{0.25}
-= \frac{0.6863 - 0.975}{0.25} = -1.1548
+= \frac{0.6863 - 0.975}{0.25} \approx -1.1547
 \]
 
 \textbf{Hacia atrás:}
 \[
 f'(0.5) \approx \frac{f(0.5) - f(0.25)}{0.25}
-= \frac{0.975 - 1.1535}{0.25} = -0.714
+= \frac{0.975 - 1.1535}{0.25} \approx -0.7141
 \]
 
 \textbf{Centrada:}
 \[
 f'(0.5) \approx \frac{f(0.75) - f(0.25)}{0.5}
-= \frac{0.6863 - 1.1535}{0.5} = -0.9344
+= \frac{0.6863 - 1.1535}{0.5} \approx -0.9344
 \]
 
 \end{frame}
@@ -1558,33 +1565,33 @@ f'(0.5) \approx \frac{f(0.75) - f(0.25)}{0.5}
 \textbf{Valor exacto:} \( f'(0.5) = -0.9125 \)
 
 \begin{itemize}
-  \item Hacia adelante: \(|\frac{-0.9125- -1.1548}{-0.9125}| = 0.265\)
-  \item Hacia atrás:\(|\frac{-0.9125- -0.714}{-0.9125}| = 0.2175\)
-  \item Centrada: \(|\frac{-0.9125- -0.934}{-0.9125}| = 0.0235\)
+  \item Hacia adelante: \(\left|\frac{-0.9125-(-1.1547)}{-0.9125}\right| \times 100 = 26.5\%\)
+  \item Hacia atrás: \(\left|\frac{-0.9125-(-0.7141)}{-0.9125}\right| \times 100 = 21.7\%\)
+  \item Centrada: \(\left|\frac{-0.9125-(-0.9344)}{-0.9125}\right| \times 100 = 2.4\%\)
 \end{itemize}
 
 \textbf{Conclusión:}
 \begin{itemize}
   \item Al reducir \(h\), el error se reduce en todas las fórmulas.
-  \item En diferencias centradas, el error se reduce más drásticamente.
+  \item Al pasar de \(h=0.5\) a \(h=0.25\), el error centrado baja a la cuarta parte (\(9.6\% \to 2.4\%\)), como predice \(O(h^2)\); el de adelante baja aproximadamente a la mitad (\(58.9\% \to 26.5\%\)), como predice \(O(h)\).
 \end{itemize}
 
 \end{frame}
 
 
 % ---------- Diapositiva 1: Entrada simulada y función ----------
-\begin{frame}[fragile]{Definición de función y entrada de datos}
+\begin{frame}[fragile]{Diferencias finitas en Python (1/3): funciones}
 
 \codigo[firstline=5,lastline=18]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
-\begin{frame}[fragile]{Cálculo iterativo y errores}
+\begin{frame}[fragile]{Diferencias finitas en Python (2/3): entrada de datos}
 \codigo[firstline=19,lastline=25]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
-\begin{frame}[fragile]{Cálculo iterativo y errores}
+\begin{frame}[fragile]{Diferencias finitas en Python (3/3): cálculo y resultados}
 \codigo[firstline=26,lastline=40]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
@@ -1683,13 +1690,13 @@ Forma equivalente a la diferencia hacia adelante, pero usando puntos previos.
 Usamos Taylor alrededor de \(x_i\):
 
 \[
-f(x_{i+1}) = f(x_i) + f'(x_i)h + \frac{f''(x_i)}{2}h^2 + O(h^3)
+f(x_{i+1}) = f(x_i) + f'(x_i)h + \frac{f''(x_i)}{2}h^2 + \frac{f'''(x_i)}{6}h^3 + O(h^4)
 \]
 \[
-f(x_{i-1}) = f(x_i) - f'(x_i)h + \frac{f''(x_i)}{2}h^2 + O(h^3)
+f(x_{i-1}) = f(x_i) - f'(x_i)h + \frac{f''(x_i)}{2}h^2 - \frac{f'''(x_i)}{6}h^3 + O(h^4)
 \]
 
-Restando ambas:
+Sumando ambas (los términos en \(h\) y \(h^3\) se cancelan):
 
 \[
 f(x_{i+1}) - 2f(x_i) + f(x_{i-1})
@@ -1869,10 +1876,10 @@ Queremos estimar el \textbf{error en \(y\)} a partir de los errores en \(F, L, E
 Aplicando:
 \[
 \Delta y \approx 
-\frac{\partial y}{\partial F}\Delta\tilde{F} +
-\frac{\partial y}{\partial L}\Delta\tilde{L} +
-\frac{\partial y}{\partial E}\Delta\tilde{E} +
-\frac{\partial y}{\partial I}\Delta\tilde{I}
+\Big|\frac{\partial y}{\partial F}\Big|\Delta\tilde{F} +
+\Big|\frac{\partial y}{\partial L}\Big|\Delta\tilde{L} +
+\Big|\frac{\partial y}{\partial E}\Big|\Delta\tilde{E} +
+\Big|\frac{\partial y}{\partial I}\Big|\Delta\tilde{I}
 \]
 
 Tras sustituir y evaluar:
@@ -1942,10 +1949,20 @@ Definimos el \textbf{número de condición} como:
   \begin{itemize}
     \item \(\approx 1\): el error relativo en la salida es similar al de la entrada.
     \item \(\gg 1\): el problema está \textbf{mal condicionado}; se amplifican errores.
-    \item \(\ll 1\): el problema está \textbf{bien condicionado}; se atenúan errores.
+    \item \(\lesssim 1\): el problema está \textbf{bien condicionado}; el error relativo no se amplifica (si es \(\ll 1\), incluso se atenúa).
   \end{itemize}
   \item Funciones con números de condición muy grandes se consideran
         \textbf{mal condicionadas} en ese punto.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.). McGraw-Hill. ISBN 978-607-15-1294-9. Parte 1: modelos matemáticos, errores de redondeo, errores de truncamiento y serie de Taylor. Base de la mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 1.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier. Versión en línea: \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+  \item Python Software Foundation. \textit{Floating-Point Arithmetic: Issues and Limitations}. \url{https://docs.python.org/3/tutorial/floatingpoint.html}
 \end{itemize}
 \end{frame}
 
