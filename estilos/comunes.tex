@@ -1,0 +1,50 @@
+% ==================================================================
+%  comunes.tex · estilos que usan el color de la universidad activa
+%  (ColorPrimario lo define estilos/institucion-<U>.tex)
+% ==================================================================
+% --- Metropolis con el color institucional ---
+\setbeamercolor{title}{bg=ColorPrimario}
+\setbeamercolor{frametitle}{fg=white, bg=ColorPrimario}
+\setbeamercolor{progress bar}{fg=ColorPrimario, bg=ColorPrimario!30}
+\hypersetup{pdfpagemode=FullScreen, colorlinks=true, linkcolor=ColorPrimario}
+\logo{\includegraphics[width=0.9cm]{\logoPequeno}}
+
+% --- Código Python ---
+\lstdefinestyle{mypython}{
+  language=Python,
+  backgroundcolor=\color{black!5},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{ColorPrimario}\bfseries,
+  stringstyle=\color{red!60!black},
+  commentstyle=\color{green!50!black},
+  frame=single, rulecolor=\color{black!50},
+  numbers=left, numberstyle=\tiny\color{gray},
+  breaklines=true, tabsize=4, showstringspaces=false,
+  inputencoding=utf8, extendedchars=true
+}
+% Uso: \codigo{unidades/U2-raices/codigo/biseccion.py}
+\newcommand{\codigo}[2][]{\lstinputlisting[style=mypython,#1]{#2}}
+
+% --- Caja de definición ---
+\newcounter{definition}
+\newcommand{\insertdefinitionnumber}{\arabic{definition}}
+\newtcolorbox{definicionbox}[1][]{colback=ColorPrimario!5!white,
+  colframe=ColorPrimario!75!black,
+  title=Definición~\insertdefinitionnumber:~#1,
+  fonttitle=\bfseries, coltitle=white, sharp corners, boxrule=0.8pt}
+
+% --- Portada y cierre (texto común, datos de la universidad activa) ---
+\title[Numerical Methods]{\Large \textbf{Numerical Methods}}
+\subtitle{\large Métodos Numéricos aplicados con Python}
+\author{\textbf{Alberto Villarraga Baquero}\\ \small \cargoDocente}
+\institute{\large \nombreUniversidad\\ \nombreFacultad}
+\date{\today}
+\titlegraphic{%
+  \begin{picture}(0,0)
+    \put(300,-200){\includegraphics[width=3cm]{\logoPortada}}
+    \put(300,-70){\includegraphics[width=2.5cm]{estilos/logos/python-logo.png}}
+  \end{picture}}
+\newcommand{\portada}{\maketitle}
+\newcommand{\cierre}{%
+  \begin{frame}{¿Preguntas?}\centering\Large ¿Dudas o comentarios?\end{frame}
+  \begin{frame}[standout]\Huge ¡Gracias!\end{frame}}

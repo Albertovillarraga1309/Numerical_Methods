@@ -1,0 +1,31 @@
+% ==================================================================
+%  curso.tex  ·  Documento principal (en Overleaf: "Main document")
+%  No se edita para cambiar de universidad: eso está en config.tex
+% ==================================================================
+\documentclass[aspectratio=169,dvipsnames,spanish]{beamer}
+\input{config}
+\input{estilos/preambulo}
+\input{estilos/institucion-\universidad}
+\input{estilos/comunes}
+
+% Unidades elegidas en config.tex (se incluyen siempre en el orden del temario)
+\newcommand{\registrarUnidad}[1]{\listadd\listaUnidades{#1}}
+\expandafter\forcsvlist\expandafter\registrarUnidad\expandafter{\unidades}
+\newcommand{\unidad}[2]{% #1 = número, #2 = carpeta
+  \xifinlist{#1}{\listaUnidades}{\subfile{unidades/#2/diapositivas}}{}}
+
+\begin{document}
+\portada
+\begin{frame}{Contenido}\tableofcontents\end{frame}
+
+\unidad{1}{U1-errores-taylor-python}
+\unidad{2}{U2-raices}
+\unidad{3}{U3-sistemas-lineales}
+\unidad{4}{U4-ajuste-interpolacion}
+\unidad{5}{U5-derivacion-integracion}
+\unidad{6}{U6-edo}
+\unidad{7}{U7-edp}
+\unidad{X}{extra-optimizacion}
+
+\cierre
+\end{document}
