@@ -1,0 +1,117 @@
+% ==================================================================
+\section{Propagación de errores y número de condición}
+% ==================================================================
+
+\subsection{Motivación}
+Los datos de un problema de ingeniería casi nunca son exactos: las resistencias tienen tolerancia, las longitudes se
+miden con un instrumento y los módulos de elasticidad vienen de tablas. Este capítulo responde dos preguntas: ¿cuánta
+incertidumbre tiene el resultado si los datos tienen cierta incertidumbre?, y ¿hay problemas en los que un error
+pequeño en los datos produce un error enorme en el resultado?
+
+\subsection{Una variable}
+Si $\tilde x$ es una aproximación de $x$ con error $\Delta\tilde x=|x-\tilde x|$, la serie de Taylor de primer orden da
+\[
+f(x)\approx f(\tilde x)+f'(\tilde x)(x-\tilde x)
+\qquad\Rightarrow\qquad
+\boxed{\Delta f(\tilde x)\approx|f'(\tilde x)|\,\Delta\tilde x}
+\]
+
+\begin{ejemplo}{Ejemplo 5.1. Propagación en una función de una variable}
+\textbf{Enunciado.} Se mide $\tilde x=2.5$ con un error de $\Delta\tilde x=0.01$. Estime el error de $f(x)=x^3$.
+
+\textbf{Paso 1.} $f(2.5)=15.625$ y $f'(x)=3x^2\Rightarrow f'(2.5)=18.75$.
+
+\textbf{Paso 2.} $\Delta f\approx18.75(0.01)=0.1875$, de modo que $f=15.625\pm0.1875$.
+
+\textbf{Paso 3. Comprobación directa.} $2.49^3=15.438$ y $2.51^3=15.813$; las distancias a $15.625$ son
+$0.1868$ y $0.1883$, muy cercanas a la estimación.
+\end{ejemplo}
+
+\subsection{Varias variables}
+Con la serie de Taylor de primer orden en varias variables, y suponiendo el caso más desfavorable (todos los errores
+se suman), para $f(x_1,\dots,x_n)$:
+\[
+\boxed{\Delta f\approx\sum_{k=1}^{n}\left|\frac{\partial f}{\partial x_k}\right|\Delta\tilde x_k}
+\]
+Las derivadas parciales se evalúan en los valores aproximados $\tilde x_k$. Los valores absolutos son necesarios: una
+derivada negativa también aumenta la incertidumbre.
+
+\begin{ejemplo}{Ejemplo 5.2. Deflexión de un mástil de velero}
+\textbf{Enunciado.} La deflexión de la punta de un mástil es $y=\dfrac{FL^4}{8EI}$ con
+$\tilde F=750$~N/m ($\Delta\tilde F=30$), $\tilde L=9$~m ($\Delta\tilde L=0.03$),
+$\tilde E=7.5\times10^9$~N/m$^2$ ($\Delta\tilde E=5\times10^7$) e $\tilde I=0.0005$~m$^4$ ($\Delta\tilde I=0.000005$).
+Estime $y$ y su error.
+
+\textbf{Paso 1. Valor nominal.}
+$y=\dfrac{750(9)^4}{8(7.5\times10^9)(0.0005)}=\dfrac{4\,920\,750}{3\times10^7}=0.164025$~m.
+
+\textbf{Paso 2. Derivadas parciales y aportes.}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Variable & Derivada parcial & Valor & Aporte $|\partial y/\partial x_k|\,\Delta\tilde x_k$\\
+\midrule
+$F$ & $\dfrac{L^4}{8EI}$ & $2.187\times10^{-4}$ & $0.006561$\\[4pt]
+$L$ & $\dfrac{4FL^3}{8EI}$ & $0.0729$ & $0.002187$\\[4pt]
+$E$ & $-\dfrac{FL^4}{8E^2I}=-\dfrac{y}{E}$ & $-2.187\times10^{-11}$ & $0.001094$\\[4pt]
+$I$ & $-\dfrac{FL^4}{8EI^2}=-\dfrac{y}{I}$ & $-328.05$ & $0.001640$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 3. Error total.} $\Delta y\approx0.006561+0.002187+0.001094+0.001640=0.011482$~m, así que
+$y=0.164025\pm0.011482$~m, es decir, entre $0.152543$ y $0.175507$~m.
+
+\textbf{Paso 4. Comprobación directa.} Con la combinación de datos que da la menor deflexión
+($F$ y $L$ mínimos, $E$ e $I$ máximos) se obtiene $0.152818$~m, y con la que da la mayor, $0.175790$~m.
+La estimación lineal es muy cercana.
+
+\textbf{Interpretación.} La carga $F$ aporta más de la mitad de la incertidumbre: si se quiere un resultado más
+confiable, conviene medir mejor la carga antes que la longitud.
+\end{ejemplo}
+
+\subsection{Número de condición}
+\begin{definicion}{Número de condición}
+\[
+\text{NC}=\left|\frac{\tilde x\,f'(\tilde x)}{f(\tilde x)}\right|
+\approx\frac{\text{error relativo de }f(x)}{\text{error relativo de }x}.
+\]
+\end{definicion}
+\begin{itemize}[nosep]
+  \item $\text{NC}\approx1$ o menor: el error relativo de los datos pasa al resultado sin amplificarse (\textbf{bien condicionado}).
+  \item $\text{NC}\gg1$: el error relativo se amplifica (\textbf{mal condicionado}).
+\end{itemize}
+El número de condición es una propiedad del \emph{problema}, no del método: ningún algoritmo puede dar un resultado
+confiable para un problema mal condicionado con datos imprecisos.
+
+\begin{ejemplo}{Ejemplo 5.3. Tres funciones}
+\textbf{Paso 1.} $f(x)=\sqrt x$ en $x=100$: $\text{NC}=\left|\dfrac{100\cdot\frac{1}{2\sqrt{100}}}{\sqrt{100}}\right|=0.5$.
+Un error del 1\,\% en $x$ produce un error del 0.5\,\% en $\sqrt x$.
+
+\textbf{Paso 2.} $f(x)=e^x$ en $x=10$: $\text{NC}=\left|\dfrac{10\,e^{10}}{e^{10}}\right|=10$.
+
+\textbf{Paso 3.} $f(x)=\tan x$ en $x=1.57$, muy cerca de $\pi/2$: $\text{NC}=\left|\dfrac{1.57\,\sec^2(1.57)}{\tan(1.57)}\right|=1971.6$.
+Un error de 0.01\,\% en $x$ se convierte en un error de casi 20\,\% en $\tan x$.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\codigo[firstline=3]{propagacion_condicion.py}
+\begin{salida}
+y = 0.164025 m, Δy = 0.011482 m
+Aportes: ['0.006561', '0.002187', '0.001094', '0.001640']
+Extremos directos: 0.152818 a 0.175790 m
+Condición de sqrt(x), x = 100  :       0.50
+Condición de tan(x), x = 1.57  :    1971.55
+Condición de e^x, x = 10       :      10.00
+\end{salida}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item La estimación lineal es buena cuando los errores de los datos son pequeños. Si son grandes, los términos de
+        segundo orden de Taylor dejan de ser despreciables.
+  \item Sumar los valores absolutos supone que todos los errores empujan en la misma dirección. Es una cota
+        conservadora; cuando los errores son independientes y aleatorios suele usarse la raíz de la suma de cuadrados,
+        que da un valor menor.
+  \item La tabla de aportes indica qué dato conviene medir mejor. Este es el punto de partida del análisis de
+        sensibilidad que se usa en diseño.
+\end{itemize}

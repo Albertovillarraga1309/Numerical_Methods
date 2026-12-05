@@ -1,0 +1,181 @@
+% ==================================================================
+\section{Modelación matemática y solución numérica}
+% ==================================================================
+
+\subsection{Motivación}
+Muchos problemas de ingeniería se describen con ecuaciones que no tienen solución analítica o cuya
+solución exacta es demasiado costosa de obtener. Los métodos numéricos transforman esos problemas en
+operaciones aritméticas que una computadora puede repetir miles de veces. A cambio, entregan una
+\emph{aproximación}, y por eso esta unidad estudia también cómo medir y controlar el error.
+
+El ejemplo guía de este capítulo es la caída de un paracaidista antes de abrir el paracaídas. La misma
+ecuación aparece en otros campos:
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica:} carga de un condensador en un circuito RC, $\dfrac{dv_C}{dt}=\dfrac{V-v_C}{RC}$.
+  \item \textbf{Mecatrónica:} velocidad de un motor DC con modelo de primer orden, $\dfrac{d\omega}{dt}=\dfrac{Ku-\omega}{\tau}$.
+  \item \textbf{Sistemas:} cualquier proceso cuya tasa de cambio es proporcional a la distancia a un valor de equilibrio.
+\end{itemize}
+Todas tienen la forma $\dfrac{dy}{dt}=a-by$, de modo que lo que se aprenda con el paracaidista sirve para las demás.
+
+\subsection{Fundamento: qué es un modelo matemático}
+\begin{definicion}{Modelo matemático}
+Formulación o ecuación que representa las características esenciales de un sistema físico:
+\[
+\text{variable dependiente}=f(\text{variables independientes},\ \text{parámetros},\ \text{funciones de fuerza}).
+\]
+\end{definicion}
+
+Para el paracaidista, la segunda ley de Newton dice que la aceleración es la fuerza neta dividida entre la masa.
+Las fuerzas son el peso $F_D=mg$, hacia abajo, y la resistencia del aire, que en el modelo lineal vale $F_U=-cv$.
+Entonces
+\[
+\frac{dv}{dt}=\frac{F_D+F_U}{m}=\frac{mg-cv}{m}
+\qquad\Longrightarrow\qquad
+\boxed{\frac{dv}{dt}=g-\frac{c}{m}\,v}
+\]
+Aquí $v(t)$ es la variable dependiente, $t$ la independiente, $m$ y $c$ son parámetros y $g$ es la función de fuerza.
+
+\subsection{Solución analítica}
+Con la condición inicial $v(0)=0$, la ecuación se resuelve con un factor integrante (el desarrollo completo está
+en el material adicional \emph{Solución exacta paso a paso}):
+\[
+\boxed{v(t)=\frac{gm}{c}\left(1-e^{-\frac{c}{m}t}\right)}
+\]
+Cuando $t\to\infty$ la exponencial tiende a cero y la velocidad se acerca a la \textbf{velocidad terminal}
+$v_T=gm/c$, en la que el peso y la resistencia del aire se equilibran ($dv/dt=0$).
+
+\begin{ejemplo}{Ejemplo 1.1. Paracaidista: solución analítica}
+\textbf{Enunciado.} Un paracaidista de masa $m=68.1$~kg salta de un globo aerostático. Con $g=9.81$~m/s$^2$ y
+$c=12.5$~kg/s, calcule la velocidad para $t=0,2,\dots,12$~s y la velocidad terminal.
+
+\textbf{Paso 1. Constantes del modelo.}
+\[
+\frac{gm}{c}=\frac{9.81(68.1)}{12.5}=53.4449~\text{m/s},\qquad
+\frac{c}{m}=\frac{12.5}{68.1}=0.183554~\text{s}^{-1}.
+\]
+Así, $v(t)=53.4449\left(1-e^{-0.183554\,t}\right)$.
+
+\textbf{Paso 2. Evaluación en $t=2$~s.}
+\[
+-0.183554(2)=-0.367107,\qquad e^{-0.367107}=0.692735,
+\]
+\[
+v(2)=53.4449(1-0.692735)=16.42~\text{m/s}.
+\]
+
+\textbf{Paso 3. Tabla completa.} Repitiendo el cálculo:
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$ (s) & $e^{-0.183554t}$ & $1-e^{-0.183554t}$ & $v$ (m/s)\\
+\midrule
+0  & 1.000000 & 0.000000 & 0.00\\
+2  & 0.692735 & 0.307265 & 16.42\\
+4  & 0.479882 & 0.520118 & 27.80\\
+6  & 0.332431 & 0.667569 & 35.68\\
+8  & 0.230287 & 0.769713 & 41.14\\
+10 & 0.159528 & 0.840472 & 44.92\\
+12 & 0.110511 & 0.889489 & 47.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 4. Velocidad terminal.} $v_T=gm/c=53.44$~m/s. A los 12~s el paracaidista ya alcanzó el 89\,\% de ella.
+\end{ejemplo}
+
+\subsection{Método de Euler}
+Si la ecuación no tuviera solución analítica, se podría aproximar la derivada con un cociente de diferencias:
+\[
+\frac{dv}{dt}\approx\frac{v(t_{i+1})-v(t_i)}{t_{i+1}-t_i}.
+\]
+Al igualarlo con el lado derecho del modelo y despejar $v(t_{i+1})$ se obtiene
+\[
+\boxed{v_{i+1}=v_i+\left(g-\frac{c}{m}v_i\right)\Delta t}
+\qquad\text{es decir,}\qquad
+\text{valor nuevo}=\text{valor anterior}+\text{pendiente}\times\Delta t.
+\]
+
+\textbf{Algoritmo.}
+\begin{enumerate}[nosep]
+  \item Datos: $g$, $m$, $c$, paso $\Delta t$, velocidad inicial $v_0$ y tiempo final $t_f$.
+  \item Número de pasos: $n=t_f/\Delta t$.
+  \item Para $i=0,1,\dots,n-1$: calcular la pendiente $s_i=g-(c/m)v_i$ y luego $v_{i+1}=v_i+s_i\,\Delta t$.
+  \item Entregar la tabla $(t_i,v_i)$.
+\end{enumerate}
+
+\begin{ejemplo}{Ejemplo 1.2. Paracaidista: método de Euler con $\Delta t=2$~s}
+\textbf{Enunciado.} Resuelva el Ejemplo~1.1 con el método de Euler, $\Delta t=2$~s y $v_0=0$. Compare con la solución exacta.
+
+\textbf{Paso 1} ($t_0=0\to t_1=2$):
+$s_0=9.81-0.183554(0)=9.81$, \quad $v_1=0+9.81(2)=19.62$~m/s.
+
+\textbf{Paso 2} ($t_1=2\to t_2=4$):
+$s_1=9.81-0.183554(19.62)=9.81-3.6013=6.2087$, \quad $v_2=19.62+6.2087(2)=32.04$~m/s.
+
+\textbf{Paso 3} ($t_2=4\to t_3=6$):
+$s_2=9.81-0.183554(32.0374)=9.81-5.8806=3.9294$, \quad $v_3=32.0374+3.9294(2)=39.90$~m/s.
+
+Continuando de la misma forma:
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ (s) & pendiente $s_i$ & $v$ Euler (m/s) & $v$ exacta (m/s) & error relativo (\%)\\
+\midrule
+0  & 9.8100 & 0.00  & 0.00  & --- \\
+2  & 6.2087 & 19.62 & 16.42 & 19.48\\
+4  & 3.9294 & 32.04 & 27.80 & 15.25\\
+6  & 2.4869 & 39.90 & 35.68 & 11.82\\
+8  & 1.5739 & 44.87 & 41.14 & 9.07\\
+10 & 0.9961 & 48.02 & 44.92 & 6.90\\
+12 & ---    & 50.01 & 47.54 & 5.20\\
+\bottomrule
+\end{tabular}
+\end{center}
+(La pendiente de cada fila es la que se usa para llegar a la fila siguiente.)
+
+\textbf{Interpretación.} Euler sobrestima la velocidad porque usa la pendiente del inicio de cada intervalo, que es
+mayor que la pendiente promedio: la curva exacta es cóncava hacia abajo.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+El programa \texttt{euler\_paso\_tiempo.py} repite el cálculo con varios pasos y compara en $t=12$~s:
+\codigo{euler_paso_tiempo.py}
+\begin{salida}
+ dt (s)   v_Euler(12)   v_exacta(12)   error rel. (%)
+  2.00       50.0102        47.5387         5.1990
+  1.00       48.7563        47.5387         2.5615
+  0.50       48.1418        47.5387         1.2688
+  0.25       47.8387        47.5387         0.6312
+\end{salida}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item \textbf{El error es proporcional al paso.} Cada vez que $\Delta t$ se divide entre 2, el error en $t=12$~s
+        también se divide aproximadamente entre 2 (5.20\,\%, 2.56\,\%, 1.27\,\%, 0.63\,\%). Se dice que el método de
+        Euler es de \emph{primer orden}; el capítulo~3 explica por qué.
+  \item \textbf{Costo.} Reducir el error a la mitad duplica el número de pasos. Para errores muy pequeños conviene un
+        método de orden mayor (Unidad~6).
+  \item \textbf{Estabilidad.} La fórmula puede escribirse $v_{i+1}=v_i\,(1-\tfrac{c}{m}\Delta t)+g\,\Delta t$.
+        Si $\Delta t>m/c=5.45$~s el factor $(1-\tfrac{c}{m}\Delta t)$ es negativo y la solución oscila; si
+        $\Delta t>2m/c=10.9$~s su valor absoluto supera 1 y la solución diverge. Con $\Delta t=6$~s Euler da
+        58.86, 52.90, 53.50,\dots\ (sube por encima de la velocidad terminal y oscila); con $\Delta t=12$~s da
+        117.72, $-23.86$, 146.41,\dots, un resultado sin sentido físico.
+\end{itemize}
+
+\begin{cuidado}
+Un paso pequeño no es solo cuestión de exactitud: con un paso demasiado grande el método puede dar resultados
+que contradicen la física del problema. Siempre compare con el comportamiento esperado (por ejemplo, la velocidad
+terminal).
+\end{cuidado}
+
+\subsection{Leyes de conservación}
+El modelo del paracaidista es un caso de un principio general:
+\[
+\text{cambio}=\text{incremento}-\text{decremento}.
+\]
+Si el cambio no es cero, el sistema es \emph{transitorio} y se necesita una ecuación diferencial, como en este capítulo.
+Si el cambio es cero, el sistema está en \emph{estado estacionario}: para el paracaidista, $mg=cv$, de donde sale la
+velocidad terminal. Las leyes de Kirchhoff en circuitos, los balances de masa y de energía y el equilibrio de fuerzas
+en estructuras son ejemplos del mismo principio.

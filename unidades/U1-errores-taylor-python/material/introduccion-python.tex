@@ -1,0 +1,191 @@
+% ==================================================================
+%  Material adicional · Unidad 1: introducción a Python para métodos numéricos
+%  Compilar con XeLaTeX desde la raíz del repositorio (ver estilo-material.tex)
+% ==================================================================
+\documentclass[11pt]{article}
+\input{unidades/U1-errores-taylor-python/material/estilo-material}
+
+\begin{document}
+\portadaMaterial{Introducción a Python}{Lo necesario para los programas de métodos numéricos}
+\tableofcontents
+\newpage
+
+\section{Para qué sirve este material}
+Los programas de la Unidad~1 usan una parte pequeña de Python: variables, ciclos, funciones, listas, NumPy y
+Matplotlib. Este documento explica solo eso, con ejemplos que se pueden copiar y ejecutar. Las salidas que aparecen
+son las que producen los programas.
+
+\section{Dónde ejecutar Python}
+\begin{itemize}
+  \item \textbf{Google Colab} (\url{https://colab.research.google.com}): en el navegador, sin instalar nada. Ya trae NumPy y Matplotlib.
+  \item \textbf{Anaconda} o \textbf{Python + VS Code}: en el computador. Para instalar las librerías del curso, desde la
+        carpeta del repositorio: \texttt{pip install -r requirements.txt}.
+  \item \textbf{Jupyter Notebook}: permite mezclar código, resultados, gráficas y texto; recomendado para entregar talleres.
+\end{itemize}
+
+\section{Variables, operaciones y la librería \texttt{math}}
+\begin{lstlisting}[style=mypython]
+import math
+
+m = 68.1          # int o float: Python decide el tipo
+c = 12.5
+g = 9.81
+nombre = "paracaidista"
+print(type(m), type(nombre))
+print(7 / 2, 7 // 2, 7 % 2, 2 ** 10)
+print(math.sqrt(2), math.exp(1), math.pi)
+v_terminal = g * m / c
+print(f"La velocidad terminal del {nombre} es {v_terminal:.2f} m/s")
+\end{lstlisting}
+\begin{salida}
+<class 'float'> <class 'str'>
+3.5 3 1 1024
+1.4142135623730951 2.718281828459045 3.141592653589793
+La velocidad terminal del paracaidista es 53.44 m/s
+\end{salida}
+\begin{itemize}[nosep]
+  \item \texttt{/} es la división normal; \texttt{//} la división entera; \texttt{\%} el residuo; \texttt{**} la potencia
+        (no \texttt{\^}).
+  \item Las funciones matemáticas están en \texttt{math} (\texttt{sqrt}, \texttt{exp}, \texttt{log}, \texttt{sin}, \texttt{factorial}\dots).
+  \item En \texttt{f"\{v\_terminal:.2f\}"} el \texttt{:.2f} indica 2 decimales; \texttt{:.3e} usa notación científica.
+        Así se construyen las tablas de los programas.
+\end{itemize}
+
+\section{Listas y ciclos}
+\begin{lstlisting}[style=mypython]
+tiempos = [0, 2, 4, 6]          # lista
+tiempos.append(8)               # agregar un elemento
+print(tiempos, len(tiempos), tiempos[0], tiempos[-1])
+
+for t in range(0, 13, 4):       # 0, 4, 8, 12
+    print("t =", t)
+
+# while: sumar términos de 1/2^n hasta que el término sea muy pequeño
+suma, n = 0.0, 0
+while 1 / 2**n > 1e-6:
+    suma += 1 / 2**n
+    n += 1
+print(f"{n} términos, suma = {suma:.6f}")
+\end{lstlisting}
+\begin{salida}
+[0, 2, 4, 6, 8] 5 0 8
+t = 0
+t = 4
+t = 8
+t = 12
+20 términos, suma = 1.999998
+\end{salida}
+\begin{itemize}[nosep]
+  \item Los índices empiezan en 0; \texttt{lista[-1]} es el último elemento.
+  \item \texttt{range(inicio, fin, paso)} no incluye \texttt{fin}.
+  \item \texttt{for} se usa cuando se sabe cuántas veces repetir (los pasos de Euler); \texttt{while} cuando se repite
+        hasta cumplir una condición (el criterio de parada $\varepsilon_a<\varepsilon_s$).
+  \item Python usa la \textbf{sangría} (4 espacios) para saber qué está dentro del ciclo.
+\end{itemize}
+
+\section{Funciones y condicionales}
+\begin{lstlisting}[style=mypython]
+def f(x):
+    """Polinomio del Ejemplo 3.1 de la guía."""
+    return -0.1 * x**4 - 0.15 * x**3 - 0.5 * x**2 - 0.25 * x + 1.2
+
+
+def error_relativo(verdadero, aproximado):
+    """Error relativo porcentual; avisa si el valor verdadero es cero."""
+    if verdadero == 0:
+        raise ValueError("El valor verdadero es cero: use el error absoluto.")
+    return abs((verdadero - aproximado) / verdadero) * 100
+
+
+print(f(0), f(1))
+print(f"{error_relativo(0.2, 0.45):.1f} %")
+\end{lstlisting}
+\begin{salida}
+1.2 0.19999999999999996
+125.0 %
+\end{salida}
+\begin{itemize}[nosep]
+  \item \texttt{def} define una función; \texttt{return} entrega el resultado. El texto entre comillas triples explica qué hace.
+  \item \texttt{if} permite controlar casos especiales, como la división por cero.
+  \item Observe que $f(1)$ da \texttt{0.19999999999999996} y no \texttt{0.2}: es un error de redondeo
+        (material adicional \emph{Punto flotante y errores de redondeo}).
+\end{itemize}
+
+\section{NumPy: cálculos con arreglos}
+\begin{lstlisting}[style=mypython]
+import numpy as np
+
+t = np.linspace(0, 12, 7)            # 7 puntos de 0 a 12
+v = 53.4449 * (1 - np.exp(-0.183554 * t))   # se aplica a todo el arreglo
+print(t)
+print(np.round(v, 2))
+print(v.max(), v.mean())
+\end{lstlisting}
+\begin{salida}
+[ 0.  2.  4.  6.  8. 10. 12.]
+[ 0.   16.42 27.8  35.68 41.14 44.92 47.54]
+47.538696633310764 30.498937006192016
+\end{salida}
+Con NumPy una sola línea evalúa la fórmula en todos los tiempos (\emph{vectorización}). Se usa \texttt{np.exp} y no
+\texttt{math.exp}, porque \texttt{math} solo trabaja con un número a la vez.
+
+\section{Matplotlib: gráficas}
+El siguiente programa compara la solución exacta del paracaidista con el método de Euler:
+\begin{lstlisting}[style=mypython]
+import numpy as np
+import matplotlib.pyplot as plt
+
+g, m, c = 9.81, 68.1, 12.5
+t = np.linspace(0, 12, 200)
+v_exacta = g * m / c * (1 - np.exp(-c / m * t))
+
+dt = 2.0
+t_e = np.arange(0, 12 + dt, dt)
+v_e = np.zeros_like(t_e)
+for i in range(len(t_e) - 1):
+    v_e[i + 1] = v_e[i] + (g - c / m * v_e[i]) * dt
+
+plt.plot(t, v_exacta, label="Exacta")
+plt.plot(t_e, v_e, "o--", label="Euler, dt = 2 s")
+plt.xlabel("t (s)")
+plt.ylabel("v (m/s)")
+plt.legend()
+plt.grid(True)
+plt.savefig("intro-paracaidista.png", dpi=200)
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.7\linewidth]{intro-paracaidista.png}
+\end{center}
+En un notebook o en la terminal se usa \texttt{plt.show()} para ver la gráfica; \texttt{plt.savefig} la guarda en un archivo.
+
+\section{Buenas prácticas para programas numéricos}
+\begin{itemize}
+  \item \textbf{No comparar números reales con \texttt{==}.} \texttt{0.1 + 0.2 == 0.3} da \texttt{False}.
+        Use \texttt{math.isclose(a, b)} o compare con una tolerancia: \texttt{abs(a - b) < 1e-12}.
+  \item \textbf{Limitar las iteraciones.} Todo \texttt{while} de un método iterativo debe tener un número máximo de
+        iteraciones, por si el método no converge.
+  \item \textbf{Evitar \texttt{eval(input())}.} Ejecuta cualquier texto que escriba el usuario. Para leer un número use
+        \texttt{float(input())}.
+  \item \textbf{Separar cálculo y entrada de datos.} Escriba funciones que reciban los datos como parámetros, y lea
+        datos con \texttt{input()} solo dentro de \texttt{if \_\_name\_\_ == "\_\_main\_\_":}. Así la función se puede
+        reutilizar y probar.
+  \item \textbf{Nombres claros y unidades en los comentarios:} \texttt{masa\_kg} o \texttt{m = 68.1  \# kg}.
+  \item \textbf{Verificar con un caso conocido} (una solución exacta) antes de usar el programa en un caso nuevo.
+\end{itemize}
+
+\section{Ejercicios}
+\begin{enumerate}
+  \item Escriba una función \texttt{v\_exacta(t, m, c)} que devuelva la velocidad del paracaidista y úsela para imprimir
+        una tabla de $t=0$ a $20$~s cada 2~s.
+  \item Modifique el ciclo \texttt{while} de la sección 4 para sumar $1/3^n$. ¿A qué valor converge la suma?
+  \item Grafique $\cos x$ y sus aproximaciones de Taylor de orden 0, 2 y 4 alrededor de $x=0$ para $-\pi\le x\le\pi$.
+\end{enumerate}
+
+\section*{Referencias}
+\begin{itemize}
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \emph{Python Programming and Numerical Methods: A Guide for Engineers
+        and Scientists}. Elsevier. Capítulos 1 a 5 y 12 en línea:
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+  \item Documentación de Python: \url{https://docs.python.org/3/tutorial/}
+\end{itemize}
+\end{document}

@@ -9,7 +9,8 @@
 % Diapositiva 1
 %--------------------------------------------------
 \subsection{Modelación, computadoras y análisis del error}
-\begin{frame}{Motivation}
+\begin{frame}{Motivación}
+\small
 \begin{block}{Por qué recurrir a los métodos numéricos?}
 \vspace{0.2cm}
 Los métodos numéricos transforman problemas matemáticos en operaciones aritméticas que pueden resolverse con computadoras.\par
@@ -59,7 +60,7 @@ Antes, la energía se invertía en la \emph{técnica de cálculo}. Con las compu
     minimum height=1.2cm,
     inner sep=2pt
   },
-  node distance=1cm,
+  node distance=0.6cm,
   >=latex
 ]
 
@@ -135,6 +136,7 @@ Expresar el problema mediante un \textbf{modelo matemático} integra principios 
 
 \subsection{Modelos matemáticos y solución de problemas en ingeniería}
 \begin{frame}[c]{¿Qué es un modelo matemático?}
+\small
 %\footnotesize
 \begin{block}{Definición}
 \medskip
@@ -155,7 +157,7 @@ Un \textbf{modelo matemático} es una formulación o ecuación que representa la
 
 
 \begin{frame}{Ejemplo: Segunda ley de Newton} 
-\footnotesize 
+\scriptsize 
 \begin{block}{Formulación clásica} \[ F = ma \] 
 \begin{itemize}
 \item \(F\): fuerza neta (N), \(m\): masa (kg), \(a\): aceleración (m/s²) \end{itemize}
@@ -289,6 +291,7 @@ v(t) = \frac{gm}{c}\left(1 - e^{-\frac{c}{m}t}\right)
 
 
 \begin{frame}[c]{Ejemplo 1: Paracaidista que cae (solución analítica)}
+\small
 %\footnotesize
 \begin{block}{Planteamiento}
 Un paracaidista con masa \(m = 68.1~\text{kg}\) salta de un globo aerostático. Se desea calcular la velocidad antes de abrir el paracaídas usando:
@@ -505,6 +508,7 @@ v_{i+1} = v_i + \left(g - \frac{c}{m}v_i\right)\Delta t
 
 
 \begin{frame}[c]{Leyes de conservación e ingeniería}
+\footnotesize
 %\footnotesize
 \begin{block}{Principio general}
 Muchas leyes fundamentales de la ingeniería pueden expresarse como:
@@ -528,6 +532,7 @@ Se usa cuando el \textbf{cambio no es cero}. Por ejemplo:
 \end{frame}
 
 \begin{frame}[c]{Estado estacionario y equilibrio}
+\small
 %\footnotesize
 \begin{block}{Cuando el cambio es cero}
 \[
@@ -587,7 +592,7 @@ mg = cv \Rightarrow v = \frac{mg}{c}
 \end{frame}
 
 \begin{frame}[c]{Cifras significativas y error de redondeo}
-\footnotesize
+\scriptsize
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.6\textwidth}
     \begin{itemize}
@@ -610,7 +615,7 @@ mg = cv \Rightarrow v = \frac{mg}{c}
 \begin{frame}{Exactitud y precisión}
     \begin{figure}
         \centering
-        \includegraphics[width=0.48\linewidth]{unidades/U1-errores-taylor-python/img/exactitud-precision.png}
+        \includegraphics[width=0.40\linewidth]{unidades/U1-errores-taylor-python/img/exactitud-precision.png}
         \caption{Conceptos de exactitud y precisión}
     \end{figure}
 \end{frame}
@@ -782,12 +787,12 @@ E_t = 10\,000 - 9\,999 = 1~\text{cm}, \quad E_t = 10 - 9 = 1~\text{cm}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Serie de \(e^x\) en Python (2/3): ciclo y criterio de parada}
-\codigo[firstline=16,lastline=29]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=16,lastline=29]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Serie de \(e^x\) en Python (3/3): entrada y resultados}
-\codigo[firstline=30,lastline=44]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=30,lastline=44]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 
@@ -1025,7 +1030,7 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
 % Columna izquierda: Gráfico
 \vspace*{0cm}
 \centering
-\begin{tikzpicture}[scale=1.5]
+\begin{tikzpicture}[scale=1.1]
 \begin{axis}[
     axis lines = middle,
     xlabel = $x$,
@@ -1099,6 +1104,7 @@ R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
 \end{frame}
 
 \begin{frame}{Serie de Taylor: Exactitud y Error de Truncamiento}
+\footnotesize
 \begin{block}{Exactitud para polinomios}
 \begin{itemize}
 \item La expansión de Taylor de orden $n$ es \alert{exacta} para polinomios de grado $n$
@@ -1220,7 +1226,7 @@ f^{(4)}(x) &= \cos x \\
 
 \begin{frame}{Resumen de resultados}
 \centering
-\footnotesize
+\scriptsize
 \begin{tabular}{cccc}
 \toprule
 \textbf{Orden (n)} & \textbf{Aproximación} & \textbf{Error (\%)} & \textbf{Mejora} \\
@@ -1254,12 +1260,12 @@ f^{(4)}(x) &= \cos x \\
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Serie de \(\cos x\) en Python (2/3): ciclo y criterio de parada}
-\codigo[firstline=14,lastline=28]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=14,lastline=28]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Serie de \(\cos x\) en Python (3/3): entrada y resultados}
-\codigo[firstline=29,lastline=42]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=29,lastline=42]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 
@@ -1307,7 +1313,7 @@ razonamiento sobre derivadas sucesivas.
 
 %------------------------------------------------------------
 \begin{frame}{Serie de Taylor y error de truncamiento}
-\small
+\footnotesize
 
 \begin{columns}[c]
 
@@ -1360,7 +1366,7 @@ Representación gráfica del error de truncamiento
 \footnotesize
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.6\linewidth, height=3.9cm,
+    width=0.6\linewidth, height=3.2cm,
     title={Residuo del Ejemplo 6: $\cos(\pi/3)$ desde $\pi/4$, $h=\pi/12$},
     xlabel={Orden de aproximación ($n$)},
     ylabel={$|R_n|$},
@@ -1592,7 +1598,7 @@ f'(0.5) \approx \frac{f(0.75) - f(0.25)}{0.5}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Diferencias finitas en Python (3/3): cálculo y resultados}
-\codigo[firstline=26,lastline=40]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=26,lastline=40]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
 \begin{frame}{Derivadas de orden superior con series de Taylor}
@@ -1685,7 +1691,7 @@ Forma equivalente a la diferencia hacia adelante, pero usando puntos previos.
 \end{frame}
 
 \begin{frame}{Segunda derivada con diferencias centradas}
-\small
+\footnotesize
 
 Usamos Taylor alrededor de \(x_i\):
 
@@ -1861,7 +1867,7 @@ donde:
 Queremos estimar el \textbf{error en \(y\)} a partir de los errores en \(F, L, E, I\).
 \end{frame}
 \begin{frame}{Propagación de error en $y$}
-\small
+\footnotesize
 \begin{block}{Datos aproximados e incertidumbres}
 \[
 \begin{aligned}
@@ -1954,6 +1960,47 @@ Definimos el \textbf{número de condición} como:
   \item Funciones con números de condición muy grandes se consideran
         \textbf{mal condicionadas} en ese punto.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{Resumen de la unidad}
+\small
+\begin{itemize}
+  \item Un \textbf{modelo matemático} relaciona variables, parámetros y funciones de fuerza; cuando no hay solución
+        analítica se aproxima con métodos numéricos (Euler: valor nuevo = valor anterior + pendiente \(\times \Delta t\)).
+  \item Error verdadero \(\varepsilon_t\), error aproximado \(\varepsilon_a\) y criterio de parada
+        \(|\varepsilon_a| < \varepsilon_s = (0.5\times 10^{2-n})\%\) para \(n\) cifras significativas.
+  \item Serie de Taylor: \(R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}h^{n+1} = O(h^{n+1})\); da el orden del error y una cota.
+  \item Diferencias finitas: adelante y atrás \(O(h)\), centrada \(O(h^2)\); un \(h\) demasiado pequeño aumenta el redondeo.
+  \item Propagación: \(\Delta f \approx \sum |\partial f/\partial x_k|\,\Delta \tilde{x}_k\); número de condición
+        \(|\tilde{x} f'(\tilde{x})/f(\tilde{x})|\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Paracaidista con \(m = 80\) kg y \(c = 15\) kg/s: \(v(3)\) con Euler (\(\Delta t = 1\) s), valor exacto y error.
+  \item \(\cos(0.4)\) con la serie de Maclaurin hasta asegurar 4 cifras significativas.
+  \item ¿Cuántos términos de la serie de \(e^x\) garantizan \(|R_n| < 10^{-8}\) al calcular \(e^{0.5}\)?
+  \item \(f'(2)\) para \(f(x) = \ln x\) con las tres diferencias y \(h = 0.1\) y \(0.05\); compare cómo baja el error.
+  \item \(P = V^2/R\) con \(V = 12 \pm 0.1\) V y \(R = 100 \pm 2\ \Omega\): estime \(\Delta P\).
+\end{enumerate}
+\medskip
+Estos son los ejercicios E1 a E4 y E8 de la \textbf{guía paso a paso de la Unidad 1}, que trae las respuestas y
+ejercicios por programa.
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U1-errores-taylor-python/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U1.tex}): teoría, ejemplos resueltos, código y 12 ejercicios con respuestas.
+  \item \textbf{Introducción a Python} (\texttt{introduccion-python.tex}): variables, ciclos, funciones, NumPy y Matplotlib.
+  \item \textbf{Punto flotante y errores de redondeo} (\texttt{punto-flotante.tex}): épsilon de máquina,
+        cancelación catastrófica y paso óptimo en diferencias finitas.
+  \item \textbf{Solución exacta del paracaidista paso a paso} (\texttt{resolucion-paracaidista.tex}).
+\end{itemize}
+Los programas de todos estos documentos están en \texttt{codigo/}.
 \end{frame}
 
 \begin{frame}{Bibliografía de la unidad}

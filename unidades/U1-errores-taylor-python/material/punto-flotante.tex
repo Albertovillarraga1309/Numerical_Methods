@@ -1,0 +1,142 @@
+% ==================================================================
+%  Material adicional · Unidad 1: punto flotante y errores de redondeo
+%  Compilar con XeLaTeX desde la raíz del repositorio (ver estilo-material.tex)
+% ==================================================================
+\documentclass[11pt]{article}
+\input{unidades/U1-errores-taylor-python/material/estilo-material}
+
+\begin{document}
+\portadaMaterial{Punto flotante y errores de redondeo}{Cómo guarda la computadora los números y qué consecuencias tiene}
+\tableofcontents
+\newpage
+
+\section{Por qué importa}
+Una computadora no guarda los números reales con infinitos dígitos. Usa un formato fijo, el \emph{punto flotante},
+y cada operación se redondea al número representable más cercano. Casi siempre ese redondeo es despreciable, pero en
+tres situaciones se vuelve importante: cuando se acumulan millones de operaciones, cuando se restan números casi
+iguales y cuando se derivan datos con un paso muy pequeño. Este documento muestra las tres con ejemplos en Python.
+
+\section{El formato de doble precisión}
+Un número en punto flotante se guarda como
+\[
+x=\pm\,m\times2^{e},
+\]
+donde $m$ es la mantisa y $e$ el exponente. Python usa por defecto el formato de \textbf{doble precisión} del estándar
+IEEE~754, con 64 bits: 1 para el signo, 11 para el exponente y 52 para la mantisa. En la práctica:
+\begin{itemize}[nosep]
+  \item se guardan unas 15 a 16 cifras decimales significativas;
+  \item el mayor número es $1.797\times10^{308}$; por encima se obtiene \texttt{inf} (desbordamiento);
+  \item el menor número normalizado es $2.225\times10^{-308}$; por debajo los números pierden precisión y terminan en 0.
+\end{itemize}
+NumPy ofrece también precisión simple (\texttt{float32}, 32 bits, unas 7 cifras), común en GPU y microcontroladores.
+
+\begin{definicion}{Épsilon de máquina}
+Es la distancia entre 1 y el siguiente número representable: el menor $\varepsilon$ tal que $1+\varepsilon>1$ en la
+computadora. En doble precisión $\varepsilon=2^{-52}=2.22\times10^{-16}$; en precisión simple,
+$2^{-23}=1.19\times10^{-7}$. El error relativo de redondear un número es como máximo $\varepsilon/2$.
+\end{definicion}
+
+\section{Los números que no se pueden representar}
+Igual que $1/3=0.333\ldots$ no tiene una expresión decimal finita, $0.1$ no tiene una expresión binaria finita:
+$0.1=0.0001100110011\ldots_2$. Python guarda el número representable más cercano, que en realidad es
+\[
+0.1000000000000000055511151\ldots
+\]
+Por eso $0.1+0.2$ no da exactamente $0.3$.
+
+\begin{cuidado}[Consecuencia práctica]
+Nunca compare números reales con \texttt{==}. En lugar de \texttt{a == b} use \texttt{math.isclose(a, b)} o
+\texttt{abs(a - b) < tolerancia}. Esto aplica a los criterios de parada de todos los métodos iterativos.
+\end{cuidado}
+
+\section{Tres efectos del redondeo}
+\subsection{Acumulación}
+Sumar $0.1$ un millón de veces debería dar $100\,000$. Cada suma comete un error minúsculo, pero los errores se acumulan:
+el resultado es $100\,000.00000133288$, con un error de $1.3\times10^{-6}$.
+
+\subsection{Cancelación catastrófica}
+Al restar dos números casi iguales, las cifras iguales se cancelan y lo que queda son, en buena parte, errores de redondeo.
+
+\begin{ejemplo}{Ejemplo. $e^{-20}$ con la serie de Maclaurin}
+\textbf{Planteamiento.} La serie $e^x=\sum x^n/n!$ converge para todo $x$. Con $x=-20$ se suman términos de signo
+alterno, y el mayor de ellos vale $20^{19}/19!\approx4.31\times10^{7}$, mientras que el resultado es apenas
+$e^{-20}=2.06\times10^{-9}$.
+
+\textbf{Paso 1. Resultado de la serie.} Sumando 150 términos se obtiene $6.15\times10^{-9}$: un error del 198\,\%.
+Agregar más términos no mejora nada, porque el problema no es de truncamiento.
+
+\textbf{Paso 2. Explicación.} Cada término de tamaño $4\times10^7$ se guarda con un error de cerca de
+$4\times10^{7}\times2.2\times10^{-16}\approx10^{-8}$, cinco veces mayor que el resultado buscado.
+
+\textbf{Paso 3. Solución.} Calcular $e^{20}$ con la serie (todos los términos positivos, no hay cancelación) y tomar el
+inverso: $1/e^{20}=2.061153622\times10^{-9}$, con un error de $4\times10^{-14}\,\%$.
+
+\textbf{Lección.} Una fórmula correcta en matemáticas puede ser mala en la computadora. Hay que elegir la forma de
+calcular que evite restar números grandes y casi iguales.
+\end{ejemplo}
+
+\subsection{El paso óptimo en las diferencias finitas}
+En la derivada hacia adelante, $\dfrac{f(x+h)-f(x)}{h}$, el error de truncamiento es proporcional a $h$, pero cuando
+$h$ es muy pequeño el numerador es una resta de números casi iguales y el error de redondeo crece como
+$\varepsilon/h$. El error total es la suma de los dos:
+\[
+E(h)\approx\underbrace{\frac{|f''|}{2}h}_{\text{truncamiento}}+\underbrace{\frac{2\varepsilon|f|}{h}}_{\text{redondeo}},
+\]
+y tiene un mínimo para $h$ del orden de $\sqrt{\varepsilon}\approx1.5\times10^{-8}$. Para la diferencia centrada el
+truncamiento es $O(h^2)$ y el mínimo está cerca de $\varepsilon^{1/3}\approx6\times10^{-6}$.
+
+\begin{center}
+\includegraphics[width=0.75\linewidth]{paso-optimo.png}
+\end{center}
+
+La gráfica, generada por \texttt{codigo/paso\_optimo.py} para $f(x)=e^x$ en $x=1$, muestra la forma de V:
+a la derecha domina el truncamiento (pendiente 1 para adelante, 2 para centrada) y a la izquierda el redondeo.
+El menor error hacia adelante, $6.6\times10^{-9}$, se obtiene con $h=10^{-8}$; el de la centrada,
+$5.9\times10^{-11}$, con $h=10^{-5}$. Con $h=10^{-16}$ ambas fórmulas dan 0 en vez de $2.718$, porque
+$1+10^{-16}$ ya no se distingue de 1.
+
+\section{Programa de demostración}
+\codigo[firstline=3]{punto_flotante.py}
+\begin{salida}
+Épsilon calculado     : 2.220446049250313e-16
+sys.float_info.epsilon: 2.220446049250313e-16
+0.1 + 0.2 == 0.3 ?    : False
+0.1 + 0.2             : 0.30000000000000004
+Comparación correcta  : True
+Suma de 10^6 veces 0.1: 100000.00000133288  error: 1.3328826753422618e-06
+Máximo float          : 1.7976931348623157e+308
+Desbordamiento        : inf
+Mínimo normalizado    : 2.2250738585072014e-308
+e^-20 real            : 2.061153622438558e-09
+Serie con x = -20     : 6.147561828914626e-09  error 198.3 %
+1 / serie con x = 20  : 2.061153622438557e-09  error 4.01e-14 %
+\end{salida}
+
+\section{Resumen}
+\begin{itemize}[nosep]
+  \item La doble precisión guarda unas 16 cifras; el épsilon de máquina es $2.22\times10^{-16}$.
+  \item Muchos decimales sencillos, como $0.1$, no son exactos en binario: no compare reales con \texttt{==}.
+  \item Los errores de redondeo se acumulan y se amplifican al restar números casi iguales.
+  \item En las diferencias finitas, un paso demasiado pequeño empeora el resultado.
+\end{itemize}
+
+\section{Ejercicios}
+\begin{enumerate}
+  \item Calcule en Python \texttt{(1e16 + 1) - 1e16} y \texttt{1 + (1e16 - 1e16)}. En matemáticas ambos valen 1. Explique por qué Python da resultados distintos.
+  \item Las raíces de $x^2-10^8x+1=0$ son aproximadamente $10^8$ y $10^{-8}$. Calcule la raíz pequeña con la fórmula
+        cuadrática usual y con $x=\dfrac{2c}{-b+\sqrt{b^2-4ac}}$. ¿Cuál es más exacta y por qué?
+  \item Repita la gráfica del paso óptimo para $f(x)=\sin x$ en $x=1$. ¿Cambia el $h$ óptimo?
+\end{enumerate}
+
+\section*{Referencias}
+\begin{itemize}
+  \item Python Software Foundation. \emph{Floating-Point Arithmetic: Issues and Limitations}.
+        \url{https://docs.python.org/3/tutorial/floatingpoint.html}
+  \item Goldberg, D. (1991). What every computer scientist should know about floating-point arithmetic.
+        \emph{ACM Computing Surveys}. Copia en línea: \url{https://docs.oracle.com/cd/E19957-01/816-2464/ncg_goldberg.html}
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \emph{Python Programming and Numerical Methods}. Elsevier. Capítulo 9
+        en línea: \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+  \item Chapra, S. C. y Canale, R. P. (2015). \emph{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. Parte 1, errores de redondeo.
+\end{itemize}
+\end{document}

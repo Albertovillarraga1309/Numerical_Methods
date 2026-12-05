@@ -1,0 +1,93 @@
+% ==================================================================
+%  estilo-material.tex · preámbulo de las guías y del material adicional
+%  Se compila con XeLaTeX DESDE LA RAÍZ del repositorio (como en Overleaf):
+%     latexmk -xelatex unidades/U1-errores-taylor-python/material/guia-U1.tex
+%  o con ./compilar-material.sh. Usa config.tex para elegir la universidad.
+% ==================================================================
+\input{config}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\usepackage{xcolor}
+\input{estilos/institucion-\universidad}
+\usepackage[letterpaper,margin=2.5cm,headheight=28pt]{geometry}
+\usepackage{mathtools,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{newunicodechar}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=ColorPrimario, urlcolor=ColorPrimario, citecolor=ColorPrimario}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% --- Rutas de la unidad (relativas a la raíz del repositorio) ---
+\newcommand{\rutaU}{unidades/U1-errores-taylor-python}
+\graphicspath{{\rutaU/img/}}
+
+% --- Código Python: el mismo estilo que las diapositivas ---
+\lstdefinestyle{mypython}{
+  language=Python,
+  backgroundcolor=\color{black!5},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{ColorPrimario}\bfseries,
+  stringstyle=\color{red!60!black},
+  commentstyle=\color{green!50!black},
+  frame=single, rulecolor=\color{black!50},
+  numbers=left, numberstyle=\tiny\color{gray},
+  breaklines=true, tabsize=4, showstringspaces=false,
+  columns=fullflexible, keepspaces=true,
+  inputencoding=utf8, extendedchars=true
+}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{²}{\ensuremath{^2}}
+% \codigo[opciones]{archivo.py}: inserta un programa de codigo/
+\newcommand{\codigo}[2][]{\lstinputlisting[style=mypython,#1]{\rutaU/codigo/#2}}
+% Salida de un programa (texto tal como aparece en la terminal)
+\lstnewenvironment{salida}{\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{yellow!6},
+  frame=single, rulecolor=\color{black!30}, columns=fullflexible, keepspaces=true,
+  inputencoding=utf8, extendedchars=true, title=\textit{Salida}}}{}
+
+% --- Cajas ---
+\newtcolorbox{definicion}[1]{colback=ColorPrimario!5!white, colframe=ColorPrimario!80!black,
+  fonttitle=\bfseries, title={#1}, breakable}
+\newtcolorbox{ejemplo}[1]{colback=white, colframe=ColorPrimario!80!black,
+  fonttitle=\bfseries, title={#1}, breakable, enhanced, attach boxed title to top left={yshift=-2mm, xshift=3mm},
+  boxed title style={colback=ColorPrimario!80!black}}
+\newtcolorbox{nota}[1][Nota]{colback=yellow!8!white, colframe=orange!70!black,
+  fonttitle=\bfseries, title={#1}, breakable}
+\newtcolorbox{cuidado}[1][Cuidado]{colback=red!4!white, colframe=red!60!black,
+  fonttitle=\bfseries, title={#1}, breakable}
+
+% --- Encabezado con la universidad activa ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=20pt]{\logoPequeno}}
+\fancyhead[R]{\small\nombreUniversidad\ $\cdot$ Métodos Numéricos}
+\fancyfoot[C]{\thepage}
+
+% --- Portada común ---
+\newcommand{\portadaMaterial}[2]{%  #1 título, #2 subtítulo
+  \begin{titlepage}
+    \centering
+    \includegraphics[width=3.2cm]{\logoPortada}\par\vspace{1cm}
+    {\Large \nombreUniversidad\par}
+    {\large \nombreFacultad\par}\vspace{1.5cm}
+    {\color{ColorPrimario}\rule{\linewidth}{1pt}\par\vspace{0.4cm}
+     \Huge\bfseries #1\par\vspace{0.3cm}}
+    {\Large #2\par}
+    {\color{ColorPrimario}\rule{\linewidth}{1pt}\par}\vspace{1.5cm}
+    {\large Métodos Numéricos\par}\vspace{0.5cm}
+    {\large Alberto Villarraga Baquero, Ph.\,D.\par \cargoDocente\par}
+    \vfill
+    {\large \today\par}
+  \end{titlepage}}

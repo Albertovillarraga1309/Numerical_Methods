@@ -1,0 +1,80 @@
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora (los primeros pasos) y luego con Python. Use 4 decimales
+salvo que se indique otra cosa. Las respuestas están al final del capítulo y se obtuvieron con
+\texttt{codigo/ejercicios\_respuestas.py}.
+
+\subsection*{Para todos los programas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Euler.} Un paracaidista de $m=80$~kg con $c=15$~kg/s parte del reposo ($g=9.81$~m/s$^2$).
+        Calcule $v(3)$ con el método de Euler y $\Delta t=1$~s, la velocidad exacta y el error relativo porcentual.
+  \item \textbf{Criterio de parada.} Calcule $\cos(0.4)$ con la serie de Maclaurin
+        $\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots$ hasta asegurar 4 cifras significativas.
+        ¿Cuál es $\varepsilon_s$? ¿Cuántos términos se necesitan?
+  \item \textbf{Cota de Lagrange.} ¿Cuántos términos de la serie de Maclaurin de $e^x$ garantizan que el error al
+        calcular $e^{0.5}$ sea menor que $10^{-8}$? Use que $e^\xi<2$ para $0<\xi<0.5$.
+  \item \textbf{Primera derivada.} Para $f(x)=\ln x$, aproxime $f'(2)=0.5$ con diferencias hacia adelante, hacia atrás
+        y centradas, con $h=0.1$ y $h=0.05$. ¿Cuántas veces se reduce el error de cada fórmula al dividir $h$ entre 2?
+  \item \textbf{Segunda derivada.} Aproxime $f''(1)$ para $f(x)=\sin x$ con la fórmula centrada y $h=0.1$. Calcule el
+        error relativo porcentual.
+  \item \textbf{Condición.} Calcule el número de condición de $f(x)=\dfrac{x}{1-x}$ en $x=0.999$ e
+        interprételo.
+\end{enumerate}
+
+\subsection*{Ingeniería Electrónica}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=7]
+  \item \textbf{Circuito RC.} Un condensador se carga a través de una resistencia: $\dfrac{dv_C}{dt}=\dfrac{V-v_C}{RC}$,
+        con $V=5$~V, $R=10$~k$\Omega$, $C=100~\mu$F y $v_C(0)=0$. Calcule $v_C(1~\text{s})$ con Euler y $\Delta t=0.2$~s,
+        compare con la solución exacta $v_C=V\,(1-e^{-t/RC})$ y calcule el error.
+  \item \textbf{Potencia disipada.} $P=V^2/R$ con $V=12\pm0.1$~V y $R=100\pm2~\Omega$. Estime $\Delta P$ con la fórmula de
+        propagación y compárelo con los valores extremos.
+\end{enumerate}
+
+\subsection*{Ingeniería Mecatrónica}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=9]
+  \item \textbf{Motor DC.} La velocidad de un motor sigue $\dfrac{d\omega}{dt}=\dfrac{Ku-\omega}{\tau}$ con $Ku=24$~rad/s,
+        $\tau=0.5$~s y $\omega(0)=0$. Calcule $\omega(0.5)$ con Euler y $\Delta t=0.1$~s y compare con
+        $\omega=Ku\,(1-e^{-t/\tau})$.
+  \item \textbf{Velocidad desde un encoder.} La posición de un eslabón es $x(t)=0.5\sin(2t)$~m. Con las posiciones en
+        $t=1\pm h$, estime la velocidad en $t=1$~s con la diferencia centrada para $h=0.1$ y $h=0.05$, y compare con
+        la velocidad exacta $\cos 2$.
+\end{enumerate}
+
+\subsection*{Ingeniería de Sistemas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=11]
+  \item \textbf{Épsilon en precisión simple.} Con \texttt{numpy.float32}, escriba un ciclo que divida \texttt{eps} entre 2
+        mientras $1+\texttt{eps}/2>1$. Compare el resultado con \texttt{numpy.finfo(numpy.float32).eps}.
+  \item \textbf{Orden de suma.} Sume $\sum_{n=1}^{10^6}1/n^2$ en \texttt{float32}, primero de $n=1$ a $10^6$ y luego de
+        $10^6$ a 1. Compare ambos con la suma en doble precisión y explique la diferencia.
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Ej. & Respuesta\\
+\midrule
+E1 & Euler $v(3)=24.2568$~m/s; exacta $22.5090$~m/s; error $7.76\,\%$.\\
+E2 & $\varepsilon_s=0.005\,\%$. Con 4 términos: $0.92106098$, $\varepsilon_a=6.2\times10^{-4}\,\%$
+     ($\varepsilon_t=1.8\times10^{-6}\,\%$).\\
+E3 & $n=9$, es decir, 10 términos (con $n=8$ la cota es $1.08\times10^{-8}$). Error real: $2.8\times10^{-10}$.\\
+E4 & $h=0.1$: adelante $0.487902$ ($2.420\,\%$), atrás $0.512933$ ($2.587\,\%$), centrada $0.500417$ ($0.0835\,\%$).
+     $h=0.05$: adelante $0.493852$ ($1.230\,\%$), atrás $0.506356$ ($1.271\,\%$), centrada $0.500104$ ($0.0208\,\%$).
+     Adelante y atrás se reducen cerca de 2 veces; la centrada, 4 veces.\\
+E5 & $-0.840770$; exacta $-\sin 1=-0.841471$; error $0.0833\,\%$.\\
+E6 & $\text{NC}=\dfrac{1}{|1-x|}=1000$: un error relativo del 0.01\,\% en $x$ produce cerca de 10\,\% en $f$.\\
+E7 & $RC=1$~s. Euler $v_C(1)=3.3616$~V; exacta $3.1606$~V; error $6.36\,\%$.\\
+E8 & $P=1.44$~W; $\Delta P=0.0528$~W; extremos directos $1.3883$ y $1.4940$~W.\\
+E9 & Euler $\omega(0.5)=16.1357$~rad/s; exacta $15.1709$~rad/s; error $6.36\,\%$
+     (el mismo que en E7 porque en ambos $\Delta t/\tau=0.2$ y se dan 5 pasos).\\
+E10 & $h=0.1$: $-0.413378$~m/s (error $0.665\,\%$). $h=0.05$: $-0.415454$~m/s (error $0.167\,\%$).
+     Exacta $\cos 2=-0.416147$~m/s. El error se divide entre 4.\\
+E11 & $\texttt{eps}=1.192093\times10^{-7}=2^{-23}$, igual a \texttt{numpy.finfo}.\\
+E12 & De 1 a $10^6$: $1.64472532$ (error $2.1\times10^{-4}$). De $10^6$ a 1: $1.64493299$ (error $1.2\times10^{-7}$).
+      Doble precisión: $1.64493307$. Al sumar primero los términos grandes, los pequeños se pierden por redondeo
+      cuando la suma ya es cercana a 1.6.\\
+\bottomrule
+\end{tabularx}
+\end{center}

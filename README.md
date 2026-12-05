@@ -16,6 +16,16 @@ El contenido es el mismo; solo cambian logo, colores y datos de la portada.
 ./compilar.sh UNILLANOS 1,2,3  # solo Unillanos, unidades 1 a 3
 ```
 
+## Guías y material adicional (PDF aparte)
+Cada unidad puede tener documentos en `material/` (guía paso a paso, material adicional). Usan el mismo
+interruptor de `config.tex` y se compilan con XeLaTeX desde la raíz:
+```bash
+./compilar-material.sh                  # todos, USTA y UNILLANOS → pdf/material/<universidad>/
+./compilar-material.sh UNILLANOS guia   # solo Unillanos, solo las guías
+```
+En Overleaf: Menu → Main document = el archivo de `material/` que se quiere compilar (por ejemplo
+`unidades/U1-errores-taylor-python/material/guia-U1.tex`), Compiler = XeLaTeX. Después se vuelve a poner `curso.tex`.
+
 ## Estructura
 ```
 config.tex          ← interruptor: universidad y unidades
