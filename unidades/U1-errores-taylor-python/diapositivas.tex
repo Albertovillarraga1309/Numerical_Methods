@@ -479,73 +479,27 @@ v_{i+1} = v_i + \left(g - \frac{c}{m}v_i\right)\Delta t
 
 % ---- Diapositiva 1: Librerías y definición inicial
 \begin{frame}[fragile]{Importación de librerías y función principal}
-\begin{lstlisting}[style=mypython]
-import numpy as np
-import matplotlib.pyplot as plt
-
-def euler_parachutist(m, c, g, dt, v0, t_final):
-    """
-    Resuelve la ecuación diferencial dv/dt = g - (c/m) * v
-    mediante el método de Euler explícito.
-    """
-\end{lstlisting}
+\codigo[firstline=5,lastline=12]{unidades/U1-errores-taylor-python/codigo/euler_paracaidista.py}
 \end{frame}
 
 % ---- Diapositiva 2: Desarrollo del método de Euler
 \begin{frame}[fragile]{Desarrollo del método de Euler}
-\begin{lstlisting}[style=mypython]
-    n_steps = int(np.ceil(t_final / dt))
-    t = np.linspace(0, n_steps * dt, n_steps + 1)
-    v = np.zeros_like(t)
-    v[0] = v0
-
-    for i in range(n_steps):
-        dvdt = g - (c / m) * v[i]
-        v[i + 1] = v[i] + dvdt * dt
-
-    return t, v
-\end{lstlisting}
+\codigo[firstline=13,lastline=22]{unidades/U1-errores-taylor-python/codigo/euler_paracaidista.py}
 \end{frame}
 
 % ---- Diapositiva 3: Función main - entrada de datos
 \begin{frame}[fragile]{Función principal: entrada de datos}
-\begin{lstlisting}[style=mypython]
-def main():
-    m = float(input("Masa m [kg]: "))
-    c = float(input("Coeficiente de arrastre c [kg/s]: "))
-    g_in = input("Gravedad g [m/s^2] (Enter = 9.81): ")
-    g = float(g_in) if g_in else 9.81
-    dt = float(input("Paso de tiempo dt [s]: "))
-    v0 = float(input("Velocidad inicial v0 [m/s]: "))
-    t_final = float(input("Tiempo final [s]: "))
-\end{lstlisting}
+\codigo[firstline=23,lastline=30]{unidades/U1-errores-taylor-python/codigo/euler_paracaidista.py}
 \end{frame}
 
 % ---- Diapositiva 4: Función main - resultados y gráfica
 \begin{frame}[fragile]{Función principal: resultados y gráfica}
-\begin{lstlisting}[style=mypython]
-    t, v = euler_parachutist(m, c, g, dt, v0, t_final)
-
-    print("\n  t (s)     v (m/s)")
-    print("-" * 21)
-    for ti, vi in zip(t, v):
-        print(f"{ti:7.2f}   {vi:8.2f}")
-
-    plt.plot(t, v, marker="o")
-    plt.title("Velocidad del paracaidista (Euler)")
-    plt.xlabel("t (s)")
-    plt.ylabel("v (m/s)")
-    plt.grid()
-    plt.show()
-\end{lstlisting}
+\codigo[firstline=31,lastline=43]{unidades/U1-errores-taylor-python/codigo/euler_paracaidista.py}
 \end{frame}
 
 % ---- Diapositiva 5: Condición de ejecución
 \begin{frame}[fragile]{Ejecución como programa principal}
-\begin{lstlisting}[style=mypython]
-if __name__ == "__main__":
-    main()
-\end{lstlisting}
+\codigo[firstline=44,lastline=45]{unidades/U1-errores-taylor-python/codigo/euler_paracaidista.py}
 \end{frame}
 
 
@@ -824,64 +778,17 @@ E_t = 10\,000 - 9\,999 = 1~\text{cm}, \quad E_t = 10 - 9 = 1~\text{cm}
 % ---------- Diapositiva 1: Entrada simulada y función ----------
 \begin{frame}[fragile]{Definición de función y entrada de datos}
 
-\begin{lstlisting}[style=mypython]
-import math
-
-def estimar_exponencial(x, tolerancia_percent):
-    valor_real = math.exp(x)  # Valor verdadero de e^x
-    estimacion = 1.0          # primer término: x^0 / 0! = 1
-    termino = 1.0             # valor del término actual
-    n = 1
-    errores = []
-
-    et = abs((valor_real - estimacion) / valor_real) * 100
-    errores.append((0, estimacion, None, et))  # Paso inicial (n=0)
-
-
-\end{lstlisting}
+\codigo[firstline=5,lastline=15]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Cálculo iterativo y errores}
-\begin{lstlisting}[style=mypython]
-     while True:
-        termino *= x / n
-        nueva_estimacion = estimacion + termino
-        ea = abs((termino / nueva_estimacion) * 100)           # error relativo aproximado
-        et = abs((valor_real - nueva_estimacion) / valor_real) * 100  # error verdadero
-        errores.append((n, nueva_estimacion, ea, et))
-
-        if ea < tolerancia_percent:
-            break
-
-        estimacion = nueva_estimacion
-        n += 1
-
-    return nueva_estimacion, errores, valor_real
-
-\end{lstlisting}
+\codigo[firstline=16,lastline=29]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Cálculo iterativo y errores}
-\begin{lstlisting}[style=mypython]
-# ---- Entrada de datos interactiva ----
-print("Estimación de e^x usando la serie de Maclaurin")
-x = float(input("Ingrese el valor de x: "))
-tol = float(input("Ingrese la tolerancia de error relativo (%) (ej: 0.05): "))
-# ---- Cálculo y salida ----
-aprox_final, pasos, real = estimar_exponencial(x, tol)
-
-print(f"\nValor real: e^{x} ≈ {real:.8f}")
-print(f"Aproximación final: {aprox_final:.8f}")
-print("\nIteraciones:")
-print(" n   estimación       εa (%)     εt (%)")
-print("-" * 45)
-for n, val, ea, et in pasos:
-    ea_str = "---     0.5" if ea is None else f"{ea:8.5f}"
-    print(f"{n:2d}   {val:.8f}   {ea_str}   {et:8.5f}")
-
-\end{lstlisting}
+\codigo[firstline=30,lastline=44]{unidades/U1-errores-taylor-python/codigo/serie_exponencial.py}
 \end{frame}
 
 
@@ -1328,60 +1235,17 @@ f^{(4)}(x) &= \cos x \\
 % ---------- Diapositiva 1: Entrada simulada y función ----------
 \begin{frame}[fragile]{Definición de función y entrada de datos}
 
-\begin{lstlisting}[style=mypython]
-import math
-import pandas as pd
-from math import pi
-
-def cos_maclaurin_aprox(x, tolerancia_percent):
-    valor_real = math.cos(x)
-    suma = 0.0
-    n = 0
-    errores = []
-
-
-\end{lstlisting}
+\codigo[firstline=5,lastline=13]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Cálculo iterativo y errores}
-\begin{lstlisting}[style=mypython]
-     while True:
-        signo = (-1) ** n
-        termino = signo * (x ** (2 * n)) / math.factorial(2 * n)
-        suma_nueva = suma + termino
-        et = abs((valor_real - suma_nueva) / valor_real) * 100
-        if n == 0:
-            ea = None
-        else:
-            ea = abs(termino / suma_nueva) * 100
-        errores.append((n, termino, suma_nueva, ea, et))
-        if ea is not None and ea < tolerancia_percent:
-            break
-        suma = suma_nueva
-        n += 1
-    return errores
-\end{lstlisting}
+\codigo[firstline=14,lastline=28]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Cálculo iterativo y errores}
-\begin{lstlisting}[style=mypython]
-# --- Entrada de datos desde el usuario ---
-print("Aproximación de cos(x) usando la serie de Maclaurin")
-x = eval(input("Ingrese x en radianes (puede usar pi, ej: pi/3): "))
-tol = float(input("Ingrese la tolerancia de error relativo (%) (ej: 5): "))
-
-resultados = cos_maclaurin_aprox(x, tol)
-
-# --- Mostrar tabla de resultados ---
-print("\nResultados:")
-print(" n   Término        Aproximación     εa (%)       εt (%)")
-print("-" * 60)
-for n, term, aprox, ea, et in resultados:
-    ea_str = "---    " if ea is None else f"{ea:10.5f}"
-    print(f"{n:<2}  {term:12.6f}   {aprox:14.6f}   {ea_str:>8}   {et:10.5f}")
-\end{lstlisting}
+\codigo[firstline=29,lastline=42]{unidades/U1-errores-taylor-python/codigo/serie_coseno.py}
 \end{frame}
 
 
@@ -1711,59 +1575,17 @@ f'(0.5) \approx \frac{f(0.75) - f(0.25)}{0.5}
 % ---------- Diapositiva 1: Entrada simulada y función ----------
 \begin{frame}[fragile]{Definición de función y entrada de datos}
 
-\begin{lstlisting}[style=mypython]
-import math
-import pandas as pd
-def f(x):
-    return -0.1 * x**4 - 0.15 * x**3 - 0.5 * x**2 - 0.25 * x + 1.25
-def f_prime_exact(x):
-    return -0.4 * x**3 - 0.45 * x**2 - x - 0.25
-def diferencias_aproximadas(f, x, h):
-    f_x = f(x)
-    f_xh = f(x + h)
-    f_xmh = f(x - h)
-    adelante = (f_xh - f_x) / h
-    atras = (f_x - f_xmh) / h
-    centrada = (f_xh - f_xmh) / (2 * h)
-    return adelante, atras, centrada
-\end{lstlisting}
+\codigo[firstline=5,lastline=18]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Cálculo iterativo y errores}
-\begin{lstlisting}[style=mypython]
-# --- Entrada de datos desde usuario ---
-print("Aproximación de derivadas usando diferencias finitas")
-x0 = float(input("Ingrese el valor de x: "))
-h1 = float(input("Ingrese el primer valor de h: "))
-h2 = float(input("Ingrese el segundo valor de h: "))
-valores_h = [h1, h2]
-real = f_prime_exact(x0)
-
-  
-
-\end{lstlisting}
+\codigo[firstline=19,lastline=25]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
 % ---------- Diapositiva 3: Cálculo y simulación de entrada ----------
 \begin{frame}[fragile]{Cálculo iterativo y errores}
-\begin{lstlisting}[style=mypython]
-# --- Cálculos ---
-resultados = []
-for h in valores_h:
-    fa, fr, fc = diferencias_aproximadas(f, x0, h)
-    ea, er, ec = (
-        abs((fa - real) / real) * 100,
-        abs((fr - real) / real) * 100,
-        abs((fc - real) / real) * 100  )
-    resultados.append((h, fa, ea, fr, er, fc, ec))
-# --- Mostrar resultados ---
-print(f"\nDerivada exacta en x = {x0} es f'(x) = {real:.6f}\n")
-print(" h     f_adelante   Error %     f_atras      Error %     f_centrada   Error %")
-print("-" * 75)
-for h, fa, ea, fr, er, fc, ec in resultados:
-    print(f"{h:<6.3f} {fa:>12.6f} {ea:>9.3f} {fr:>12.6f} {er:>9.3f} {fc:>12.6f} {ec:>9.3f}")
-\end{lstlisting}
+\codigo[firstline=26,lastline=40]{unidades/U1-errores-taylor-python/codigo/diferencias_finitas.py}
 \end{frame}
 
 \begin{frame}{Derivadas de orden superior con series de Taylor}

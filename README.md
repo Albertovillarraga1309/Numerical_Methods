@@ -7,7 +7,8 @@ El contenido es el mismo; solo cambian logo, colores y datos de la portada.
 1. Abrir `config.tex`.
 2. Cambiar `\providecommand{\universidad}{USTA}` por `UNILLANOS` (o al revés).
 3. Elegir las unidades en `\providecommand{\unidades}{2}` (p. ej. `1,2,3`).
-4. Recompilar `curso.tex` con **XeLaTeX**.
+4. La primera vez: Menu → Main document = `curso.tex`, Compiler = **XeLaTeX**.
+5. Recompilar.
 
 ## Compilar en el computador (ambas universidades a la vez)
 ```bash
@@ -42,9 +43,13 @@ unidades/U#-tema/   ← diapositivas.tex, img/, codigo/ (.py), material/
 - El código de las diapositivas vive en `codigo/*.py` y se inserta con `\codigo[firstline=..,lastline=..]{ruta}`; así el mismo archivo se ejecuta y se proyecta.
 - En las unidades se usa `ColorPrimario` en lugar de `blue`/`red` para que el color siga a la universidad.
 - Evaluaciones y soluciones **no** van aquí: este repositorio es público.
+- `ColorPrimario`: USTA `#004387` (tomado del escudo oficial), Unillanos RGB 227,6,29 (Pantone 485C, manual MN-COM-02 v03).
+- Los colores `blue`/`red` que quedan en las unidades son de series de gráficas, no institucionales.
 
 ## Python
 ```bash
 pip install -r requirements.txt
 python unidades/U2-raices/codigo/biseccion.py
 ```
+
+Algunos programas de la unidad 1 piden datos con `input()`. `extra-optimizacion/codigo/estudio_caso.py` es un esquema y no se ejecuta solo.

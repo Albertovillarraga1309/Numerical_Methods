@@ -1790,35 +1790,7 @@ para el criterio:
 
 \begin{frame}[fragile]{Pseudocódigo en Python: Falsa Posición}
 
-\begin{lstlisting}[
-    style=mypython,
-    basicstyle=\ttfamily\tiny,
-    aboveskip=0pt,
-    belowskip=0pt
-]
-def falsa_posicion(f, xl, xu, es=0.001, max_iter=100):
-    fl, fu = f(xl), f(xu)
-    if fl * fu > 0:
-        raise ValueError("No hay cambio de signo")
-    xr_anterior = None
-    for i in range(1, max_iter+1):
-        xr = xu - fu * (xl - xu) / (fl - fu)
-        fr = f(xr)
-        if i == 1:
-            ea = None
-        elif xr != 0:
-            ea = abs((xr - xr_anterior) / xr) * 100
-        else:
-            ea = float("inf")
-        if fr == 0 or (ea is not None and ea < es):
-            return xr, i, ea
-        if fl * fr < 0:
-            xu, fu = xr, fr
-        else:
-            xl, fl = xr, fr
-        xr_anterior = xr
-    return xr, max_iter, ea
-\end{lstlisting}
+\codigo[basicstyle=\ttfamily\tiny,aboveskip=0pt,belowskip=0pt,firstline=5,lastline=26]{unidades/U2-raices/codigo/falsa_posicion.py}
 
 \end{frame}
 
@@ -1886,52 +1858,11 @@ def falsa_posicion(f, xl, xu, es=0.001, max_iter=100):
 \end{frame}
 
 \begin{frame}[fragile]{Pseudocódigo: Falsa Posición Modificada (1/2)}
-\begin{lstlisting}[
-  style=mypython,
-  basicstyle=\scriptsize\ttfamily,
-  frame=single
-]
-def falsa_pos_mod(f, xl, xu, es=0.01, imax=50):
-    iter = 0
-    fl, fu = f(xl), f(xu)
-    if fl * fu > 0:
-        raise ValueError("No hay cambio de signo")
-    il, iu = 0, 0
-    xr = xl
-    ea = float("inf")
-    while True:
-        xrold = xr
-        xr = xu - fu * (xl - xu) / (fl - fu)
-        fr = f(xr)
-        iter += 1
-        if xr != 0:
-            ea = abs((xr - xrold) / xr) * 100
-        else:
-            ea = float("inf")
-\end{lstlisting}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=21]{unidades/U2-raices/codigo/falsa_posicion_modificada.py}
 \end{frame}
 
 \begin{frame}[fragile]{Pseudocódigo: Falsa Posición Modificada (2/2)}
-\begin{lstlisting}[
-  style=mypython,
-  basicstyle=\scriptsize\ttfamily,
-  frame=single
-]
-        test = fl * fr
-        if test < 0:
-            xu, fu = xr, fr
-            iu, il = 0, il + 1
-            if il >= 2: fl /= 2
-        elif test > 0:
-            xl, fl = xr, fr
-            il, iu = 0, iu + 1
-            if iu >= 2: fu /= 2
-        else:
-            ea = 0
-        if ea < es or iter >= imax:
-            break
-    return xr
-\end{lstlisting}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=22,lastline=35]{unidades/U2-raices/codigo/falsa_posicion_modificada.py}
 \end{frame}
 
 
@@ -2152,21 +2083,7 @@ def falsa_pos_mod(f, xl, xu, es=0.01, imax=50):
   \item Cerca del punto fijo: \(E_{t,i+1}\approx g'(x^*)E_{t,i}.\)
 \end{itemize}
 
-\begin{lstlisting}[
-  style=mypython,
-  basicstyle=\scriptsize\ttfamily,
-  frame=single
-]
-def punto_fijo(g, x0, es=0.001, imax=50):
-    for i in range(imax):
-        x1 = g(x0)
-        denominador = max(abs(x1), 1e-12)
-        ea = abs((x1 - x0) / denominador) * 100
-        if ea < es:
-            return x1, i + 1, ea
-        x0 = x1
-    return x1, imax, ea
-\end{lstlisting}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=13]{unidades/U2-raices/codigo/punto_fijo.py}
 
 \end{frame}
 
@@ -3050,28 +2967,7 @@ x_0-\frac{f(x_0)}{f'(x_0)}
 
 \begin{frame}[fragile]{Algoritmo de Newton-Raphson en Python}
 
-\begin{lstlisting}[
-  style=mypython,
-  basicstyle=\scriptsize\ttfamily,
-  frame=single
-]
-def newton_raphson(f, df, x0, tol_x=1e-8,tol_f=1e-8,imax=50):
-    x = x0
-    for i in range(imax):
-        derivada = df(x)
-        if abs(derivada) < 1e-12:
-            raise ValueError(
-                "Derivada nula o muy pequena"
-            )
-        x_new = x - f(x) / derivada
-        ea = abs(x_new - x) / max(
-            abs(x_new), 1e-12
-        ) * 100
-        if ea < tol_x and abs(f(x_new)) < tol_f:
-            return x_new, i + 1, ea
-        x = x_new
-    return x, imax, ea
-\end{lstlisting}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=20]{unidades/U2-raices/codigo/newton_raphson.py}
 
 \end{frame}
 
@@ -3655,30 +3551,7 @@ del dominio de \(\ln x\).
 
 \begin{frame}[fragile]{Algoritmo en Python: Método de la Secante}
 
-\begin{lstlisting}[
-  style=mypython,
-  basicstyle=\scriptsize\ttfamily,
-  frame=single
-]
-def secante(f, xa, xb, es=1e-5,ftol=1e-10, imax=100):
-    ea = float("inf")
-    for i in range(imax):
-        fa = f(xa)
-        fb = f(xb)
-        denominador = fb - fa
-        if abs(denominador) < 1e-14:
-            raise ZeroDivisionError(
-                "Pendiente secante casi nula"
-            )
-        xc = xb - fb * (xb - xa) / denominador
-        ea = abs(xc - xb) / max(
-            abs(xc), 1e-12
-        ) * 100
-        if ea < es and abs(f(xc)) < ftol:
-            return xc, i + 1, ea
-        xa, xb = xb, xc
-    return xc, imax, ea
-\end{lstlisting}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=22]{unidades/U2-raices/codigo/secante.py}
 
 \end{frame}
 
@@ -3765,31 +3638,7 @@ x_i
 %========================================================
 
 \begin{frame}[fragile]{Algoritmo en Python: Secante Modificada}
-\begin{lstlisting}[
-  style=mypython,
-  basicstyle=\scriptsize\ttfamily,
-  frame=single
-]
-def secante_modificada(f, x0, d=0.01, es=1e-5, ftol=1e-10, imax=100):
-    for i in range(imax):
-        fx = f(x0)
-        if abs(x0) > 1e-12:
-            h = d * x0
-        else:
-            h = d
-        diferencia = f(x0 + h) - fx
-        if abs(diferencia) < 1e-14:
-            raise ZeroDivisionError(
-                "Diferencia funcional casi nula")
-        x1 = x0 - fx * h / diferencia
-        ea = abs(x1 - x0) / max(
-            abs(x1), 1e-12
-        ) * 100
-        if ea < es and abs(f(x1)) < ftol:
-            return x1, i + 1, ea
-        x0 = x1
-    return x1, imax, ea
-\end{lstlisting}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=23]{unidades/U2-raices/codigo/secante_modificada.py}
 
 \end{frame}
 
@@ -4554,41 +4403,7 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
 % ==================================================
 \begin{frame}[fragile]{Pseudocódigo en Python: Método de Müller}
 
-\begin{lstlisting}[
-    style=mypython,
-    basicstyle=\ttfamily\tiny,
-    aboveskip=0pt,
-    belowskip=0pt
-]
-import cmath
-def muller(f, xr, h=0.01, es=0.001, max_iter=100):
-    x2 = xr
-    x1 = xr + h*xr
-    x0 = xr - h*xr
-    for i in range(1, max_iter+1):
-        h0 = x1 - x0
-        h1 = x2 - x1
-        d0 = (f(x1) - f(x0)) / h0
-        d1 = (f(x2) - f(x1)) / h1
-        a = (d1 - d0) / (h1 + h0)
-        b = a*h1 + d1
-        c = f(x2)
-        rad = cmath.sqrt(b*b - 4*a*c)
-        if abs(b + rad) > abs(b - rad):
-            den = b + rad
-        else:
-            den = b - rad
-        dxr = -2*c / den
-        xr = x2 + dxr
-        if abs(xr) != 0:
-            ea = abs(dxr / xr) * 100
-        else:
-            ea = float("inf")
-        if ea < es:
-            return xr, i, ea
-        x0, x1, x2 = x1, x2, xr
-    return xr, max_iter, ea
-\end{lstlisting}
+\codigo[basicstyle=\ttfamily\tiny,aboveskip=0pt,belowskip=0pt,firstline=5,lastline=32]{unidades/U2-raices/codigo/muller.py}
 
 \end{frame}
 

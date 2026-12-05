@@ -281,28 +281,7 @@ Después de ocho iteraciones, Chapra obtiene $x\approx1.4427$; el valor de refer
 
 \begin{frame}[fragile]{Python: búsqueda de la sección dorada}
 \scriptsize
-\begin{lstlisting}[style=mypython]
-def seccion_dorada(f, xl, xu, tol=1e-5, imax=100):
-    R = (5**0.5 - 1) / 2
-    x1 = xl + R * (xu - xl)
-    x2 = xu - R * (xu - xl)
-    f1, f2 = f(x1), f(x2)
-
-    for i in range(1, imax + 1):
-        if abs(xu - xl) <= tol:
-            break
-        if f2 < f1:              # minimizacion
-            xu, x1, f1 = x1, x2, f2
-            x2 = xu - R * (xu - xl)
-            f2 = f(x2)
-        else:
-            xl, x2, f2 = x2, x1, f1
-            x1 = xl + R * (xu - xl)
-            f1 = f(x1)
-
-    xopt = (xl + xu) / 2
-    return xopt, f(xopt), i
-\end{lstlisting}
+\codigo[firstline=5,lastline=24]{unidades/extra-optimizacion/codigo/seccion_dorada.py}
 \end{frame}
 
 \subsubsection{Interpolación parabólica}
@@ -377,23 +356,7 @@ f''(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2}.
 
 \begin{frame}[fragile]{Python: Newton para un mínimo unidimensional}
 \scriptsize
-\begin{lstlisting}[style=mypython]
-def newton_opt(df, d2f, x0, tol=1e-8, imax=50):
-    x = x0
-    for i in range(1, imax + 1):
-        curvatura = d2f(x)
-        if abs(curvatura) < 1e-12:
-            raise ValueError("Segunda derivada casi nula")
-        x_nuevo = x - df(x) / curvatura
-        if abs(x_nuevo - x) <= tol * max(1, abs(x_nuevo)):
-            x = x_nuevo
-            break
-        x = x_nuevo
-
-    if d2f(x) <= 0:
-        raise ValueError("El punto no es un minimo local")
-    return x, i
-\end{lstlisting}
+\codigo[firstline=5,lastline=19]{unidades/extra-optimizacion/codigo/newton_optimizacion.py}
 \end{frame}
 
 \begin{frame}{Brent combina confiabilidad y rapidez}
@@ -519,25 +482,7 @@ Cuando la función es ruidosa, no diferenciable o proviene de una simulación qu
 
 \begin{frame}[fragile]{Python: descenso con retroceso}
 \scriptsize
-\begin{lstlisting}[style=mypython]
-import numpy as np
-
-def descenso(f, grad, x0, tol=1e-6, imax=500):
-    x = np.array(x0, dtype=float)
-    for i in range(1, imax + 1):
-        g = grad(x)
-        if np.linalg.norm(g) < tol:
-            return x, f(x), i
-
-        alpha = 1.0
-        while f(x - alpha*g) > f(x) - 1e-4*alpha*np.dot(g, g):
-            alpha *= 0.5
-            if alpha < 1e-12:
-                raise RuntimeError("La busqueda lineal fallo")
-
-        x = x - alpha*g
-    return x, f(x), imax
-\end{lstlisting}
+\codigo[firstline=5,lastline=21]{unidades/extra-optimizacion/codigo/descenso_retroceso.py}
 \end{frame}
 
 %==================================================
@@ -720,26 +665,7 @@ Reportar $r^*$, $n^*$, costo, tiempo de impacto, velocidad de impacto y holgura 
 
 \begin{frame}[fragile]{Python: estructura del estudio de caso}
 \scriptsize
-\begin{lstlisting}[style=mypython]
-mejor = None
-
-for n in range(1, n_max + 1):
-    m = masa_total / n
-
-    def restriccion(r):
-        A = 2 * math.pi * r**2
-        c = kc * A
-        t = tiempo_impacto(m, c, z0)  # raiz de s(t)-z0
-        return velocidad(t, m, c) - vc
-
-    r = radio_minimo_factible(restriccion, r_min, r_max)
-    A = 2 * math.pi * r**2
-    costo = n * (c0 + c1*(2*r) + c2*A**2)
-
-    candidato = (costo, r, n)
-    if mejor is None or candidato[0] < mejor[0]:
-        mejor = candidato
-\end{lstlisting}
+\codigo[firstline=6,lastline=23]{unidades/extra-optimizacion/codigo/estudio_caso.py}
 
 Los parámetros económicos y físicos deben definirse antes de producir una solución numérica reproducible.
 \end{frame}
