@@ -1,0 +1,351 @@
+% ==================================================================
+\section{Sistemas lineales, matrices y sistemas pequeños}
+\lectura{Chapra y Canale (2015), introducción a la parte 3: motivación y antecedentes matemáticos, secciones PT3.1
+y PT3.2 (pp.~181--188); cap.~9, sección 9.1, solución de sistemas pequeños (pp.~191--196).}
+% ==================================================================
+
+\subsection{Motivación}
+En la Unidad 2 se buscó un solo número $x$ que cumpliera una ecuación $f(x)=0$. En muchos problemas de ingeniería
+hay varias incógnitas que dependen unas de otras y deben cumplir varias ecuaciones \textbf{al mismo tiempo}. Cuando
+esas ecuaciones son lineales, el problema es un sistema de ecuaciones algebraicas lineales:
+\[
+\begin{aligned}
+a_{11}x_1+a_{12}x_2+\dots+a_{1n}x_n&=b_1\\
+a_{21}x_1+a_{22}x_2+\dots+a_{2n}x_n&=b_2\\
+&\;\;\vdots\\
+a_{n1}x_1+a_{n2}x_2+\dots+a_{nn}x_n&=b_n
+\end{aligned}
+\]
+donde los $a_{ij}$ son coeficientes constantes y los $b_i$ son constantes (Chapra y Canale, 2015, ec.~PT3.1,
+p.~181). Estos sistemas aparecen casi siempre que se aplica una ley de conservación (de carga, de energía, de masa,
+de cantidad de movimiento) a un sistema con varias partes conectadas:
+
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica.} Las leyes de Kirchhoff aplicadas a las mallas o a los nodos de un circuito resistivo
+        dan una ecuación por malla o por nodo. Las incógnitas son las corrientes o los voltajes, y cada ecuación
+        depende de las vecinas porque las mallas comparten resistencias (Chapra y Canale, 2015, sección 12.3,
+        p.~257).
+  \item \textbf{Mecatrónica.} En una cadena de masas unidas por resortes, el equilibrio de fuerzas en cada masa da
+        una ecuación. Las incógnitas son los desplazamientos y la matriz de coeficientes es la \emph{matriz de
+        rigidez} (Chapra y Canale, 2015, sección 12.4, p.~259). Lo mismo ocurre en estructuras y en la estática de
+        brazos robóticos.
+  \item \textbf{Sistemas.} En una red de flujo (paquetes en una red de datos, vehículos en una malla vial,
+        transacciones entre cuentas), lo que entra a cada nodo debe salir. Hay una ecuación por nodo y las
+        incógnitas son los flujos en los enlaces.
+  \item \textbf{Para todos los programas.} Muchos métodos de las unidades siguientes terminan en un sistema lineal:
+        el ajuste de curvas por mínimos cuadrados, la interpolación con trazadores (splines) y las ecuaciones
+        diferenciales discretizadas con diferencias finitas (Chapra y Canale, 2015, p.~183).
+\end{itemize}
+
+Con dos o tres incógnitas el sistema se resuelve a mano. Con decenas, miles o millones (una malla de diferencias
+finitas, un circuito integrado) hace falta un algoritmo. Este capítulo repasa el lenguaje de las matrices y los
+métodos para sistemas pequeños; los capítulos siguientes presentan los algoritmos que se usan en la práctica.
+
+\subsection{Fundamento matemático}
+\subsubsection*{Matrices y vectores}
+Una \textbf{matriz} $[A]$ de $n\times m$ es un arreglo rectangular de $n$ filas (renglones) y $m$ columnas. El
+elemento $a_{ij}$ está en la fila $i$ y la columna $j$. Un \textbf{vector columna} es una matriz de $n\times1$ y se
+escribe $\{x\}$; un \textbf{vector fila} es una matriz de $1\times m$ (Chapra y Canale, 2015, sección PT3.2.1,
+p.~183). Las matrices cuadradas ($n=m$) que más se usan en esta unidad son:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tipo & Condición & Ejemplo de $3\times3$\\
+\midrule
+Simétrica & $a_{ij}=a_{ji}$ & $\left[\begin{smallmatrix}5&1&2\\1&3&7\\2&7&8\end{smallmatrix}\right]$\\[1.5ex]
+Diagonal & $a_{ij}=0$ si $i\neq j$ & $\left[\begin{smallmatrix}4&0&0\\0&-1&0\\0&0&2\end{smallmatrix}\right]$\\[1.5ex]
+Identidad $[I]$ & diagonal con $a_{ii}=1$ & $\left[\begin{smallmatrix}1&0&0\\0&1&0\\0&0&1\end{smallmatrix}\right]$\\[1.5ex]
+Triangular superior $[U]$ & $a_{ij}=0$ si $i>j$ & $\left[\begin{smallmatrix}3&-1&2\\0&5&4\\0&0&6\end{smallmatrix}\right]$\\[1.5ex]
+Triangular inferior $[L]$ & $a_{ij}=0$ si $i<j$ & $\left[\begin{smallmatrix}1&0&0\\2&1&0\\-1&3&1\end{smallmatrix}\right]$\\[1.5ex]
+Tridiagonal & $a_{ij}=0$ si $|i-j|>1$ & $\left[\begin{smallmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{smallmatrix}\right]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La lista coincide con el cuadro PT3.1 de Chapra y Canale (2015, p.~184); los ejemplos numéricos, salvo el de la
+matriz simétrica, son propios.
+
+\subsubsection*{Operaciones}
+\begin{itemize}[nosep]
+  \item \textbf{Suma} y \textbf{resta}: elemento a elemento; solo entre matrices del mismo tamaño.
+  \item \textbf{Producto por escalar}: $g[A]$ multiplica cada elemento por $g$.
+  \item \textbf{Producto de matrices}: si $[A]$ es de $n\times m$ y $[B]$ de $m\times l$, $[C]=[A][B]$ es de
+        $n\times l$ con
+        \[
+        c_{ij}=\sum_{k=1}^{m}a_{ik}b_{kj}
+        \qquad\text{(Chapra y Canale, 2015, ec.~PT3.2, p.~185).}
+        \]
+        Las dimensiones interiores deben coincidir. El producto es asociativo y distributivo, pero \textbf{no es
+        conmutativo}: en general $[A][B]\neq[B][A]$.
+  \item \textbf{Transpuesta} $[A]^T$: las filas pasan a ser columnas, $(a^T)_{ij}=a_{ji}$.
+  \item \textbf{Traza}: $\operatorname{tr}[A]=\sum_i a_{ii}$.
+  \item \textbf{Inversa}: si $[A]$ es cuadrada y no singular, existe $[A]^{-1}$ con $[A][A]^{-1}=[A]^{-1}[A]=[I]$.
+        Para $2\times2$ (Chapra y Canale, 2015, ec.~PT3.4, p.~186):
+        \[
+        [A]^{-1}=\frac{1}{a_{11}a_{22}-a_{12}a_{21}}\begin{bmatrix}a_{22}&-a_{12}\\-a_{21}&a_{11}\end{bmatrix}.
+        \]
+  \item \textbf{Matriz aumentada}: se le agregan columnas a $[A]$; por ejemplo $[A\,|\,\{b\}]$ junta los
+        coeficientes y las constantes para operar con ambos a la vez.
+\end{itemize}
+
+\subsubsection*{Forma matricial del sistema}
+Con el producto de matrices, el sistema completo se escribe
+\[
+[A]\{x\}=\{b\},
+\]
+con $[A]$ de $n\times n$, $\{x\}=\{x_1,\dots,x_n\}^T$ y $\{b\}=\{b_1,\dots,b_n\}^T$ (Chapra y Canale, 2015,
+ec.~PT3.5, p.~188). Formalmente, la solución es $\{x\}=[A]^{-1}\{b\}$, pero calcular la inversa no es la forma
+eficiente de resolver un sistema; los capítulos 2 y 3 muestran por qué.
+
+\begin{definicion}{Existencia y unicidad de la solución}
+Para un sistema cuadrado $[A]\{x\}=\{b\}$, las siguientes afirmaciones son equivalentes:
+\begin{itemize}[nosep]
+  \item el sistema tiene \textbf{una única solución} para cualquier $\{b\}$;
+  \item el determinante cumple $\det[A]\neq0$;
+  \item $[A]$ tiene inversa;
+  \item ninguna ecuación es combinación lineal de las otras.
+\end{itemize}
+Si $\det[A]=0$, la matriz es \textbf{singular}: el sistema no tiene solución o tiene infinitas, según $\{b\}$.
+\end{definicion}
+
+\subsubsection*{Determinantes}
+El determinante es un número que se calcula a partir de una matriz cuadrada. Para $2\times2$ y $3\times3$
+(Chapra y Canale, 2015, ecs.~9.3 y 9.4, p.~193):
+\[
+D=\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21},
+\qquad
+D=a_{11}\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}
+ -a_{12}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}
+ +a_{13}\begin{vmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{vmatrix}.
+\]
+Los determinantes de $2\times2$ de la derecha se llaman \textbf{menores}. La expansión por menores
+(o por cofactores) se generaliza a $n\times n$, pero su costo crece como $n!$ (ejemplo 1.4).
+
+\subsection{Métodos para sistemas pequeños}
+Chapra y Canale (2015, sección 9.1, pp.~191--196) presentan tres métodos que no necesitan computador y que
+sirven para $n\le3$.
+
+\begin{enumerate}[nosep]
+  \item \textbf{Método gráfico} ($n=2$). Cada ecuación $a_{i1}x_1+a_{i2}x_2=b_i$ es una recta
+        $x_2=-\dfrac{a_{i1}}{a_{i2}}x_1+\dfrac{b_i}{a_{i2}}$. La solución es el punto de corte. Con $n=3$ cada
+        ecuación es un plano y la solución es el punto común a los tres planos.
+  \item \textbf{Regla de Cramer}. Si $D\neq0$, cada incógnita es un cociente de determinantes:
+        \[
+        x_i=\frac{D_i}{D},
+        \]
+        donde $D_i$ es el determinante de la matriz que resulta al reemplazar la columna $i$ de $[A]$ por
+        $\{b\}$ (Chapra y Canale, 2015, ec.~9.5, p.~194).
+  \item \textbf{Eliminación de incógnitas}. Se multiplican las ecuaciones por constantes y se suman o restan para
+        eliminar una incógnita; se despeja la que queda y se sustituye. Para $2\times2$ resulta
+        (Chapra y Canale, 2015, ecs.~9.10 y 9.11, p.~196)
+        \[
+        x_1=\frac{a_{22}b_1-a_{12}b_2}{a_{11}a_{22}-a_{12}a_{21}},\qquad
+        x_2=\frac{a_{11}b_2-a_{21}b_1}{a_{11}a_{22}-a_{12}a_{21}},
+        \]
+        que es la regla de Cramer escrita sin determinantes. Esta idea, organizada en un algoritmo, es la
+        eliminación de Gauss del capítulo 2.
+\end{enumerate}
+
+\begin{ejemplo}{Ejemplo 1.1. Circuito de dos mallas (Electrónica)}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Un circuito tiene dos mallas. La malla 1 contiene una fuente de $V=14$~V y una resistencia
+$R_1=2~\Omega$; la malla 2 contiene $R_2=8~\Omega$; las dos mallas comparten $R_3=4~\Omega$. Plantee el sistema en
+forma matricial y calcule las corrientes de malla $i_1$ e $i_2$ (sentido horario) y la corriente en $R_3$.
+
+\textbf{Paso 1. Ley de voltajes de Kirchhoff.} En la malla 1, la caída en $R_3$ depende de la diferencia
+$i_1-i_2$:
+\[
+R_1i_1+R_3(i_1-i_2)=V\quad\Longrightarrow\quad (R_1+R_3)\,i_1-R_3\,i_2=V .
+\]
+En la malla 2 no hay fuente:
+\[
+R_2i_2+R_3(i_2-i_1)=0\quad\Longrightarrow\quad -R_3\,i_1+(R_2+R_3)\,i_2=0 .
+\]
+
+\textbf{Paso 2. Forma matricial.} Con los valores numéricos:
+\[
+\underbrace{\begin{bmatrix}6&-4\\-4&12\end{bmatrix}}_{[A]~(\Omega)}
+\underbrace{\begin{Bmatrix}i_1\\i_2\end{Bmatrix}}_{\{x\}~(\mathrm{A})}
+=\underbrace{\begin{Bmatrix}14\\0\end{Bmatrix}}_{\{b\}~(\mathrm{V})}.
+\]
+$[A]$ es simétrica: el elemento $a_{12}=a_{21}=-R_3$ representa la resistencia compartida.
+
+\textbf{Paso 3. Determinante.} $D=6(12)-(-4)(-4)=72-16=56\neq0$: la solución es única.
+
+\textbf{Paso 4. Regla de Cramer.}
+\[
+i_1=\frac{\begin{vmatrix}14&-4\\0&12\end{vmatrix}}{56}=\frac{168-0}{56}=3~\mathrm{A},\qquad
+i_2=\frac{\begin{vmatrix}6&14\\-4&0\end{vmatrix}}{56}=\frac{0-(-56)}{56}=1~\mathrm{A}.
+\]
+
+\textbf{Paso 5. Verificar.} $6(3)-4(1)=14$ y $-4(3)+12(1)=0$. La corriente en $R_3$ es $i_1-i_2=2$~A, hacia abajo
+si las dos mallas se recorren en sentido horario y $R_3$ es la rama vertical compartida.
+
+\textbf{Interpretación.} Cada fila de $[A]$ es una malla y cada columna una corriente. Si se agregan mallas,
+el sistema crece, pero conserva esta estructura: diagonal positiva y elementos fuera de la diagonal negativos y
+simétricos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.2. Método gráfico y determinante}
+\fuente{Chapra y Canale (2015), ejemplo 9.1, p.~192; ejemplo 9.2, p.~194, y figura 9.2, p.~192.}
+\textbf{Enunciado.} Resuelva gráficamente
+$3x_1+2x_2=18$, $-x_1+2x_2=2$. Calcule después el determinante de este sistema y de los tres sistemas de la
+figura~\ref{fig:grafico-sistemas}\,(b)--(d).
+
+\textbf{Paso 1. Despejar $x_2$.} De la primera ecuación, $x_2=-\frac32x_1+9$ (pendiente $-3/2$, intercepto 9). De la
+segunda, $x_2=\frac12x_1+1$ (pendiente $1/2$, intercepto 1).
+
+\textbf{Paso 2. Corte.} Al igualar, $-\frac32x_1+9=\frac12x_1+1$, de donde $2x_1=8$, $x_1=4$ y $x_2=3$
+(figura~\ref{fig:grafico-sistemas}a).
+
+\textbf{Paso 3. Verificar.} $3(4)+2(3)=18$ y $-4+2(3)=2$.
+
+\textbf{Paso 4. Determinantes.}
+\begin{itemize}[nosep]
+  \item (a) $D=3(2)-2(-1)=8$.
+  \item (b) $-\frac12x_1+x_2=1$ y $-\frac12x_1+x_2=\frac12$: rectas paralelas, $D=-\frac12(1)-1(-\frac12)=0$.
+        No hay solución.
+  \item (c) $-\frac12x_1+x_2=1$ y $-x_1+2x_2=2$: la segunda es el doble de la primera, $D=-\frac12(2)-1(-1)=0$.
+        Infinitas soluciones.
+  \item (d) $-\frac12x_1+x_2=1$ y $-\frac{2.3}{5}x_1+x_2=1.1$: pendientes $0.5$ y $0.46$, casi paralelas.
+        $D=-\frac12(1)-1(-0.46)=-0.04$. La solución existe, $x_1=2.5$, $x_2=2.25$, pero el corte es difícil de
+        ver.
+\end{itemize}
+
+\textbf{Interpretación.} Los casos (b) y (c) son \textbf{singulares} ($D=0$). El caso (d) es
+\textbf{mal condicionado}: está cerca de ser singular y, como se verá en el capítulo 5, una pequeña variación en
+los coeficientes cambia mucho la solución. Cuidado: un $D$ pequeño no basta para afirmar que un sistema está mal
+condicionado, porque $D$ cambia si se multiplica una ecuación por una constante (capítulo 5).
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{metodo-grafico-sistemas.png}
+\caption{Cuatro sistemas de $2\times2$: (a) solución única, (b) sin solución, (c) infinitas soluciones y (d) mal
+condicionado. Figura generada con \texttt{codigo/metodo\_grafico\_sistemas.py}.}
+\label{fig:grafico-sistemas}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 1.3. Regla de Cramer para un sistema de $3\times3$}
+\fuente{Chapra y Canale (2015), ejemplo 9.3, pp.~194--195.}
+\textbf{Enunciado.} Resuelva con la regla de Cramer
+\[
+\begin{aligned}
+0.3x_1+0.52x_2+x_3&=-0.01\\
+0.5x_1+x_2+1.9x_3&=0.67\\
+0.1x_1+0.3x_2+0.5x_3&=-0.44
+\end{aligned}
+\]
+
+\textbf{Paso 1. Menores de la primera fila.}
+\[
+A_1=\begin{vmatrix}1&1.9\\0.3&0.5\end{vmatrix}=-0.07,\qquad
+A_2=\begin{vmatrix}0.5&1.9\\0.1&0.5\end{vmatrix}=0.06,\qquad
+A_3=\begin{vmatrix}0.5&1\\0.1&0.3\end{vmatrix}=0.05,
+\]
+pues $A_1=1(0.5)-1.9(0.3)=0.5-0.57$, $A_2=0.5(0.5)-1.9(0.1)=0.25-0.19$ y $A_3=0.5(0.3)-1(0.1)=0.15-0.1$.
+
+\textbf{Paso 2. Determinante.} $D=0.3(-0.07)-0.52(0.06)+1(0.05)=-0.021-0.0312+0.05=-0.0022$.
+
+\textbf{Paso 3. Numerador de $x_1$.} Se reemplaza la primera columna por $\{b\}$ y se expande igual:
+\begin{multline*}
+D_1=\begin{vmatrix}-0.01&0.52&1\\0.67&1&1.9\\-0.44&0.3&0.5\end{vmatrix}
+=-0.01(-0.07)-0.52(1.171)+1(0.641)\\
+=0.0007-0.60892+0.641=0.03278 .
+\end{multline*}
+Los menores $1.171=0.67(0.5)-1.9(-0.44)$ y $0.641=0.67(0.3)-1(-0.44)$ se calculan como en el paso 1.
+
+\textbf{Paso 4. Las otras incógnitas.} Del mismo modo, $D_2=0.0649$ y $D_3=-0.04356$, así que
+\[
+x_1=\frac{0.03278}{-0.0022}=-14.9,\qquad x_2=\frac{0.0649}{-0.0022}=-29.5,\qquad x_3=\frac{-0.04356}{-0.0022}=19.8 .
+\]
+
+\textbf{Interpretación.} Se calcularon cuatro determinantes de $3\times3$ para tres incógnitas. Observe además que
+$D=-0.0022$ se obtuvo restando números del orden de $0.05$: con pocas cifras, ese resultado pierde precisión. Este
+sistema reaparece en el capítulo 2 (pivoteo) y en el capítulo 5 (condicionamiento).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.4. ¿Por qué no se usa la regla de Cramer con sistemas grandes?}
+\fuente{Ejemplo propio, con el conteo de operaciones de Chapra y Canale (2015), sección 9.2.1, pp.~200--202.}
+\textbf{Enunciado.} Compare el número de multiplicaciones que necesita \emph{un} determinante calculado por
+cofactores con el número de multiplicaciones y divisiones de la eliminación de Gauss completa.
+
+\textbf{Paso 1. Cofactores.} Un determinante de $n\times n$ se expande en $n$ determinantes de $(n-1)\times(n-1)$,
+cada uno multiplicado por un elemento. Si $M_n$ es el número de multiplicaciones, $M_2=2$ y $M_n=n(M_{n-1}+1)$:
+$M_3=3(3)=9$, $M_4=4(10)=40$, $M_5=5(41)=205$. Crece aproximadamente como $1.72\,n!$, más rápido que cualquier potencia de $n$.
+
+\textbf{Paso 2. Gauss.} La eliminación hacia adelante más la sustitución hacia atrás necesitan
+$\sum_{k=1}^{n-1}(n-k)(n+2-k)+\frac{n(n+1)}{2}\approx\frac{n^3}{3}$ multiplicaciones y divisiones
+(Chapra y Canale, 2015, ec.~9.22 y p.~201). Para $n=3$: $(2)(4)+(1)(3)+\frac{3(4)}{2}=8+3+6=17$.
+
+\textbf{Paso 3. Tabla} (salida de \texttt{codigo/cramer.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & Un determinante por cofactores & Gauss completo\\
+\midrule
+3 & 9 & 17\\
+4 & 40 & 36\\
+6 & 1\,236 & 106\\
+8 & 69\,280 & 232\\
+10 & 6\,235\,300 & 430\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Desde $n=4$, un solo determinante por cofactores cuesta más que resolver todo el sistema
+con Gauss, y Cramer necesita $n+1$ determinantes. Con $n=20$ habría unas $4.2\times10^{18}$ multiplicaciones
+por determinante: a $10^9$ multiplicaciones por segundo, unos 130 años. La regla de Cramer es útil para razonar
+sobre sistemas pequeños, no para calcular.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+NumPy representa las matrices con arreglos (\texttt{np.array}) y resuelve el sistema con
+\texttt{np.linalg.solve}, que usa la descomposición LU del capítulo 3. El operador \texttt{@} es el producto de
+matrices. El programa \texttt{codigo/sistemas\_numpy.py} resuelve el ejemplo 1.1:
+\codigo[firstline=9,lastline=20]{sistemas_numpy.py}
+\begin{salida}
+Corrientes de malla i1, i2 (A): [3. 1.]
+Comprobación  A @ x = [ 1.40000000e+01 -3.55271368e-15]
+Residuo  b - A @ x = [0.00000000e+00 3.55271368e-15]
+Determinante de A = 56.0
+Corriente en R3 = i1 - i2 = 2.0 A
+\end{salida}
+El mismo programa verifica el producto $[X][Y]$ del cuadro PT3.2 de Chapra y Canale (2015, p.~185), la
+transpuesta, la traza y la matriz aumentada.
+
+La regla de Cramer con determinantes por cofactores está en \texttt{codigo/cramer.py}. La función recursiva
+\texttt{det\_cofactores} expande por la primera fila y cuenta las multiplicaciones:
+\codigo[firstline=10,lastline=37]{cramer.py}
+\begin{salida}
+D = -0.0022
+x = [-14.9, -29.5, 19.8]
+Con NumPy: [-14.9 -29.5  19.8]
+\end{salida}
+
+\begin{cuidado}[NumPy y los arreglos de enteros]
+Si se escribe \texttt{np.array([[6, -4], [-4, 12]])}, el arreglo es de enteros. \texttt{np.linalg.solve} lo convierte
+a punto flotante, pero si usted programa su propio algoritmo y modifica la matriz en el sitio, las divisiones se
+truncan. Escriba los coeficientes con punto decimal (\texttt{6.0}) o use \texttt{dtype=float}.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item El residuo $\{b\}-[A]\{x\}$ del ejemplo 1.1 no es exactamente cero ($3.6\times10^{-15}$): es error de
+        redondeo, del orden de la precisión de máquina ($2.2\times10^{-16}$) multiplicada por el tamaño de los
+        números. Sustituir la solución en el sistema es la primera verificación que debe hacerse siempre.
+  \item Un residuo pequeño \textbf{no garantiza} una solución exacta cuando el sistema está mal condicionado: en el
+        caso (d) del ejemplo 1.2 muchos puntos cercanos a la intersección casi cumplen las dos ecuaciones. El
+        capítulo 5 cuantifica esto con el número de condición.
+  \item El valor de \texttt{np.linalg.det} para la matriz del ejemplo 1.1 da $56.0$ solo después de redondear; sin
+        redondear da $56.00000000000002$, porque NumPy también calcula el determinante con la descomposición LU, en
+        punto flotante.
+  \item El método gráfico y la regla de Cramer sirven para entender: qué significa una solución, cuándo no existe y
+        qué es un sistema mal condicionado. Para calcular se usan los métodos de los capítulos 2 a 4.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E1 y E2 del capítulo 6 corresponden a este capítulo.
+\end{nota}

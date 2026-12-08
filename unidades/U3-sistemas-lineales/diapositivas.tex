@@ -1,0 +1,271 @@
+\documentclass[../../curso.tex]{subfiles}
+\begin{document}
+
+\section{Sistemas de ecuaciones lineales}
+
+%==================================================
+% 1. FUNDAMENTOS
+%==================================================
+
+\subsection{Matrices y sistemas pequeños}
+
+\begin{frame}{Motivación}
+\small
+En la Unidad 2 se buscó \textbf{un} valor \(x\) con \(f(x)=0\). Ahora se buscan \(n\) valores que cumplan
+\textbf{simultáneamente} \(n\) ecuaciones lineales:
+\[
+\begin{aligned}
+a_{11}x_1+a_{12}x_2+\dots+a_{1n}x_n&=b_1\\[-2pt]
+&\;\;\vdots\\[-2pt]
+a_{n1}x_1+a_{n2}x_2+\dots+a_{nn}x_n&=b_n
+\end{aligned}
+\]
+Aparecen al aplicar una ley de conservación a un sistema con partes conectadas:
+\begin{itemize}
+  \item \textbf{Electrónica:} leyes de Kirchhoff en mallas o nodos de un circuito.
+  \item \textbf{Mecatrónica:} equilibrio de fuerzas en masas y resortes (matriz de rigidez), estructuras, estática
+        de robots.
+  \item \textbf{Sistemas:} conservación del flujo en los nodos de una red (datos, tráfico, transacciones).
+  \item \textbf{Todos:} mínimos cuadrados, splines y ecuaciones diferenciales discretizadas (unidades 4 a 7).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Notación matricial}
+\footnotesize
+Una matriz \([A]\) de \(n\times m\) tiene \(n\) filas y \(m\) columnas; \(a_{ij}\) está en la fila \(i\), columna
+\(j\). El sistema se escribe
+\[
+[A]\{x\}=\{b\},\qquad
+\begin{bmatrix}a_{11}&\cdots&a_{1n}\\ \vdots&\ddots&\vdots\\ a_{n1}&\cdots&a_{nn}\end{bmatrix}
+\begin{Bmatrix}x_1\\ \vdots\\ x_n\end{Bmatrix}=
+\begin{Bmatrix}b_1\\ \vdots\\ b_n\end{Bmatrix}.
+\]
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Matrices cuadradas especiales}
+\begin{itemize}
+  \item Simétrica: \(a_{ij}=a_{ji}\).
+  \item Diagonal e identidad \([I]\).
+  \item Triangular superior \([U]\) e inferior \([L]\).
+  \item Tridiagonal (banda de ancho 3).
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Matriz aumentada}
+\[
+[A\,|\,b]=\left[\begin{array}{ccc|c}a_{11}&a_{12}&a_{13}&b_1\\a_{21}&a_{22}&a_{23}&b_2\\a_{31}&a_{32}&a_{33}&b_3\end{array}\right]
+\]
+Permite operar coeficientes y constantes a la vez.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Operaciones con matrices}
+\small
+\begin{itemize}
+  \item Suma y resta elemento a elemento (mismo tamaño).
+  \item Producto: \([A]_{n\times m}[B]_{m\times l}=[C]_{n\times l}\), con \(\displaystyle c_{ij}=\sum_{k=1}^{m}a_{ik}b_{kj}\).
+        \begin{itemize}
+          \item Asociativo y distributivo, pero \textbf{no conmutativo}: \([A][B]\neq[B][A]\).
+        \end{itemize}
+  \item Transpuesta: \((a^T)_{ij}=a_{ji}\). \quad Traza: \(\operatorname{tr}[A]=\sum_i a_{ii}\).
+  \item Inversa: \([A][A]^{-1}=[A]^{-1}[A]=[I]\). Para \(2\times2\):
+  \[
+  [A]^{-1}=\frac{1}{a_{11}a_{22}-a_{12}a_{21}}\begin{bmatrix}a_{22}&-a_{12}\\-a_{21}&a_{11}\end{bmatrix}.
+  \]
+\end{itemize}
+\textbf{Ejemplo} (Chapra y Canale, 2015, cuadro PT3.2):
+\(
+\begin{bmatrix}3&1\\8&6\\0&4\end{bmatrix}\begin{bmatrix}5&9\\7&2\end{bmatrix}
+=\begin{bmatrix}22&29\\82&84\\28&8\end{bmatrix},
+\)
+pues \(c_{11}=3(5)+1(7)=22\).
+\end{frame}
+
+\begin{frame}{¿Cuándo hay una única solución?}
+Para \([A]\{x\}=\{b\}\) con \([A]\) de \(n\times n\), son equivalentes:
+\begin{itemize}
+  \item hay \textbf{una única solución} para cualquier \(\{b\}\);
+  \item \(\det[A]\neq0\);
+  \item \([A]\) tiene inversa y \(\{x\}=[A]^{-1}\{b\}\);
+  \item ninguna ecuación es combinación lineal de las demás.
+\end{itemize}
+\medskip
+Si \(\det[A]=0\), \([A]\) es \textbf{singular}: no hay solución o hay infinitas.
+
+\medskip
+\begin{alertblock}{Ojo}
+\(\{x\}=[A]^{-1}\{b\}\) es la solución \emph{formal}; calcular la inversa no es la forma eficiente de resolver el
+sistema (capítulos 2 y 3).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Método gráfico (\(n=2\))}
+\small
+Cada ecuación es una recta: \(x_2=-\dfrac{a_{i1}}{a_{i2}}x_1+\dfrac{b_i}{a_{i2}}\). La solución es el corte.
+\begin{center}
+\includegraphics[width=\textwidth]{unidades/U3-sistemas-lineales/img/metodo-grafico-sistemas.png}
+\end{center}
+\begin{itemize}
+  \item (a) \(3x_1+2x_2=18\), \(-x_1+2x_2=2\): corte en \((4,3)\) (Chapra y Canale, 2015, ej.~9.1).
+  \item (b) y (c) \textbf{singulares}: rectas paralelas o coincidentes, \(D=0\).
+  \item (d) \textbf{mal condicionado}: pendientes \(0.5\) y \(0.46\); el corte \((2.5,\,2.25)\) es difícil de ver.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Determinantes}
+\small
+\[
+\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}
+\]
+\[
+\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}
+=a_{11}\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}
+-a_{12}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}
++a_{13}\begin{vmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{vmatrix}
+\]
+Los determinantes de \(2\times2\) son los \textbf{menores}.
+
+\medskip
+Determinantes de la figura anterior (Chapra y Canale, 2015, ej.~9.2):
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Sistema & (a) & (b) & (c) & (d)\\
+\midrule
+\(D\) & \(8\) & \(0\) & \(0\) & \(-0.04\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Un \(D\) cercano a cero sugiere mal condicionamiento, pero \(D\) depende de la escala de las ecuaciones
+(capítulo 5).
+\end{frame}
+
+\begin{frame}{Regla de Cramer}
+\small
+Si \(D\neq0\):
+\[
+x_i=\frac{D_i}{D},\qquad D_i=\det\bigl([A]\text{ con la columna } i \text{ reemplazada por }\{b\}\bigr).
+\]
+\textbf{Eliminación de incógnitas} (\(2\times2\)): multiplicar y restar ecuaciones da lo mismo sin determinantes,
+\[
+x_1=\frac{a_{22}b_1-a_{12}b_2}{a_{11}a_{22}-a_{12}a_{21}},\qquad
+x_2=\frac{a_{11}b_2-a_{21}b_1}{a_{11}a_{22}-a_{12}a_{21}}.
+\]
+Organizada como algoritmo, la eliminación de incógnitas es la \textbf{eliminación de Gauss}.
+\end{frame}
+
+\begin{frame}{Ejemplo 1: circuito de dos mallas (Electrónica)}
+\small
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\scriptsize}]
+  \draw (0,0) -- (0,2.4) -- (5,2.4) -- (5,0) -- cycle;
+  \draw (2.5,0) -- (2.5,2.4);
+  % R1 (arriba, malla 1)
+  \draw[fill=white] (0.75,2.25) rectangle (1.75,2.55); \node[above] at (1.25,2.55) {\(R_1=2\,\Omega\)};
+  % R3 (rama compartida)
+  \draw[fill=white] (2.35,0.7) rectangle (2.65,1.7); \node[below] at (2.5,0) {\(R_3=4\,\Omega\) (rama central)};
+  % R2 (derecha, malla 2)
+  \draw[fill=white] (4.85,0.7) rectangle (5.15,1.7); \node[right] at (5.15,1.2) {\(R_2=8\,\Omega\)};
+  % fuente
+  \draw[fill=white] (0,1.2) circle (0.32); \node at (0,1.32) {\(+\)}; \node at (0,1.05) {\(-\)};
+  \node[left] at (-0.32,1.2) {14 V};
+  % corrientes de malla (sentido horario)
+  \draw[->] (1.25,1.65) arc (90:-240:0.45); \node at (1.25,1.2) {\(i_1\)};
+  \draw[->] (3.75,1.65) arc (90:-240:0.45); \node at (3.75,1.2) {\(i_2\)};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.58\textwidth}
+Ley de voltajes en cada malla:
+\[
+\begin{aligned}
+(R_1+R_3)i_1-R_3i_2&=14\\
+-R_3i_1+(R_2+R_3)i_2&=0
+\end{aligned}
+\]
+\[
+\begin{bmatrix}6&-4\\-4&12\end{bmatrix}\begin{Bmatrix}i_1\\i_2\end{Bmatrix}=\begin{Bmatrix}14\\0\end{Bmatrix}
+\]
+\(D=72-16=56\),
+\[
+i_1=\frac{\begin{vmatrix}14&-4\\0&12\end{vmatrix}}{56}=3~\text{A},\quad
+i_2=\frac{\begin{vmatrix}6&14\\-4&0\end{vmatrix}}{56}=1~\text{A}.
+\]
+Corriente en \(R_3\): \(i_1-i_2=2\) A.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Ejemplo 2: Cramer para \(3\times3\)}
+\small
+Chapra y Canale (2015), ejemplo 9.3:
+\[
+\begin{aligned}
+0.3x_1+0.52x_2+x_3&=-0.01\\
+0.5x_1+x_2+1.9x_3&=0.67\\
+0.1x_1+0.3x_2+0.5x_3&=-0.44
+\end{aligned}
+\]
+\begin{enumerate}
+  \item Menores de la primera fila: \(A_1=-0.07\), \(A_2=0.06\), \(A_3=0.05\).
+  \item \(D=0.3(-0.07)-0.52(0.06)+1(0.05)=-0.0022\).
+  \item Reemplazando columnas por \(\{b\}\): \(D_1=0.03278\), \(D_2=0.0649\), \(D_3=-0.04356\).
+  \item \(x_1=-14.9,\quad x_2=-29.5,\quad x_3=19.8\).
+\end{enumerate}
+\medskip
+Cuatro determinantes para tres incógnitas, y \(D\) sale de restar números del orden de \(0.05\).
+\end{frame}
+
+\begin{frame}{Costo: la regla de Cramer no escala}
+\small
+Un determinante por cofactores: \(M_n=n(M_{n-1}+1)\) multiplicaciones \(\approx 1.72\,n!\).
+
+Eliminación de Gauss completa: \(\approx n^3/3\) multiplicaciones y divisiones.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(n\) & Un determinante (cofactores) & Gauss completo\\
+\midrule
+3 & 9 & 17\\
+4 & 40 & 36\\
+6 & 1\,236 & 106\\
+8 & 69\,280 & 232\\
+10 & 6\,235\,300 & 430\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con \(n=20\): \(4.2\times10^{18}\) multiplicaciones por determinante, unos 130 años a \(10^9\) por segundo, y
+Cramer necesita \(n+1\) determinantes.
+\end{frame}
+
+\begin{frame}[fragile]{Python: sistemas con NumPy}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=9,lastline=20]{unidades/U3-sistemas-lineales/codigo/sistemas_numpy.py}
+\scriptsize Salida: \texttt{[3. 1.]}; residuo \(\{b\}-[A]\{x\}\approx3.6\times10^{-15}\) (redondeo). Use
+\texttt{@} para el producto de matrices y escriba los coeficientes con punto decimal.
+\end{frame}
+
+\begin{frame}[fragile]{Python: determinante por cofactores}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=24]{unidades/U3-sistemas-lineales/codigo/cramer.py}
+\small Función recursiva: expande por la primera fila y cuenta las multiplicaciones.
+\end{frame}
+
+\begin{frame}[fragile]{Python: regla de Cramer}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=27,lastline=37]{unidades/U3-sistemas-lineales/codigo/cramer.py}
+\small Para el ejemplo 2: \texttt{D = -0.0022}, \texttt{x = [-14.9, -29.5, 19.8]}, igual que
+\texttt{np.linalg.solve}.
+\end{frame}
+
+\begin{frame}{Conclusiones: sistemas pequeños}
+\begin{itemize}
+  \item \([A]\{x\}=\{b\}\) tiene solución única si y solo si \(\det[A]\neq0\).
+  \item El método gráfico muestra los casos: solución única, ninguna, infinitas y mal condicionado.
+  \item Cramer y la eliminación de incógnitas sirven para \(n\le3\) y para razonar.
+  \item Para \(n\) grande se necesitan algoritmos de costo \(O(n^3)\) o menor: eliminación de Gauss, LU y métodos
+        iterativos.
+  \item Verifique siempre la solución con el residuo \(\{b\}-[A]\{x\}\).
+\end{itemize}
+\end{frame}
+
+\end{document}
