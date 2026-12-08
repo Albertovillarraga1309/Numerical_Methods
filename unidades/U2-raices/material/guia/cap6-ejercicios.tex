@@ -1,0 +1,114 @@
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora (los primeros pasos) y luego con Python, usando los
+programas de la unidad. Use 6 decimales salvo que se indique otra cosa. Las respuestas están al final del capítulo
+y se obtuvieron con \texttt{codigo/ejercicios\_respuestas.py}. Los ejercicios son propios de esta guía.
+
+\subsection*{Para todos los programas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Búsqueda incremental} (cap.~1). Para $f(x)=x^3-4.95x^2+7.7775x-3.918625$ en $[0,4]$, aplique la
+        búsqueda incremental con $n=4$, 8, 20 y 40 subintervalos. ¿Cuántos cambios de signo detecta en cada caso?
+        Refine cada raíz con bisección. ¿Por qué con $n=4$ y $n=8$ se ``pierden'' dos raíces?
+  \item \textbf{Cuántas raíces} (cap.~1). Grafique $f(x)=x-2\sin x$ en $[-3,3]$. ¿Cuántas raíces tiene? Dé un
+        intervalo con cambio de signo para cada una y calcúlelas. ¿Qué pasa con la búsqueda incremental si un punto
+        de la malla cae exactamente en una raíz?
+  \item \textbf{Bisección} (cap.~2). Para $f(x)=e^{x/2}-3x$ en $[0,1]$: haga 4 iteraciones a mano (tabla con
+        $x_l$, $x_u$, $x_r$, $f(x_r)$, $\varepsilon_a$) y luego resuelva con \texttt{biseccion.py} hasta
+        $\varepsilon_s=0.01\,\%$.
+  \item \textbf{Iteraciones antes de empezar} (cap.~2). Una raíz está en $[0,4]$. ¿Cuántas iteraciones de
+        bisección garantizan un error absoluto menor que $10^{-5}$?
+  \item \textbf{Falsa posición contra bisección} (cap.~2). Para $f(x)=x^4-3x-2$ en $[1,2]$: haga 3 iteraciones de
+        falsa posición a mano. Luego compare el número de iteraciones de los dos métodos con
+        $\varepsilon_s=0.001\,\%$. ¿Qué extremo queda fijo? Pista para comprobar: $x^4-3x-2=(x^2-x-1)(x^2+x+2)$.
+  \item \textbf{Escoger el despeje} (cap.~3). La ecuación $x-0.5\cos x=0$ puede escribirse como
+        $x=g_a(x)=0.5\cos x$ o como $x=g_b(x)=\arccos(2x)$. Calcule $g'$ en la raíz para cada despeje y prediga
+        cuál converge. Compruébelo con $x_0=0.5$.
+  \item \textbf{Newton-Raphson} (cap.~4). Para $f(x)=x^3-2x^2-5$ con $x_0=2$: haga 5 iteraciones, calcule
+        $E_{t,i}/E_{t,i-1}^2$ y compárelo con $-f''(x_r)/(2f'(x_r))$. ¿Qué ocurre si se parte de $x_0=0$? ¿Y de
+        $x_0=1$?
+  \item \textbf{Secante} (cap.~5). Para $f(x)=x\ln x-1$ con $x_{-1}=1$ y $x_0=2$: haga 3 iteraciones a mano y
+        resuelva con \texttt{secante.py}. Compare con Newton-Raphson desde $x_0=2$.
+\end{enumerate}
+
+\subsection*{Ingeniería Electrónica}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=9]
+  \item \textbf{Frecuencia de corte de un filtro RC de dos etapas} (cap.~2). Dos etapas RC iguales en cascada
+        (sin separador) tienen $|H(j\omega)|=1/\sqrt{(1-u^2)^2+9u^2}$, con $u=\omega RC$. Con $R=1$~k$\Omega$ y
+        $C=100$~nF, halle la frecuencia de corte ($|H|=1/\sqrt2$) por bisección en $u\in[0,1]$ con
+        $\varepsilon_s=0.01\,\%$. Compare con la solución exacta (la ecuación es bicuadrada) y con la frecuencia de
+        corte de una sola etapa, $1/(2\pi RC)$. ¿Cuántas iteraciones garantizan un error absoluto de $10^{-6}$
+        en $u$?
+\end{enumerate}
+
+\subsection*{Ingeniería Mecatrónica}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=10]
+  \item \textbf{Ángulo de lanzamiento} (caps.~4 y 5). Un lanzador robótico dispara un objeto con rapidez
+        $v=20$~m/s y debe alcanzar un blanco a $X=30$~m de distancia y $Y=2$~m de altura. Sin resistencia del aire,
+        el ángulo $\theta$ cumple
+        \[
+        f(\theta)=X\tan\theta-\frac{gX^2}{2v^2\cos^2\theta}-Y=0,\qquad g=9.81\text{ m/s}^2 .
+        \]
+        Grafique $f$ en $(0^\circ,90^\circ)$, explique por qué hay dos soluciones y calcúlelas con la secante
+        (valores iniciales $20^\circ$ y $30^\circ$; $60^\circ$ y $70^\circ$) y con Newton-Raphson. Calcule el
+        tiempo de vuelo de cada una. Compruebe con la solución exacta (sugerencia: $1/\cos^2\theta=1+\tan^2\theta$
+        da una cuadrática en $\tan\theta$).
+\end{enumerate}
+
+\subsection*{Ingeniería de Sistemas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=11]
+  \item \textbf{Tasa interna de retorno} (cap.~2). Un proyecto de software requiere una inversión de \$1000
+        (millones) y produce flujos de \$300, \$400, \$500 y \$200 al final de los años 1 a 4. La TIR es la tasa
+        $r$ que anula el valor presente neto,
+        $\text{VPN}(r)=-1000+\dfrac{300}{1+r}+\dfrac{400}{(1+r)^2}+\dfrac{500}{(1+r)^3}+\dfrac{200}{(1+r)^4}$.
+        Calcúlela por bisección y por falsa posición en $[0,0.5]$ con $\varepsilon_s=0.01\,\%$ y compare las
+        iteraciones.
+\end{enumerate}
+
+\subsection*{Profundización (todos los programas)}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=12]
+  \item \textbf{Raíz triple} (cap.~4). $f(x)=x^4-5x^3+6x^2+4x-8=(x-2)^3(x+1)$. Desde $x_0=3$, compare Newton
+        estándar, la ec.~6.12 con $m=3$ y la ec.~6.16. Para el estándar, calcule la razón entre errores
+        consecutivos después de 10 iteraciones y explique su valor. ¿Puede usarse la bisección para la raíz
+        $x=2$? ¿Y para $x=-1$?
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Ej. & Respuesta\\
+\midrule
+E1 & $n=4$: un cambio, en $[2,3]$. $n=8$: uno, en $[2,2.5]$. $n=20$: tres, en $[1,1.2]$, $[1.4,1.6]$ y $[2.2,2.4]$.
+     $n=40$: tres. Raíces: $1.15$, $1.45$ y $2.35$. Con $h\ge0.5$, las raíces $1.15$ y $1.45$ caen en el mismo
+     subintervalo y sus cambios de signo se cancelan.\\
+E2 & Tres raíces: $-1.895494$, $0$ y $1.895494$. Como $f(0)=0$ exactamente, la búsqueda marca dos subintervalos
+     vecinos, $[-0.1,0]$ y $[0,0.1]$, para la misma raíz.\\
+E3 & $x_r$: $0.5$, $0.25$, $0.375$, $0.4375$; $\varepsilon_a$: --, $100\,\%$, $33.33\,\%$, $14.29\,\%$.
+     $f(0.5)=-0.215975$, $f(0.25)=0.383148$, $f(0.375)=0.081230$, $f(0.4375)=-0.067980$.
+     Con $\varepsilon_s=0.01\,\%$: $0.408966$ en 15 iteraciones. Raíz: $0.408963$.\\
+E4 & $n=\lceil\log_2(4/10^{-5})\rceil=\lceil18.61\rceil=19$.\\
+E5 & $x_r$: $1.333333$, $1.507973$, $1.579146$; $f(x_r)<0$ en las tres, así que $x_u=2$ queda fijo.
+     Bisección: 16 iteraciones; falsa posición: 11. Raíz $1.618034=(1+\sqrt5)/2$.\\
+E6 & Raíz $0.450184$. $g_a'(x_r)=-0.5\sin x_r=-0.2176$: converge oscilando (8 iteraciones para
+     $\varepsilon_s=0.001\,\%$; $0.438791$, $0.452633$, $0.449649$, \ldots). $g_b'(x_r)=-4.596$: diverge; desde
+     $0.5$ da $0$, luego $\pi/2$, y $\arccos(\pi)$ no existe.\\
+E7 & $3.25$, $2.811037$, $2.697990$, $2.690677$, $2.690647$. Razones: $-1.17$, $-0.385$, $-0.507$, $-0.551$,
+     $-0.554$; teórico $-0.5542$. Con $x_0=0$, $f'(0)=0$: división entre cero. Con $x_0=1$, $x_1=-5$: se aleja.\\
+E8 & $1.721348$, $1.761547$, $1.763236$. Raíz $1.763223$; secante 5 iteraciones, Newton 4
+     ($\varepsilon_s=10^{-6}\,\%$).\\
+E9 & $u=0.374237$ en 15 iteraciones. Exacta: $u^2=(-7+\sqrt{53})/2$, $u=0.374239$, $f_c=595.62$~Hz (una etapa:
+     $1591.55$~Hz). Para $10^{-6}$: 20 iteraciones.\\
+E10 & $f(45^\circ)=5.93>0$ y $f<0$ cerca de $0^\circ$ y de $90^\circ$: dos raíces. $\theta=28.5026^\circ$ (secante:
+     4 iteraciones; vuelo $1.707$~s) y $\theta=65.3114^\circ$ (8 iteraciones; vuelo $3.591$~s). Coinciden con la
+     solución exacta.\\
+E11 & $\text{VPN}(0)=400$, $\text{VPN}(0.5)=-434.57$. TIR $=15.322\,\%$; bisección 15 iteraciones, falsa posición
+     8.\\
+E12 & Estándar: $2.692308$, $2.475113$, $2.323645$, \ldots; tras 10 iteraciones $x=2.019858$ y la razón es
+     $0.667\approx(m-1)/m=2/3$ (lineal). Con $m=3$: $2.076923$, $2.000636$, $2.000000$ (3 iteraciones). Ec.~6.16:
+     $1.938776$, $1.999566$, $2.000000$ (3 iteraciones). La raíz triple sí cambia de signo, así que la bisección
+     sirve, aunque $f$ es muy plana cerca de $x=2$; la raíz $x=-1$ es simple y también.\\
+\bottomrule
+\end{tabularx}
+\end{center}
