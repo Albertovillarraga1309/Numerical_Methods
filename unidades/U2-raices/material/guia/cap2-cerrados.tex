@@ -1,0 +1,270 @@
+% ==================================================================
+\section{Métodos cerrados: bisección y falsa posición}
+\lectura{Chapra y Canale (2015), cap.~5: método de bisección, sección 5.2 (pp.~98--104); falsa posición,
+sección 5.3 (pp.~104--108); falsa posición modificada, sección 5.3.2 (p.~108).}
+% ==================================================================
+
+\subsection{Motivación}
+El capítulo 1 terminó con un intervalo $[x_l,x_u]$ donde $f$ cambia de signo. Los métodos \textbf{cerrados} (o de
+intervalos) reducen ese intervalo de forma sistemática sin perder nunca la raíz. Son los más seguros: si $f$ es
+continua y $f(x_l)f(x_u)<0$, siempre convergen. Por eso se usan cuando un resultado equivocado sería costoso, por
+ejemplo para calcular el componente de un circuito que debe cumplir una especificación, o como respaldo de los
+métodos rápidos de los capítulos 3 a 5.
+
+\subsection{Fundamento matemático}
+Ambos métodos se apoyan en el teorema de Bolzano (capítulo 1). En cada iteración se calcula un punto $x_r$ dentro
+del intervalo y se conserva la mitad donde sigue habiendo cambio de signo:
+\begin{itemize}[nosep]
+  \item si $f(x_l)f(x_r)<0$, la raíz está en $[x_l,x_r]$ y se hace $x_u=x_r$;
+  \item si $f(x_l)f(x_r)>0$, la raíz está en $[x_r,x_u]$ y se hace $x_l=x_r$;
+  \item si $f(x_l)f(x_r)=0$, entonces $x_r$ es la raíz.
+\end{itemize}
+Los dos métodos solo difieren en cómo escogen $x_r$.
+
+\begin{definicion}{Bisección y falsa posición}
+\textbf{Bisección:} el punto medio,
+\[
+x_r=\frac{x_l+x_u}{2}.
+\]
+\textbf{Falsa posición} (\emph{regula falsi}): el corte con el eje $x$ de la recta que une $(x_l,f(x_l))$ y
+$(x_u,f(x_u))$. Por triángulos semejantes, $\dfrac{f(x_l)}{x_r-x_l}=\dfrac{f(x_u)}{x_r-x_u}$, y al despejar
+(Chapra y Canale, 2015, ecs.~5.6 y 5.7, p.~105):
+\[
+x_r=x_u-\frac{f(x_u)\,(x_l-x_u)}{f(x_l)-f(x_u)} .
+\]
+\end{definicion}
+
+\subsubsection*{Criterio de parada y cota del error de la bisección}
+Como no se conoce la raíz, se usa el error relativo aproximado entre dos iteraciones (Chapra y Canale, 2015,
+ec.~5.2, p.~101):
+\[
+\varepsilon_a=\left|\frac{x_r^{\text{nuevo}}-x_r^{\text{anterior}}}{x_r^{\text{nuevo}}}\right|100\,\%
+\qquad\text{y se itera hasta que}\qquad \varepsilon_a<\varepsilon_s .
+\]
+
+En la bisección el error tiene además una \textbf{cota exacta}. Si el intervalo actual mide $\Delta x$, la raíz está
+a lo sumo a $\Delta x/2$ del punto medio. El intervalo inicial mide $\Delta x_0=x_u-x_l$ y se reduce a la mitad en
+cada iteración, así que después de $n$ iteraciones el error absoluto cumple
+\[
+E_a^{(n)}=\frac{\Delta x_0}{2^n}
+\qquad\Longrightarrow\qquad
+n=\log_2\!\left(\frac{\Delta x_0}{E_{a,d}}\right)
+\]
+iteraciones bastan para garantizar un error absoluto deseado $E_{a,d}$ (Chapra y Canale, 2015, ecs.~5.4 y 5.5,
+p.~103). Se redondea $n$ hacia arriba. Ningún otro método de la unidad da una garantía así antes de empezar.
+
+\begin{nota}[Por qué $\varepsilon_a\ge\varepsilon_t$ en la bisección]
+El punto medio anterior es un extremo del intervalo actual, así que
+$|x_r^{\text{nuevo}}-x_r^{\text{anterior}}|=\Delta x/2$, que es justamente la cota del error. Por eso en la
+bisección el error aproximado nunca es menor que el verdadero: detenerse cuando $\varepsilon_a<\varepsilon_s$ es
+seguro (Chapra y Canale, 2015, p.~102). En la falsa posición esto no se cumple siempre (ejemplo 2.4).
+\end{nota}
+
+\subsection{Algoritmo}
+\begin{enumerate}[nosep]
+  \item Escoja $x_l$, $x_u$ con $f(x_l)f(x_u)<0$; fije $\varepsilon_s$ y un número máximo de iteraciones.
+  \item Calcule $x_r$ (punto medio o fórmula de la falsa posición) y $f(x_r)$.
+  \item Si $i>1$, calcule $\varepsilon_a$. Si $f(x_r)=0$ o $\varepsilon_a<\varepsilon_s$, termine.
+  \item Actualice el intervalo según el signo de $f(x_l)f(x_r)$ y vuelva al paso 2.
+\end{enumerate}
+Conviene guardar $f(x_l)$ y $f(x_u)$ para evaluar $f$ una sola vez por iteración: con $n$ iteraciones se hacen
+$n+1$ evaluaciones en lugar de $2n$ (Chapra y Canale, 2015, sección 5.2.3, p.~104). Esto importa cuando $f$ es
+costosa, por ejemplo cuando cada evaluación es una simulación.
+
+\begin{ejemplo}{Ejemplo 2.1. Bisección para el paracaidista}
+\fuente{Chapra y Canale (2015), ejemplos 5.3 y 5.4, pp.~100--102.}
+\textbf{Enunciado.} Resuelva $f(c)=\dfrac{668.06}{c}\left(1-e^{-0.146843c}\right)-40=0$ con bisección, partiendo de
+$[12,16]$ (ejemplo 1.1), hasta que $\varepsilon_a<\varepsilon_s=0.5\,\%$.
+
+\textbf{Paso 1. Verificar el intervalo.} $f(12)=6.114>0$ y $f(16)=-2.230<0$: hay cambio de signo.
+
+\textbf{Paso 2. Iteración 1.} $x_r=\frac{12+16}{2}=14$ y $f(14)=1.611$. Como $f(12)f(14)=6.114(1.611)=9.850>0$, la
+raíz no está en $[12,14]$; el nuevo intervalo es $[14,16]$. Todavía no hay $\varepsilon_a$.
+
+\textbf{Paso 3. Iteración 2.} $x_r=\frac{14+16}{2}=15$, $f(15)=-0.384$. Ahora $f(14)f(15)=1.611(-0.384)=-0.619<0$:
+el nuevo intervalo es $[14,15]$ y
+\[
+\varepsilon_a=\left|\frac{15-14}{15}\right|100\,\%=6.667\,\%>0.5\,\%.
+\]
+
+\textbf{Paso 4. Iteración 3.} $x_r=14.5$, $f(14.5)=0.594>0$: intervalo $[14.5,15]$;
+$\varepsilon_a=\left|\frac{14.5-15}{14.5}\right|100=3.448\,\%$.
+
+\textbf{Paso 5. Iteraciones 4 a 6.} Se repite el procedimiento (tabla). En la iteración 6,
+$x_r=\frac{14.75+14.875}{2}=14.8125$ y $\varepsilon_a=\left|\frac{14.8125-14.875}{14.8125}\right|100=0.422\,\%<0.5\,\%$:
+se termina.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$i$ & $x_l$ & $x_u$ & $x_r$ & $f(x_r)$ & $\varepsilon_a$ (\%) & $\varepsilon_t$ (\%)\\
+\midrule
+1 & 12    & 16     & 14      & $1.611$   & --    & 5.412\\
+2 & 14    & 16     & 15      & $-0.3845$ & 6.67  & 1.344\\
+3 & 14    & 15     & 14.5    & $0.5936$  & 3.45  & 2.034\\
+4 & 14.5  & 15     & 14.75   & $0.0998$  & 1.69  & 0.345\\
+5 & 14.75 & 15     & 14.875  & $-0.1435$ & 0.84  & 0.499\\
+6 & 14.75 & 14.875 & 14.8125 & $-0.0222$ & 0.422 & 0.077\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\varepsilon_t$ se calculó con la raíz $c^*=14.80111$, obtenida con muchas más iteraciones.
+
+\textbf{Interpretación.} $c\approx14.8125$~kg/s con $\varepsilon_t=0.077\,\%$. El error verdadero \textbf{no}
+disminuye en cada iteración (sube de 1.344 a 2.034 \% en la iteración 3), pero la cota $\Delta x/2$ sí se reduce a
+la mitad cada vez. Al terminar, $c=14.8125\pm0.0625$.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+En el texto del ejemplo 5.3, Chapra y Canale (2015, p.~100) dan $\varepsilon_t=5.3\,\%$, $1.5\,\%$ y $2.09\,\%$
+para las tres primeras iteraciones. Con $c^*=14.8011$ resultan $5.41\,\%$, $1.34\,\%$ y $2.03\,\%$, que son los
+valores de la tabla del ejemplo 5.4 del mismo libro (p.~102) y los de esta guía.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 2.2. Número de iteraciones antes de empezar}
+\fuente{El primer caso es el de Chapra y Canale (2015), p.~103; el segundo es propio.}
+\textbf{Enunciado.} En el ejemplo 2.1, $\Delta x_0=16-12=4$. ¿Cuántas iteraciones garantizan un error absoluto
+de $0.0625$? ¿Y de $10^{-4}$?
+
+\textbf{Paso 1.} $n=\log_2(4/0.0625)=\log_2 64=6$. Coincide con el ejemplo 2.1: tras 6 iteraciones el
+intervalo es $[14.75,14.875]$ y $\Delta x/2=0.0625$.
+
+\textbf{Paso 2.} $n=\log_2(4/10^{-4})=\log_2 40\,000=\dfrac{\ln 40\,000}{\ln 2}=15.29$, así que se necesitan
+$n=16$ iteraciones.
+
+\textbf{Interpretación.} Cada iteración gana un bit de precisión; para ganar una cifra decimal hacen falta
+$\log_2 10\approx3.3$ iteraciones.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.3. Falsa posición para el paracaidista}
+\fuente{Chapra y Canale (2015), ejemplo 5.5, p.~106.}
+\textbf{Enunciado.} Resuelva el mismo problema con falsa posición, partiendo de $[12,16]$.
+
+\textbf{Paso 1. Iteración 1.} Con $f(12)=6.1139$ y $f(16)=-2.2303$:
+\[
+x_r=16-\frac{(-2.2303)(12-16)}{6.1139-(-2.2303)}=16-\frac{8.9212}{8.3442}=14.9309 .
+\]
+$\varepsilon_t=0.88\,\%$: en una iteración se logra más que con tres de bisección.
+
+\textbf{Paso 2. Iteración 2.} $f(14.9309)=-0.2515$ y $f(12)f(14.9309)=-1.5376<0$, así que $x_u=14.9309$:
+\[
+x_r=14.9309-\frac{(-0.2515)(12-14.9309)}{6.1139-(-0.2515)}=14.9309-0.1158=14.8151,
+\]
+con $\varepsilon_a=\left|\frac{14.8151-14.9309}{14.8151}\right|100=0.78\,\%$ y $\varepsilon_t=0.094\,\%$.
+
+\textbf{Paso 3. Iteraciones siguientes.} El programa \texttt{tablas\_cerrados.py} da:
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$i$ & $x_l$ & $x_u$ & $x_r$ & $\varepsilon_a$ (\%) & $\varepsilon_t$ (\%)\\
+\midrule
+1 & 12 & 16      & 14.93085 & --       & 0.877\\
+2 & 12 & 14.93085 & 14.81505 & 0.782    & 0.0942\\
+3 & 12 & 14.81505 & 14.80261 & 0.0841   & 0.0101\\
+4 & 12 & 14.80261 & 14.80127 & 0.00903  & 0.00109\\
+5 & 12 & 14.80127 & 14.80113 & 0.000969 & 0.000117\\
+\bottomrule
+\end{tabular}
+\end{center}
+(Python obtiene $14.93085$ en lugar de $14.9309$ porque no redondea $f(12)$ y $f(16)$ a 4 decimales.)
+
+\textbf{Interpretación.} El error verdadero se divide casi entre 10 en cada iteración, y aquí
+$\varepsilon_a>\varepsilon_t$: el criterio de parada es conservador. Observe que $x_l=12$ \textbf{no cambia
+nunca}: el intervalo no se reduce a cero, por lo que la cota $\Delta x/2$ de la bisección no sirve en este método.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.4. Un caso donde la bisección gana}
+\fuente{Chapra y Canale (2015), ejemplo 5.6, p.~107, y sección 5.3.2, p.~108.}
+\textbf{Enunciado.} Localice la raíz de $f(x)=x^{10}-1$ en $[0,1.3]$ con bisección y con falsa posición.
+
+\textbf{Paso 1. Bisección.} $x_r=0.65$, $0.975$, $1.1375$, $1.05625$, $1.015625$; tras 5 iteraciones
+$\varepsilon_t=1.6\,\%$.
+
+\textbf{Paso 2. Falsa posición.} $f(0)=-1$ y $f(1.3)=1.3^{10}-1=12.7858$, así que
+$x_r=1.3-\frac{12.7858(0-1.3)}{-1-12.7858}=0.09430$. Como $f(1.3)$ es mucho mayor que $|f(0)|$, la recta corta muy
+cerca de 0. Las iteraciones siguen: $0.18176$, $0.26287$, $0.33811$, $0.40788$. Tras 5 iteraciones
+$\varepsilon_t=59.2\,\%$ y además $\varepsilon_a=17.1\,\%<\varepsilon_t$: \textbf{el error aproximado engaña}.
+
+\textbf{Paso 3. Con el mismo criterio $\varepsilon_s=0.01\,\%$}, el programa \texttt{falsa\_posicion\_modificada.py} da:
+\begin{salida}
+Biseccion                    raiz = 0.999994  iteraciones = 14
+Falsa posicion               raiz = 0.999689  iteraciones = 39
+Falsa posicion modificada    raiz = 1.000006  iteraciones = 12
+\end{salida}
+La falsa posición necesita 39 iteraciones y aun así se detiene en $0.999689$, con $\varepsilon_t=0.031\,\%$, mayor
+que $\varepsilon_s$.
+
+\textbf{Interpretación.} La curva es casi plana cerca de 0 y muy empinada cerca de 1.3, lo contrario de lo que
+supone la interpolación lineal. El extremo $x_u=1.3$ queda \textbf{estancado}. La \textbf{falsa posición
+modificada} divide entre 2 el valor de $f$ en el extremo que se repite dos veces seguidas; así recupera la
+rapidez (12 iteraciones). Siempre verifique la raíz sustituyéndola en $f$.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.5. Aplicación: resistencia de un circuito RLC (Electrónica)}
+\fuente{Planteamiento de Chapra y Canale (2015), sección 8.3, pp.~165--166, con la solución completa de la EDO.}
+\textbf{Enunciado.} En un circuito RLC serie sin fuente, con $L=5$~H, $C=10^{-4}$~F, carga inicial $q_0$ y
+corriente inicial nula, la carga es
+\[
+\frac{q(t)}{q_0}=e^{-\alpha t}\left[\cos(\omega_d t)+\frac{\alpha}{\omega_d}\sin(\omega_d t)\right],
+\qquad \alpha=\frac{R}{2L},\quad \omega_d=\sqrt{\frac{1}{LC}-\frac{R^2}{4L^2}} .
+\]
+Halle $R$ para que $q(0.05)/q_0=0.01$.
+
+\textbf{Paso 1. Plantear $f(R)=0$.} Con los datos, $\alpha=R/10$ y $\omega_d=\sqrt{2000-0.01R^2}$, que exige
+$R<447.2~\Omega$. Entonces $f(R)=q(0.05)/q_0-0.01$.
+
+\textbf{Paso 2. Intervalo.} $f(0)=-0.6273$ y $f(400)=0.2909$: hay cambio de signo en $[0,400]$.
+
+\textbf{Paso 3. Resolver.} Con $\varepsilon_s=10^{-4}\,\%$ (programa \texttt{tablas\_cerrados.py}):
+\begin{salida}
+Biseccion       R = 197.9284 ohm  iteraciones = 21  q/q0 = 0.010000
+Falsa posicion  R = 197.9286 ohm  iteraciones = 15  q/q0 = 0.010000
+\end{salida}
+La ecuación (5.5) predice el número de iteraciones de la bisección para un error absoluto de, por ejemplo,
+$10^{-3}~\Omega$: $n=\log_2(400/10^{-3})=18.6$, es decir, 19.
+
+\textbf{Interpretación.} $R\approx197.93~\Omega$. Chapra y Canale usan solo el término coseno,
+$q/q_0=e^{-Rt/2L}\cos(\omega_d t)$, y obtienen $R=328.15~\Omega$. Esa expresión no cumple $i(0)=0$; la diferencia
+muestra que un método numérico exacto no corrige un modelo equivocado.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\textbf{Bisección} (\texttt{codigo/biseccion.py}). Evalúa $f$ una vez por iteración, avisa si no hay cambio de
+signo y devuelve la raíz, el número de iteraciones y el último $\varepsilon_a$:
+\codigo[firstline=10,lastline=35]{biseccion.py}
+Uso con el ejemplo 2.1 (\texttt{python biseccion.py}):
+\begin{salida}
+Raiz aproximada = 14.8125
+Iteraciones = 6
+Error aproximado = 0.4219 %
+\end{salida}
+
+\textbf{Falsa posición} (\texttt{codigo/falsa\_posicion.py}). Solo cambia el cálculo de $x_r$:
+\codigo[firstline=5,lastline=26]{falsa_posicion.py}
+
+\textbf{Falsa posición modificada} (\texttt{codigo/falsa\_posicion\_modificada.py}). Los contadores \texttt{il} e
+\texttt{iu} cuentan cuántas veces seguidas se ha conservado cada extremo; a la segunda vez, el valor de $f$ en ese
+extremo se divide entre 2:
+\codigo[firstline=5,lastline=35]{falsa_posicion_modificada.py}
+
+Las tablas de los ejemplos 2.1, 2.3 y 2.5 se obtienen con \texttt{codigo/tablas\_cerrados.py}.
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item \textbf{Convergencia garantizada.} Si $f$ es continua y hay cambio de signo, los dos métodos siempre
+        convergen. Es su principal ventaja.
+  \item \textbf{Velocidad.} La bisección es lineal con razón $1/2$: un bit por iteración, sin importar la función.
+        La falsa posición suele ser mucho más rápida (ejemplo 2.3), pero puede ser muy lenta si un extremo se
+        estanca (ejemplo 2.4).
+  \item \textbf{Confianza en el criterio de parada.} En la bisección, $\varepsilon_a\ge\varepsilon_t$ y además se
+        conoce de antemano el número de iteraciones. En la falsa posición, $\varepsilon_a$ puede ser menor que
+        $\varepsilon_t$ cuando converge lentamente; conviene revisar también $|f(x_r)|$.
+  \item \textbf{Limitaciones comunes.} Necesitan un intervalo con cambio de signo, no encuentran raíces de
+        multiplicidad par y, si hay varias raíces en el intervalo, convergen a una sola.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E3 a E5 y los de aplicación E9 y E11 del capítulo 6 corresponden a este capítulo.
+\end{nota}
