@@ -11,3 +11,12 @@ def punto_fijo(g, x0, es=0.001, imax=50):
             return x1, i + 1, ea
         x0 = x1
     return x1, imax, ea
+
+
+if __name__ == "__main__":
+    # Ejemplo 7 de las diapositivas: x = exp(-x), x0 = 0 (Chapra y Canale, ejemplo 6.1)
+    import math
+    raiz, iteraciones, error = punto_fijo(lambda x: math.exp(-x), 0, es=0.5)
+    print(f"Raiz aproximada = {raiz:.6f}")
+    print(f"Iteraciones = {iteraciones}")
+    print(f"Error aproximado = {error:.4f} %")

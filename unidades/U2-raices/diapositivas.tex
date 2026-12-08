@@ -2,7 +2,7 @@
 \newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Raíces de Ecuaciones}
+\section{Raíces de ecuaciones}
 
 %==================================================
 % INTRODUCCIÓN
@@ -11,7 +11,6 @@
 \subsection{Introducción}
 
 \begin{frame}{Motivación}
-
 Desde hace años usted aprendió a usar la fórmula cuadrática:
 
 \[
@@ -38,7 +37,8 @@ f(x)=ax^2+bx+c=0
 
 %--------------------------------------------------
 
-\begin{frame}{Limitaciones de la Fórmula Cuadrática}
+\begin{frame}{Limitaciones de la fórmula cuadrática}
+\footnotesize
 \begin{itemize}
 
     \item La fórmula cuadrática permite encontrar directamente las raíces de una ecuación de segundo grado.
@@ -70,10 +70,9 @@ f(x)=ax^2+bx+c=0
 % MÉTODOS CERRADOS
 %==================================================
 
-\subsection{Métodos Cerrados}
+\subsection{Métodos cerrados}
 
-\begin{frame}{Métodos Cerrados para Encontrar Raíces}
-
+\begin{frame}{Métodos cerrados para encontrar raíces}
 \begin{itemize}
 
     \item Se basan principalmente en el \textbf{cambio de signo} de una función alrededor de una raíz.
@@ -105,10 +104,9 @@ f(x)=ax^2+bx+c=0
 % MÉTODOS GRÁFICOS
 %==================================================
 
-\subsubsection{Métodos Gráficos}
+\subsubsection{Métodos gráficos}
 
-\begin{frame}{Métodos Gráficos}
-
+\begin{frame}{Métodos gráficos}
 \begin{itemize}
 
     \item Graficar \(f(x)\) permite observar aproximadamente los puntos donde la función cruza el eje \(x\).
@@ -139,8 +137,7 @@ f(x)=ax^2+bx+c=0
 % EJEMPLO PARACAIDISTA
 %--------------------------------------------------
 
-\begin{frame}{Ejemplo 1: Método Gráfico}
-
+\begin{frame}{Ejemplo 1: método gráfico}
 \textbf{Problema:}
 Determinar el coeficiente de resistencia \(c\) para que un paracaidista de masa
 \(
@@ -178,8 +175,8 @@ f(c)=0.
 
 %--------------------------------------------------
 
-\begin{frame}{Evaluación y Gráfica}
-
+\begin{frame}{Ejemplo 1: evaluación y gráfica}
+\small
 \begin{columns}
 
 \begin{column}{0.48\textwidth}
@@ -208,10 +205,7 @@ Se evalúa \(f(c)\) para diferentes valores:
     c=16.
     \)
     \item Por tanto, existe una raíz en ese intervalo.
-    \item Gráficamente:
-    \[
-    c\approx14.75.
-    \]
+    \item Gráficamente: \(c\approx14.75\).
 \end{itemize}
 
 \end{column}
@@ -263,8 +257,7 @@ coordinates {(14.8011,0)};
 
 %--------------------------------------------------
 
-\begin{frame}{Valor Práctico de los Métodos Gráficos}
-
+\begin{frame}{Valor práctico de los métodos gráficos}
 Los métodos gráficos tienen una precisión limitada, pero son muy útiles como etapa preliminar.
 
 \begin{itemize}
@@ -295,8 +288,7 @@ f(x)=0.
 
 %--------------------------------------------------
 
-\begin{frame}{Advertencias: Raíces Múltiples y Discontinuidades}
-
+\begin{frame}{Advertencias: raíces múltiples y discontinuidades}
 \begin{itemize}
 
     \item Una raíz de multiplicidad par puede tocar el eje \(x\) sin producir un cambio de signo.
@@ -328,8 +320,8 @@ f(x)=0.
 % FUNCIÓN CON MÚLTIPLES RAÍCES
 %--------------------------------------------------
 
-\begin{frame}{Ejemplo 2: Uso de Gráficas por Computadora}
-
+\begin{frame}{Ejemplo 2: uso de gráficas por computadora}
+\small
 \begin{columns}
 
 \begin{column}{0.48\textwidth}
@@ -392,11 +384,8 @@ f(x)=\sin(10x)+\cos(3x).
 
 %--------------------------------------------------
 
-\begin{frame}{Ampliación de una Región de la Gráfica}
-
-Al ampliar la región cercana a \(x\approx4.2,\)
-
-se observa que existen dos raíces muy próximas.
+\begin{frame}{Ampliación de una región de la gráfica}
+Al ampliar la región cercana a \(x\approx4.2\) se observa que existen dos raíces muy próximas.
 
 \begin{center}
 
@@ -404,7 +393,7 @@ se observa que existen dos raíces muy próximas.
 
 \begin{axis}[
     width=10cm,
-    height=5cm,
+    height=4.6cm,
     domain=4.20:4.29,
     samples=500,
     axis lines=middle,
@@ -448,13 +437,41 @@ x_2\approx4.26359.
 \end{frame}
 
 
+%--------------------------------------------------
+
+\begin{frame}{Búsqueda incremental}
+\footnotesize
+\begin{itemize}
+  \item Se recorre \([a,b]\) con un paso \(h\) y se guarda cada subintervalo \([x_k,x_k+h]\) donde \(f\) cambia de signo.
+  \item Esos subintervalos son los valores iniciales de bisección, falsa posición o de los métodos abiertos.
+  \item Si \(h\) es grande, dos raíces cercanas caen en el mismo subintervalo, no hay cambio de signo y se pierden.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(n\) subintervalos en \([0,5]\) & paso \(h\) & cambios de signo encontrados\\
+\midrule
+50  & 0.10 & 13 (se pierden \(x_1\) y \(x_2\))\\
+100 & 0.05 & 15\\
+500 & 0.01 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\footnotesize Función \(f(x)=\sin(10x)+\cos(3x)\). Chapra y Canale (2015), secc.~5.4, p.~109.\\
+Programa: \texttt{codigo/busqueda\_incremental.py}.
+\end{frame}
+
+
 %==================================================
 % MÉTODO DE BISECCIÓN
 %==================================================
 
-\subsubsection{Método de Bisección}
+\subsubsection{Método de bisección}
 
-\begin{frame}{Método de Bisección}
+\begin{frame}{Método de bisección}
+\small
 El método de bisección es uno de los métodos cerrados más sencillos para determinar raíces.
 \begin{itemize}
     \item Se requiere que \(f(x)\) sea continua en\( [x_l,x_u].\)
@@ -476,8 +493,7 @@ También se conoce como:
 
 %--------------------------------------------------
 
-\begin{frame}{Pasos del Método de Bisección}
-
+\begin{frame}{Pasos del método de bisección}
 \begin{enumerate}
     \item Seleccionar \(x_l\) y \(x_u\) tales que \(f(x_l)f(x_u)<0.\)
     \item Calcular el punto medio:
@@ -520,8 +536,7 @@ También se conoce como:
 
 %--------------------------------------------------
 
-\begin{frame}{Representación Gráfica del Método de Bisección}
-
+\begin{frame}{Representación gráfica del método de bisección}
 \centering
 
 \begin{tikzpicture}
@@ -615,7 +630,8 @@ at (axis cs:2.25,0)
 % EJEMPLO BISECCIÓN
 %==================================================
 
-\begin{frame}{Ejemplo 3: Método de Bisección}
+\begin{frame}{Ejemplo 3: método de bisección}
+\small
 Encontrar mediante bisección la raíz de
 \[
 f(c)=
@@ -649,8 +665,8 @@ y existe una raíz en \([12,16].\)
 
 %--------------------------------------------------
 
-\begin{frame}{Método de Bisección: Iteración 1}
-
+\begin{frame}{Ejemplo 3: iteración 1}
+\small
 El primer punto medio es: \(c_r=\frac{c_l+c_u}{2}.\)
 
 Sustituyendo:\(c_r=\frac{12+16}{2}=14.\)
@@ -683,8 +699,8 @@ Por tanto, el nuevo intervalo es:
 
 %--------------------------------------------------
 
-\begin{frame}{Error Verdadero: Iteración 1}
-
+\begin{frame}{Error verdadero: iteración 1}
+\small
 Para fines didácticos conocemos que la raíz verdadera es aproximadamente:
 \(
 c^{*}=14.8011.
@@ -725,8 +741,7 @@ Por tanto:
 
 %--------------------------------------------------
 
-\begin{frame}{Método de Bisección: Iteración 2}
-
+\begin{frame}{Ejemplo 3: iteración 2}
 El nuevo intervalo es:\([14,16]. \)
 Calculamos:
 \[
@@ -756,8 +771,7 @@ El nuevo intervalo será:
 
 %--------------------------------------------------
 
-\begin{frame}{Error Verdadero: Iteración 2}
-
+\begin{frame}{Error verdadero: iteración 2}
 La aproximación obtenida es:
 
 \[
@@ -788,8 +802,7 @@ Por tanto:
 
 %--------------------------------------------------
 
-\begin{frame}{Método de Bisección: Iteración 3}
-
+\begin{frame}{Ejemplo 3: iteración 3}
 El nuevo intervalo es:
 \(
 [14,15].
@@ -822,8 +835,8 @@ El nuevo intervalo será:
 
 %--------------------------------------------------
 
-\begin{frame}{Error Verdadero: Iteración 3}
-
+\begin{frame}{Error verdadero: iteración 3}
+\footnotesize
 Para\(
 c_r=14.5,
 \)
@@ -861,8 +874,7 @@ monótonamente en cada iteración}
 
 %--------------------------------------------------
 
-\begin{frame}{Comportamiento del Método de Bisección}
-
+\begin{frame}{Comportamiento del método de bisección}
 \begin{itemize}
 
     \item En cada iteración el intervalo que contiene la raíz se reduce a la mitad.
@@ -890,8 +902,7 @@ monótonamente en cada iteración}
 % ERRORES
 %==================================================
 
-\begin{frame}{Criterios de Paro y Estimación de Errores}
-
+\begin{frame}{Criterios de parada y estimación de errores}
 En aplicaciones reales normalmente no conocemos la raíz verdadera.
 
 Por esta razón:
@@ -921,8 +932,7 @@ Por esta razón:
 
 %--------------------------------------------------
 
-\begin{frame}{Cálculo del Error Aproximado}
-
+\begin{frame}{Cálculo del error aproximado}
 El error relativo porcentual aproximado se calcula mediante:
 
 \[
@@ -959,8 +969,8 @@ donde:
 
 %--------------------------------------------------
 
-\begin{frame}{Criterio de Paro}
-
+\begin{frame}{Criterio de parada}
+\footnotesize
 Se establece previamente un error máximo permitido:
 \(
 \epsilon_s.
@@ -994,8 +1004,7 @@ Este criterio permite aplicar el método sin conocer la raíz verdadera.
 % EJEMPLO ERROR
 %==================================================
 
-\begin{frame}{Ejemplo 4: Estimación del Error}
-
+\begin{frame}{Ejemplo 4: estimación del error}
 Continuaremos el ejemplo anterior hasta alcanzar:
 \(
 \epsilon_s=0.5\%.
@@ -1031,8 +1040,8 @@ Por tanto:
 
 %--------------------------------------------------
 
-\begin{frame}{Iteraciones 3 y 4}
-
+\begin{frame}{Ejemplo 4: iteraciones 3 y 4}
+\footnotesize
 \textbf{Iteración 3}
 
 \[
@@ -1083,8 +1092,8 @@ c_r=
 
 %--------------------------------------------------
 
-\begin{frame}{Iteraciones 5 y 6}
-
+\begin{frame}{Ejemplo 4: iteraciones 5 y 6}
+\footnotesize
 \textbf{Iteración 5}
 
 \[
@@ -1135,8 +1144,7 @@ el proceso se detiene.
 
 %--------------------------------------------------
 
-\begin{frame}{Resumen del Ejemplo}
-
+\begin{frame}{Ejemplo 4: resumen}
 \centering
 
 \small
@@ -1175,8 +1183,7 @@ c\approx14.8125
 
 %--------------------------------------------------
 
-\begin{frame}{Errores vs. Iteraciones}
-
+\begin{frame}{Errores frente a iteraciones}
 \centering
 
 \begin{tikzpicture}
@@ -1235,8 +1242,8 @@ coordinates {
 % COTA DEL ERROR
 %==================================================
 
-\begin{frame}{Cota del Error en Bisección}
-
+\begin{frame}{Cota del error en bisección}
+\small
 Una propiedad fundamental del método de bisección es que el intervalo que contiene la raíz se reduce a la mitad en cada iteración.
 
 Si el intervalo actual es:
@@ -1270,8 +1277,8 @@ x_r
 
 %--------------------------------------------------
 
-\begin{frame}{Error Aproximado y Cota del Error}
-
+\begin{frame}{Error aproximado y cota del error}
+\small
 Es importante distinguir dos conceptos.
 
 \textbf{Error relativo aproximado:}
@@ -1310,8 +1317,7 @@ Esta última expresión proporciona una cota asociada al tamaño del intervalo q
 
 %--------------------------------------------------
 
-\begin{frame}{Convergencia del Método de Bisección}
-
+\begin{frame}{Convergencia del método de bisección}
 Si:
 
 \begin{enumerate}
@@ -1345,8 +1351,8 @@ Así, las aproximaciones convergen hacia una raíz contenida en el intervalo ini
 % ERROR ALTERNATIVO
 %==================================================
 
-\begin{frame}{Expresión del Error Relativo para Bisección}
-Como dos puntos medios consecutivos difieren en la mitad del intervalo anterior, puede escribirse:
+\begin{frame}{Expresión del error relativo para bisección}
+Sea \([x_l,x_u]\) el intervalo \textbf{actual}, cuyo punto medio es \(x_r^{\text{nuevo}}\). Uno de sus extremos es el punto medio anterior, así que dos puntos medios consecutivos difieren en la mitad del intervalo actual:
 \[
 \left|
 x_r^{\text{nuevo}}
@@ -1380,8 +1386,8 @@ Esta expresión puede utilizarse cuando \(x_u+x_l\neq0\).
 % NÚMERO DE ITERACIONES
 %==================================================
 
-\begin{frame}{Número de Iteraciones Requeridas}
-
+\begin{frame}{Número de iteraciones requeridas}
+\footnotesize
 Sea el intervalo inicial:\(\Delta x_0
 =
 x_u^{(0)}
@@ -1428,8 +1434,7 @@ n
 
 %--------------------------------------------------
 
-\begin{frame}{Ejemplo: Número de Iteraciones}
-
+\begin{frame}{Ejemplo: número de iteraciones}
 Suponga:\(
 \Delta x_0=4
 \) y se desea: \(
@@ -1469,8 +1474,7 @@ Se requieren al menos 6 divisiones del intervalo para alcanzar ese tamaño de in
 % VENTAJAS Y LIMITACIONES
 %==================================================
 
-\begin{frame}{Ventajas del Método de Bisección}
-
+\begin{frame}{Ventajas del método de bisección}
 \begin{itemize}
 
     \item Es conceptualmente sencillo.
@@ -1492,8 +1496,7 @@ Se requieren al menos 6 divisiones del intervalo para alcanzar ese tamaño de in
 
 %--------------------------------------------------
 
-\begin{frame}{Limitaciones del Método de Bisección}
-
+\begin{frame}{Limitaciones del método de bisección}
 \begin{itemize}
 
     \item Su velocidad de convergencia es relativamente lenta.
@@ -1515,8 +1518,7 @@ Se requieren al menos 6 divisiones del intervalo para alcanzar ese tamaño de in
 % CONSIDERACIONES COMPUTACIONALES
 %==================================================
 
-\begin{frame}{Consideraciones Computacionales}
-
+\begin{frame}{Consideraciones computacionales}
 Durante la implementación conviene evitar evaluaciones innecesarias de la función.
 
 \begin{itemize}
@@ -1548,8 +1550,7 @@ Durante la implementación conviene evitar evaluaciones innecesarias de la funci
 % ALGORITMO
 %==================================================
 
-\begin{frame}{Algoritmo del Método de Bisección}
-
+\begin{frame}{Algoritmo del método de bisección}
 \begin{enumerate}
 
     \item Definir \(f(x)\).
@@ -1588,43 +1589,22 @@ Durante la implementación conviene evitar evaluaciones innecesarias de la funci
 % PYTHON
 %==================================================
 
-\begin{frame}[fragile]{Código Python: Método de Bisección 1 /2}
-
-\scriptsize
-
-\codigo[firstline=9,lastline=25]{unidades/U2-raices/codigo/biseccion.py}
-
+\begin{frame}[fragile]{Código Python: bisección (1/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=20]{unidades/U2-raices/codigo/biseccion.py}
+\small Si no hay cambio de signo, la función se detiene con un mensaje de error en lugar de iterar.
 \end{frame}
 
-\begin{frame}[fragile]{Código Python: Método de Bisección 2 /2}
-
-\scriptsize
-
-\codigo[firstline=26,lastline=42]{unidades/U2-raices/codigo/biseccion.py}
-
+\begin{frame}[fragile]{Código Python: bisección (2/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=21,lastline=35]{unidades/U2-raices/codigo/biseccion.py}
 \end{frame}
 
 
 %--------------------------------------------------
 
-\begin{frame}[fragile]{Ejemplo de Uso en Python}
-
-\scriptsize
-
-\codigo[firstline=45,lastline=55]{unidades/U2-raices/codigo/biseccion.py}
-
-El programa produce una aproximación cercana a:
-
-\[
-c\approx14.8125
-\]
-
-para el criterio:
-
-\[
-\epsilon_s=0.5\%.
-\]
-
+\begin{frame}[fragile]{Código Python: uso de la bisección}
+\codigo[basicstyle=\ttfamily\small,firstline=38,lastline=47]{unidades/U2-raices/codigo/biseccion.py}
+Salida: \texttt{Raiz aproximada = 14.8125}, \texttt{Iteraciones = 6}, \texttt{Error aproximado = 0.4219 \%},
+igual que en el ejemplo 4 con \(\varepsilon_s=0.5\%\).
 \end{frame}
 
 
@@ -1632,8 +1612,7 @@ para el criterio:
 % CIERRE
 %==================================================
 
-\begin{frame}{Conclusiones del Método de Bisección}
-
+\begin{frame}{Conclusiones del método de bisección}
 \begin{itemize}
 
     \item El método de bisección es un método cerrado para encontrar raíces de ecuaciones.
@@ -1654,8 +1633,8 @@ para el criterio:
 
 \end{frame}
 
-\subsubsection{Método de la Falsa Posición}
-\begin{frame}{Método de la Falsa Posición}
+\subsubsection{Método de la falsa posición}
+\begin{frame}{Método de la falsa posición}
 \begin{itemize}
   \item También llamado \textit{regula falsi} o interpolación lineal.
   \item Une los puntos \( (x_l, f(x_l)) \) y \( (x_u, f(x_u)) \) con una línea recta.
@@ -1669,11 +1648,11 @@ para el criterio:
 \end{frame}
 
 
-\begin{frame}{Visualización del Método de la Falsa Posición}
+\begin{frame}{Visualización del método de la falsa posición}
 \centering
 \begin{tikzpicture}
   \begin{axis}[
-    width=12cm, height=7cm,
+    width=11cm, height=5.6cm,
     domain=11:17,
     samples=100,
     axis lines=middle,
@@ -1710,7 +1689,7 @@ para el criterio:
 
 
 
-\begin{frame}{Ventajas de la Falsa Posición}
+\begin{frame}{Ventajas de la falsa posición}
 \begin{itemize}
   \item Más eficiente que la bisección en muchos casos.
   \item Aprovecha la magnitud de \( f(x_l) \) y \( f(x_u) \) para sesgar la estimación hacia la raíz.
@@ -1718,7 +1697,7 @@ para el criterio:
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Ejemplo 5: Primera Iteración}
+\begin{frame}{Ejemplo 5: falsa posición, primera iteración}
 \textbf{Problema:} Encontrar la raíz de
 \[
   f(c) = \frac{668.06}{c}(1 - e^{-0.146843c}) - 40
@@ -1729,33 +1708,34 @@ para el criterio:
   \[
     x_r = 16 - (-2.2303)(12 - 16)/\left(6.1139 + 2.2303\right) = 14.9309
   \]
-  \item Error relativo verdadero: \( 0.88\% \)
+  \item Error relativo verdadero: \( \epsilon_t=0.88\% \)
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Segunda Iteración}
+\begin{frame}{Ejemplo 5: segunda iteración}
 \begin{itemize}
   \item \( f(x_l) \cdot f(x_r) = 6.1139 \cdot (-0.2515) < 0 \)  $\Rightarrow$ \textbf{Raíz entre \( x_l = 12 \) y \( x_u = 14.9309 \)}
   \item Nueva estimación:
   \[
     x_r = 14.9309 - (-0.2515)(12 - 14.9309)/\left(6.1139 + 0.2515\right) = 14.8151
   \]
-  \item \( \epsilon_t = 0.09\% \), \( \epsilon_a = 0.79\% \)
+  \item \( \epsilon_t = 0.094\% \), \( \epsilon_a = 0.78\% \)
 \end{itemize}
 \end{frame}
 
 
-\begin{frame}{Comparación: Falsa Posición vs Bisección}
+\begin{frame}{Ejemplo 5: comparación con la bisección}
+\centering
 \begin{tikzpicture}
   \begin{axis}[
     width=11cm, height=6cm,
     xlabel={Iteración},
     ylabel={Error verdadero (\%)},
     xtick={1,2,3,4,5,6},
-    ytick={0,1,...,6},
-    legend pos=north east,
+    ymode=log,
+    legend pos=south west,
     grid=major,
-    ymin=0, ymax=6
+    ymin=1e-5, ymax=10
   ]
     \addplot[mark=*, blue, thick] coordinates {
       (1,5.413) (2,1.344) (3,2.035) (4,0.345) (5,0.499) (6,0.077)
@@ -1763,40 +1743,44 @@ para el criterio:
     \addlegendentry{Bisección $\epsilon_t$}
 
     \addplot[mark=square*, red, thick] coordinates {
-      (1,0.88) (2,0.09) (3,0.012) (4,0.0015) (5,0.0002)
+      (1,0.876) (2,0.0942) (3,0.0101) (4,0.00109) (5,0.000117)
     };
     \addlegendentry{Falsa Posición $\epsilon_t$}
   \end{axis}
 \end{tikzpicture}
+
+{\small Eje vertical en escala logarítmica: la falsa posición gana casi una cifra por iteración.}
 \end{frame}
 
-\begin{frame}{Tabla de Comparación de Errores}
+\begin{frame}{Ejemplo 5: tabla de comparación de errores}
 \centering
 %\small
 \begin{tabular}{|c|c|c|}
 \hline
 \textbf{Iteración} & \textbf{Bisección $\epsilon_t$ (\%)} & \textbf{Falsa Posición $\epsilon_t$ (\%)} \\
 \hline
-1 & 5.413 & 0.88 \\
-2 & 1.344 & 0.09 \\
-3 & 2.035 & 0.012 \\
-4 & 0.345 & 0.0015 \\
-5 & 0.499 & 0.0002 \\
+1 & 5.413 & 0.876 \\
+2 & 1.344 & 0.0942 \\
+3 & 2.035 & 0.0101 \\
+4 & 0.345 & 0.00109 \\
+5 & 0.499 & 0.000117 \\
 6 & 0.077 & -- \\
 \hline
 \end{tabular}
 \end{frame}
 
 
-\begin{frame}[fragile]{Pseudocódigo en Python: Falsa Posición}
+\begin{frame}[fragile]{Código Python: falsa posición (1/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=5,lastline=15]{unidades/U2-raices/codigo/falsa_posicion.py}
+\end{frame}
 
-\codigo[basicstyle=\ttfamily\tiny,aboveskip=0pt,belowskip=0pt,firstline=5,lastline=26]{unidades/U2-raices/codigo/falsa_posicion.py}
-
+\begin{frame}[fragile]{Código Python: falsa posición (2/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=16,lastline=26]{unidades/U2-raices/codigo/falsa_posicion.py}
 \end{frame}
 
 
 
-\begin{frame}{Ejemplo 6: Bisección vs Falsa Posición}
+\begin{frame}{Ejemplo 6: bisección y falsa posición con \(x^{10}-1\)}
 \small
 \textbf{Función:} $f(x) = x^{10} - 1$ \\[0.5em]
 \textbf{Intervalo:} $[0, 1.3]$
@@ -1808,7 +1792,7 @@ para el criterio:
     \hline
     It & $x_r$ & $e_a$ (\%) & $e_t$ (\%) \\
     \hline
-    1 & 0.65 & 100.0 & 35.0 \\
+    1 & 0.65 & -- & 35.0 \\
     2 & 0.975 & 33.3 & 2.5 \\
     3 & 1.1375 & 14.3 & 13.8 \\
     4 & 1.05625 & 7.7 & 5.6 \\
@@ -1832,7 +1816,7 @@ para el criterio:
 \end{columns}
 \end{frame}
 
-\begin{frame}{Gráfica: Comparación de Convergencia}
+\begin{frame}{Ejemplo 6: errores verdaderos}
 \begin{tikzpicture}
   \begin{axis}[
     width=11cm, height=6cm,
@@ -1857,11 +1841,11 @@ para el criterio:
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}[fragile]{Pseudocódigo: Falsa Posición Modificada (1/2)}
+\begin{frame}[fragile]{Código Python: falsa posición modificada (1/2)}
 \codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=21]{unidades/U2-raices/codigo/falsa_posicion_modificada.py}
 \end{frame}
 
-\begin{frame}[fragile]{Pseudocódigo: Falsa Posición Modificada (2/2)}
+\begin{frame}[fragile]{Código Python: falsa posición modificada (2/2)}
 \codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=22,lastline=35]{unidades/U2-raices/codigo/falsa_posicion_modificada.py}
 \end{frame}
 
@@ -1871,13 +1855,15 @@ para el criterio:
   \item La \textbf{falsa posición} puede ser ineficiente si uno de los extremos del intervalo permanece fijo.
   \item En funciones con curvatura pronunciada, la \textbf{bisección} puede superar a la falsa posición.
   \item La \textbf{falsa posición modificada} mejora la convergencia al evitar el estancamiento de extremos.
+        Con \(\varepsilon_s=0.01\%\): bisección 14 iteraciones, falsa posición 39 (y se detiene en \(x_r=0.99969\),
+        con \(\varepsilon_t=0.031\%>\varepsilon_s\)), falsa posición modificada 12.
   \item Siempre se recomienda verificar la solución sustituyendo en la función original.
   \item Conocer el contexto del problema y graficar la función puede orientar sobre la mejor técnica.
 \end{itemize}
 \end{frame}
 
-\subsection{Métodos Abiertos}
-\begin{frame}{Métodos Abiertos: Introducción}
+\subsection{Métodos abiertos}
+\begin{frame}{Métodos abiertos: introducción}
 \begin{itemize}
   \item En los \textbf{métodos cerrados}, la raíz está contenida en un intervalo [\( x_l, x_u \)] conocido, y las aproximaciones siempre convergen hacia la raíz.
   \item En los \textbf{métodos abiertos}, se parte de uno o dos valores iniciales que no necesariamente encierran la raíz.
@@ -1886,9 +1872,9 @@ para el criterio:
 \end{itemize}
 \end{frame}
 
-\subsubsection{Iteración de Punto Fijo}
+\subsubsection{Iteración de punto fijo}
 
-\begin{frame}{Iteración Simple de Punto Fijo: Definición}
+\begin{frame}{Iteración simple de punto fijo: definición}
 \begin{itemize}
   \item Los métodos abiertos emplean una fórmula para predecir la raíz.
   \item Se basa en reescribir la ecuación \( f(x) = 0 \) como:
@@ -1899,7 +1885,7 @@ para el criterio:
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Iteración Simple de Punto Fijo: Ejemplos y Error}
+\begin{frame}{Iteración simple de punto fijo: ejemplos y error}
 \begin{itemize}
   \item Ejemplo algebraico con una raíz real positiva:
   \[ x^2 - x - 1 = 0 \Rightarrow x = \sqrt{x+1} \]
@@ -1911,14 +1897,15 @@ para el criterio:
 \end{frame}
 
 
-\begin{frame}{Métodos Abiertos vs Cerrados}
+\begin{frame}{Métodos abiertos frente a cerrados}
 \begin{itemize}
   \item \textbf{Métodos cerrados:} requieren un intervalo [\( x_l, x_u \)] donde la raíz esté contenida.
   \item \textbf{Métodos abiertos:} usan uno o dos valores iniciales, no garantizan encerrar la raíz.
   \item Los métodos abiertos pueden \textbf{divergir} o \textbf{converger rápidamente}, dependiendo de los valores iniciales.
 \end{itemize}
 \end{frame}
-\begin{frame}{Ejemplo 7: Iteración de Punto Fijo}
+\begin{frame}{Ejemplo 7: iteración de punto fijo}
+\footnotesize
 \textbf{Problema:} Usar iteración de punto fijo para encontrar la raíz de:
 \[
   f(x) = e^{-x} - x, \quad \text{reorganizada como } x = g(x) = e^{-x}
@@ -1959,7 +1946,7 @@ para el criterio:
 \textbf{Conclusión:} La raíz se aproxima a \( x \approx 0.567143 \). El error disminuye progresivamente en cada iteración.
 \end{frame}
 
-\begin{frame}{Convergencia: Punto Fijo}
+\begin{frame}{Convergencia del punto fijo: orden}
 \begin{itemize}
   \item En el ejemplo anterior, el error relativo verdadero es aproximadamente proporcional al de la iteración anterior.
   \item Esta propiedad se conoce como \textbf{convergencia lineal}.
@@ -1970,7 +1957,7 @@ para el criterio:
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Método Gráfico de Dos Curvas}
+\begin{frame}{Método gráfico de las dos curvas}
 \begin{itemize}
   \item Separar la ecuación \( f(x) = 0 \) como \( f_1(x) = f_2(x) \).
   \item Ejemplo: \( e^{-x} - x = 0 \) se convierte en:
@@ -1983,7 +1970,7 @@ para el criterio:
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Tabla del Método Gráfico}
+\begin{frame}{Tabla del método gráfico}
 \centering
 \begin{tabular}{|c|c|c|}
 \hline
@@ -2004,9 +1991,9 @@ para el criterio:
 \end{center}
 \end{frame}
 
-\begin{frame}{Gráfico: Método de Dos Curvas}
+\begin{frame}{Gráfica: método de las dos curvas}
 \centering
-\begin{tikzpicture}[scale=1.1]
+\begin{tikzpicture}[scale=0.95]
   \begin{axis}[
     axis lines=middle,
     xmin=0, xmax=1.2,
@@ -2025,13 +2012,13 @@ para el criterio:
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Convergencia y Divergencia Gráfica}
+\begin{frame}{Convergencia y divergencia gráfica}
 \begin{itemize}
   \item Se grafica \( y_1 = x \) y \( y_2 = g(x) \).
   \item El proceso iterativo: de \( x_i \) a \( g(x_i) \), luego a \( x_{i+1} \).
   \item \textbf{Convergente:} se acerca a la raíz en cada iteración.
   \item \textbf{Divergente:} se aleja de la raíz.
-  \item La convergencia ocurre si: \( |g'(x)| < 1 \)
+  \item La convergencia ocurre si \( |g'(x)| < 1 \) en una vecindad de la raíz que contenga las iteraciones.
 \end{itemize}
 \end{frame}
 
@@ -2040,8 +2027,8 @@ para el criterio:
 % DEMOSTRACIÓN DE LA CONVERGENCIA
 %========================================================
 
-\begin{frame}{Convergencia de la Iteración de Punto Fijo}
-
+\begin{frame}{Convergencia de la iteración de punto fijo}
+\small
 \begin{itemize}
   \item La iteración de punto fijo está definida por: \(x_{i+1}=g(x_i)\)
   \item Supongamos que \(x^*\) es un punto fijo: \(x^*=g(x^*)\)
@@ -2073,8 +2060,7 @@ para el criterio:
 % CLASIFICACIÓN Y ALGORITMO
 %========================================================
 
-\begin{frame}[fragile]{Análisis de Error y Algoritmo de Punto Fijo}
-
+\begin{frame}[fragile]{Análisis del error y código de punto fijo}
 \begin{itemize}
   \item Si \(0<g'(x^*)<1\): convergencia monótona.
   \item Si \(-1<g'(x^*)<0\): convergencia oscilatoria.
@@ -2092,13 +2078,12 @@ para el criterio:
 % CASO 1: CONVERGENCIA MONÓTONA
 %========================================================
 
-\begin{frame}{Convergencia de Punto Fijo: Caso Monótono Convergente}
-
+\begin{frame}{Punto fijo: caso monótono convergente}
 \centering
 \begin{tikzpicture}
   \begin{axis}[
-    width=9.5cm,
-    height=6cm,
+    width=9cm,
+    height=5cm,
     axis lines=middle,
     xmin=0, xmax=1,
     ymin=0, ymax=1,
@@ -2177,6 +2162,7 @@ para el criterio:
   \end{axis}
 \end{tikzpicture}
 
+\small
 \textbf{Comentario:}
 La convergencia es monótona cuando \(0<g'(x^*)<1\).
 
@@ -2196,11 +2182,12 @@ Por tanto, el método converge monótonamente hacia \(x^*=0.5\).
 % CASO 2: CONVERGENCIA OSCILATORIA
 %========================================================
 
-\begin{frame}{Convergencia de Punto Fijo: Caso Oscilatorio Convergente}
-
+\begin{frame}{Punto fijo: caso oscilatorio convergente}
 \centering
-\begin{tikzpicture}[scale=.6]
+\begin{tikzpicture}
   \begin{axis}[
+    width=9cm,
+    height=5cm,
     axis lines=middle,
     xmin=0, xmax=1.2,
     ymin=0, ymax=1.2,
@@ -2280,18 +2267,15 @@ Por tanto, el método converge monótonamente hacia \(x^*=0.5\).
   \end{axis}
 \end{tikzpicture}
 
-La convergencia es oscilatoria cuando
+\small
+\textbf{Comentario:} La convergencia es oscilatoria cuando
 \(-1<g'(x^*)<0\). Las aproximaciones alternan alrededor del
 punto fijo y se acercan progresivamente a él.
 
 \textbf{Ejemplo:}
 Para \(g(x)=e^{-x}\), \(g'(x)=-e^{-x}\). En \(x^*\approx0.567\),
-\[
-g'(x^*)\approx-0.567,
-\qquad
-|g'(x^*)|\approx0.567<1.
-\]
-Por tanto, el método converge de manera oscilatoria.
+\(g'(x^*)\approx-0.567\) y \(|g'(x^*)|\approx0.567<1\):
+el método converge de manera oscilatoria.
 
 \end{frame}
 
@@ -2300,13 +2284,12 @@ Por tanto, el método converge de manera oscilatoria.
 % CASO 3: DIVERGENCIA MONÓTONA
 %========================================================
 
-\begin{frame}{Convergencia de Punto Fijo: Caso Monótono Divergente}
-
+\begin{frame}{Punto fijo: caso monótono divergente}
 \centering
 \begin{tikzpicture}
   \begin{axis}[
-    width=9.5cm,
-    height=6cm,
+    width=9cm,
+    height=5cm,
     axis lines=middle,
     xmin=-0.2, xmax=2,
     ymin=-0.2, ymax=2,
@@ -2383,6 +2366,7 @@ Por tanto, el método converge de manera oscilatoria.
   \end{axis}
 \end{tikzpicture}
 
+\small
 \textbf{Comentario:}
 Cuando \(g'(x^*)>1\), las aproximaciones permanecen del mismo
 lado del punto fijo, pero se alejan progresivamente de él.
@@ -2403,13 +2387,12 @@ Por tanto, el método diverge monótonamente desde \(x_0=0.2\).
 % CASO 4: DIVERGENCIA OSCILATORIA
 %========================================================
 
-\begin{frame}{Convergencia de Punto Fijo: Caso Oscilatorio Divergente}
-
+\begin{frame}{Punto fijo: caso oscilatorio divergente}
 \centering
 \begin{tikzpicture}
   \begin{axis}[
-    width=9.5cm,
-    height=6cm,
+    width=9cm,
+    height=5cm,
     axis lines=middle,
     xmin=-3, xmax=3,
     ymin=-3, ymax=3,
@@ -2484,6 +2467,7 @@ Por tanto, el método diverge monótonamente desde \(x_0=0.2\).
   \end{axis}
 \end{tikzpicture}
 
+\small
 \textbf{Comentario:}
 Cuando \(g'(x^*)<-1\), el método diverge de forma oscilatoria.
 Las aproximaciones alternan a ambos lados del punto fijo y se
@@ -2508,7 +2492,6 @@ Por tanto, las iteraciones divergen de manera oscilatoria.
 \subsubsection{Método de Newton-Raphson}
 
 \begin{frame}{Método de Newton-Raphson}
-
 \textbf{Concepto:}
 Parte de una estimación inicial \(x_i\) y utiliza la recta tangente
 en el punto \(\bigl(x_i,f(x_i)\bigr)\) para obtener una mejor
@@ -2543,8 +2526,7 @@ suficientemente cerca de una raíz simple y \(f'(x^*)\neq0\).
 % EJEMPLO NUMÉRICO
 %========================================================
 
-\begin{frame}{Ejemplo: Método de Newton-Raphson}
-
+\begin{frame}{Ejemplo 8: método de Newton-Raphson}
 \textbf{Función:}
 \[
 f(x)=e^{-x}-x,
@@ -2585,7 +2567,7 @@ Para calcular el error verdadero se utilizó \( x^*\approx0.567143290.\)
 % CONVERGENCIA
 %========================================================
 
-\begin{frame}{Convergencia del Método de Newton-Raphson}
+\begin{frame}{Convergencia del método de Newton-Raphson}
 \textbf{Criterio de terminación:}
 \[
 \varepsilon_a
@@ -2622,8 +2604,8 @@ convergencia lineal.
 % ANÁLISIS DEL ERROR
 %========================================================
 
-\begin{frame}{Análisis del Error en Newton-Raphson}
-
+\begin{frame}{Análisis del error en Newton-Raphson}
+\footnotesize
 \textbf{Problema:}
 Verificar la convergencia cuadrática del método de Newton-Raphson.
 
@@ -2664,7 +2646,8 @@ x^*\approx0.56714329.
 % CONSTANTE ASINTÓTICA DEL ERROR
 %========================================================
 
-\begin{frame}{Análisis del Error: Constante Asintótica}
+\begin{frame}{Análisis del error: constante asintótica}
+\small
 \textbf{Derivadas:}
 \[
 f'(x)=-e^{-x}-1,
@@ -2706,8 +2689,7 @@ Por tanto:
 % COMPARACIÓN DE ERRORES
 %========================================================
 
-\begin{frame}{Análisis del Error: Verificación Numérica}
-
+\begin{frame}{Análisis del error: verificación numérica}
 \small
 
 Los errores verdaderos absolutos son:
@@ -2760,8 +2742,8 @@ cuadrática del método.
 % DEDUCCIÓN DE LA FÓRMULA
 %========================================================
 
-\begin{frame}{Deducción mediante la Serie de Taylor}
-
+\begin{frame}{Deducción mediante la serie de Taylor}
+\small
 \textbf{Objetivo:}
 Deducir la fórmula de Newton-Raphson utilizando una aproximación
 lineal de \(f(x)\) alrededor de \(x_i\).
@@ -2801,8 +2783,8 @@ x_i-\frac{f(x_i)}{f'(x_i)}
 % DEDUCCIÓN DEL ERROR
 %========================================================
 
-\begin{frame}{Deducción de la Ecuación del Error}
-
+\begin{frame}{Deducción de la ecuación del error}
+\small
 Aplicando Taylor en \(x_i\) y evaluando en la raíz \(x^*\):
 \[
 0
@@ -2846,8 +2828,8 @@ E_{t,i+1}
 % CONCLUSIÓN DE LA DEDUCCIÓN
 %========================================================
 
-\begin{frame}{Condiciones de Convergencia Cuadrática}
-
+\begin{frame}{Condiciones de convergencia cuadrática}
+\footnotesize
 Cuando \(x_i\to x^*\), también se cumple que
 \[
 \xi_i\to x^*.
@@ -2882,11 +2864,10 @@ el cuadrado del error anterior.
 % GRÁFICO DEL MÉTODO
 %========================================================
 
-\begin{frame}{Interpretación Geométrica del Método}
-
+\begin{frame}{Interpretación geométrica de Newton-Raphson}
 \centering
 
-\begin{tikzpicture}[scale=2]
+\begin{tikzpicture}[scale=1.7]
 
   % Ejes
   \draw[->] (-0.2,0) -- (1.4,0)
@@ -2965,9 +2946,8 @@ x_0-\frac{f(x_0)}{f'(x_0)}
 % CÓDIGO EN PYTHON
 %========================================================
 
-\begin{frame}[fragile]{Algoritmo de Newton-Raphson en Python}
-
-\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=20]{unidades/U2-raices/codigo/newton_raphson.py}
+\begin{frame}[fragile]{Código Python: Newton-Raphson}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=17]{unidades/U2-raices/codigo/newton_raphson.py}
 
 \end{frame}
 
@@ -2976,8 +2956,7 @@ x_0-\frac{f(x_0)}{f'(x_0)}
 % DESVENTAJAS
 %========================================================
 
-\begin{frame}{Desventajas del Método de Newton-Raphson}
-
+\begin{frame}{Desventajas del método de Newton-Raphson}
 \textbf{Puntos clave:}
 
 \begin{itemize}
@@ -2998,8 +2977,7 @@ x_0-\frac{f(x_0)}{f'(x_0)}
 % EJEMPLO DE MALA APROXIMACIÓN INICIAL
 %========================================================
 
-\begin{frame}{Ejemplo: Derivada Pequeña y Salto Inicial}
-
+\begin{frame}{Ejemplo 9: derivada pequeña y salto inicial}
 \textbf{Función:}
 \[
 f(x)=x^{10}-1,
@@ -3036,8 +3014,8 @@ x_1
 % ITERACIONES DEL EJEMPLO
 %========================================================
 
-\begin{frame}{Ejemplo: Comportamiento de las Iteraciones}
-
+\begin{frame}{Ejemplo 9: comportamiento de las iteraciones}
+\small
 \centering
 
 \begin{tabular}{|c|c|}
@@ -3066,8 +3044,7 @@ descienden lentamente durante varias iteraciones. Cuando las aproximaciones se a
 % DIFICULTADES ADICIONALES
 %========================================================
 
-\begin{frame}{Dificultades Adicionales}
-
+\begin{frame}{Dificultades adicionales}
 \textbf{Problemas comunes:}
 
 \begin{itemize}
@@ -3097,22 +3074,16 @@ descienden lentamente durante varias iteraciones. Cuando las aproximaciones se a
 % RECOMENDACIONES
 %========================================================
 
-\begin{frame}{Recomendaciones y Mejoras}
-
+\begin{frame}{Recomendaciones y mejoras}
+\small
 \textbf{Buenas prácticas para mejorar el método:}
 
 \begin{enumerate}
   \item Graficar la función para seleccionar una aproximación inicial.
   \item Establecer un número máximo de iteraciones.
   \item Verificar si \(|f'(x_i)|\) es demasiado pequeño.
-  \item Controlar el cambio entre aproximaciones:
-  \[
-    |x_{i+1}-x_i|<\varepsilon_x.
-  \]
-  \item Verificar también el residuo:
-  \[
-    |f(x_{i+1})|<\varepsilon_f.
-  \]
+  \item Controlar el cambio entre aproximaciones: \(|x_{i+1}-x_i|<\varepsilon_x\).
+  \item Verificar también el residuo: \(|f(x_{i+1})|<\varepsilon_f\).
   \item Informar si el método termina sin alcanzar las tolerancias.
 \end{enumerate}
 
@@ -3123,15 +3094,60 @@ validaciones numéricas y una adecuada selección de \(x_0\).
 \end{frame}
 
 
+\begin{frame}{Raíces múltiples}
+\small
+\begin{itemize}
+  \item Una raíz es \textbf{múltiple} si \(f\) y \(f'\) se anulan en ella. Ejemplo:
+  \(f(x)=x^3-5x^2+7x-3=(x-3)(x-1)^2\) tiene una raíz doble en \(x=1\).
+  \item Con multiplicidad par la función no cambia de signo: los métodos cerrados no sirven.
+  \item Newton-Raphson y la secante convergen solo \textbf{linealmente}, y \(f'(x_i)\to0\) puede causar división entre cero:
+        conviene detener el cálculo cuando \(|f(x_i)|\) sea suficientemente pequeño.
+  \item Si se conoce la multiplicidad \(m\): \quad \(x_{i+1}=x_i-m\,\dfrac{f(x_i)}{f'(x_i)}\).
+  \item Si no se conoce, se aplica Newton a \(u(x)=f(x)/f'(x)\), que tiene las mismas raíces:
+  \[
+  \boxed{x_{i+1}=x_i-\frac{f(x_i)\,f'(x_i)}{[f'(x_i)]^2-f(x_i)\,f''(x_i)}}
+  \]
+\end{itemize}
+\footnotesize Chapra y Canale (2015), secc.~6.5, pp.~127--130, ecs.~6.12 y 6.16.
+\end{frame}
+
+
+\begin{frame}{Ejemplo 10: Newton-Raphson estándar y modificado en una raíz doble}
+\footnotesize
+\(f(x)=x^3-5x^2+7x-3\), \quad \(x_0=0\), \quad raíz doble \(x^*=1\).
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+\(i\) & Newton estándar & \(\varepsilon_t\) (\%) & Newton modificado & \(\varepsilon_t\) (\%)\\
+\midrule
+0 & 0.0000000 & 100  & 0.0000000 & 100\\
+1 & 0.4285714 & 57.1 & 1.1052632 & 10.5\\
+2 & 0.6857143 & 31.4 & 1.0030817 & 0.308\\
+3 & 0.8328654 & 16.7 & 1.0000024 & \(2.4\times10^{-4}\)\\
+4 & 0.9133299 & 8.67 & 1.0000000 & \(3.7\times10^{-9}\)\\
+5 & 0.9557833 & 4.42 & & \\
+6 & 0.9776551 & 2.23 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item Estándar: el error apenas se reduce a la mitad en cada iteración (convergencia lineal).
+  \item Modificado: recupera la convergencia cuadrática; cerca de \(10^{-8}\) lo limita el redondeo.
+\end{itemize}
+\footnotesize Chapra y Canale (2015), ejemplo 6.10, p.~129. Programa: \texttt{codigo/newton\_raices\_multiples.py}.
+\end{frame}
+
+
 
 %========================================================
 % MÉTODO DE LA SECANTE: CONCEPTO
 %========================================================
 
-\subsubsection{Métodos de la Secante}
+\subsubsection{Métodos de la secante}
 
-\begin{frame}{Método de la Secante}
-
+\begin{frame}{Método de la secante}
 \textbf{Motivación:}
 Cuando la derivada es difícil de obtener, puede aproximarse mediante
 la pendiente de una recta secante:
@@ -3171,8 +3187,8 @@ f(x_i)
 % EJEMPLO DEL MÉTODO DE LA SECANTE: PARTE 1
 %========================================================
 
-\begin{frame}{Ejemplo: Método de la Secante}
-
+\begin{frame}{Ejemplo 11: método de la secante}
+\footnotesize
 \textbf{Función:}
 \(
 f(x)=e^{-x}-x.
@@ -3226,8 +3242,7 @@ x_1
 % EJEMPLO DEL MÉTODO DE LA SECANTE: PARTE 2
 %========================================================
 
-\begin{frame}{Ejemplo: Método de la Secante}
-
+\begin{frame}{Ejemplo 11: método de la secante}
 Para la segunda iteración:
 
 \(
@@ -3274,8 +3289,7 @@ El error relativo verdadero es:
 % EJEMPLO DEL MÉTODO DE LA SECANTE: PARTE 3
 %========================================================
 
-\begin{frame}{Ejemplo: Método de la Secante}
-
+\begin{frame}{Ejemplo 11: método de la secante}
 Para la tercera iteración:
 \(
 f(x_2)
@@ -3319,8 +3333,8 @@ El método converge rápidamente sin requerir la derivada de \(f(x)\).
 % TABLA DEL EJEMPLO
 %========================================================
 
-\begin{frame}{Resumen del Ejemplo de la Secante}
-
+\begin{frame}{Ejemplo 11: resumen}
+\small
 \centering
 \small
 
@@ -3367,10 +3381,7 @@ El método converge rápidamente sin requerir la derivada de \(f(x)\).
 
 \textbf{Velocidad de convergencia:}
 La secante presenta convergencia superlineal, con orden aproximado
-
-\[
-p=\frac{1+\sqrt{5}}{2}\approx1.618.
-\]
+\(p=\frac{1+\sqrt{5}}{2}\approx1.618\).
 
 Es generalmente más rápida que los métodos lineales, pero más lenta
 que la convergencia cuadrática de Newton-Raphson.
@@ -3382,8 +3393,7 @@ que la convergencia cuadrática de Newton-Raphson.
 % FIGURA DEL MÉTODO DE LA SECANTE
 %========================================================
 
-\begin{frame}{Interpretación Geométrica de la Secante}
-
+\begin{frame}{Interpretación geométrica de la secante}
 \centering
 
 \begin{tikzpicture}[scale=2]
@@ -3468,7 +3478,7 @@ cruza el eje \(x\) en la nueva aproximación \(x_1\).
 % SECANTE CONTRA FALSA POSICIÓN
 %========================================================
 
-\begin{frame}{Comparación: Secante y Falsa Posición}
+\begin{frame}{Comparación: secante y falsa posición}
 \textbf{Similitudes:}
 \begin{itemize}
   \item Ambas utilizan dos puntos de la función.
@@ -3503,7 +3513,7 @@ pero también puede divergir.
 % EJEMPLO DE COMPARACIÓN
 %========================================================
 
-\begin{frame}{Ejemplo: Comparación de Métodos}
+\begin{frame}{Ejemplo 12: secante y falsa posición con \(\ln x\)}
 \textbf{Función:}
 \[
 f(x)=\ln x.
@@ -3549,9 +3559,8 @@ del dominio de \(\ln x\).
 % ALGORITMO DEL MÉTODO DE LA SECANTE
 %========================================================
 
-\begin{frame}[fragile]{Algoritmo en Python: Método de la Secante}
-
-\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=22]{unidades/U2-raices/codigo/secante.py}
+\begin{frame}[fragile]{Código Python: método de la secante}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=17]{unidades/U2-raices/codigo/secante.py}
 
 \end{frame}
 
@@ -3560,8 +3569,7 @@ del dominio de \(\ln x\).
 % VALIDACIONES DEL ALGORITMO
 %========================================================
 
-\begin{frame}{Validaciones del Algoritmo de la Secante}
-
+\begin{frame}{Validaciones del algoritmo de la secante}
 \textbf{El algoritmo incluye:}
 
 \begin{itemize}
@@ -3597,8 +3605,7 @@ del dominio de \(\ln x\).
 % MÉTODO DE LA SECANTE MODIFICADA
 %========================================================
 
-\begin{frame}{Método de la Secante Modificada}
-
+\begin{frame}{Método de la secante modificada}
 \textbf{Enfoque alternativo:}
 Aproximar la derivada utilizando una perturbación fraccionaria:
 \(
@@ -3637,8 +3644,8 @@ x_i
 % ALGORITMO DE LA SECANTE MODIFICADA
 %========================================================
 
-\begin{frame}[fragile]{Algoritmo en Python: Secante Modificada}
-\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=23]{unidades/U2-raices/codigo/secante_modificada.py}
+\begin{frame}[fragile]{Código Python: secante modificada}
+\codigo[basicstyle=\scriptsize\ttfamily,frame=single,firstline=5,lastline=18]{unidades/U2-raices/codigo/secante_modificada.py}
 
 \end{frame}
 
@@ -3647,8 +3654,7 @@ x_i
 % ELECCIÓN DE LA PERTURBACIÓN
 %========================================================
 
-\begin{frame}{Elección de la Perturbación \(d\)}
-
+\begin{frame}{Elección de la perturbación \(d\)}
 En la secante modificada, el valor de \(d\) determina el tamaño
 de la perturbación:
 \(
@@ -3682,8 +3688,7 @@ La elección de \(d\) debe equilibrar precisión y estabilidad numérica.
 % EJEMPLO DE LA SECANTE MODIFICADA
 %========================================================
 
-\begin{frame}{Ejemplo 8: Método de la Secante Modificada}
-
+\begin{frame}{Ejemplo 13: método de la secante modificada}
 \textbf{Función y parámetros:}
 
 \[
@@ -3726,10 +3731,10 @@ Sin embargo, su comportamiento depende de la selección de \(d\).
 % CIRCUITO RLC: FORMULACIÓN DEL MODELO
 %========================================================
 
-\subsection{Aplicación: Circuito RLC}
+\subsection{Aplicación: circuito RLC}
 
-\begin{frame}{Dise\~no de un Circuito El\'ectrico}
-
+\begin{frame}{Diseño de un circuito eléctrico (1/5)}
+\footnotesize
 \textbf{Contexto:}
 Estudio de la respuesta transitoria de un circuito RLC en serie
 sin fuente externa.
@@ -3770,8 +3775,7 @@ R\frac{dq}{dt}
 % SOLUCIÓN DEL MODELO
 %========================================================
 
-\begin{frame}{Dise\~no de un Circuito El\'ectrico (2/5)}
-
+\begin{frame}{Diseño de un circuito eléctrico (2/5)}
 Para el caso subamortiguado, la soluci\'on general es:
 
 \[
@@ -3815,8 +3819,7 @@ B=\frac{\alpha q_0}{\omega_d}.
 % SOLUCIÓN PARTICULAR Y DATOS
 %========================================================
 
-\begin{frame}{Dise\~no de un Circuito El\'ectrico (3/5)}
-
+\begin{frame}{Diseño de un circuito eléctrico (3/5)}
 La respuesta normalizada de la carga es:
 
 \[
@@ -3866,7 +3869,7 @@ Con los valores dados:
 % ECUACIÓN NO LINEAL
 %========================================================
 
-\begin{frame}{Dise\~no de un Circuito El\'ectrico (4/5)}
+\begin{frame}{Diseño de un circuito eléctrico (4/5)}
 Sustituyendo \(t=0.05\) en la respuesta normalizada:
 \[
 \begin{aligned}
@@ -3885,12 +3888,11 @@ Sustituyendo \(t=0.05\) en la respuesta normalizada:
 -0.01.
 \end{aligned}
 \]
-La resistencia buscada satisface:
+La resistencia buscada satisface
 \(
-\boxed{\phi(R)=0}
+\boxed{\phi(R)=0}.
 \)
- una respuesta subamortiguada: \(2000-0.01R^2>0.\)
-Por tanto:
+Para que la respuesta sea subamortiguada se necesita \(2000-0.01R^2>0\), es decir,
 \(
 0<R<447.2136\ \Omega.
 \)
@@ -3910,8 +3912,7 @@ Como existe cambio de signo, puede aplicarse bisecci\'on.
 % IMPLEMENTACIÓN NUMÉRICA
 %========================================================
 
-\begin{frame}{Dise\~no de un Circuito El\'ectrico (5/5)}
-
+\begin{frame}{Diseño de un circuito eléctrico (5/5)}
 \textbf{Implementaci\'on num\'erica:}
 
 \begin{itemize}
@@ -3921,7 +3922,7 @@ Como existe cambio de signo, puede aplicarse bisecci\'on.
   \item Resistencia aproximada:
   \(
   \boxed{
-  R\approx197.9285\ \Omega
+  R\approx197.928\ \Omega
   }
   \)
   \item Error relativo aproximado:
@@ -3945,7 +3946,8 @@ el \(1\%\) de su valor inicial en el instante \(t=0.05\ \text{s}\).
 % CONCLUSIONES
 %========================================================
 
-\begin{frame}{Dise\~no de un Circuito El\'ectrico: Conclusiones}
+\begin{frame}{Diseño de un circuito eléctrico: conclusiones}
+\small
 \begin{itemize}
   \item El modelo diferencial describe la respuesta transitoria
         del circuito RLC en serie.
@@ -3956,7 +3958,7 @@ el \(1\%\) de su valor inicial en el instante \(t=0.05\ \text{s}\).
   \item El m\'etodo de bisecci\'on permite calcular \(R\) sin
         derivar la ecuaci\'on trascendental.
 
-  \item Con \(R\approx197.9285\ \Omega\), se obtiene:
+  \item Con \(R\approx197.928\ \Omega\), se obtiene:
   \(
   \frac{q(0.05)}{q_0}\approx0.01.
   \)
@@ -3969,6 +3971,10 @@ el \(1\%\) de su valor inicial en el instante \(t=0.05\ \text{s}\).
 \textbf{Aplicaciones:}
 Dise\~no de filtros, circuitos de temporizaci\'on, sistemas de
 telecomunicaciones y control de respuestas transitorias.
+
+{\footnotesize\textbf{Nota:} Chapra y Canale (2015, secc.~8.3, p.~166) usan solo el término coseno,
+\(q/q_0=e^{-Rt/2L}\cos(\omega_d t)\), y obtienen \(R=328.15\ \Omega\). Aquí se conserva el término seno que exige
+\(i(0)=0\); por eso el resultado es distinto.}
 
 \end{frame}
 
@@ -3983,10 +3989,69 @@ telecomunicaciones y control de respuestas transitorias.
 
 
 
-% ==========================
-% Diapositiva 1 – Título de sección
-% ==========================
-\subsection{Raíces de Polinomios}
+%========================================================
+% COMPARACIÓN DE LOS MÉTODOS
+%========================================================
+\subsection{Comparación de los métodos}
+
+\begin{frame}{Comparación de los métodos}
+\footnotesize
+\(f(x)=e^{-x}-x\) con el mismo criterio para todos: \(\varepsilon_a<\varepsilon_s=0.00005\%\) (6 cifras significativas).
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Método (valores iniciales) & Iteraciones & \(\varepsilon_t\) (\%) & ¿Necesita \(f'\)?\\
+\midrule
+Bisección \([0,1]\)                 & 22 & \(1.6\times10^{-5}\)  & No\\
+Falsa posición \([0,1]\)            & 8  & \(1.7\times10^{-6}\)  & No\\
+Punto fijo \(x_0=0\)                & 28 & \(1.5\times10^{-5}\)  & No (necesita \(g\))\\
+Newton-Raphson \(x_0=0\)            & 4  & \(2\times10^{-13}\)   & Sí\\
+Secante \(x_{-1}=0,\ x_0=1\)        & 5  & \(1.3\times10^{-11}\) & No\\
+Secante modificada \(x_0=1\)        & 4  & \(2.4\times10^{-8}\)  & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Cerrados: convergencia garantizada pero lenta (bisección: un bit por iteración).
+  \item Abiertos: muchas menos iteraciones cuando convergen, sin garantía de convergencia.
+\end{itemize}
+\footnotesize Programa: \texttt{codigo/comparacion\_metodos.py}.
+\end{frame}
+
+\begin{frame}{Convergencia, criterios de parada y limitaciones}
+\footnotesize
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Método & Convergencia & Requisito & Principal limitación\\
+\midrule
+Bisección & lineal, \(\Delta x_n=\Delta x_0/2^n\) & cambio de signo & lenta\\
+Falsa posición & lineal & cambio de signo & extremo estancado\\
+Punto fijo & lineal si \(0<|g'(x^*)|<1\) & forma \(x=g(x)\) & diverge si \(|g'|>1\)\\
+Newton-Raphson & cuadrática (raíz simple) & \(f'\), buen \(x_0\) & \(f'\approx0\), raíces múltiples\\
+Secante & superlineal, \(p\approx1.618\) & dos valores iniciales & puede divergir\\
+\bottomrule
+\end{tabular}
+\end{center}
+Criterios de parada que conviene combinar en un programa:
+\begin{itemize}
+  \item \(\varepsilon_a<\varepsilon_s\), con \(\varepsilon_s=(0.5\times10^{2-n})\%\) para \(n\) cifras significativas;
+  \item \(|f(x_r)|<\varepsilon_f\) (residuo pequeño);
+  \item un número máximo de iteraciones, avisando si se alcanzó sin converger.
+\end{itemize}
+\end{frame}
+
+%========================================================
+% PROFUNDIZACIÓN: RAÍCES DE POLINOMIOS
+%========================================================
+\subsection{Profundización: raíces de polinomios}
+
+\begin{frame}{Profundización}
+\centering
+\Large Raíces de polinomios\par\medskip
+\normalsize Tema de profundización (horas adicionales de Ingeniería de Sistemas).\\
+Chapra y Canale (2015), cap.~7, pp.~137--150.
+\end{frame}
 
 \begin{frame}{Raíces de polinomios}
   \begin{itemize}
@@ -4220,7 +4285,7 @@ telecomunicaciones y control de respuestas transitorias.
 % ==========================
 % Diapositiva: Cálculos con polinomios
 % ==========================
-\begin{frame}{Cálculos con polinomios método de Horner}
+\begin{frame}{Cálculos con polinomios: método de Horner}
   \textbf{Objetivo:} realizar operaciones básicas necesarias para los métodos de búsqueda de raíces, un polinomio de grado \(n\):      
     \(
       f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n.
@@ -4244,7 +4309,7 @@ telecomunicaciones y control de respuestas transitorias.
 % Diapositiva: Deflación polinomial
 % ==========================
 \begin{frame}{Deflación polinomial}
-  
+\small
 Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \textbf{“sacarla”} del polinomio. Se divide \(f(x)\) entre el factor \((x - t)\) (o un factor cuadrático), reduciendo el grado. Esto evita volver a encontrar la misma raíz y simplifica el problema.
  
   \begin{block}{Idea básica}
@@ -4345,6 +4410,7 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
 % Diapositiva 4 – Cálculo de la nueva aproximación
 % ==================================================
 \begin{frame}{Cálculo de la nueva aproximación \(x_3\)}
+\footnotesize
   La parábola se escribe como: 
   \(
     f_2(x) = a(x - x_2)^2 + b(x - x_2) + c = 0.
@@ -4401,16 +4467,15 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
 % ==================================================
 % Diapositiva 6 – Pseudocódigo del método de Müller
 % ==================================================
-\begin{frame}[fragile]{Pseudocódigo en Python: Método de Müller}
-
-\codigo[basicstyle=\ttfamily\tiny,aboveskip=0pt,belowskip=0pt,firstline=5,lastline=32]{unidades/U2-raices/codigo/muller.py}
+\begin{frame}[fragile]{Código Python: método de Müller}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,aboveskip=0pt,belowskip=0pt,firstline=8,lastline=26]{unidades/U2-raices/codigo/muller.py}
 
 \end{frame}
 
 % ==================================================
 % Diapositiva 7 – Ejemplo (esquema)
 % ==================================================
-\begin{frame}{Ejemplo: \(f(x) = x^3 - 13x - 12\)}
+\begin{frame}{Ejemplo 14: Müller con \(f(x) = x^3 - 13x - 12\)}
   \begin{itemize}
     \item Función:
       \[
@@ -4434,14 +4499,54 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
             x_3 = x_2 + \frac{-2c}{b \pm \sqrt{b^2 - 4ac}}.
           \]
       \end{itemize}
-    \item Repitiendo el proceso, el método converge rápidamente
-          a la raíz real \(x_r = 4\).
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Ejemplo 14: iteraciones del método de Müller}
+\footnotesize
+\(f(4.5)=20.625\), \(f(5.5)=82.875\), \(f(5)=48\); \quad \(h_0=1\), \(h_1=-0.5\), \(d_0=62.25\), \(d_1=69.75\).
+
+Primera iteración: \(a=\dfrac{69.75-62.25}{-0.5+1}=15\), \quad \(b=15(-0.5)+69.75=62.25\), \quad \(c=48\),
+\[
+x_3=5+\frac{-2(48)}{62.25+\sqrt{62.25^2-4(15)(48)}}=3.976487.
+\]
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(i\) & \(x_r\) & \(\varepsilon_a\) (\%)\\
+\midrule
+1 & 3.976487 & 25.74\\
+2 & 4.001050 & 0.614\\
+3 & 4.000001 & 0.0262\\
+4 & 4.000000 & \(1.8\times10^{-5}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize Actualización secuencial. Raíces exactas: \(-3\), \(-1\) y \(4\). Chapra y Canale (2015), ejemplo 7.2, p.~144.
+Programa: \texttt{codigo/muller.py}.
 \end{frame}
 
 % =========================================
 % Diapositiva 1 – Idea general del método de Bairstow
 % =========================================
+\begin{frame}[fragile]{Raíces de polinomios en Python}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\codigo[basicstyle=\ttfamily\scriptsize,aboveskip=0pt,belowskip=0pt,firstline=10,lastline=23]{unidades/U2-raices/codigo/raices_polinomio.py}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\begin{itemize}
+  \item \texttt{numpy.roots(a)} devuelve todas las raíces, reales y complejas; \texttt{a} va del grado mayor al menor.
+  \item Con \(f(x)=x^3-13x-12\): \(f(4.5)=20.625\) con Horner.
+  \item Al dividir entre \((x-4)\) queda \(x^2+4x+3\), con residuo 0.
+  \item \texttt{numpy.roots} da \(4,\ -3,\ -1\).
+\end{itemize}
+\footnotesize Programa: \texttt{codigo/raices\_polinomio.py}.
+\end{column}
+\end{columns}
+\end{frame}
+
 \begin{frame}{Método de Bairstow}
   \begin{itemize}
     \item El método de Bairstow es un procedimiento iterativo para encontrar
@@ -4469,6 +4574,7 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
 % Diapositiva 2 – División entre un factor cuadrático
 % =========================================
 \begin{frame}{División entre el factor cuadrático \(x^2 - r x - s\)}
+\footnotesize
   Sea: \(
     f_n(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n,
   \)
@@ -4592,6 +4698,7 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
 % Diapositiva 6 – Obtención de raíces y deflación
 % =========================================
 \begin{frame}{Obtención de raíces y deflación del polinomio}
+\footnotesize
   Una vez que se ha encontrado un factor cuadrático satisfactorio:  \(
     x^2 - r x - s,
   \)
@@ -4628,6 +4735,7 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
 % Diapositiva 7 – Comentarios y ventajas del método de Bairstow
 % =========================================
 \begin{frame}{Comentarios y ventajas del método de Bairstow}
+\footnotesize
   \begin{itemize}
     \item Permite encontrar \textbf{todas las raíces} de un polinomio con coeficientes reales,
           incluyendo \textbf{raíces complejas} (en pares conjugados).
@@ -4639,11 +4747,7 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
         \item Una segunda división sintética para obtener \(c_i\) (derivadas parciales).
         \item Un esquema tipo Newton-Raphson en \((r,s)\).
       \end{itemize}
-    \item Es especialmente adecuado para implementación en computadora:
-      \begin{itemize}
-        \item Estructura iterativa clara.
-        \item Fórmulas de recurrencia sencillas.
-      \end{itemize}
+    \item Es adecuado para implementación en computadora: estructura iterativa clara y recurrencias sencillas.
     \item Como todo método iterativo:
       \begin{itemize}
         \item Requiere buenos criterios de paro.
@@ -4651,6 +4755,19 @@ Si se conoce una raíz aproximada \(t\) de un polinomio \(f(x)\), es útil \text
               del polinomio.
       \end{itemize}
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 2, raíces de ecuaciones: caps.~5 (métodos cerrados, p.~96),
+        6 (métodos abiertos, p.~113), 7 (raíces de polinomios, p.~137) y 8 (estudio de casos; circuito, p.~165).
+        Base de la mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 2.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier.
+        Capítulo 19, \emph{Root Finding}. \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
 \end{frame}
 
 

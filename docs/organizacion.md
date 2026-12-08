@@ -84,7 +84,7 @@ Los 29 bloques de código que estaban pegados en las diapositivas ahora son 16 a
 | Unidad | Archivos |
 |---|---|
 | U1 | `euler_paracaidista.py`, `serie_exponencial.py`, `serie_coseno.py`, `diferencias_finitas.py` |
-| U2 | `biseccion.py`, `falsa_posicion.py`, `falsa_posicion_modificada.py`, `punto_fijo.py`, `newton_raphson.py`, `secante.py`, `secante_modificada.py`, `muller.py` |
+| U2 | `biseccion.py`, `falsa_posicion.py`, `falsa_posicion_modificada.py`, `punto_fijo.py`, `newton_raphson.py`, `secante.py`, `secante_modificada.py`, `muller.py`, `busqueda_incremental.py`, `newton_raices_multiples.py`, `comparacion_metodos.py`, `raices_polinomio.py` |
 | Extra | `seccion_dorada.py`, `newton_optimizacion.py`, `descenso_retroceso.py`, `estudio_caso.py` |
 
 Todos los archivos compilan. Algunas comprobaciones con datos de prueba:
