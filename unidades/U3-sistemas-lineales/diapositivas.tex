@@ -268,4 +268,252 @@ Cramer necesita \(n+1\) determinantes.
 \end{itemize}
 \end{frame}
 
+%==================================================
+% 2. ELIMINACIÓN DE GAUSS
+%==================================================
+
+\subsection{Eliminación de Gauss}
+
+\begin{frame}{Idea: llevar el sistema a forma triangular}
+\small
+Operaciones que \textbf{no cambian la solución}: multiplicar una ecuación por \(c\neq0\), restarle a una ecuación
+un múltiplo de otra e intercambiar ecuaciones.
+\[
+\left[\begin{array}{ccc|c}a_{11}&a_{12}&a_{13}&b_1\\a_{21}&a_{22}&a_{23}&b_2\\a_{31}&a_{32}&a_{33}&b_3\end{array}\right]
+\;\xrightarrow{\text{eliminación}}\;
+\left[\begin{array}{ccc|c}a_{11}&a_{12}&a_{13}&b_1\\0&a'_{22}&a'_{23}&b'_2\\0&0&a''_{33}&b''_3\end{array}\right]
+\]
+\textbf{Sustitución hacia atrás:}\quad
+\(x_3=\dfrac{b''_3}{a''_{33}},\quad x_2=\dfrac{b'_2-a'_{23}x_3}{a'_{22}},\quad
+x_1=\dfrac{b_1-a_{12}x_2-a_{13}x_3}{a_{11}}\)
+\begin{itemize}
+  \item Fila \(k\): \textbf{ecuación pivote}; \(a_{kk}\): \textbf{coeficiente pivote}.
+  \item Factor: \(f_{ik}=a_{ik}/a_{kk}\); \quad fila \(i\leftarrow\) fila \(i-f_{ik}\cdot\)fila \(k\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Algoritmo de la eliminación de Gauss simple}
+\small
+\textbf{Eliminación hacia adelante}
+\[
+\text{para }k=1,\dots,n-1,\;\; i=k+1,\dots,n:\quad
+f=\frac{a_{ik}}{a_{kk}},\quad a_{ij}\leftarrow a_{ij}-f\,a_{kj},\quad b_i\leftarrow b_i-f\,b_k .
+\]
+\textbf{Sustitución hacia atrás}
+\[
+x_n=\frac{b_n}{a_{nn}},\qquad x_i=\frac{1}{a_{ii}}\Bigl(b_i-\sum_{j=i+1}^{n}a_{ij}x_j\Bigr),\quad i=n-1,\dots,1.
+\]
+\textbf{Costo} (Chapra y Canale, 2015, tabla 9.1):
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(n\) & Eliminación & Sustitución & \% en la eliminación\\
+\midrule
+10 & 705 & 100 & 87.58\\
+100 & 671\,550 & 10\,000 & 98.53\\
+1000 & \(6.67\times10^8\) & \(10^6\) & 99.85\\
+\bottomrule
+\end{tabular}
+\end{center}
+Total \(\approx\frac{2n^3}{3}\) flops: \(n\times10\Rightarrow\) trabajo \(\times1000\).
+\end{frame}
+
+\begin{frame}{Ejemplo 3: eliminación de Gauss simple}
+\footnotesize
+Chapra y Canale (2015), ejemplo 9.5, con seis cifras:
+\[
+\left[\begin{array}{ccc|c}3&-0.1&-0.2&7.85\\0.1&7&-0.3&-19.3\\0.3&-0.2&10&71.4\end{array}\right]
+\xrightarrow[f_{31}=0.1]{f_{21}=0.0333333}
+\left[\begin{array}{ccc|c}3&-0.1&-0.2&7.85\\0&7.00333&-0.293333&-19.5617\\0&-0.190000&10.0200&70.6150\end{array}\right]
+\]
+\[
+\xrightarrow{f_{32}=-0.0271300}
+\left[\begin{array}{ccc|c}3&-0.1&-0.2&7.85\\0&7.00333&-0.293333&-19.5617\\0&0&10.0120&70.0843\end{array}\right]
+\]
+Sustitución hacia atrás:
+\[
+x_3=\frac{70.0843}{10.0120}=7.00000,\quad
+x_2=\frac{-19.5617+0.293333(7)}{7.00333}=-2.50000,
+\]
+\[
+x_1=\frac{7.85+0.1(-2.5)+0.2(7)}{3}=3.00000.
+\]
+Determinante: \(\det[A]=3(7.00333)(10.0120)=210.35\) (producto de la diagonal).
+\end{frame}
+
+\begin{frame}[fragile]{Python: Gauss simple (1/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=19]{unidades/U3-sistemas-lineales/codigo/gauss_simple.py}
+\small Cada fila se actualiza de una vez con NumPy (\texttt{A[i, k:]}); falla si un pivote es cero.
+\end{frame}
+
+\begin{frame}[fragile]{Python: Gauss simple (2/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=22,lastline=34]{unidades/U3-sistemas-lineales/codigo/gauss_simple.py}
+\small Salida para el ejemplo 9.5: \texttt{x = [ 3.  -2.5  7. ]} y residuo nulo.
+\end{frame}
+
+\begin{frame}{Dificultades de la eliminación simple}
+\begin{itemize}
+  \item \textbf{División entre cero}: \(2x_2+3x_3=8,\;4x_1+6x_2+7x_3=-3,\;2x_1+x_2+6x_3=5\) tiene \(a_{11}=0\),
+        aunque el sistema tiene solución única.
+  \item \textbf{Redondeo}: un pivote pequeño produce factores grandes y cancelación; los errores se propagan de
+        fila en fila.
+  \item \textbf{Mal condicionamiento}: pequeños cambios en los datos, grandes cambios en la solución
+        (sección de condicionamiento).
+  \item \textbf{Singularidad}: un pivote nulo inevitable indica \(\det[A]=0\).
+\end{itemize}
+\medskip
+\begin{alertblock}{Remedio}
+\textbf{Pivoteo parcial}: antes de eliminar la columna \(k\), subir a la fila \(k\) la de mayor \(|a_{ik}|\).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Pivoteo parcial y escalamiento}
+\small
+\begin{itemize}
+  \item \textbf{Pivoteo parcial}: en la columna \(k\), de la fila \(k\) hacia abajo, escoger la fila con mayor
+        \(|a_{ik}|\) e intercambiarla con la fila \(k\).
+  \item \textbf{Pivoteo completo}: buscar también en las columnas; reordena las incógnitas, casi no se usa.
+  \item \textbf{Escalamiento}: comparar \(|a_{ik}|/s_i\), con \(s_i=\max_j|a_{ij}|\), pero operar con los
+        coeficientes originales (Chapra y Canale, 2015, fig.~9.6).
+  \item \textbf{Determinante}: \(\det[A]=(-1)^p\,a_{11}a_{22}\cdots a_{nn}\) al final de la eliminación, con \(p\)
+        intercambios.
+  \item \textbf{Singularidad}: si \(|a_{kk}|/s_k<\text{tol}\) después de pivotear, detener el cálculo.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejemplo 4: un pivote nulo}
+\footnotesize
+\(2x_2+3x_3=8,\;\;4x_1+6x_2+7x_3=-3,\;\;2x_1+x_2+6x_3=5\). \quad Escalas \(s=\{3,7,6\}\).
+\begin{enumerate}
+  \item Columna 1: \(0/3=0\), \(4/7=0.571\), \(2/6=0.333\) \(\Rightarrow\) intercambiar filas 1 y 2 (\(p=1\)).
+  \item \(f_{21}=0\), \(f_{31}=0.5\):
+  \(\left[\begin{array}{ccc|c}4&6&7&-3\\0&2&3&8\\0&-2&2.5&6.5\end{array}\right]\)
+  \item Columna 2: \(2/3=0.667>2/6=0.333\), sin intercambio; \(f_{32}=-1\):
+  \(\left[\begin{array}{ccc|c}4&6&7&-3\\0&2&3&8\\0&0&5.5&14.5\end{array}\right]\)
+  \item \(x_3=2.636364\), \(x_2=0.045455\), \(x_1=-5.431818\).
+  \item \(\det[A]=(-1)^1(4)(2)(5.5)=-44\neq0\): el problema era el orden, no el sistema.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Ejemplo 5: el pivoteo reduce el redondeo}
+\footnotesize
+\(0.0003x_1+3x_2=2.0001,\;\;x_1+x_2=1\); exacta \(x_1=1/3\), \(x_2=2/3\) (Chapra y Canale, 2015, ej.~9.9).
+\[
+\text{sin pivoteo: } x_1=\frac{2.0001-3x_2}{0.0003}\qquad\qquad
+\text{con pivoteo: } x_1=\frac{1-x_2}{1}
+\]
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Cifras & \(x_2\) & \(x_1\) sin pivoteo & Error \% & \(x_1\) con pivoteo & Error \%\\
+\midrule
+3 & 0.667 & \(-3.00\) & 1000 & 0.333 & 0.1\\
+4 & 0.6667 & 0.0000 & 100 & 0.3333 & 0.01\\
+5 & 0.66667 & 0.30000 & 10 & 0.33333 & 0.001\\
+7 & 0.6666667 & 0.3330000 & 0.1 & 0.3333333 & 0.00001\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sin pivoteo, el error de \(x_2\) se multiplica por \(3/0.0003=10\,000\). El libro da \(-3.33\) en la fila de 3
+cifras porque redondea también \(2.0001\) a \(2.00\).
+\end{frame}
+
+\begin{frame}{Ejemplo 6: escalamiento como criterio}
+\footnotesize
+\(2x_1+100\,000x_2=100\,000,\;\;x_1+x_2=2\), tres cifras; solución \(x_1=x_2=1.00\) (Chapra y Canale, 2015,
+ej.~9.10).
+\begin{itemize}
+  \item \textbf{Sin escalar}: \(|2|>|1|\), sin intercambio. \(-50\,000x_2=-50\,000\Rightarrow x_2=1.00\),
+        \(x_1=\dfrac{100\,000-100\,000}{2}=0.00\). \alert{Error del 100\,\%.}
+  \item \textbf{Escalado}: \(2/100\,000=0.00002<1/1=1\) \(\Rightarrow\) intercambiar. Con los coeficientes
+        originales: \(100\,000x_2=100\,000\), \(x_2=1.00\), \(x_1=2-1=1.00\). \checkmark
+\end{itemize}
+\medskip
+El escalamiento solo decide el pivote; escalar los coeficientes también introduce redondeo.
+\end{frame}
+
+\begin{frame}{Ejemplo 7: tres paracaidistas unidos (Mecatrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+Caen a \(v=5\) m/s unidos por cuerdas (Chapra y Canale, 2015, ej.~9.11).
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+& \(m\) (kg) & \(c\) (kg/s)\\
+\midrule
+1 & 70 & 10\\
+2 & 60 & 14\\
+3 & 40 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\begin{aligned}
+m_1g-T-c_1v&=m_1a\\
+m_2g+T-c_2v-R&=m_2a\\
+m_3g-c_3v+R&=m_3a
+\end{aligned}
+\]
+\end{column}
+\begin{column}{0.58\textwidth}
+Con \(g=9.81\) m/s\(^2\):
+\[
+\begin{bmatrix}70&1&0\\60&-1&1\\40&0&-1\end{bmatrix}
+\begin{Bmatrix}a\\T\\R\end{Bmatrix}=
+\begin{Bmatrix}636.7\\518.6\\307.4\end{Bmatrix}
+\]
+Gauss con pivoteo escalado (sin intercambios):
+\[
+a=8.6041~\text{m/s}^2,\quad T=34.4118~\text{N},\quad R=36.7647~\text{N}.
+\]
+El libro dice \(g=9.8\), pero su vector \(\{b\}\) y su respuesta corresponden a \(g=9.81\).
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Python: Gauss con pivoteo parcial escalado (1/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=11,lastline=24]{unidades/U3-sistemas-lineales/codigo/gauss_pivoteo.py}
+\end{frame}
+
+\begin{frame}[fragile]{Python: Gauss con pivoteo parcial escalado (2/2)}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=25,lastline=37]{unidades/U3-sistemas-lineales/codigo/gauss_pivoteo.py}
+\small Sistema con \(a_{11}=0\): \texttt{x = [-5.431818 0.045455 2.636364]}, \texttt{det = -44.0}.
+\end{frame}
+
+\begin{frame}{Método de Gauss-Jordan}
+\footnotesize
+Se normaliza cada fila pivote y se elimina la incógnita de \textbf{todas} las demás filas:
+\([A\,|\,b]\to[I\,|\,x]\), sin sustitución hacia atrás. Ejemplo 9.12 de Chapra y Canale (2015):
+\[
+\left[\begin{array}{ccc|c}1&-0.0333333&-0.066667&2.61667\\0&7.00333&-0.293333&-19.5617\\0&-0.190000&10.0200&70.6150\end{array}\right]
+\]
+\[
+\to
+\left[\begin{array}{ccc|c}1&0&-0.0680629&2.52356\\0&1&-0.0418848&-2.79320\\0&0&10.0120&70.0843\end{array}\right]
+\to
+\left[\begin{array}{ccc|c}1&0&0&3\\0&1&0&-2.5\\0&0&1&7\end{array}\right]
+\]
+\begin{itemize}
+  \item Costo \(\approx n^3\) flops, unos 50\,\% más que Gauss (\(\approx\frac23n^3\)).
+  \item Útil para calcular inversas a mano y en algoritmos como el símplex.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Python: Gauss-Jordan}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=21]{unidades/U3-sistemas-lineales/codigo/gauss_jordan.py}
+\small Salida para el ejemplo 9.12: \texttt{x = [ 3.  -2.5  7. ]}.
+\end{frame}
+
+\begin{frame}{Conclusiones: eliminación de Gauss}
+\begin{itemize}
+  \item Eliminación hacia adelante (\(\approx\frac23n^3\) flops) y sustitución hacia atrás (\(n^2\)).
+  \item Siempre con \textbf{pivoteo parcial}: evita pivotes nulos y reduce el redondeo.
+  \item El escalamiento ayuda a escoger el pivote cuando las ecuaciones tienen escalas distintas.
+  \item \(\det[A]=(-1)^p\prod a_{kk}\) sale gratis de la eliminación.
+  \item Gauss-Jordan evita la sustitución, pero cuesta más.
+  \item El pivoteo no corrige un sistema mal condicionado.
+\end{itemize}
+\end{frame}
+
 \end{document}
