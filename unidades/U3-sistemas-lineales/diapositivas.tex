@@ -516,4 +516,244 @@ Se normaliza cada fila pivote y se elimina la incógnita de \textbf{todas} las d
 \end{itemize}
 \end{frame}
 
+%==================================================
+% 3. DESCOMPOSICIÓN LU
+%==================================================
+
+\subsection{Descomposición LU e inversa}
+
+\begin{frame}{Motivación: la misma matriz, muchos lados derechos}
+\small
+\begin{itemize}
+  \item \textbf{Electrónica:} el mismo circuito con distintos voltajes de entrada.
+  \item \textbf{Mecatrónica:} la misma matriz de rigidez con distintos casos de carga.
+  \item \textbf{Sistemas:} una simulación implícita resuelve en cada paso de tiempo un sistema con la misma matriz.
+\end{itemize}
+\medskip
+Gauss gasta casi todo su trabajo en \([A]\). La \textbf{descomposición LU} guarda ese trabajo:
+\[
+[A]=[L][U]\qquad\Longrightarrow\qquad
+[L]\{d\}=\{b\}\ \text{(adelante)},\qquad [U]\{x\}=\{d\}\ \text{(atrás)}.
+\]
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Tarea & Multiplicaciones y divisiones\\
+\midrule
+Factorizar \([A]\) (una vez) & \(\frac{n^3}{3}-\frac{n}{3}\)\\
+Cada \(\{b\}\) & \(n^2\)\\
+Inversa & \(\frac{4n^3}{3}-\frac{n}{3}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{LU a partir de la eliminación de Gauss (Doolittle)}
+\small
+\([U]\) es la matriz triangular que deja la eliminación; \([L]\) guarda los factores \(f_{ik}=a_{ik}/a_{kk}\):
+\[
+[L]=\begin{bmatrix}1&0&0\\f_{21}&1&0\\f_{31}&f_{32}&1\end{bmatrix},\qquad
+[U]=\begin{bmatrix}a_{11}&a_{12}&a_{13}\\0&a'_{22}&a'_{23}\\0&0&a''_{33}\end{bmatrix}.
+\]
+\textbf{Sustituciones}
+\[
+d_i=b_i-\sum_{j=1}^{i-1}l_{ij}d_j\ \ (i=1,\dots,n),\qquad
+x_i=\frac{1}{u_{ii}}\Bigl(d_i-\sum_{j=i+1}^{n}u_{ij}x_j\Bigr)\ \ (i=n,\dots,1).
+\]
+\begin{itemize}
+  \item Doolittle: unos en la diagonal de \([L]\). Crout: unos en la diagonal de \([U]\).
+  \item \(\{d\}\) es el lado derecho que habría dejado la eliminación.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejemplo 8: descomposición LU}
+\footnotesize
+Matriz del ejemplo 9.5 (Chapra y Canale, 2015, ejs.~10.1 y 10.2):
+\[
+[L]=\begin{bmatrix}1&0&0\\0.0333333&1&0\\0.100000&-0.0271300&1\end{bmatrix},\qquad
+[U]=\begin{bmatrix}3&-0.1&-0.2\\0&7.00333&-0.293333\\0&0&10.0120\end{bmatrix}
+\]
+\textbf{Adelante} con \(\{b\}=\{7.85,\,-19.3,\,71.4\}^T\):
+\[
+d_1=7.85,\quad d_2=-19.3-0.0333333(7.85)=-19.5617,\quad d_3=71.4-0.1(7.85)+0.02713(-19.5617)=70.0843
+\]
+\textbf{Atrás}: \(x_3=7.00000\), \(x_2=-2.50000\), \(x_1=3.00000\).
+
+\medskip
+Con otro lado derecho, \(\{20,\,50,\,15\}^T\), solo se repiten las sustituciones:
+\(\{x\}=\{6.99895,\ 7.10425,\ 1.43212\}^T\).
+\end{frame}
+
+\begin{frame}[fragile]{Python: LU de Doolittle}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,firstline=10,lastline=29]{unidades/U3-sistemas-lineales/codigo/lu_doolittle.py}
+\small \texttt{sustitucion\_atras} es la del capítulo de Gauss; \texttt{lu\_resolver(L, U, b)} aplica las dos.
+\end{frame}
+
+\begin{frame}{LU con pivoteo: \([P][A]=[L][U]\)}
+\footnotesize
+Si hay intercambios, se factoriza \([A]\) con las filas reordenadas; \([P]\) es la identidad permutada.
+\[
+[L][U]\{x\}=[P]\{b\}.
+\]
+\textbf{Ejemplo 9} (\(a_{11}=0\)): \([A]=\begin{bmatrix}0&2&3\\4&6&7\\2&1&6\end{bmatrix}\),
+\(\{b\}=\{8,-3,5\}^T\).
+\begin{enumerate}
+  \item Columna 1: pivote 4 (fila 2) \(\Rightarrow\) orden \(\{2,1,3\}\); \(l_{21}=0\), \(l_{31}=0.5\).
+  \item Columna 2: \(|2|=|-2|\), sin intercambio; \(l_{32}=-1\).
+\end{enumerate}
+\[
+[P]=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix},\quad
+[L]=\begin{bmatrix}1&0&0\\0&1&0\\0.5&-1&1\end{bmatrix},\quad
+[U]=\begin{bmatrix}4&6&7\\0&2&3\\0&0&5.5\end{bmatrix}
+\]
+\([P]\{b\}=\{-3,8,5\}^T\Rightarrow\{d\}=\{-3,8,14.5\}^T\Rightarrow\{x\}=\{-5.431818,\ 0.045455,\ 2.636364\}^T\).
+
+\alert{Al intercambiar filas, intercambie también las columnas ya calculadas de \([L]\).}
+\end{frame}
+
+\begin{frame}[fragile]{Python: LU con pivoteo}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=13,lastline=30]{unidades/U3-sistemas-lineales/codigo/lu_pivoteo.py}
+\small En la práctica: \texttt{scipy.linalg.lu\_factor(A)} una vez y \texttt{lu\_solve(fact, b)} para cada \(\{b\}\).
+\end{frame}
+
+\begin{frame}{Matriz inversa con LU}
+\footnotesize
+Columna \(j\) de \([A]^{-1}\): resolver \([A]\{x\}=\{e_j\}\) con la misma factorización (Chapra y Canale, 2015,
+ej.~10.3).
+
+\textbf{Columna 1}, \(\{e_1\}=\{1,0,0\}^T\): \(\{d\}=\{1,\,-0.03333,\,-0.1009\}^T\), y por sustitución hacia atrás
+\[
+x_3=\tfrac{-0.1009}{10.0120}=-0.01008,\quad x_2=-0.00518,\quad x_1=0.33249 .
+\]
+\[
+[A]^{-1}=\begin{bmatrix}0.33249&0.004944&0.006798\\-0.00518&0.142903&0.004183\\-0.01008&0.00271&0.09988\end{bmatrix}
+\]
+\begin{itemize}
+  \item Verifique: \([A][A]^{-1}=[I]\).
+  \item Para resolver un sistema \textbf{no} use \texttt{inv(A) @ b}: cuesta más y acumula más redondeo.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Interpretación estímulo-respuesta}
+\small
+\[
+[\text{interacciones}]\{\text{respuesta}\}=\{\text{estímulos}\},\qquad
+x_i=a^{-1}_{i1}b_1+a^{-1}_{i2}b_2+\dots+a^{-1}_{in}b_n .
+\]
+\begin{itemize}
+  \item \(a^{-1}_{ij}\): respuesta de la parte \(i\) a un estímulo \textbf{unitario} en la parte \(j\).
+  \item Linealidad: \textbf{superposición} (las respuestas se suman) y \textbf{proporcionalidad}.
+  \item Electrónica: voltaje en un nodo por cada amperio inyectado en otro.
+  \item Mecatrónica: desplazamiento de una masa por cada newton aplicado en otra.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejemplo 10: masas y resortes (Mecatrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\(m=\{2,\,3,\,2.5\}\) kg, \(k=10\) N/m (Chapra y Canale, 2015, sección 12.4):
+\[
+[K]=\begin{bmatrix}30&-20&0\\-20&30&-10\\0&-10&10\end{bmatrix},\quad
+\{W\}=\begin{Bmatrix}19.62\\29.43\\24.525\end{Bmatrix}
+\]
+\[
+[L]=\begin{bmatrix}1&&\\-0.6667&1&\\0&-0.6&1\end{bmatrix},\
+[U]=\begin{bmatrix}30&-20&0\\&16.667&-10\\&&4\end{bmatrix}
+\]
+\(\{x\}=\{7.358,\ 10.055,\ 12.508\}\) m.
+\end{column}
+\begin{column}{0.5\textwidth}
+\[
+[K]^{-1}=\begin{bmatrix}0.1&0.1&0.1\\0.1&0.15&0.15\\0.1&0.15&0.25\end{bmatrix}\ \text{m/N}
+\]
+\begin{itemize}
+  \item 1 N en \(m_3\) baja las masas 0.1, 0.15 y 0.25 m.
+  \item 5 kg más en \(m_3\) (49.05 N): \(49.05\times\) columna 3 \(=\{4.905,\,7.358,\,12.263\}\) m, sin resolver de nuevo.
+  \item \([K]^{-1}\) simétrica: reciprocidad.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Python: inversa con LU}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=12,lastline=21]{unidades/U3-sistemas-lineales/codigo/inversa_lu.py}
+\small Una factorización y \(n\) pares de sustituciones. Para el ejemplo de los resortes:
+\texttt{x = [7.3575 10.05525 12.50775]}.
+\end{frame}
+
+\begin{frame}{Sistemas tridiagonales: algoritmo de Thomas}
+\footnotesize
+Aparecen en ecuaciones diferenciales discretizadas, splines y redes en escalera. Se guardan solo \(e\), \(f\), \(g\):
+\[
+\begin{aligned}
+&e_k\leftarrow e_k/f_{k-1},\quad f_k\leftarrow f_k-e_kg_{k-1} && (k=2,\dots,n)\\
+&r_k\leftarrow r_k-e_kr_{k-1} && (k=2,\dots,n)\\
+&x_n=r_n/f_n,\quad x_k=(r_k-g_kx_{k+1})/f_k && (k=n-1,\dots,1)
+\end{aligned}
+\]
+\textbf{Ejemplo 11} (Chapra y Canale, 2015, ej.~11.1): diagonal \(2.04\), vecinos \(-1\),
+\(\{r\}=\{40.8,0.8,0.8,200.8\}\).
+\begin{itemize}
+  \item \(e=\{-0.490,\,-0.645,\,-0.717\}\), \(f=\{2.04,\,1.550,\,1.395,\,1.323\}\).
+  \item \(r=\{40.8,\,20.8,\,14.221,\,210.996\}\).
+  \item \(T=\{65.970,\ 93.778,\ 124.538,\ 159.480\}\).
+\end{itemize}
+Costo \(\approx8n\) en lugar de \(\frac23n^3\); memoria \(3n\) en lugar de \(n^2\).
+\end{frame}
+
+\begin{frame}[fragile]{Python: algoritmo de Thomas}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=25]{unidades/U3-sistemas-lineales/codigo/thomas.py}
+\end{frame}
+
+\begin{frame}{Matrices simétricas definidas positivas: Cholesky}
+\footnotesize
+\([A]=[A]^T\) y \(\{x\}^T[A]\{x\}>0\): matrices de rigidez, de conductancia, de mínimos cuadrados.
+\[
+[A]=[L][L]^T,\qquad
+l_{ki}=\frac{a_{ki}-\sum_{j=1}^{i-1}l_{ij}l_{kj}}{l_{ii}},\qquad
+l_{kk}=\sqrt{a_{kk}-\sum_{j=1}^{k-1}l_{kj}^2}
+\]
+\textbf{Ejemplo 12} (Chapra y Canale, 2015, ej.~11.2):
+\[
+[A]=\begin{bmatrix}6&15&55\\15&55&225\\55&225&979\end{bmatrix}
+\;\Rightarrow\;
+[L]=\begin{bmatrix}2.4495&0&0\\6.1237&4.1833&0\\22.454&20.917&6.1101\end{bmatrix}
+\]
+\(l_{11}=\sqrt6\), \(l_{21}=15/2.4495\), \(l_{22}=\sqrt{55-6.1237^2}\), \dots
+\begin{itemize}
+  \item Mitad de operaciones y memoria; sin pivoteo.
+  \item Radicando \(\le0\) \(\Rightarrow\) la matriz no es definida positiva.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{¿Qué usar en Python?}
+\small
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Situación & Función\\
+\midrule
+Un sistema & \texttt{np.linalg.solve(A, b)}\\
+Varios \(\{b\}\) conocidos & \texttt{np.linalg.solve(A, B)}\\
+\(\{b\}\) que llegan uno a uno & \texttt{lu\_factor} + \texttt{lu\_solve}\\
+Simétrica definida positiva & \texttt{cho\_factor} + \texttt{cho\_solve}\\
+Tridiagonal o en banda & \texttt{scipy.linalg.solve\_banded}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Prueba con \(n=1000\) y 100 lados derechos (\texttt{lu\_varios\_lados.py}): \texttt{solve} repetido
+\(\approx0.8\) s; \texttt{lu\_factor} + 100 \texttt{lu\_solve} \(\approx0.05\) s.
+\end{frame}
+
+\begin{frame}{Conclusiones: LU e inversa}
+\begin{itemize}
+  \item LU es la eliminación de Gauss organizada para reutilizar el trabajo: \(\frac{n^3}{3}\) una vez y \(n^2\) por
+        cada lado derecho.
+  \item Con pivoteo: \([P][A]=[L][U]\).
+  \item La inversa se calcula columna por columna con LU; sus elementos son sensibilidades estímulo-respuesta.
+  \item Matrices especiales: Thomas (tridiagonal, \(O(n)\)) y Cholesky (simétrica definida positiva).
+\end{itemize}
+\end{frame}
+
 \end{document}

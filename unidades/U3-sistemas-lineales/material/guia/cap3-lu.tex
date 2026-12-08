@@ -1,0 +1,362 @@
+% ==================================================================
+\section{Descomposición LU, matriz inversa y matrices especiales}
+\lectura{Chapra y Canale (2015), cap.~10: descomposición LU, sección 10.1 (pp.~219--227); matriz inversa y
+cálculos estímulo-respuesta, sección 10.2 (pp.~227--230). Cap.~11: sistemas tridiagonales y Cholesky,
+sección 11.1 (pp.~237--241). Cap.~12: sistemas masa-resorte, sección 12.4 (pp.~259--261).}
+% ==================================================================
+
+\subsection{Motivación}
+En muchos problemas la matriz $[A]$ describe el \emph{sistema} y no cambia, mientras que el vector $\{b\}$
+describe las \emph{cargas} y cambia muchas veces:
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica.} Un mismo circuito resistivo se analiza con distintos voltajes de entrada; las
+        resistencias ($[A]$) son las mismas y cambian las fuentes ($\{b\}$).
+  \item \textbf{Mecatrónica.} Una estructura o un mecanismo con la misma matriz de rigidez se somete a distintos
+        casos de carga: la carga útil de un brazo robótico, el peso de los actuadores, fuerzas de contacto.
+  \item \textbf{Sistemas.} Una simulación que avanza en el tiempo con un método implícito resuelve en cada paso
+        un sistema con la misma matriz y un lado derecho nuevo (Unidades 6 y 7). Con miles de pasos, repetir la
+        eliminación completa en cada uno es un desperdicio.
+\end{itemize}
+La eliminación de Gauss hace casi todo su trabajo sobre $[A]$ (capítulo 2, tabla~\ref{tab:flops}). La
+\textbf{descomposición LU} guarda ese trabajo para reutilizarlo: se factoriza $[A]$ una vez y después cada
+$\{b\}$ cuesta solo dos sustituciones (Chapra y Canale, 2015, p.~219).
+
+\subsection{Fundamento matemático}
+\begin{definicion}{Descomposición LU}
+Si la eliminación de Gauss se puede hacer sin intercambios, $[A]=[L][U]$, donde $[U]$ es la matriz triangular
+superior que deja la eliminación y $[L]$ es triangular inferior con unos en la diagonal y los factores de la
+eliminación debajo de ella (Chapra y Canale, 2015, ecs.~10.7 a 10.11, pp.~220--222):
+\[
+[L]=\begin{bmatrix}1&0&0\\f_{21}&1&0\\f_{31}&f_{32}&1\end{bmatrix},\qquad
+[U]=\begin{bmatrix}a_{11}&a_{12}&a_{13}\\0&a'_{22}&a'_{23}\\0&0&a''_{33}\end{bmatrix}.
+\]
+Esta forma, con unos en la diagonal de $[L]$, se llama \textbf{descomposición de Doolittle}. La de
+\textbf{Crout} pone los unos en la diagonal de $[U]$ (Chapra y Canale, 2015, sección 10.1.4, pp.~226--227).
+\end{definicion}
+
+Con la factorización, $[A]\{x\}=\{b\}$ se convierte en $[L]\bigl([U]\{x\}\bigr)=\{b\}$ y se resuelve en dos
+pasos (Chapra y Canale, 2015, ecs.~10.12 a 10.14, p.~223):
+\[
+\underbrace{[L]\{d\}=\{b\}}_{\text{sustitución hacia adelante}}\;:\;
+d_i=b_i-\sum_{j=1}^{i-1}l_{ij}d_j,
+\qquad
+\underbrace{[U]\{x\}=\{d\}}_{\text{sustitución hacia atrás}}\;:\;
+x_i=\frac{1}{u_{ii}}\Bigl(d_i-\sum_{j=i+1}^{n}u_{ij}x_j\Bigr).
+\]
+El vector $\{d\}$ es exactamente el lado derecho que la eliminación de Gauss habría producido.
+
+\subsubsection*{Pivoteo: $[P][A]=[L][U]$}
+Si hace falta intercambiar filas, la factorización es de la matriz con las filas reordenadas:
+$[P][A]=[L][U]$, donde $[P]$ es una \textbf{matriz de permutación} (la identidad con las filas en el orden de los
+intercambios). Para resolver, se reordena primero el lado derecho: $[L][U]\{x\}=[P]\{b\}$. En la práctica no se
+construye $[P]$: basta un vector con el orden de las filas (Chapra y Canale, 2015, sección 10.1.3, p.~225).
+
+\subsubsection*{Costo}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tarea & Multiplicaciones y divisiones & Chapra y Canale (2015)\\
+\midrule
+Factorizar $[A]$ & $\frac{n^3}{3}-\frac{n}{3}$ & ec.~10.15, p.~225\\
+Cada lado derecho (adelante + atrás) & $n^2$ & p.~225\\
+Inversa ($n$ lados derechos) & $\frac{4n^3}{3}-\frac{n}{3}$ & ec.~10.22, p.~229\\
+Sistema tridiagonal (Thomas) & proporcional a $n$ & sección 11.1.1, p.~238\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para un solo sistema, LU y Gauss cuestan lo mismo. Con $m$ lados derechos, Gauss repetido cuesta
+$\approx m\frac{n^3}{3}$ y LU $\approx\frac{n^3}{3}+mn^2$.
+
+\subsubsection*{La matriz inversa y la interpretación estímulo-respuesta}
+La columna $j$ de $[A]^{-1}$ es la solución de $[A]\{x\}=\{e_j\}$, donde $\{e_j\}$ tiene un 1 en la posición $j$ y
+ceros en las demás. Con LU se factoriza una vez y se hacen $n$ pares de sustituciones (Chapra y Canale, 2015,
+sección 10.2.1, pp.~227--229).
+
+En un modelo de ingeniería, $[A]\{x\}=\{b\}$ se lee como
+$[\text{interacciones}]\{\text{respuesta}\}=\{\text{estímulos}\}$. Como $\{x\}=[A]^{-1}\{b\}$,
+\[
+x_i=a^{-1}_{i1}b_1+a^{-1}_{i2}b_2+\dots+a^{-1}_{in}b_n ,
+\]
+y el elemento $a^{-1}_{ij}$ es \textbf{la respuesta de la parte $i$ a un estímulo unitario en la parte $j$}. Por
+linealidad valen la superposición y la proporcionalidad (Chapra y Canale, 2015, sección 10.2.2, pp.~229--230).
+
+\subsubsection*{Matrices especiales}
+\begin{itemize}
+  \item \textbf{Tridiagonales.} Aparecen al discretizar ecuaciones diferenciales (Unidades 6 y 7), en los splines
+        cúbicos (Unidad 4) y en redes en escalera. Si no hace falta pivotear, los ceros fuera de la banda nunca
+        cambian, y el \textbf{algoritmo de Thomas} guarda solo las tres diagonales $e$, $f$, $g$
+        (Chapra y Canale, 2015, fig.~11.2, p.~238):
+        \[
+        \begin{aligned}
+        &\text{descomposición:} && e_k\leftarrow\frac{e_k}{f_{k-1}},\quad f_k\leftarrow f_k-e_kg_{k-1},\quad k=2,\dots,n;\\
+        &\text{adelante:} && r_k\leftarrow r_k-e_kr_{k-1},\quad k=2,\dots,n;\\
+        &\text{atrás:} && x_n=\frac{r_n}{f_n},\quad x_k=\frac{r_k-g_kx_{k+1}}{f_k},\quad k=n-1,\dots,1.
+        \end{aligned}
+        \]
+  \item \textbf{Simétricas definidas positivas} ($[A]=[A]^T$ y $\{x\}^T[A]\{x\}>0$ para todo $\{x\}\neq0$). Las
+        matrices de rigidez, de conductancia y las de mínimos cuadrados son de este tipo. La
+        \textbf{descomposición de Cholesky} $[A]=[L][L]^T$ necesita la mitad de las operaciones y de la memoria y
+        no requiere pivoteo (Chapra y Canale, 2015, ecs.~11.3 y 11.4, p.~239):
+        \[
+        l_{ki}=\frac{a_{ki}-\sum_{j=1}^{i-1}l_{ij}l_{kj}}{l_{ii}}\quad(i=1,\dots,k-1),\qquad
+        l_{kk}=\sqrt{a_{kk}-\sum_{j=1}^{k-1}l_{kj}^2}.
+        \]
+        Si el radicando sale negativo o cero, la matriz no es definida positiva: Cholesky sirve también como
+        prueba.
+\end{itemize}
+
+\subsection{Algoritmo de la descomposición LU con pivoteo}
+\begin{enumerate}[nosep]
+  \item \textbf{Factorizar} (una vez): para $k=1,\dots,n-1$, escoja el pivote de la columna $k$ e intercambie las
+        filas en $[U]$, en las columnas ya calculadas de $[L]$ y en el vector de orden; para $i>k$ guarde
+        $l_{ik}=u_{ik}/u_{kk}$ y haga $u_{ij}\leftarrow u_{ij}-l_{ik}u_{kj}$.
+  \item \textbf{Para cada $\{b\}$}: reordénelo con el vector de orden, resuelva $[L]\{d\}=[P]\{b\}$ hacia adelante
+        y $[U]\{x\}=\{d\}$ hacia atrás.
+\end{enumerate}
+
+\begin{ejemplo}{Ejemplo 3.1. Descomposición LU a partir de la eliminación de Gauss}
+\fuente{Chapra y Canale (2015), ejemplos 10.1 y 10.2, pp.~222--224.}
+\textbf{Enunciado.} Obtenga $[L]$ y $[U]$ para la matriz del ejemplo 2.1 y resuelva el sistema con
+$\{b\}=\{7.85,\,-19.3,\,71.4\}^T$ por sustitución hacia adelante y hacia atrás.
+
+\textbf{Paso 1. $[U]$ y los factores.} La eliminación del ejemplo 2.1 dio $[U]$ y usó los factores
+$f_{21}=0.1/3=0.0333333$, $f_{31}=0.3/3=0.1$ y $f_{32}=-0.19/7.00333=-0.0271300$:
+\[
+[L]=\begin{bmatrix}1&0&0\\0.0333333&1&0\\0.100000&-0.0271300&1\end{bmatrix},\qquad
+[U]=\begin{bmatrix}3&-0.1&-0.2\\0&7.00333&-0.293333\\0&0&10.0120\end{bmatrix}.
+\]
+
+\textbf{Paso 2. Verificar.} Por ejemplo, el elemento $(3,3)$ de $[L][U]$ es
+$0.1(-0.2)+(-0.02713)(-0.293333)+1(10.0120)=-0.02+0.00796+10.0120=9.99996\approx10$; la diferencia es redondeo de
+seis cifras.
+
+\textbf{Paso 3. Sustitución hacia adelante, $[L]\{d\}=\{b\}$.}
+\[
+d_1=7.85,\qquad d_2=-19.3-0.0333333(7.85)=-19.5617,
+\]
+\[
+d_3=71.4-0.1(7.85)-(-0.02713)(-19.5617)=70.0843 .
+\]
+Es el lado derecho que dejó la eliminación en el ejemplo 2.1.
+
+\textbf{Paso 4. Sustitución hacia atrás, $[U]\{x\}=\{d\}$.} Igual que en el ejemplo 2.1: $x_3=7.00000$,
+$x_2=-2.50000$, $x_1=3.00000$.
+
+\textbf{Interpretación.} Si ahora cambia el lado derecho, por ejemplo a $\{20,50,15\}^T$, se repiten solo los
+pasos 3 y 4: el programa da $\{x\}=\{6.99895,\,7.10425,\,1.43212\}^T$ sin volver a eliminar.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+En el ejemplo 10.2, Chapra y Canale (2015, p.~224) obtienen $x_3=7.00003$ porque arrastran el redondeo de seis
+cifras de $[L]$ y $[U]$; con doble precisión el resultado es $7.00000$, como en el ejemplo 9.5 del mismo libro.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.2. LU con pivoteo: $[P][A]=[L][U]$}
+\fuente{Sistema de Chapra y Canale (2015), sección 9.3.1, p.~202; factorización propia.}
+\textbf{Enunciado.} Factorice con pivoteo parcial la matriz del ejemplo 2.2,
+$[A]=\begin{bmatrix}0&2&3\\4&6&7\\2&1&6\end{bmatrix}$, y resuelva con $\{b\}=\{8,-3,5\}^T$.
+
+\textbf{Paso 1. Columna 1.} El mayor $|a_{i1}|$ es 4 (fila 2): se intercambian las filas 1 y 2; el orden queda
+$\{2,1,3\}$. Factores: $l_{21}=0/4=0$, $l_{31}=2/4=0.5$. Las filas de $[U]$ quedan
+$\{4,6,7\}$, $\{0,2,3\}$, $\{0,-2,2.5\}$.
+
+\textbf{Paso 2. Columna 2.} $|2|=|-2|$: se conserva la fila 2 (el primer máximo). $l_{32}=-2/2=-1$ y la fila 3
+queda $\{0,0,5.5\}$.
+
+\textbf{Paso 3. Factores.}
+\[
+[P]=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix},\quad
+[L]=\begin{bmatrix}1&0&0\\0&1&0\\0.5&-1&1\end{bmatrix},\quad
+[U]=\begin{bmatrix}4&6&7\\0&2&3\\0&0&5.5\end{bmatrix}.
+\]
+
+\textbf{Paso 4. Resolver.} $[P]\{b\}=\{-3,8,5\}^T$. Adelante: $d_1=-3$, $d_2=8-0(-3)=8$,
+$d_3=5-0.5(-3)-(-1)(8)=14.5$. Atrás: $x_3=14.5/5.5=2.636364$, $x_2=0.045455$, $x_1=-5.431818$, como en el
+ejemplo 2.2.
+
+\textbf{Interpretación.} $[L]$ guarda los factores en el orden final de las filas. Si al hacer un intercambio no
+se intercambian también las columnas ya calculadas de $[L]$, la factorización sale mal; es el error más frecuente
+al programar LU con pivoteo.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.3. Matriz inversa con LU}
+\fuente{Chapra y Canale (2015), ejemplo 10.3, pp.~228--229.}
+\textbf{Enunciado.} Calcule $[A]^{-1}$ para la matriz del ejemplo 3.1 usando su descomposición LU.
+
+\textbf{Paso 1. Primera columna, $\{b\}=\{1,0,0\}^T$.} Adelante: $d_1=1$, $d_2=0-0.0333333(1)=-0.03333$,
+$d_3=0-0.1(1)-(-0.02713)(-0.03333)=-0.1009$. Atrás:
+\[
+x_3=\frac{-0.1009}{10.0120}=-0.01008,\quad
+x_2=\frac{-0.03333+0.293333(-0.01008)}{7.00333}=-0.00518,
+\]
+\[
+x_1=\frac{1+0.1(-0.00518)+0.2(-0.01008)}{3}=0.33249 .
+\]
+
+\textbf{Paso 2. Segunda y tercera columnas.} Con $\{0,1,0\}^T$ y $\{0,0,1\}^T$ se obtiene
+\[
+[A]^{-1}=\begin{bmatrix}0.33249&0.004944&0.006798\\-0.00518&0.142903&0.004183\\-0.01008&0.00271&0.09988\end{bmatrix}.
+\]
+
+\textbf{Paso 3. Verificar.} $[A][A]^{-1}=[I]$; por ejemplo, el elemento $(1,1)$ es
+$3(0.33249)-0.1(-0.00518)-0.2(-0.01008)=1.00000$.
+
+\textbf{Interpretación.} La factorización se hizo una vez y se usó tres veces. Los elementos de la diagonal de
+$[A]^{-1}$ son los mayores porque en $[A]$ domina la diagonal: cada incógnita responde sobre todo a su propia
+ecuación.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.4. Masas y resortes: desplazamientos e inversa de la rigidez (Mecatrónica)}
+\fuente{Chapra y Canale (2015), sección 12.4, pp.~259--261; la carga adicional del paso 4 es propia.}
+\textbf{Enunciado.} Tres masas $m_1=2$, $m_2=3$ y $m_3=2.5$~kg cuelgan en serie de resortes con $k=10$~N/m (entre
+el techo y $m_1$ hay un resorte y entre $m_1$ y $m_2$ hay dos). En equilibrio,
+\[
+[K]\{x\}=\{W\},\qquad
+[K]=\begin{bmatrix}3k&-2k&0\\-2k&3k&-k\\0&-k&k\end{bmatrix}=\begin{bmatrix}30&-20&0\\-20&30&-10\\0&-10&10\end{bmatrix},
+\]
+\[
+\{W\}=\begin{Bmatrix}m_1g\\m_2g\\m_3g\end{Bmatrix}=\begin{Bmatrix}19.62\\29.43\\24.525\end{Bmatrix}.
+\]
+Calcule los desplazamientos y $[K]^{-1}$, y use la inversa para saber cuánto bajan las masas si se agregan 5~kg a
+$m_3$.
+
+\textbf{Paso 1. Factorizar.} $l_{21}=-20/30=-0.666667$, $u_{22}=30-(-0.666667)(-20)=16.6667$, $u_{23}=-10$;
+$l_{32}=-10/16.6667=-0.6$, $u_{33}=10-(-0.6)(-10)=4$:
+\[
+[L]=\begin{bmatrix}1&0&0\\-0.666667&1&0\\0&-0.6&1\end{bmatrix},\qquad
+[U]=\begin{bmatrix}30&-20&0\\0&16.6667&-10\\0&0&4\end{bmatrix}.
+\]
+
+\textbf{Paso 2. Desplazamientos.} Adelante: $d_1=19.62$, $d_2=29.43+0.666667(19.62)=42.51$,
+$d_3=24.525+0.6(42.51)=50.031$. Atrás: $x_3=50.031/4=12.508$, $x_2=(42.51+10(12.508))/16.6667=10.055$,
+$x_1=(19.62+20(10.055))/30=7.358$~m. (El libro redondea a $7.36$, $10.06$ y $12.51$~m.)
+
+\textbf{Paso 3. Inversa.} Con los tres vectores unitarios:
+\[
+[K]^{-1}=\begin{bmatrix}0.1&0.1&0.1\\0.1&0.15&0.15\\0.1&0.15&0.25\end{bmatrix}~\text{m/N}.
+\]
+La columna 3 dice que 1~N hacia abajo en $m_3$ baja $m_1$ 0.1~m, $m_2$ 0.15~m y $m_3$ 0.25~m.
+
+\textbf{Paso 4. Carga adicional.} 5~kg en $m_3$ son $5(9.81)=49.05$~N. Por proporcionalidad, el desplazamiento
+adicional es $49.05$ veces la columna 3: $\{4.905,\,7.358,\,12.263\}$~m, sin resolver otro sistema.
+
+\textbf{Interpretación.} $[K]$ es simétrica y definida positiva (se podría usar Cholesky), y $[K]^{-1}$ también es
+simétrica: la masa $i$ se mueve por una fuerza en $j$ lo mismo que la $j$ por una fuerza en $i$ (reciprocidad).
+Los desplazamientos son grandes porque los resortes son muy blandos; con $k$ realista se escalan por $10/k$.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.5. Algoritmo de Thomas}
+\fuente{Chapra y Canale (2015), ejemplo 11.1, pp.~238--239.}
+\textbf{Enunciado.} Resuelva el sistema tridiagonal (temperaturas en cuatro puntos de una barra calentada)
+\[
+\begin{bmatrix}2.04&-1&&\\-1&2.04&-1&\\&-1&2.04&-1\\&&-1&2.04\end{bmatrix}
+\begin{Bmatrix}T_1\\T_2\\T_3\\T_4\end{Bmatrix}=\begin{Bmatrix}40.8\\0.8\\0.8\\200.8\end{Bmatrix}.
+\]
+
+\textbf{Paso 1. Descomposición.} $e_2=-1/2.04=-0.490196$, $f_2=2.04-(-0.490196)(-1)=1.549804$;
+$e_3=-1/1.549804=-0.645243$, $f_3=2.04-0.645243=1.394757$; $e_4=-1/1.394757=-0.716971$,
+$f_4=2.04-0.716971=1.323029$.
+
+\textbf{Paso 2. Adelante.} $r_2=0.8-(-0.490196)(40.8)=20.8$, $r_3=0.8-(-0.645243)(20.8)=14.221053$,
+$r_4=200.8-(-0.716971)(14.221053)=210.996078$.
+
+\textbf{Paso 3. Atrás.} $T_4=210.996078/1.323029=159.480$, $T_3=(14.221053+159.480)/1.394757=124.538$,
+$T_2=(20.8+124.538)/1.549804=93.778$, $T_1=(40.8+93.778)/2.04=65.970$.
+
+\textbf{Interpretación.} Se hicieron unas $8n$ operaciones en vez de $\frac23n^3$. Con $n=10\,000$ puntos (una
+malla fina) son $8\times10^4$ operaciones frente a $6.7\times10^{11}$, y solo se guardan $3n$ números en vez de
+$n^2=10^8$.
+\end{ejemplo}
+
+\begin{nota}[Cifras en el ejemplo 3.5]
+Chapra y Canale (2015, p.~239) muestran los factores con tres cifras ($e_2=-0.49$, $f_2=1.550$, \dots), pero sus
+resultados finales salen de arrastrar todas las cifras: si se usaran los valores redondeados que aparecen
+escritos, $T_3$ daría $124.517$ en lugar de $124.538$. Por eso aquí se escriben seis cifras.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.6. Descomposición de Cholesky}
+\fuente{Chapra y Canale (2015), ejemplo 11.2, p.~240.}
+\textbf{Enunciado.} Factorice $[A]=\begin{bmatrix}6&15&55\\15&55&225\\55&225&979\end{bmatrix}$ como $[L][L]^T$.
+
+\textbf{Paso 1. Fila 1.} $l_{11}=\sqrt{6}=2.4495$.
+
+\textbf{Paso 2. Fila 2.} $l_{21}=15/2.4495=6.1237$; $l_{22}=\sqrt{55-6.1237^2}=\sqrt{17.5}=4.1833$.
+
+\textbf{Paso 3. Fila 3.} $l_{31}=55/2.4495=22.454$; $l_{32}=(225-6.1237(22.454))/4.1833=20.917$;
+$l_{33}=\sqrt{979-22.454^2-20.917^2}=6.1101$.
+\[
+[L]=\begin{bmatrix}2.4495&0&0\\6.1237&4.1833&0\\22.454&20.917&6.1101\end{bmatrix}.
+\]
+
+\textbf{Interpretación.} Todos los radicandos fueron positivos: la matriz es definida positiva. Esta matriz es la
+de las ecuaciones normales de un ajuste por mínimos cuadrados con un polinomio de grado 2, que aparecerá en la
+Unidad 4.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\texttt{codigo/lu\_doolittle.py} guarda los factores de Gauss en $[L]$ y separa las dos sustituciones:
+\codigo[firstline=10,lastline=41]{lu_doolittle.py}
+\begin{salida}
+{d} = [  7.85      -19.5616667  70.0842932]
+{x} = [ 3.  -2.5  7. ]
+{x} para b = [20, 50, 15]: [6.9989494 7.1042486 1.4321165]
+\end{salida}
+
+\texttt{codigo/lu\_pivoteo.py} agrega el pivoteo. Observe que al intercambiar filas se intercambian también las
+columnas ya calculadas de $[L]$ (línea \texttt{L[[k, p], :k] = \dots}):
+\codigo[firstline=13,lastline=30]{lu_pivoteo.py}
+La salida reproduce $[P]$, $[L]$, $[U]$ y la solución del ejemplo 3.2, y la compara con SciPy
+(funciones \texttt{lu\_factor} y \texttt{lu\_solve} de \texttt{scipy.linalg}).
+
+\texttt{codigo/inversa\_lu.py} calcula la inversa columna por columna y resuelve el ejemplo 3.4:
+\codigo[firstline=12,lastline=21]{inversa_lu.py}
+\begin{salida}
+Desplazamientos x (m): [ 7.3575  10.05525 12.50775]
+[K]^-1 (m/N) =
+ [[0.1  0.1  0.1 ]
+ [0.1  0.15 0.15]
+ [0.1  0.15 0.25]]
+Desplazamiento adicional por 5 kg en m3: [ 4.905   7.3575 12.2625]
+\end{salida}
+
+Los algoritmos de Thomas y de Cholesky están en \texttt{codigo/thomas.py} y \texttt{codigo/cholesky.py}:
+\codigo[firstline=10,lastline=25]{thomas.py}
+\codigo[firstline=12,lastline=23]{cholesky.py}
+\begin{salida}
+T = [ 65.97   93.778 124.538 159.48 ]
+\end{salida}
+
+Por último, \texttt{codigo/lu\_varios\_lados.py} resuelve 100 sistemas de $1000\times1000$ con la misma matriz.
+En el computador donde se preparó la guía, repetir \texttt{np.linalg.solve} tardó unos 0.8~s y factorizar una vez
+con \texttt{lu\_factor} y sustituir 100 veces con \texttt{lu\_solve}, unos 0.05~s, con las mismas soluciones.
+
+\begin{nota}[Qué usar en la práctica]
+\begin{itemize}[nosep]
+  \item Un sistema: \texttt{np.linalg.solve(A, b)} (LU con pivoteo, de LAPACK).
+  \item Muchos lados derechos conocidos de una vez: \texttt{np.linalg.solve(A, B)} con $[B]$ de $n\times m$.
+  \item Lados derechos que llegan uno a uno: \texttt{lu\_factor} una vez y \texttt{lu\_solve} cada vez.
+  \item Matriz simétrica definida positiva: \texttt{scipy.linalg.cho\_factor} y \texttt{cho\_solve}.
+  \item Tridiagonal o en banda: \texttt{scipy.linalg.solve\_banded}.
+  \item Evite \texttt{np.linalg.inv(A) @ b} para resolver: cuesta más y acumula más redondeo. La inversa se
+        calcula cuando se necesitan sus elementos, como en el ejemplo 3.4.
+\end{itemize}
+\end{nota}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item LU no es un método distinto de Gauss: es la misma eliminación, organizada para reutilizar el trabajo. Por
+        eso hereda sus problemas (pivotes nulos, redondeo) y su remedio (pivoteo).
+  \item El ahorro aparece con muchos lados derechos: en la prueba con $n=1000$ y $m=100$ la diferencia fue de unas
+        15 veces. La teoría predice más ($m\frac{n^3}{3}$ frente a $\frac{n^3}{3}+mn^2$), pero en Python cada llamada
+        tiene un costo fijo.
+  \item La inversa tiene valor de ingeniería: cada elemento es una sensibilidad. En el ejemplo 3.4, la columna 3 de
+        $[K]^{-1}$ da la respuesta a cualquier carga en $m_3$ sin resolver otro sistema.
+  \item Thomas y Cholesky aprovechan la estructura; no usan pivoteo, así que requieren una matriz diagonalmente
+        dominante (Thomas) o definida positiva (Cholesky). Si no se cumple, puede haber división entre cero o raíz
+        de un número negativo.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E6 a E8 del capítulo 6 corresponden a este capítulo.
+\end{nota}
