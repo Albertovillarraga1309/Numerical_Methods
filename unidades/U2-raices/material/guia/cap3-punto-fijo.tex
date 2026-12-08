@@ -1,0 +1,211 @@
+% ==================================================================
+\section{Iteración de punto fijo}
+\lectura{Chapra y Canale (2015), cap.~6: iteración simple de punto fijo, sección 6.1 (pp.~113--117), con la
+convergencia en la sección 6.1.1 (p.~114), el cuadro 6.1 (p.~116) y el algoritmo en la sección 6.1.2 (p.~117).}
+% ==================================================================
+
+\subsection{Motivación}
+Los métodos cerrados son seguros, pero lentos y necesitan un intervalo con cambio de signo. Los métodos
+\textbf{abiertos} parten de un solo valor inicial (o de dos que no tienen que encerrar la raíz) y, cuando convergen,
+suelen hacerlo mucho más rápido. A cambio, pueden diverger. La iteración de punto fijo es el más simple de ellos y
+sirve para entender a los demás: Newton-Raphson (capítulo 4) es un punto fijo con una $g$ muy bien escogida.
+
+Muchos modelos de ingeniería ya vienen escritos en la forma $x=g(x)$. En un diodo en serie con una resistencia, el
+voltaje del diodo depende de la corriente, y la corriente depende del voltaje del diodo (ejemplo 3.3). Iterar
+``calcule la corriente, luego el voltaje, luego la corriente\ldots'' es justamente una iteración de punto fijo.
+
+\subsection{Fundamento matemático}
+Se reescribe $f(x)=0$ como $x=g(x)$, despejando $x$ o sumando $x$ a ambos lados (Chapra y Canale, 2015, ec.~6.1,
+p.~113). Un número $x_r$ con $x_r=g(x_r)$ se llama \textbf{punto fijo} de $g$, y es raíz de $f$. A partir de un
+valor inicial $x_0$ se itera (ec.~6.2, p.~114)
+\[
+x_{i+1}=g(x_i),\qquad
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\,\%.
+\]
+
+\begin{definicion}{Convergencia de la iteración de punto fijo}
+Restando $x_r=g(x_r)$ de $x_{i+1}=g(x_i)$ y aplicando el teorema del valor medio, existe $\xi$ entre $x_i$ y $x_r$
+tal que (Chapra y Canale, 2015, cuadro 6.1, p.~116)
+\[
+E_{t,i+1}=g'(\xi)\,E_{t,i},\qquad E_{t,i}=x_r-x_i .
+\]
+\begin{itemize}[nosep]
+  \item Si $|g'(x)|<1$ en un entorno de la raíz que contenga a $x_0$, los errores disminuyen y la iteración converge.
+  \item Si $|g'(x)|>1$ cerca de la raíz, los errores crecen y la iteración se aleja de ella.
+  \item Si $g'>0$ la aproximación es \textbf{monótona}; si $g'<0$ es \textbf{oscilatoria} (los errores cambian de
+        signo).
+\end{itemize}
+Cerca de la raíz, $E_{t,i+1}\approx g'(x_r)\,E_{t,i}$: cada error es una fracción fija del anterior. Esto se llama
+\textbf{convergencia lineal}, y la fracción $|g'(x_r)|$ dice qué tan rápida es: cuanto más pequeña, mejor.
+\end{definicion}
+
+Esta es una condición \emph{suficiente}, y su forma correcta es local: $|g'|<1$ debe cumplirse en un entorno de la
+raíz, no solo en el punto inicial. Para una garantía global se usa el teorema de punto fijo (Burden y Faires, 2010,
+sección 2.2): si $g$ es continua, lleva el intervalo $[a,b]$ dentro de sí mismo y $|g'(x)|\le k<1$ en todo $[a,b]$,
+entonces hay un único punto fijo en $[a,b]$ y la iteración converge a él desde cualquier $x_0\in[a,b]$.
+
+\subsubsection*{Interpretación gráfica}
+La raíz es el corte de las curvas $y_1=x$ y $y_2=g(x)$ (Chapra y Canale, 2015, ejemplo 6.2, p.~115). La iteración
+dibuja una ``escalera'' (si $g'>0$) o una ``telaraña'' (si $g'<0$) entre las dos curvas. Converge si $g$ es menos
+inclinada que la recta $y=x$ cerca del corte (figura 6.3 del libro, p.~116).
+
+\subsection{Algoritmo}
+\begin{enumerate}[nosep]
+  \item Escriba $f(x)=0$ como $x=g(x)$ y verifique que $|g'|<1$ cerca de la raíz buscada.
+  \item Escoja $x_0$, la tolerancia $\varepsilon_s$ y un número máximo de iteraciones.
+  \item Calcule $x_{i+1}=g(x_i)$ y $\varepsilon_a$.
+  \item Si $\varepsilon_a<\varepsilon_s$, termine. Si se alcanzó el máximo de iteraciones, termine e informe que
+        no hubo convergencia. Si no, vuelva al paso 3.
+\end{enumerate}
+El máximo de iteraciones es obligatorio: a diferencia de la bisección, nada garantiza que la iteración termine
+(Chapra y Canale, 2015, sección 6.1.2, p.~117).
+
+\begin{ejemplo}{Ejemplo 3.1. Iteración simple: $x=e^{-x}$}
+\fuente{Chapra y Canale (2015), ejemplo 6.1, p.~114. Se agrega la columna de razones de error.}
+\textbf{Enunciado.} Halle la raíz de $f(x)=e^{-x}-x$ con $x_0=0$. La raíz verdadera es $x_r=0.56714329$.\\
+\textbf{Paso 1. Despeje.} $x=e^{-x}$, es decir, $g(x)=e^{-x}$, con $g'(x)=-e^{-x}$. En la raíz,
+$g'(x_r)=-0.5671$: $|g'|<1$ y negativa, así que se espera convergencia oscilatoria.\\
+\textbf{Paso 2. Iteración 1.} $x_1=e^{-0}=1$, $\varepsilon_a=100\,\%$,
+$\varepsilon_t=|(0.567143-1)/0.567143|\cdot100=76.3\,\%$.\\
+\textbf{Paso 3. Iteración 2.} $x_2=e^{-1}=0.367879$,
+$\varepsilon_a=|(0.367879-1)/0.367879|\cdot100=171.8\,\%$, $\varepsilon_t=35.1\,\%$.\\
+\textbf{Paso 4. Siguientes iteraciones} (programa \texttt{tablas\_punto\_fijo.py}):
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$i$ & $x_i$ & $\varepsilon_a$ (\%) & $\varepsilon_t$ (\%) & $E_{t,i}/E_{t,i-1}$\\
+\midrule
+1 & 1.000000 & 100   & 76.32 & $-0.7632$\\
+2 & 0.367879 & 171.8 & 35.13 & $-0.4603$\\
+3 & 0.692201 & 46.85 & 22.05 & $-0.6276$\\
+4 & 0.500474 & 38.31 & 11.76 & $-0.5331$\\
+5 & 0.606244 & 17.45 & 6.894 & $-0.5865$\\
+6 & 0.545396 & 11.16 & 3.835 & $-0.5562$\\
+7 & 0.579612 & 5.903 & 2.199 & $-0.5734$\\
+8 & 0.560115 & 3.481 & 1.239 & $-0.5636$\\
+9 & 0.571143 & 1.931 & 0.7053 & $-0.5691$\\
+10 & 0.564879 & 1.109 & 0.3992 & $-0.5660$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretación.} Los valores oscilan alrededor de la raíz porque $g'<0$. La razón entre errores
+consecutivos tiende a $g'(x_r)=-0.5671$: es la ``proporción de 0.5 a 0.6'' que Chapra y Canale (2015, p.~114)
+observan en la tabla, y la columna nueva muestra de dónde sale. Después de 10 iteraciones el error verdadero aún
+es del 0.4\,\%: con razón 0.57 la velocidad es parecida a la de la bisección (razón 0.5) y está muy lejos de
+Newton-Raphson (ejemplo 4.1).
+\end{ejemplo}
+
+\begin{nota}[Una diferencia de redondeo con el libro]
+Para $i=4$ el libro da $0.500473$ y aquí se obtiene $0.500474$. El libro redondeó $x_3$ a seis cifras antes de
+evaluar $e^{-x_3}$: $e^{-0.692201}=0.5004733$. Con $x_3$ sin redondear resulta $0.5004735$. La diferencia no afecta
+las conclusiones.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.2. El despeje decide: tres $g$ para la misma ecuación}
+\fuente{Ejemplo propio. Ecuación $x^2-x-1=0$, cuya raíz positiva es la razón áurea $\varphi=(1+\sqrt5)/2=1.618034$.}
+\textbf{Enunciado.} Compare tres formas de escribir $x^2-x-1=0$ como $x=g(x)$, partiendo de $x_0=1.5$.\\
+\textbf{Paso 1. Despejes y derivadas en la raíz.}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Despeje & $g'(x)$ & $g'(\varphi)$ & Predicción\\
+\midrule
+$g_1(x)=\sqrt{x+1}$ & $\dfrac{1}{2\sqrt{x+1}}$ & $0.3090$ & converge, monótona\\[1ex]
+$g_2(x)=x^2-1$ & $2x$ & $3.2361$ & diverge\\[0.5ex]
+$g_3(x)=1+\dfrac1x$ & $-\dfrac{1}{x^2}$ & $-0.3820$ & converge, oscilatoria\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Paso 2. Primera iteración de cada una.}
+$g_1(1.5)=\sqrt{2.5}=1.581139$; $\;g_2(1.5)=1.25$; $\;g_3(1.5)=1+1/1.5=1.666667$.
+El error inicial es $E_{t,0}=\varphi-1.5=0.118034$. Con $g_1$ el nuevo error es $0.036895$ (razón $0.3126$), con
+$g_2$ es $0.368034$ (razón $3.118$) y con $g_3$ es $-0.048633$ (razón $-0.4120$).\\
+\textbf{Paso 3. Iteraciones siguientes} (programa \texttt{tablas\_punto\_fijo.py}):
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$i$ & $g_1$: $x_i$ & $\varepsilon_t$ (\%) & $g_2$: $x_i$ & $g_3$: $x_i$ & $\varepsilon_t$ (\%)\\
+\midrule
+1 & 1.581139 & 2.28   & 1.250000 & 1.666667 & 3.006\\
+2 & 1.606592 & 0.7071 & 0.562500 & 1.600000 & 1.115\\
+3 & 1.614494 & 0.2188 & $-0.683594$ & 1.625000 & 0.4305\\
+4 & 1.616940 & 0.06762 & $-0.532700$ & 1.615385 & 0.1637\\
+5 & 1.617696 & 0.0209 & $-0.716231$ & 1.619048 & 0.06265\\
+6 & 1.617929 & 0.006458 & $-0.487013$ & 1.617647 & 0.02391\\
+7 & 1.618002 & 0.001996 & $-0.762818$ & 1.618182 & 0.009136\\
+8 & 1.618024 & 0.0006167 & $-0.418108$ & 1.617978 & 0.003489\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretación.} Las tres predicciones se cumplen. Con $g_1$ cada error es $0.309$ veces el anterior y los
+valores suben hacia $\varphi$ sin pasarse. Con $g_3$ la razón es $-0.382$ y los valores saltan a uno y otro lado.
+Con $g_2$ el primer paso ya se aleja de $\varphi$. Tampoco converge a la otra raíz, $-0.618$, porque allí
+$|g_2'|=1.236>1$: si se continúa, la iteración termina atrapada en el ciclo $0,-1,0,-1,\ldots$ y nunca se detiene
+con $\varepsilon_a<\varepsilon_s$. \textbf{La ecuación es la misma; lo que cambia es el despeje.}
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.3. Aplicación: punto de operación de un diodo (Electrónica)}
+\fuente{Ejemplo propio. Modelo de Shockley del diodo, presentado en el capítulo 1.}
+\textbf{Enunciado.} Una fuente $V_s=5$~V alimenta un diodo en serie con $R=1$~k$\Omega$. Con $I_s=10^{-12}$~A,
+$n=1$ y $V_T=0.02585$~V, halle el voltaje del diodo $V_D$ y la corriente $I$.\\
+\textbf{Paso 1. Modelo.} Por la ley de voltajes de Kirchhoff y la ecuación de Shockley,
+\[
+I=\frac{V_s-V_D}{R}=I_s\left(e^{V_D/(nV_T)}-1\right).
+\]
+\textbf{Paso 2. Despeje.} Despejando $V_D$ de la exponencial,
+\[
+V_D=g(V_D)=nV_T\ln\!\left(\frac{V_s-V_D}{R\,I_s}+1\right),\qquad
+g'(V_D)=-\frac{nV_T}{V_s-V_D+R\,I_s}.
+\]
+Para $V_D$ entre 0 y 1~V, $|g'|\le 0.02585/4\approx0.0065$: la iteración converge muy rápido.\\
+\textbf{Paso 3. Iteración 1.} Con $V_0=0.7$~V:
+$V_1=0.02585\ln\!\left(\dfrac{4.3}{10^{-9}}+1\right)=0.573402$~V, $\varepsilon_a=22.1\,\%$.\\
+\textbf{Paso 4. Iteración 2.} $V_2=0.02585\ln\!\left(\dfrac{4.426598}{10^{-9}}+1\right)=0.574152$~V,
+$\varepsilon_a=0.131\,\%$.\\
+\textbf{Paso 5. Siguientes.} $V_3=0.574147314$, $V_4=0.574147339$~V, con $\varepsilon_a=4.5\times10^{-6}\,\%$.
+Resultado: $V_D=0.574147$~V e $I=(5-0.574147)/1000=4.425853$~mA.\\
+\textbf{Interpretación.} En la raíz $g'=-0.00584$: cada iteración gana más de dos cifras. El otro despeje,
+$V_D=V_s-R\,I_s(e^{V_D/(nV_T)}-1)$, tiene $|g'|=R\,I_s\,e^{V_D/(nV_T)}/(nV_T)\approx171$ en la raíz y diverge.
+Escoger el despeje es parte del diseño del método.
+\end{ejemplo}
+
+\begin{nota}[Cómo construir una buena $g$]
+Una forma general es $g(x)=x-\lambda f(x)$ con $\lambda\neq0$. Su derivada en la raíz es
+$g'(x_r)=1-\lambda f'(x_r)$. Si se escoge $\lambda\approx1/f'(x_r)$, entonces $g'(x_r)\approx0$ y la convergencia
+es mucho más rápida. Tomar $\lambda=1/f'(x_i)$ en cada iteración da exactamente el método de Newton-Raphson del
+capítulo 4.
+\end{nota}
+
+\subsection{Implementación en Python}
+La función \texttt{punto\_fijo} del archivo \texttt{codigo/punto\_fijo.py} recibe $g$, el valor inicial, la
+tolerancia en porcentaje y el máximo de iteraciones. El denominador se protege para no dividir entre cero si
+$x_{i+1}=0$:
+\codigo[firstline=5,lastline=13]{punto_fijo.py}
+
+Con el ejemplo 3.1 y $\varepsilon_s=0.5\,\%$ (\texttt{python punto\_fijo.py}):
+\begin{salida}
+Raiz aproximada = 0.566415
+Iteraciones = 12
+Error aproximado = 0.3556 %
+\end{salida}
+La función devuelve el último valor y el número de iteraciones también cuando no converge. Quien la usa debe
+comparar las iteraciones devueltas con \texttt{imax}: si son iguales, el resultado no es confiable. Las tablas de
+los ejemplos 3.1 a 3.3 se obtienen con \texttt{codigo/tablas\_punto\_fijo.py}, que además imprime la razón
+$E_{t,i+1}/E_{t,i}$ para comprobar la teoría.
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item \textbf{Convergencia condicionada.} Converge si $|g'|<1$ cerca de la raíz y $x_0$ está suficientemente
+        cerca. Antes de iterar, calcule $g'$ (ejemplos 3.2 y 3.3).
+  \item \textbf{Velocidad lineal.} El error se multiplica por $|g'(x_r)|$ en cada paso. Con $|g'(x_r)|=0.31$ se
+        gana media cifra por iteración; con $0.0058$, más de dos.
+  \item \textbf{Criterio de parada.} Si $g'(x_r)$ es cercano a 1, $\varepsilon_a$ puede ser pequeño aunque el
+        error verdadero sea grande, porque los pasos son cortos. Una estimación más segura del error es
+        $|x_{i+1}-x_i|\,|g'|/(1-|g'|)$.
+  \item \textbf{Limitaciones.} La ecuación admite muchos despejes y no todos sirven; puede diverger o quedar en un
+        ciclo; siempre se necesita un máximo de iteraciones.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+El ejercicio E6 del capítulo 6 corresponde a este capítulo.
+\end{nota}

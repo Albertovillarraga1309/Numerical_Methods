@@ -1,0 +1,229 @@
+% ==================================================================
+\section{Método de Newton-Raphson}
+\lectura{Chapra y Canale (2015), cap.~6: Newton-Raphson, sección 6.2 (pp.~117--121), con la deducción por Taylor
+en el cuadro 6.2 (p.~119), las desventajas en la sección 6.2.2 (pp.~119--120) y el algoritmo en la sección 6.2.3
+(p.~121); raíces múltiples, sección 6.5 (pp.~127--130).}
+% ==================================================================
+
+\subsection{Motivación}
+Newton-Raphson es el método de raíces más usado en ingeniería. Lo emplean los simuladores de circuitos (como SPICE)
+para hallar el punto de operación de diodos y transistores, los programas de análisis de estructuras y los
+algoritmos de cinemática inversa de robots. Su atractivo es la velocidad: cerca de la raíz, el número de cifras
+correctas se duplica en cada iteración. Su precio es que necesita la derivada y un buen valor inicial.
+
+\subsection{Fundamento matemático}
+\subsubsection*{Deducción geométrica}
+En $x_i$ se traza la recta tangente a $f$. Su pendiente es $f'(x_i)$ y corta el eje $x$ en $x_{i+1}$:
+\[
+f'(x_i)=\frac{f(x_i)-0}{x_i-x_{i+1}}
+\qquad\Longrightarrow\qquad
+\boxed{\,x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}\,}
+\]
+(Chapra y Canale, 2015, ecs.~6.5 y 6.6, p.~117).
+
+\subsubsection*{Deducción con la serie de Taylor (Unidad 1)}
+Se trunca la serie de Taylor de $f$ alrededor de $x_i$ después del término de primer orden y se pide que la
+aproximación valga cero en $x_{i+1}$:
+\[
+f(x_{i+1})\approx f(x_i)+f'(x_i)(x_{i+1}-x_i)=0,
+\]
+que da la misma fórmula. Si se conserva el término de segundo orden y se evalúa en la raíz exacta $x_r$, se obtiene
+cómo se propaga el error (Chapra y Canale, 2015, cuadro 6.2, p.~119):
+
+\begin{definicion}{Convergencia cuadrática de Newton-Raphson}
+Si $f'(x_r)\neq0$ (raíz simple) y $x_0$ está suficientemente cerca de $x_r$,
+\[
+E_{t,i+1}\approx-\frac{f''(x_r)}{2f'(x_r)}\,E_{t,i}^{\,2},\qquad E_{t,i}=x_r-x_i .
+\]
+El error nuevo es proporcional al \textbf{cuadrado} del anterior: si $E_{t,i}\approx10^{-3}$, entonces
+$E_{t,i+1}\approx10^{-6}$. El número de cifras correctas se duplica en cada iteración.
+\end{definicion}
+
+\begin{nota}[Newton-Raphson es un punto fijo]
+La fórmula es $x_{i+1}=g(x_i)$ con $g(x)=x-f(x)/f'(x)$. Derivando, $g'(x)=f(x)f''(x)/[f'(x)]^2$, que vale
+\textbf{cero} en una raíz simple. Por el capítulo 3, una $g$ con $g'(x_r)=0$ converge más rápido que cualquier
+iteración lineal: el término de primer orden del error desaparece y queda el cuadrático.
+\end{nota}
+
+\subsection{Algoritmo}
+\begin{enumerate}[nosep]
+  \item Defina $f$ y $f'$; escoja $x_0$ (de una gráfica o del conocimiento físico del problema), las tolerancias y
+        un número máximo de iteraciones.
+  \item Si $|f'(x_i)|$ es casi cero, detenga el cálculo y avise.
+  \item Calcule $x_{i+1}=x_i-f(x_i)/f'(x_i)$ y $\varepsilon_a$.
+  \item Termine cuando $\varepsilon_a<\varepsilon_s$ \textbf{y} $|f(x_{i+1})|$ sea pequeño, o cuando se alcance el
+        máximo de iteraciones (en ese caso informe que no convergió).
+\end{enumerate}
+Chapra y Canale (2015, sección 6.2.3, p.~121) recomiendan además graficar la función, sustituir siempre la raíz
+final en $f$ para confirmar que el resultado es cercano a cero, limitar las iteraciones y vigilar que $f'$ no se
+anule.
+
+\begin{ejemplo}{Ejemplo 4.1. Newton-Raphson para $e^{-x}-x$}
+\fuente{Chapra y Canale (2015), ejemplo 6.3, p.~117. Es la misma ecuación del ejemplo 3.1.}
+\textbf{Enunciado.} Halle la raíz de $f(x)=e^{-x}-x$ con $x_0=0$.\\
+\textbf{Paso 1. Derivada.} $f'(x)=-e^{-x}-1$, así que
+$x_{i+1}=x_i-\dfrac{e^{-x_i}-x_i}{-e^{-x_i}-1}$.\\
+\textbf{Paso 2. Iteración 1.} $f(0)=1$, $f'(0)=-2$, $x_1=0-\dfrac{1}{-2}=0.5$; $\varepsilon_t=11.8\,\%$.\\
+\textbf{Paso 3. Iteración 2.} $f(0.5)=e^{-0.5}-0.5=0.106531$, $f'(0.5)=-e^{-0.5}-1=-1.606531$,
+$x_2=0.5-\dfrac{0.106531}{-1.606531}=0.566311$; $\varepsilon_t=0.147\,\%$.\\
+\textbf{Paso 4. Siguientes} (programa \texttt{tablas\_newton.py}):
+\begin{center}\small
+\begin{tabular}{rlrr}
+\toprule
+$i$ & \multicolumn{1}{c}{$x_i$} & $\varepsilon_t$ (\%) & $E_{t,i}/E_{t,i-1}^2$\\
+\midrule
+0 & 0 & 100 & \\
+1 & 0.500000000000 & 11.8 & 0.20875\\
+2 & 0.566311003197 & 0.147 & 0.18462\\
+3 & 0.567143165035 & $2.21\times10^{-5}$ & 0.18099\\
+4 & 0.567143290410 & $4.89\times10^{-13}$ & 0.17657\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretación.} Con la misma ecuación y el mismo $x_0$, el punto fijo del ejemplo 3.1 seguía con un error
+del 0.4\,\% tras 10 iteraciones; Newton-Raphson llega al límite de la doble precisión en 4. En la iteración 4 la
+razón ya no es confiable porque el error está cerca del redondeo de la máquina.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.2. Comprobar la convergencia cuadrática}
+\fuente{Chapra y Canale (2015), ejemplo 6.4, pp.~118--119.}
+\textbf{Enunciado.} Prediga los errores del ejemplo 4.1 con la fórmula de convergencia cuadrática.\\
+\textbf{Paso 1. Constante.} En $x_r=0.56714329$: $f'(x_r)=-e^{-x_r}-1=-1.56714329$ y
+$f''(x_r)=e^{-x_r}=0.56714329$. Entonces
+$-\dfrac{f''(x_r)}{2f'(x_r)}=\dfrac{0.56714329}{2(1.56714329)}=0.18095$.\\
+\textbf{Paso 2. Predicciones.} Con $E_{t,0}=0.56714329$:
+$E_{t,1}\approx0.18095(0.56714329)^2=0.0582$ (real: $0.0671$);
+$E_{t,2}\approx0.18095(0.0671433)^2=0.000816$ (real: $0.000832$);
+$E_{t,3}\approx0.18095(0.000832287)^2=1.25\times10^{-7}$ (real: $1.25\times10^{-7}$).\\
+\textbf{Interpretación.} La predicción mejora a medida que $x_i$ se acerca a la raíz, porque la fórmula supone que
+$f''$ y $f'$ se evalúan en $x_r$. La última columna de la tabla del ejemplo 4.1 tiende a 0.18095, como predice
+la teoría.
+\end{ejemplo}
+
+\subsection{Cuándo falla Newton-Raphson}
+No hay un criterio general que garantice la convergencia: depende de la función y del valor inicial (Chapra y
+Canale, 2015, sección 6.2.2, pp.~119--120). Los casos típicos (figura 6.6 del libro, p.~120) son:
+\begin{itemize}[nosep]
+  \item un punto de inflexión cerca de la raíz, que hace que las iteraciones se alejen;
+  \item oscilación alrededor de un mínimo o máximo local;
+  \item una pendiente casi horizontal, que lanza la iteración lejos, incluso cerca de otra raíz;
+  \item $f'(x_i)=0$, que produce una división entre cero.
+\end{itemize}
+
+\begin{ejemplo}{Ejemplo 4.3. Un valor inicial lejano: $x^{10}-1$}
+\fuente{Chapra y Canale (2015), ejemplo 6.5, pp.~119--120, con $x_0=0.5$. El caso $x_0=1.5$ es propio.}
+\textbf{Enunciado.} Halle la raíz positiva de $f(x)=x^{10}-1$ partiendo de $x_0=0.5$ y de $x_0=1.5$.\\
+\textbf{Paso 1. Fórmula.} $x_{i+1}=x_i-\dfrac{x_i^{10}-1}{10x_i^{9}}$.\\
+\textbf{Paso 2. Desde $x_0=0.5$.} $f(0.5)=-0.999023$ y $f'(0.5)=0.019531$, casi horizontal:
+$x_1=0.5+\dfrac{0.999023}{0.019531}=51.65$. A partir de ahí, como $x^{10}$ domina, cada paso solo reduce $x$ en
+un 10\,\%: $46.485$, $41.8365$, $37.65285$, $33.887565$, \ldots{} Se necesitan 43 iteraciones para llegar a
+$|x-1|<10^{-10}$.\\
+\textbf{Paso 3. Desde $x_0=1.5$.} $1.352601$, $1.223940$, $1.117770$, $1.042707$, $1.007070$, \ldots{} y
+8 iteraciones en total.\\
+\textbf{Interpretación.} Lejos de la raíz Newton-Raphson no es cuadrático: con $x$ grande,
+$x_{i+1}\approx x_i-x_i/10=0.9\,x_i$, una convergencia lineal y lenta. La rapidez solo aparece cerca de la raíz.
+Por eso conviene empezar con una gráfica o con unas iteraciones de bisección.
+\end{ejemplo}
+
+\subsection{Raíces múltiples}
+Una raíz es \textbf{múltiple} cuando $f$ y $f'$ se anulan en ella; por ejemplo, $f(x)=(x-3)(x-1)^2$ tiene una raíz
+doble en $x=1$. Las raíces de multiplicidad par no cambian de signo, así que los métodos cerrados no las encuentran.
+Newton-Raphson sí, pero converge solo en forma \textbf{lineal} y $f'$ tiende a cero en el denominador (Chapra y
+Canale, 2015, sección 6.5, pp.~127--129). Hay dos correcciones:
+\begin{align*}
+&\text{Se conoce la multiplicidad } m \text{ (ec.~6.12):} &
+x_{i+1}&=x_i-m\,\frac{f(x_i)}{f'(x_i)},\\
+&\text{No se conoce (ec.~6.16):} &
+x_{i+1}&=x_i-\frac{f(x_i)f'(x_i)}{[f'(x_i)]^2-f(x_i)f''(x_i)}.
+\end{align*}
+La segunda aplica Newton a $u(x)=f(x)/f'(x)$, que tiene las mismas raíces que $f$, pero todas simples.
+
+\begin{ejemplo}{Ejemplo 4.4. Raíz doble de $(x-3)(x-1)^2$}
+\fuente{Chapra y Canale (2015), ejemplo 6.10, pp.~129--130. La columna con $m=2$ es propia.}
+\textbf{Enunciado.} Calcule la raíz doble de $f(x)=x^3-5x^2+7x-3$ con $x_0=0$ por Newton estándar, por la
+ec.~6.12 con $m=2$ y por la ec.~6.16.\\
+\textbf{Paso 1. Derivadas.} $f'(x)=3x^2-10x+7$, $f''(x)=6x-10$.\\
+\textbf{Paso 2. Primera iteración.} $f(0)=-3$, $f'(0)=7$, $f''(0)=-10$.
+Estándar: $x_1=0+3/7=0.428571$. Con $m=2$: $x_1=0+2(3/7)=0.857143$.
+Ec.~6.16: $x_1=0-\dfrac{(-3)(7)}{49-(-3)(-10)}=\dfrac{21}{19}=1.105263$.\\
+\textbf{Paso 3. Siguientes} (programas \texttt{newton\_raices\_multiples.py} y \texttt{tablas\_newton.py}):
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Estándar} & \multicolumn{2}{c}{$m=2$ (ec.~6.12)} & \multicolumn{2}{c}{Ec.~6.16}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$i$ & $x_i$ & $\varepsilon_t$ (\%) & $x_i$ & $\varepsilon_t$ (\%) & $x_i$ & $\varepsilon_t$ (\%)\\
+\midrule
+1 & 0.4285714 & 57.1 & 0.8571429 & 14.3 & 1.1052632 & 10.5\\
+2 & 0.6857143 & 31.4 & 0.9953917 & 0.461 & 1.0030817 & 0.308\\
+3 & 0.8328654 & 16.7 & 0.9999947 & $5.3\times10^{-4}$ & 1.0000024 & $2.4\times10^{-4}$\\
+4 & 0.9133299 & 8.67 & 1.0000000 & $1.0\times10^{-9}$ & 1.0000000 & $3.7\times10^{-9}$\\
+5 & 0.9557833 & 4.42 & & & & \\
+6 & 0.9776551 & 2.23 & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretación.} El método estándar reduce el error a la mitad en cada paso (lineal, con razón 1/2, como
+la bisección). Las dos correcciones recuperan la convergencia rápida. Las dos se detienen en un error cercano a
+$10^{-9}$ y no en $10^{-16}$: cerca de una raíz doble, $f$ y $f'$ son tan pequeñas que el redondeo domina. Si se
+sigue iterando con $m=2$, la quinta iteración vuelve a $0.99998$. Por eso hay que detenerse cuando $f(x)$ llega a
+cero, antes de que $f'$ lo haga (Chapra y Canale, 2015, p.~129).
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+Para $i=4$ del método estándar el libro da $0.9133290$ y aquí se obtiene $0.9133299$. Con $x_3=0.8328654$ la fórmula
+da $0.913330$, así que el valor del libro parece una errata en la última cifra.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 4.5. Aplicación: el diodo del ejemplo 3.3 con Newton-Raphson (Electrónica)}
+\fuente{Ejemplo propio. Mismos datos del ejemplo 3.3.}
+\textbf{Enunciado.} Resuelva el circuito del ejemplo 3.3 con Newton-Raphson y compare con el punto fijo.\\
+\textbf{Paso 1. Función y derivada.} Con $V_T'=nV_T$,
+\[
+f(V)=I_s\left(e^{V/V_T'}-1\right)-\frac{V_s-V}{R},\qquad
+f'(V)=\frac{I_s}{V_T'}e^{V/V_T'}+\frac1R .
+\]
+\textbf{Paso 2. Desde $V_0=0.7$~V.} $f(0.7)=0.5717$~A (la exponencial ya es enorme) y $f'(0.7)=22.28$~A/V, así que
+$V_1=0.7-0.5717/22.28=0.674344$~V. Siguen $0.649021$, $0.624582$, $0.602383$, \ldots{} Cada paso baja cerca
+de $V_T=0.026$~V hasta que la exponencial deja de dominar. Se llega a $V_D=0.574147339$~V en
+10 iteraciones con $\varepsilon_a<10^{-6}\,\%$.\\
+\textbf{Paso 3. Desde $V_0=0$.} $f(0)=-0.005$~A y $f'(0)\approx0.001$~A/V: $V_1=5.0$~V, donde
+$f\approx10^{72}$~A. Desde ahí Newton baja $0.02585$~V por iteración y necesita 177 iteraciones.\\
+\textbf{Interpretación.} Aquí el punto fijo bien escogido del ejemplo 3.3 (5 iteraciones) le gana a Newton
+(10 iteraciones). La razón es la misma del ejemplo 4.3: lejos de la raíz, la exponencial hace que la tangente
+apunte casi vertical y los pasos sean de un $V_T$. Los simuladores de circuitos limitan el cambio de voltaje del
+diodo en cada iteración por esta misma razón.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+La función \texttt{newton\_raphson} de \texttt{codigo/newton\_raphson.py} usa los dos criterios de parada
+recomendados: error aproximado y residuo $|f(x)|$. Además verifica la derivada antes de dividir:
+\codigo[firstline=5,lastline=17]{newton_raphson.py}
+
+Con el ejemplo 4.1 (\texttt{python newton\_raphson.py}):
+\begin{salida}
+Raiz aproximada = 0.567143290
+Iteraciones = 5
+Error aproximado = 5.090e-13 %
+\end{salida}
+Hace una iteración más que la tabla del ejemplo 4.1 porque los dos criterios ($\varepsilon_a<10^{-8}\,\%$ y
+$|f|<10^{-8}$) se comprueban después de calcular $x_{i+1}$. Las tablas de los ejemplos 4.1 a 4.5 se obtienen con
+\texttt{codigo/tablas\_newton.py} y \texttt{codigo/newton\_raices\_multiples.py}.
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item \textbf{Velocidad.} Cerca de una raíz simple, convergencia cuadrática: 4 o 5 iteraciones bastan para la
+        doble precisión.
+  \item \textbf{Costo.} Cada iteración evalúa $f$ y $f'$. Si $f'$ es difícil o costosa de obtener, la secante
+        (capítulo 5) la reemplaza por una diferencia.
+  \item \textbf{Dependencia del valor inicial.} Lejos de la raíz puede ser lineal y lenta (ejemplos 4.3 y 4.5),
+        oscilar o diverger. Un buen $x_0$ viene de una gráfica, del problema físico o de unas iteraciones de
+        bisección.
+  \item \textbf{Raíces múltiples.} La convergencia se vuelve lineal; use la ec.~6.12 o la 6.16 y detenga el
+        cálculo cuando $|f|$ sea pequeño.
+  \item \textbf{Criterio de parada.} Combine $\varepsilon_a$ con $|f(x)|$ y un máximo de iteraciones.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E7 y E12 y el de aplicación E10 del capítulo 6 corresponden a este capítulo.
+\end{nota}

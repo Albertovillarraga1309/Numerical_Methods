@@ -4757,6 +4757,51 @@ Programa: \texttt{codigo/muller.py}.
   \end{itemize}
 \end{frame}
 
+\subsection{Cierre de la unidad}
+
+\begin{frame}{Resumen de la unidad}
+\small
+\begin{itemize}
+  \item Antes de iterar: \textbf{grafique} \(f\) o use búsqueda incremental para ubicar las raíces y escoger
+        intervalos o valores iniciales.
+  \item \textbf{Cerrados} (bisección, falsa posición): necesitan cambio de signo y siempre convergen; la bisección
+        es lineal y da el número de iteraciones de antemano, \(n=\lceil\log_2(\Delta x_0/E_{a,d})\rceil\).
+  \item \textbf{Punto fijo}: \(x_{i+1}=g(x_i)\) converge si \(|g'|<1\) cerca de la raíz; lineal con razón
+        \(|g'(x_r)|\). El despeje decide.
+  \item \textbf{Newton-Raphson}: cuadrático cerca de una raíz simple, \(E_{i+1}\approx-\frac{f''}{2f'}E_i^2\);
+        necesita \(f'\) y un buen \(x_0\). En raíces múltiples se vuelve lineal.
+  \item \textbf{Secante}: orden \(\approx1.618\) y una evaluación de \(f\) por iteración; puede diverger.
+  \item Criterio de parada: \(\varepsilon_a<\varepsilon_s\), \(|f(x)|\) pequeño y un máximo de iteraciones.
+        En la práctica: \texttt{scipy.optimize.brentq} con un intervalo.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Bisección para \(e^{x/2}-3x\) en \([0,1]\): 4 iteraciones a mano y luego hasta \(\varepsilon_s=0.01\,\%\).
+  \item Falsa posición contra bisección para \(x^4-3x-2\) en \([1,2]\) con \(\varepsilon_s=0.001\,\%\).
+  \item \(x-0.5\cos x=0\): ¿converge \(x=0.5\cos x\)? ¿Y \(x=\arccos(2x)\)? Use \(g'\) en la raíz.
+  \item Newton-Raphson para \(x^3-2x^2-5\) con \(x_0=2\); compruebe la convergencia cuadrática.
+  \item Secante para \(x\ln x-1\) con \(x_{-1}=1\), \(x_0=2\); compare con Newton.
+\end{enumerate}
+\medskip
+Son los ejercicios E3, E5, E6, E7 y E8 de la \textbf{guía paso a paso de la Unidad 2}, que trae las respuestas y
+ejercicios por programa (filtro RC, ángulo de lanzamiento, TIR).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U2-raices/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U2.tex}): seis capítulos con teoría, ejemplos resueltos (del libro y
+        propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código y 12 ejercicios con respuestas.
+\end{itemize}
+Los programas de la guía están en \texttt{codigo/}; las tablas de los ejemplos se generan con
+\texttt{tablas\_cerrados.py}, \texttt{tablas\_punto\_fijo.py}, \texttt{tablas\_newton.py} y
+\texttt{tablas\_secante.py}.
+\end{frame}
+
 \begin{frame}{Bibliografía de la unidad}
 \small
 \begin{itemize}

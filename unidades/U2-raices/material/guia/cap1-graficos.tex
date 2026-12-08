@@ -1,0 +1,181 @@
+% ==================================================================
+\section{Raíces de ecuaciones y métodos gráficos}
+\lectura{Chapra y Canale (2015), introducción a la parte 2, sección PT2.1 (pp.~91--93); cap.~5, sección 5.1
+(pp.~96--98) y sección 5.4, búsquedas por incrementos (p.~109).}
+% ==================================================================
+
+\subsection{Motivación}
+Desde el colegio se usa la fórmula cuadrática para resolver $ax^2+bx+c=0$. Los valores que hacen cero la
+ecuación se llaman \textbf{raíces} o \textbf{ceros}. Pero muchas ecuaciones de ingeniería no tienen una fórmula
+así; incluso una tan sencilla como $e^{-x}-x=0$ no se puede despejar (Chapra y Canale, 2015, p.~91). En esos
+casos se necesita un método numérico que se acerque a la raíz de forma sistemática. Algunos ejemplos:
+
+\begin{itemize}[nosep]
+  \item \textbf{Para todos los programas.} En el modelo del paracaidista de la Unidad 1,
+        $v(t)=\frac{gm}{c}\bigl(1-e^{-(c/m)t}\bigr)$. Si se quiere saber qué coeficiente de arrastre $c$ produce una
+        velocidad dada en un instante dado, $c$ no se puede despejar: hay que resolver $f(c)=0$.
+  \item \textbf{Electrónica.} En un diodo en serie con una resistencia, la corriente cumple a la vez la ley de
+        Kirchhoff $V_s=IR+V_D$ y la ecuación de Shockley $I=I_s\bigl(e^{V_D/(nV_T)}-1\bigr)$. Al combinarlas queda
+        una ecuación trascendente en $V_D$.
+  \item \textbf{Mecatrónica.} En un mecanismo de cuatro barras, el ángulo de salida $\theta_4$ para un ángulo de
+        entrada $\theta_2$ cumple la ecuación de Freudenstein
+        $K_1\cos\theta_4-K_2\cos\theta_2+K_3=\cos(\theta_2-\theta_4)$, que tampoco se despeja de forma sencilla.
+  \item \textbf{Sistemas.} La tasa interna de retorno $r$ de un proyecto con flujos de caja $C_0,C_1,\dots,C_n$ es la
+        raíz de $\sum_{k=0}^{n} C_k/(1+r)^k=0$, un polinomio de grado $n$ en $1/(1+r)$.
+\end{itemize}
+
+Este capítulo explica qué es una raíz, cuándo se puede garantizar que existe y cómo localizarla de forma aproximada
+antes de aplicar los métodos de los capítulos siguientes.
+
+\subsection{Fundamento matemático}
+\begin{definicion}{Raíz de una ecuación}
+Un número $x^*$ es una \textbf{raíz} de la ecuación $f(x)=0$, o un \textbf{cero} de $f$, si $f(x^*)=0$.
+La raíz es \textbf{simple} si $f'(x^*)\neq0$ y \textbf{múltiple} de multiplicidad $m$ si
+$f(x^*)=f'(x^*)=\dots=f^{(m-1)}(x^*)=0$ y $f^{(m)}(x^*)\neq0$.
+\end{definicion}
+
+El resultado que sostiene a los métodos cerrados es el teorema del valor intermedio en la forma de Bolzano:
+\begin{definicion}{Teorema de Bolzano}
+Si $f$ es continua en $[a,b]$ y $f(a)\,f(b)<0$, existe al menos un $x^*\in(a,b)$ tal que $f(x^*)=0$.
+\end{definicion}
+
+De aquí salen reglas prácticas (Chapra y Canale, 2015, figura 5.2, pp.~97--98), que valen para una función continua en
+$[a,b]$:
+\begin{itemize}[nosep]
+  \item Si $f(a)$ y $f(b)$ tienen signos opuestos, hay un número \textbf{impar} de raíces en el intervalo.
+  \item Si tienen el mismo signo, no hay raíces o hay un número \textbf{par} de ellas.
+\end{itemize}
+
+\begin{cuidado}[Excepciones]
+\begin{itemize}[nosep]
+  \item \textbf{Raíces múltiples de multiplicidad par.} $f(x)=(x-2)^2(x-4)$ toca el eje en $x=2$ sin cambiar de
+        signo. Un método que busque cambios de signo no ve esa raíz.
+  \item \textbf{Discontinuidades.} Si $f$ no es continua, un cambio de signo no garantiza una raíz. Por ejemplo,
+        $\tan 1=1.557$ y $\tan 2=-2.185$, pero $\tan x$ no tiene raíces en $[1,2]$: cambia de signo al pasar por la
+        asíntota $x=\pi/2$.
+\end{itemize}
+\end{cuidado}
+
+\subsection{Método gráfico y búsqueda incremental}
+El \textbf{método gráfico} consiste en graficar $f$ y leer dónde cruza el eje $x$. Es poco preciso, pero muestra
+cuántas raíces hay, dónde están aproximadamente y si hay raíces cercanas, múltiples o discontinuidades. Por eso
+se usa siempre como primer paso.
+
+La \textbf{búsqueda incremental} hace lo mismo de forma automática:
+\begin{enumerate}[nosep]
+  \item Escoja el intervalo de interés $[a,b]$ y el número de subintervalos $n$; el paso es $h=(b-a)/n$.
+  \item Evalúe $f$ en $x_k=a+kh$, para $k=0,1,\dots,n$.
+  \item Si $f(x_{k-1})\,f(x_k)\le 0$, guarde el subintervalo $[x_{k-1},x_k]$: contiene al menos una raíz si $f$
+        es continua.
+  \item Use cada subintervalo guardado como intervalo inicial de un método cerrado, o su punto medio como valor
+        inicial de un método abierto.
+\end{enumerate}
+La dificultad está en escoger $h$: si es muy pequeño, la búsqueda es costosa; si es muy grande, dos raíces
+cercanas caen en el mismo subintervalo y se pierden (Chapra y Canale, 2015, p.~109).
+
+\begin{ejemplo}{Ejemplo 1.1. Método gráfico para el paracaidista}
+\fuente{Chapra y Canale (2015), ejemplo 5.1, p.~96.}
+\textbf{Enunciado.} Determine el coeficiente de arrastre $c$ para que un paracaidista de masa $m=68.1$~kg tenga una
+velocidad de $v=40$~m/s después de $t=10$~s de caída libre. Use $g=9.81$~m/s$^2$.
+
+\textbf{Paso 1. Plantear $f(c)=0$.} Se pasa todo al mismo lado de la ecuación de la velocidad:
+\[
+\begin{aligned}
+f(c)&=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)-v=\frac{9.81(68.1)}{c}\left(1-e^{-(c/68.1)10}\right)-40\\
+&=\frac{668.06}{c}\left(1-e^{-0.146843\,c}\right)-40 .
+\end{aligned}
+\]
+La raíz de $f$ es el valor de $c$ buscado.
+
+\textbf{Paso 2. Tabular.} Se evalúa $f$ en varios valores de $c$. Por ejemplo, para $c=12$:
+$e^{-0.146843(12)}=e^{-1.762116}=0.171681$, de modo que $f(12)=\frac{668.06}{12}(1-0.171648)-40=6.114$.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$c$ & 4 & 8 & 12 & 16 & 20\\
+\midrule
+$f(c)$ & 34.190 & 17.712 & 6.114 & $-2.230$ & $-8.368$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 3. Localizar.} $f$ cambia de signo entre $c=12$ y $c=16$. La gráfica (figura~\ref{fig:grafico},
+izquierda) cruza el eje cerca de $c=14.75$.
+
+\textbf{Paso 4. Verificar.} $f(14.75)=0.0998$, cercano a cero. Con $c=14.75$ la velocidad en $t=10$~s es
+$40.0998\approx40.1$~m/s.
+
+\textbf{Interpretación.} La gráfica da la raíz con unas 2 o 3 cifras. Para más precisión se usa el intervalo
+$[12,16]$ como punto de partida de los métodos del capítulo 2; con ellos se obtiene $c=14.8011$~kg/s.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{metodo-grafico.png}
+\caption{Izquierda: $f(c)$ del paracaidista. Derecha: $f(x)=\sin(10x)+\cos(3x)$ en $[0,5]$.
+Figura generada con \texttt{codigo/metodo\_grafico.py}.}
+\label{fig:grafico}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 1.2. Raíces cercanas y tamaño del paso}
+\fuente{Chapra y Canale (2015), ejemplo 5.2, p.~97, y sección 5.4, p.~109.}
+\textbf{Enunciado.} Localice las raíces de $f(x)=\sin(10x)+\cos(3x)$ en $[0,5]$ con búsqueda incremental y
+compare los resultados con 50, 100 y 500 subintervalos.
+
+\textbf{Paso 1. Gráfica.} La figura~\ref{fig:grafico} (derecha) muestra muchas raíces; cerca de $x=4.25$ parece
+haber dos muy juntas.
+
+\textbf{Paso 2. Búsqueda con $n=50$ ($h=0.1$).} Se encuentran 13 cambios de signo. En $[4.2,4.3]$:
+$f(4.2)=\sin 42+\cos 12.6=-0.9165+0.9994=0.0829$ y $f(4.3)=\sin 43+\cos 12.9=-0.8318+0.9449=0.1131$, ambos positivos.
+La búsqueda no ve nada en ese subintervalo.
+
+\textbf{Paso 3. Búsqueda con $n=100$ y $n=500$.} Ambas encuentran 15 cambios de signo. Con $n=500$ aparecen
+$[4.22,4.23]$ y $[4.26,4.27]$.
+
+\textbf{Paso 4. Ampliar.} Al graficar solo $[4.2,4.3]$ se ven las dos raíces: $x_1\approx4.22907$ y
+$x_2\approx4.26359$, separadas $0.035$. Un paso de $0.1$ las deja dentro del mismo subintervalo; como $f$ cambia de
+signo dos veces, los extremos tienen el mismo signo.
+
+\textbf{Interpretación.} Que no haya cambio de signo en un subintervalo no prueba que no haya raíces. El paso debe
+ser menor que la distancia entre raíces, y esa distancia solo se conoce si se grafica y se amplía.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+La función \texttt{busqueda\_incremental} devuelve la lista de subintervalos con cambio de signo:
+\codigo[firstline=11,lastline=21]{busqueda_incremental.py}
+El programa completo (\texttt{codigo/busqueda\_incremental.py}) la aplica al ejemplo 1.2:
+\begin{salida}
+n =  50 (paso 0.100): 13 cambios de signo
+n = 100 (paso 0.050): 15 cambios de signo
+n = 500 (paso 0.010): 15 cambios de signo
+Con n = 500, cambios de signo entre 4.2 y 4.3:
+   [4.22, 4.23]
+   [4.26, 4.27]
+\end{salida}
+El programa \texttt{codigo/metodo\_grafico.py} produce la tabla del ejemplo 1.1 y la figura~\ref{fig:grafico}:
+\begin{salida}
+   c      f(c)
+   4    34.190
+   8    17.712
+  12     6.114
+  16    -2.230
+  20    -8.368
+f(14.75) = 0.0998
+Figura guardada en img/metodo-grafico.png
+\end{salida}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item El método gráfico y la búsqueda incremental \textbf{localizan} raíces, pero no las calculan con precisión.
+        Su resultado es un intervalo o un valor inicial para los métodos de los capítulos 2 a 5.
+  \item La condición $f(a)f(b)<0$ garantiza una raíz solo si $f$ es continua en $[a,b]$. Antes de usarla, revise
+        si la función tiene denominadores que se anulan, tangentes o logaritmos fuera de su dominio.
+  \item Una raíz doble, como la de $(x-2)^2(x-4)$ en $x=2$, no produce cambio de signo. Si la gráfica toca el eje
+        sin cruzarlo, se necesitan los métodos abiertos (capítulos 4 y 5).
+  \item Con $n=100$ y $n=500$ se encuentran las mismas 15 raíces: duplicar $n$ y comparar es una forma práctica de
+        verificar que el paso es suficiente.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E1 y E2 del capítulo 6 corresponden a este capítulo.
+\end{nota}
