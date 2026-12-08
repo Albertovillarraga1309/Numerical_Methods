@@ -51,6 +51,9 @@
 \newunicodechar{Ω}{\ensuremath{\Omega}}
 \newunicodechar{²}{\ensuremath{^2}}
 % \codigo[opciones]{archivo.py}: inserta un programa de codigo/
+% Cita de la fuente de un ejemplo (página verificada en la 7.a ed. en español)
+\newcommand{\fuente}[1]{\par\noindent{\footnotesize\itshape Fuente: #1}\par\smallskip}
+\newcommand{\lectura}[1]{\par\noindent{\small\textbf{Lectura de apoyo:} #1}\par\medskip}
 \newcommand{\codigo}[2][]{\lstinputlisting[style=mypython,#1]{\rutaU/codigo/#2}}
 % Salida de un programa (texto tal como aparece en la terminal)
 \lstnewenvironment{salida}{\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{yellow!6},

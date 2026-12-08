@@ -1,5 +1,6 @@
 % ==================================================================
 \section{Aproximaciones y errores}
+\lectura{Chapra y Canale (2015), cap.~3, secciones 3.1 a 3.3 (pp.~44--50); errores de redondeo, sección 3.4 (p.~50).}
 % ==================================================================
 
 \subsection{Motivación}
@@ -49,7 +50,7 @@ En la práctica casi nunca se conoce el valor verdadero. En un método iterativo
 
 \begin{definicion}{Criterio de parada}
 Se itera hasta que $|\varepsilon_a|<\varepsilon_s$. Si se quiere que el resultado sea correcto en al menos $n$ cifras
-significativas, se toma (Scarborough, 1966, citado en Chapra y Canale)
+significativas, se toma (Scarborough, 1966, citado en Chapra y Canale, 2015, ec.~3.7, p.~47)
 \[
 \varepsilon_s=\left(0.5\times10^{\,2-n}\right)\%.
 \]
@@ -66,6 +67,7 @@ $\varepsilon_s$ (\%) & 5 & 0.5 & 0.05 & 0.005 & 0.0005 & 0.00005\\
 \end{center}
 
 \begin{ejemplo}{Ejemplo 2.1. Error absoluto frente a error relativo}
+\fuente{Chapra y Canale (2015), ejemplo 3.1, p.~46.}
 \textbf{Enunciado.} Se mide la longitud de un puente y la de un remache y se obtienen 9\,999~cm y 9~cm.
 Los valores verdaderos son 10\,000~cm y 10~cm. Calcule el error verdadero y el error relativo porcentual verdadero.
 
@@ -80,6 +82,7 @@ El error relativo es el que permite comparar.
 \end{ejemplo}
 
 \begin{ejemplo}{Ejemplo 2.2. Serie de Maclaurin de $e^{0.5}$ con criterio de parada}
+\fuente{Chapra y Canale (2015), ejemplo 3.2, p.~47.}
 \textbf{Enunciado.} Use $e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ para estimar $e^{0.5}=1.648721\ldots$
 Agregue términos hasta que el resultado tenga al menos 3 cifras significativas.
 

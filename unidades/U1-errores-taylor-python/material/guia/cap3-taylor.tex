@@ -1,5 +1,6 @@
 % ==================================================================
 \section{Serie de Taylor y error de truncamiento}
+\lectura{Chapra y Canale (2015), cap.~4, sección 4.1 (p.~63); el error del método de Euler, sección 4.1.2 (p.~69).}
 % ==================================================================
 
 \subsection{Motivación}
@@ -32,6 +33,7 @@ Para el uso práctico basta con tres consecuencias:
 \end{enumerate}
 
 \begin{ejemplo}{Ejemplo 3.1. Aproximación de un polinomio}
+\fuente{Chapra y Canale (2015), ejemplo 4.1, p.~65.}
 \textbf{Enunciado.} Aproxime $f(1)$ para $f(x)=-0.1x^4-0.15x^3-0.5x^2-0.25x+1.2$ con series de Taylor de orden 0 a 4
 centradas en $x_i=0$ ($h=1$). El valor exacto es $f(1)=0.2$.
 
@@ -67,6 +69,7 @@ Orden & Término nuevo & $f(1)\approx$ & $E_t=0.2-f(1)$\\
 \end{ejemplo}
 
 \begin{ejemplo}{Ejemplo 3.2. Serie de Taylor de $\cos x$ alrededor de $\pi/4$}
+\fuente{Chapra y Canale (2015), ejemplo 4.2, p.~67.}
 \textbf{Enunciado.} Aproxime $\cos(\pi/3)=0.5$ con series de orden 0 a 6 centradas en $x_i=\pi/4$.
 
 \textbf{Paso 1. Datos.} $h=\pi/3-\pi/4=\pi/12=0.261799$. Las derivadas de $\cos x$ se repiten cada cuatro:

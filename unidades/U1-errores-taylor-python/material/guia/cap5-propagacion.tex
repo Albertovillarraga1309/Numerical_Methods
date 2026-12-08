@@ -1,5 +1,6 @@
 % ==================================================================
 \section{Propagación de errores y número de condición}
+\lectura{Chapra y Canale (2015), cap.~4, sección 4.2 (pp.~75--79): una variable, varias variables, estabilidad y condición.}
 % ==================================================================
 
 \subsection{Motivación}
@@ -17,6 +18,7 @@ f(x)\approx f(\tilde x)+f'(\tilde x)(x-\tilde x)
 \]
 
 \begin{ejemplo}{Ejemplo 5.1. Propagación en una función de una variable}
+\fuente{Chapra y Canale (2015), ejemplo 4.5, p.~76.}
 \textbf{Enunciado.} Se mide $\tilde x=2.5$ con un error de $\Delta\tilde x=0.01$. Estime el error de $f(x)=x^3$.
 
 \textbf{Paso 1.} $f(2.5)=15.625$ y $f'(x)=3x^2\Rightarrow f'(2.5)=18.75$.
@@ -37,6 +39,7 @@ Las derivadas parciales se evalúan en los valores aproximados $\tilde x_k$. Los
 derivada negativa también aumenta la incertidumbre.
 
 \begin{ejemplo}{Ejemplo 5.2. Deflexión de un mástil de velero}
+\fuente{Chapra y Canale (2015), ejemplo 4.6, pp.~77--78.}
 \textbf{Enunciado.} La deflexión de la punta de un mástil es $y=\dfrac{FL^4}{8EI}$ con
 $\tilde F=750$~N/m ($\Delta\tilde F=30$), $\tilde L=9$~m ($\Delta\tilde L=0.03$),
 $\tilde E=7.5\times10^9$~N/m$^2$ ($\Delta\tilde E=5\times10^7$) e $\tilde I=0.0005$~m$^4$ ($\Delta\tilde I=0.000005$).
@@ -85,6 +88,7 @@ El número de condición es una propiedad del \emph{problema}, no del método: n
 confiable para un problema mal condicionado con datos imprecisos.
 
 \begin{ejemplo}{Ejemplo 5.3. Tres funciones}
+\fuente{elaboración propia; el caso de $\tan x$ cerca de $\pi/2$ se analiza también en Chapra y Canale (2015), ejemplo 4.7, pp.~78--79.}
 \textbf{Paso 1.} $f(x)=\sqrt x$ en $x=100$: $\text{NC}=\left|\dfrac{100\cdot\frac{1}{2\sqrt{100}}}{\sqrt{100}}\right|=0.5$.
 Un error del 1\,\% en $x$ produce un error del 0.5\,\% en $\sqrt x$.
 
