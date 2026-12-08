@@ -1,0 +1,42 @@
+% ==================================================================
+%  Guía paso a paso · Unidad 2: raíces de ecuaciones
+%  Compilar con XeLaTeX desde la raíz del repositorio (ver estilo-material.tex de la Unidad 1)
+% ==================================================================
+\documentclass[11pt]{article}
+\newcommand{\rutaU}{unidades/U2-raices}
+\input{unidades/U1-errores-taylor-python/material/estilo-material}
+
+\begin{document}
+\portadaMaterial{Guía paso a paso}{Unidad 2: raíces de ecuaciones}
+
+\tableofcontents
+\newpage
+
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+Esta guía desarrolla con detalle lo que las diapositivas de la Unidad 2 presentan en forma resumida.
+Cada capítulo sigue la misma secuencia: motivación, fundamento matemático, método y algoritmo, ejemplos
+resueltos paso a paso, implementación en Python, análisis de resultados y ejercicios.
+
+\begin{itemize}[nosep]
+  \item Todos los programas están en la carpeta \texttt{codigo/} de la unidad y se pueden ejecutar tal como aparecen.
+        Las salidas que se muestran son las que producen esos programas.
+  \item Los números se escriben con punto decimal, como en Python.
+  \item Los errores relativos se dan en porcentaje: $\varepsilon_t$ (verdadero) y $\varepsilon_a$ (aproximado),
+        como en la Unidad 1.
+\end{itemize}
+
+\input{\rutaU/material/guia/cap1-graficos}
+
+\section*{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \emph{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 2, raíces de ecuaciones: introducción (p.~91), caps.~5 (p.~96),
+        6 (p.~113), 7 (p.~137) y 8 (p.~160). La página de cada ejemplo tomado del libro se indica en el ejemplo.
+  \item Burden, R. L. y Faires, J. D. (2010). \emph{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 2.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \emph{Python Programming and Numerical Methods: A Guide for
+        Engineers and Scientists}. Elsevier. Capítulo 19. Versión en línea:
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{document}
