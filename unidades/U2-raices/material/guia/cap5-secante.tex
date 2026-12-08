@@ -1,0 +1,229 @@
+% ==================================================================
+\section{Método de la secante y comparación de los métodos}
+\lectura{Chapra y Canale (2015), cap.~6: método de la secante, sección 6.3 (pp.~121--124), con la comparación con
+la falsa posición en la sección 6.3.1 (p.~122) y la secante modificada en la sección 6.3.3 (p.~124); método de
+Brent, sección 6.4 (p.~125).}
+% ==================================================================
+
+\subsection{Motivación}
+Newton-Raphson necesita $f'(x)$. En muchos problemas de ingeniería la derivada es difícil de obtener o ni siquiera
+existe una fórmula: $f$ puede ser el resultado de una simulación, de un programa de terceros o de un experimento.
+El método de la secante reemplaza la derivada por una pendiente calculada con dos puntos, conserva casi toda la
+velocidad de Newton y solo evalúa $f$ una vez por iteración.
+
+\subsection{Fundamento matemático}
+Se aproxima la derivada con una diferencia dividida hacia atrás (Unidad 1),
+$f'(x_i)\approx\dfrac{f(x_{i-1})-f(x_i)}{x_{i-1}-x_i}$, y se sustituye en la fórmula de Newton:
+
+\begin{definicion}{Secante y secante modificada}
+\textbf{Secante} (Chapra y Canale, 2015, ec.~6.7, p.~121): con dos valores iniciales $x_{i-1}$ y $x_i$,
+\[
+x_{i+1}=x_i-\frac{f(x_i)\,(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)} .
+\]
+Después se descarta el punto más viejo: $x_i$ pasa a ser $x_{i-1}$ y $x_{i+1}$ pasa a ser $x_i$.\\[1ex]
+\textbf{Secante modificada} (ec.~6.8, p.~124): un solo valor inicial y una perturbación fraccionaria $\delta$,
+\[
+x_{i+1}=x_i-\frac{\delta x_i\,f(x_i)}{f(x_i+\delta x_i)-f(x_i)} .
+\]
+\end{definicion}
+
+\subsubsection*{Diferencia con la falsa posición}
+La fórmula de la secante es la misma de la falsa posición (ec.~5.7). La diferencia está en qué punto se descarta
+(Chapra y Canale, 2015, sección 6.3.1, p.~122). La falsa posición conserva el punto que mantiene el cambio de signo
+y por eso siempre converge, aunque a veces lento. La secante descarta siempre el más viejo: los dos puntos pueden
+quedar del mismo lado de la raíz y el método puede diverger (ejemplo 5.2), pero cuando converge es más rápido.
+
+\subsubsection*{Orden de convergencia}
+Si $E_{i+1}\approx C\,E_i^{\,p}$, el número $p$ es el \textbf{orden} del método: $p=1$ es lineal (bisección, punto
+fijo) y $p=2$ cuadrático (Newton). Para la secante, cerca de una raíz simple, $p=(1+\sqrt5)/2\approx1.618$
+(véase Burden y Faires, 2010, cap.~2): menos que Newton por iteración, pero cada iteración cuesta una sola
+evaluación de $f$ en lugar de $f$ y $f'$. El orden se estima con tres errores consecutivos:
+\[
+p\approx\frac{\ln(E_{i+1}/E_i)}{\ln(E_i/E_{i-1})}.
+\]
+
+\subsection{Algoritmo}
+\begin{enumerate}[nosep]
+  \item Escoja $x_{-1}$ y $x_0$ (no necesitan encerrar la raíz), $\varepsilon_s$ y un máximo de iteraciones.
+  \item Si $f(x_{i-1})=f(x_i)$, la secante es horizontal: detenga el cálculo y avise.
+  \item Calcule $x_{i+1}$ con la ec.~6.7 y $\varepsilon_a$.
+  \item Termine si $\varepsilon_a<\varepsilon_s$ y $|f(x_{i+1})|$ es pequeño; si no, desplace los puntos y vuelva al
+        paso 2.
+\end{enumerate}
+Las recomendaciones de la sección 6.2.3 para Newton-Raphson (graficar, comprobar $f$ en la raíz, limitar las
+iteraciones) también valen aquí (Chapra y Canale, 2015, sección 6.3.2, p.~123).
+
+\begin{ejemplo}{Ejemplo 5.1. Secante para $e^{-x}-x$}
+\fuente{Chapra y Canale (2015), ejemplo 6.6, pp.~121--122. Se agregan las iteraciones 4 a 6 y el orden estimado.}
+\textbf{Enunciado.} Halle la raíz de $f(x)=e^{-x}-x$ con $x_{-1}=0$ y $x_0=1$.\\
+\textbf{Paso 1. Iteración 1.} $f(0)=1$, $f(1)=-0.632121$:
+$x_1=1-\dfrac{-0.632121\,(0-1)}{1-(-0.632121)}=0.612700$; $\varepsilon_t=8.0\,\%$.\\
+\textbf{Paso 2. Iteración 2.} Ahora $x_0=1$ y $x_1=0.612700$, con $f(0.612700)=-0.070814$:
+$x_2=0.612700-\dfrac{-0.070814\,(1-0.612700)}{-0.632121-(-0.070814)}=0.563838$; $\varepsilon_t=0.58\,\%$.
+Los dos puntos usados estaban del mismo lado de la raíz y aun así el método se acercó.\\
+\textbf{Paso 3. Siguientes} (programa \texttt{tablas\_secante.py}):
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$i$ & $x_i$ & $\varepsilon_t$ (\%) & $p$ estimado\\
+\midrule
+1 & 0.612699837 & 8.03 & \\
+2 & 0.563838389 & 0.583 & \\
+3 & 0.567170358 & 0.00477 & 1.83\\
+4 & 0.567143307 & $2.86\times10^{-6}$ & 1.55\\
+5 & 0.567143290 & $1.4\times10^{-11}$ & 1.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretación.} El orden estimado oscila alrededor de 1.618. En 5 iteraciones la secante alcanza la
+precisión que Newton logró en 4 (ejemplo 4.1), con 7 evaluaciones de $f$ (las dos iniciales y una por iteración) en lugar de 4 de $f$ y 4 de $f'$.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.2. Secante contra falsa posición: $f(x)=\ln x$}
+\fuente{Chapra y Canale (2015), ejemplo 6.7, pp.~122--123.}
+\textbf{Enunciado.} Calcule la raíz de $\ln x$ (que es $x=1$) con los valores iniciales $0.5$ y $5$ por los dos
+métodos.\\
+\textbf{Paso 1. Primera iteración.} Es la misma en los dos métodos: $f(0.5)=-0.693147$, $f(5)=1.609438$ y
+$x=5-\dfrac{1.609438\,(0.5-5)}{-0.693147-1.609438}=1.854635$.\\
+\textbf{Paso 2. Falsa posición.} $f(1.854635)>0$, así que se conserva $x_l=0.5$ y se reemplaza $x_u$:
+$1.8546\to1.2163\to1.0585\to\cdots\to1$.\\
+\textbf{Paso 3. Secante.} Se descarta el punto más viejo ($0.5$) y se usan $5$ y $1.854635$, que están del mismo
+lado de la raíz: $x_2=-0.104381$. Como $\ln x$ no está definido para $x<0$, la iteración 3 no puede calcularse
+(Python da \texttt{math domain error}).\\
+\textbf{Interpretación.} Mantener la raíz encerrada da seguridad; descartar el punto más viejo da velocidad, pero
+no garantiza nada.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.3. Secante modificada y elección de $\delta$}
+\fuente{Chapra y Canale (2015), ejemplo 6.8, p.~124, con $\delta=0.01$. Las demás $\delta$ son propias.}
+\textbf{Enunciado.} Halle la raíz de $e^{-x}-x$ con $x_0=1$ y $\delta=0.01$; luego estudie el efecto de $\delta$.\\
+\textbf{Paso 1. Iteración 1.} $\delta x_0=0.01$, $f(1)=-0.632121$, $f(1.01)=-0.645781$:
+$x_1=1-\dfrac{0.01(-0.632121)}{-0.645781-(-0.632121)}=0.537263$; $\varepsilon_t=5.3\,\%$.\\
+\textbf{Paso 2. Iteración 2.} $\delta x_1=0.005373$, $f(0.537263)=0.047083$, $f(0.542635)=0.038579$:
+$x_2=0.567010$; $\varepsilon_t=0.0236\,\%$.\\
+\textbf{Paso 3. Iteración 3.} $f(0.567010)=0.000209$, $f(0.572680)=-0.008668$: $x_3=0.567143$;
+$\varepsilon_t=2.36\times10^{-5}\,\%$.\\
+\textbf{Paso 4. Efecto de $\delta$} (programa \texttt{tablas\_secante.py}), $\varepsilon_t$ (\%) por iteración:
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+$\delta$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$0.5$ & 10.1 & 0.354 & 0.0175 & 0.00086 & $4.2\times10^{-5}$\\
+$0.01$ & 5.27 & 0.0236 & $2.4\times10^{-5}$ & $2.4\times10^{-8}$ & $2.5\times10^{-11}$\\
+$10^{-6}$ & 5.16 & 0.0276 & $7.8\times10^{-7}$ & $9.8\times10^{-14}$ & $2.0\times10^{-14}$\\
+$10^{-14}$ & 5.30 & 0.0161 & $1.4\times10^{-5}$ & $9.4\times10^{-9}$ & $6.5\times10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretación.} Con $\delta$ grande la pendiente es una mala aproximación de $f'$ y la convergencia es
+lineal y lenta. Con $\delta=10^{-6}$ el método se comporta casi como Newton. Con $\delta=10^{-14}$ vuelve a
+empeorar: $f(x_i+\delta x_i)$ y $f(x_i)$ son casi iguales y su resta pierde cifras por cancelación, el mismo
+fenómeno del paso óptimo en diferencias finitas de la Unidad 1. Chapra y Canale (2015, p.~124) advierten ambos
+extremos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.4. Aplicación: posición de un mecanismo de cuatro barras (Mecatrónica)}
+\fuente{Ejemplo propio. Ecuación de Freudenstein, presentada en el capítulo 1.}
+\textbf{Enunciado.} Un mecanismo de cuatro barras tiene manivela $a=40$~mm, acoplador $b=120$~mm, balancín
+$c=80$~mm y bancada $d=100$~mm. Para un ángulo de manivela $\theta_2=40^\circ$, halle el ángulo del balancín
+$\theta_4$.\\
+\textbf{Paso 1. Ecuación.} La ecuación de Freudenstein es
+\[
+f(\theta_4)=K_1\cos\theta_4-K_2\cos\theta_2+K_3-\cos(\theta_2-\theta_4)=0,
+\]
+con $K_1=d/a=2.5$, $K_2=d/c=1.25$ y $K_3=\dfrac{a^2-b^2+c^2+d^2}{2ac}=\dfrac{3600}{6400}=0.5625$.\\
+\textbf{Paso 2. ¿Por qué secante?} La derivada existe, pero en un programa que recorre todos los ángulos de la
+manivela es cómodo no tener que escribirla. Una gráfica de $f$ en $[0^\circ,360^\circ]$ muestra dos cambios de
+signo, cerca de $57^\circ$ y de $262^\circ$: son las dos formas de ensamblar el mecanismo (abierta y cruzada).\\
+\textbf{Paso 3. Iteraciones desde $50^\circ$ y $60^\circ$.} $57.282440^\circ$, $57.324680^\circ$,
+$57.324880^\circ$, $57.324880^\circ$. Resultado: $\theta_4=57.3249^\circ$.\\
+\textbf{Paso 4. Desde $250^\circ$ y $270^\circ$.} $262.158052^\circ$, $261.991951^\circ$, $261.995037^\circ$,
+$261.995036^\circ$. Resultado: $\theta_4=261.9950^\circ$.\\
+\textbf{Paso 5. Comprobación física.} Con cada $\theta_4$ se calcula la distancia entre el extremo de la manivela
+y el extremo del balancín: en los dos casos da $120.000000$~mm, la longitud del acoplador.\\
+\textbf{Paso 6. Recorrido de la manivela.} Si cada ángulo $\theta_2$ usa como valores iniciales la solución del
+ángulo anterior, la secante converge en 5 o 6 iteraciones para $\theta_2=0^\circ,45^\circ,\ldots,360^\circ$ y el
+balancín oscila entre $54.9^\circ$ y $128.7^\circ$ (programa \texttt{tablas\_secante.py}; los extremos se hallaron con un barrido fino y \texttt{brentq}).\\
+\textbf{Interpretación.} La ecuación tiene dos raíces con sentido físico; el valor inicial decide cuál se obtiene.
+Usar la solución anterior como valor inicial (\emph{continuación}) mantiene el mecanismo en la misma configuración
+y acelera el cálculo.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\textbf{Secante} (\texttt{codigo/secante.py}). Guarda los dos últimos puntos y verifica que la secante no sea
+horizontal:
+\codigo[firstline=5,lastline=17]{secante.py}
+
+\textbf{Secante modificada} (\texttt{codigo/secante\_modificada.py}). Si $x_i\approx0$, usa una perturbación
+absoluta para no dividir entre cero:
+\codigo[firstline=5,lastline=18]{secante_modificada.py}
+
+Con $e^{-x}-x$ (\texttt{python secante.py} y \texttt{python secante\_modificada.py}), las dos llegan a
+$0.567143290$ en 5 iteraciones con los criterios $\varepsilon_a<10^{-5}\,\%$ y $|f|<10^{-10}$.
+
+\subsubsection*{Las funciones de SciPy}
+En la práctica profesional se usan bibliotecas probadas. El programa \texttt{codigo/scipy\_raices.py} resuelve el
+mismo problema con \texttt{scipy.optimize}:
+\begin{salida}
+brentq   : raiz = 0.567143290410, iteraciones = 6, evaluaciones de f = 7
+Newton   : raiz = 0.567143290410, iteraciones = 5
+Secante  : raiz = 0.567143290410, iteraciones = 6
+\end{salida}
+\texttt{brentq} implementa el método de Brent (Chapra y Canale, 2015, sección 6.4, p.~125): combina la bisección,
+que garantiza la convergencia, con la secante y la interpolación cuadrática inversa, que la aceleran. Necesita un
+intervalo con cambio de signo y es la opción recomendada cuando se tiene uno. \texttt{newton} usa Newton-Raphson
+si se le da la derivada (\texttt{fprime}) y la secante si no. Los números de iteraciones difieren un poco de los
+programas propios porque cada función usa su propio criterio de parada; los resultados se obtuvieron con SciPy
+1.18.
+
+\subsection{Comparación de los métodos de la unidad}
+El programa \texttt{codigo/comparacion\_metodos.py} resuelve $e^{-x}-x=0$ con los seis métodos y el mismo criterio,
+$\varepsilon_a<0.00005\,\%$ (seis cifras significativas):
+\begin{center}\footnotesize
+\begin{tabular}{lrrll}
+\toprule
+Método & Iteraciones & $\varepsilon_t$ (\%) & Evaluaciones por iteración & Orden\\
+\midrule
+Bisección $[0,1]$ & 22 & $1.6\times10^{-5}$ & 1 de $f$ & 1 (razón $1/2$)\\
+Falsa posición $[0,1]$ & 8 & $1.7\times10^{-6}$ & 1 de $f$ & 1\\
+Punto fijo, $x_0=0$ & 28 & $1.5\times10^{-5}$ & 1 de $g$ & 1 (razón $|g'|$)\\
+Newton-Raphson, $x_0=0$ & 4 & $2.0\times10^{-13}$ & 1 de $f$ y 1 de $f'$ & 2\\
+Secante, $x_{-1}=0$, $x_0=1$ & 5 & $1.3\times10^{-11}$ & 1 de $f$ & 1.618\\
+Secante modificada, $x_0=1$ & 4 & $2.4\times10^{-8}$ & 2 de $f$ & casi 2 (buen $\delta$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Este resultado coincide con la figura 6.9 de Chapra y Canale (2015, p.~124), que compara los errores de los
+métodos para la misma función.
+
+\begin{center}\small
+\begin{tabular}{p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+& \textbf{Métodos cerrados} (bisección, falsa posición) & \textbf{Métodos abiertos} (punto fijo, Newton,
+secante)\\
+\midrule
+Necesitan & Un intervalo con cambio de signo & Uno o dos valores iniciales cercanos a la raíz\\
+Convergencia & Garantizada si $f$ es continua & No garantizada: pueden diverger u oscilar\\
+Velocidad & Lineal & Lineal (punto fijo), superlineal o cuadrática\\
+Raíces múltiples pares & No las encuentran & Sí, pero más lento\\
+Cuándo usarlos & Para empezar o cuando un error sería grave & Para refinar o cuando $f$ es costosa\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item \textbf{Una estrategia práctica.} Grafique $f$ (capítulo 1), encierre la raíz con un intervalo y use un
+        método híbrido (Brent) o unas iteraciones de bisección seguidas de Newton o secante.
+  \item \textbf{Costo real.} Lo que importa es el número de evaluaciones de $f$ (y de $f'$), no solo el de
+        iteraciones. La secante suele ganar cuando $f'$ es costosa.
+  \item \textbf{Criterios de parada.} En todos los métodos abiertos combine $\varepsilon_a$, $|f(x)|$ y un máximo de
+        iteraciones, y compruebe el resultado en el modelo físico (ejemplo 5.4).
+  \item \textbf{Limitaciones de la secante.} Puede diverger o salir del dominio de $f$ (ejemplo 5.2) y falla si
+        $f(x_{i-1})=f(x_i)$. En la modificada, $\delta$ debe ser ni muy grande ni muy pequeño.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E8 y E12 y el de aplicación E10 del capítulo 6 corresponden a este capítulo.
+\end{nota}
