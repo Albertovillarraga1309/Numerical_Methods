@@ -593,4 +593,236 @@ Programa: \texttt{codigo/intervalos\_confianza.py}.}
 \end{itemize}
 \end{frame}
 
+%==================================================
+% 3. INTERPOLACIÓN DE NEWTON
+%==================================================
+
+\subsection{Interpolación de Newton}
+
+\begin{frame}{Interpolación polinomial}
+\small
+Datos \textbf{precisos} (tablas de un fabricante, valores calculados): se busca una curva que pase
+\textbf{exactamente} por todos los puntos para estimar valores intermedios.
+\begin{block}{Unicidad}
+Por \(n+1\) puntos con abscisas distintas pasa \textbf{uno y solo un} polinomio de grado \(\le n\):
+\[
+f_n(x)=a_0+a_1x+a_2x^2+\dots+a_nx^n\quad(18.1).
+\]
+\end{block}
+Ese único polinomio se puede escribir de varias formas. Las dos más adecuadas para el computador son:
+\begin{itemize}
+  \item \textbf{Newton} en diferencias divididas (este capítulo): se le agregan términos sin rehacer los anteriores y
+        trae su propia estimación del error.
+  \item \textbf{Lagrange} (capítulo 4): fórmula directa, sin tabla de diferencias.
+\end{itemize}
+Aplicaciones: tablas de sensores (termistores, termopares), propiedades de materiales, tablas de consulta en
+microcontroladores, base de la integración numérica (Unidad 5).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), introducción al cap.~18, p.~384.}
+\end{frame}
+
+\begin{frame}{Interpolación lineal (ejemplo 18.1)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+Por triángulos semejantes, la recta que une \((x_0,f(x_0))\) y \((x_1,f(x_1))\) es
+\[
+f_1(x)=f(x_0)+\frac{f(x_1)-f(x_0)}{x_1-x_0}\,(x-x_0)\quad(18.2).
+\]
+La pendiente es una diferencia dividida: aproxima \(f'\) (Unidad 1).
+
+\medskip
+\textbf{Estimar \(\ln2\)} (\(=0.6931472\)):
+\begin{itemize}
+  \item Entre \(\ln1=0\) y \(\ln6=1.791759\):\\ \(f_1(2)=0+\frac{1.791759}{5}(1)=0.3583519\), \(\varepsilon_t=48.3\,\%\).
+  \item Entre \(\ln1\) y \(\ln4=1.386294\):\\ \(f_1(2)=\frac{1.386294}{3}=0.4620981\), \(\varepsilon_t=33.3\,\%\).
+\end{itemize}
+Intervalo menor \(\Rightarrow\) mejor estimación.
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/newton-ln2.png}
+
+{\footnotesize Las curvas lineal, cuadrática y cúbica de los ejemplos 18.1 a 18.3, con los puntos
+\(x=1,4,6,5\).}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.1 y ejemplo 18.1, pp.~384--385.}
+\end{frame}
+
+\begin{frame}{Interpolación cuadrática (ejemplo 18.2)}
+\small
+Con tres puntos se agrega curvatura:
+\[
+f_2(x)=b_0+b_1(x-x_0)+b_2(x-x_0)(x-x_1)\quad(18.3)
+\]
+Evaluando en \(x_0\), \(x_1\) y \(x_2\), uno tras otro:
+\[
+b_0=f(x_0),\qquad b_1=\frac{f(x_1)-f(x_0)}{x_1-x_0},\qquad
+b_2=\frac{\dfrac{f(x_2)-f(x_1)}{x_2-x_1}-\dfrac{f(x_1)-f(x_0)}{x_1-x_0}}{x_2-x_0}\quad(18.4\text{--}18.6)
+\]
+\textbf{Con \(x_0=1\), \(x_1=4\), \(x_2=6\):}
+\[
+b_0=0,\quad b_1=0.4620981,\quad b_2=\frac{\frac{1.791759-1.386294}{6-4}-0.4620981}{6-1}=-0.0518731
+\]
+\[
+f_2(2)=0+0.4620981(2-1)-0.0518731(2-1)(2-4)=0.5658444,\qquad \varepsilon_t=18.4\,\%.
+\]
+Los dos primeros términos son la interpolación lineal; \(b_2\) se parece a una segunda derivada.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.2 y ejemplo 18.2, pp.~385--387.}
+\end{frame}
+
+\begin{frame}{Forma general: diferencias divididas}
+\footnotesize
+\[
+f_n(x)=b_0+b_1(x-x_0)+b_2(x-x_0)(x-x_1)+\dots+b_n(x-x_0)(x-x_1)\cdots(x-x_{n-1})\quad(18.7)
+\]
+con \(b_0=f(x_0)\), \(b_1=f[x_1,x_0]\), \dots, \(b_n=f[x_n,\dots,x_0]\), donde
+\[
+f[x_i,x_j]=\frac{f(x_i)-f(x_j)}{x_i-x_j},\qquad
+f[x_i,x_j,x_k]=\frac{f[x_i,x_j]-f[x_j,x_k]}{x_i-x_k},\ \dots\quad(18.12\text{--}18.14)
+\]
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(i\) & \(x_i\) & \(f(x_i)\) & Primera & Segunda & Tercera\\
+\midrule
+0 & \(x_0\) & \(f(x_0)\) & \(\boldsymbol{f[x_1,x_0]}\) & \(\boldsymbol{f[x_2,x_1,x_0]}\) & \(\boldsymbol{f[x_3,x_2,x_1,x_0]}\)\\
+1 & \(x_1\) & \(f(x_1)\) & \(f[x_2,x_1]\) & \(f[x_3,x_2,x_1]\) & \\
+2 & \(x_2\) & \(f(x_2)\) & \(f[x_3,x_2]\) & & \\
+3 & \(x_3\) & \(f(x_3)\) & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Cada columna se calcula con la anterior (recursiva). La \textbf{primera fila} da los coeficientes \(b_j\).
+  \item Los puntos \textbf{no} tienen que estar igualmente espaciados ni ordenados.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.3 y figura 18.5, pp.~387--388.}
+\end{frame}
+
+\begin{frame}{Ejemplo 18.3: polinomio cúbico para \(\ln 2\)}
+\footnotesize
+Se agrega \(x_3=5\), \(f(x_3)=1.609438\) a los puntos \(x_0=1\), \(x_1=4\), \(x_2=6\).
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+\(i\) & \(x_i\) & \(f(x_i)\) & Primera & Segunda & Tercera\\
+\midrule
+0 & 1 & 0 & \textbf{0.4620981} & \textbf{\(-0.05187311\)} & \textbf{0.007865529}\\
+1 & 4 & 1.386294 & 0.2027326 & \(-0.02041100\) & \\
+2 & 6 & 1.791759 & 0.1823216 & & \\
+3 & 5 & 1.609438 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Por ejemplo, \(f[x_2,x_1]=\frac{1.791759-1.386294}{6-4}=0.2027326\) y
+\(f[x_3,x_2,x_1,x_0]=\frac{-0.02041100-(-0.05187311)}{5-1}=0.007865529\).
+\[
+f_3(x)=0.4620981(x-1)-0.05187311(x-1)(x-4)+0.007865529(x-1)(x-4)(x-6)
+\]
+\[
+f_3(2)=0.6287686,\qquad \varepsilon_t=9.3\,\%.
+\]
+{\scriptsize En el libro, el cálculo de \(f[x_1,x_0]\) aparece dividido entre \(4-0\); debe ser \(4-1\). El valor
+0.4620981 es el correcto.}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.3, pp.~388--389.}
+\end{frame}
+
+\begin{frame}{Error de la interpolación}
+\footnotesize
+Análogo al residuo de Taylor (Unidad 1), con \(\xi\) en el intervalo que contiene los datos y \(x\):
+\[
+R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)(x-x_1)\cdots(x-x_n)\quad(18.16)
+\]
+Casi nunca se conoce \(f\). Con un punto adicional \(x_{n+1}\):
+\[
+R_n\approx f[x_{n+1},x_n,\dots,x_0]\,(x-x_0)(x-x_1)\cdots(x-x_n)\quad(18.18),
+\]
+que equivale a \(R_n\approx f_{n+1}(x)-f_n(x)\) (18.19): lo que agrega el término siguiente.
+
+\textbf{Ejemplo 18.4.} Error de \(f_2(2)\) con el punto \(x_3=5\):
+\[
+R_2=0.007865529(2-1)(2-4)(2-6)=0.0629242,
+\]
+del mismo orden que el error verdadero \(0.6931472-0.5658444=0.1273028\).
+\begin{itemize}
+  \item Si \(f\) es un polinomio de grado \(n\), \(f_n\) es exacto.
+  \item El error es pequeño si los puntos están \textbf{cerca} de \(x\) y \textbf{a ambos lados}: el producto
+        \((x-x_0)\cdots(x-x_n)\) es pequeño.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.4 y ejemplo 18.4, pp.~389--390.}
+\end{frame}
+
+\begin{frame}{Algoritmo y Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.2}{7.2}\selectfont,linerange={10-19,22-34}]{unidades/U4-ajuste-interpolacion/codigo/newton_interpolacion.py}
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 18.7, p.~391. Programa:
+\texttt{codigo/newton\_interpolacion.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 18.5: ¿qué grado usar?}
+\small
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+Ocho puntos de \(\ln x\), en este orden:
+\(x=1,\ 4,\ 6,\ 5,\ 3,\ 1.5,\ 2.5,\ 3.5\).
+\medskip
+
+\centering
+\footnotesize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Grado & \(f_n(2)\) & Error estimado\\
+\midrule
+0 & 0.000000 & 0.462098\\
+1 & 0.462098 & 0.103746\\
+2 & 0.565844 & 0.062924\\
+3 & 0.628769 & 0.046953\\
+4 & 0.675722 & 0.021792\\
+5 & 0.697514 & \(-0.003616\)\\
+6 & 0.693898 & \(-0.000459\)\\
+7 & 0.693439 & \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+  \item El error estimado se parece al verdadero (\(\ln2=0.6931472\)).
+  \item Hasta grado 3 mejora poco: los puntos 4, 6 y 5 están lejos y a un solo lado de \(x=2\).
+  \item El gran salto es en grado 5, con \(x=1.5\): cerca de 2 y al otro lado.
+  \item Más allá de grado 5 casi no mejora: \textbf{ese} es el grado adecuado.
+  \item Orden de los puntos: primero los más cercanos al valor buscado.
+\end{itemize}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.5 y figura 18.8, pp.~391--392.}
+\end{frame}
+
+\begin{frame}{Aplicación: tabla de un termistor NTC (Electrónica)}
+\small
+Hoja de datos (generada con el modelo B: \(R_0=10\) k\(\Omega\) a 25\,\(^\circ\)C, \(B=3950\) K):
+\begin{center}
+\footnotesize
+\begin{tabular}{c|cccccc}
+\(T\) (\(^\circ\)C) & 0 & 10 & 20 & 30 & 40 & 50\\ \hline
+\(R\) (k\(\Omega\)) & 33.6206 & 20.1746 & 12.5353 & 8.0371 & 5.3015 & 3.5882
+\end{tabular}
+\end{center}
+\(R(37\,^\circ\text{C})\) con Newton, tomando primero los puntos más cercanos (40, 30, 50, 20):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Grado & \(R(37)\) (k\(\Omega\)) & Error estimado & Error verdadero\\
+\midrule
+1 & 6.1222 & \(-0.1073\) & \(-0.1328\)\\
+2 & 6.0148 & \(-0.0337\) & \(-0.0254\)\\
+3 & 5.9812 & \(+0.0123\) & \(+0.0083\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Valor del modelo: 5.9894 k\(\Omega\). La interpolación lineal se equivoca en un 2.2\,\% porque la curva \(R(T)\) es
+muy curva; con grado 3 el error baja a 0.14\,\%.
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/termistor\_newton.py}.}
+\end{frame}
+
 \end{document}
