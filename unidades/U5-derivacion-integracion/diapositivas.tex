@@ -576,128 +576,247 @@ Modelo de la simulación: \(7200/\pi=2291.8\)~Wh. Trapecio \(-0.52\,\%\) (curva 
 
 
 %==================================================
-% CONTENIDO ANTERIOR: PENDIENTE DE REVISIÓN (derivación)
+% 3. DERIVACIÓN NUMÉRICA
 %==================================================
 
-\subsection{Contenido anterior (pendiente de revisión)}
+\subsection{Derivación numérica}
 
-% Diapositiva 1: Introducción
-\begin{frame}{Diferenciación numérica}
+\begin{frame}{Motivación: derivar mediciones}
+\small
+Derivar es medir una \textbf{razón de cambio}. En ingeniería casi siempre se derivan \textbf{datos}:
 \begin{itemize}
-  \item Las diferencias finitas permiten aproximar derivadas usando datos discretos.
-  \item Las formas hacia adelante, hacia atrás y centradas se derivan de la serie de Taylor.
-  \item Su exactitud depende del número de términos utilizados en la deducción.
-  \item Se buscará aumentar la exactitud agregando términos adicionales.
+  \item \textbf{Electrónica:} \(i=C\,dv/dt\), \(v=L\,di/dt\) a partir de muestras de un osciloscopio.
+  \item \textbf{Mecatrónica:} velocidad y aceleración a partir de las lecturas de un encoder.
+  \item \textbf{Sistemas:} tasas de crecimiento de usuarios, tráfico o memoria a partir de registros.
 \end{itemize}
+\medskip
+\textbf{Repaso (Unidad 1):} con la serie de Taylor,
+\[
+f'(x_i)=\frac{f_{i+1}-f_i}{h}+O(h),\qquad f'(x_i)=\frac{f_{i+1}-f_{i-1}}{2h}+O(h^2)
+\]
+Error \(O(h^p)\): al dividir \(h\) entre 2, el error se divide entre \(2^p\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~23.1 a 23.3, p.~511, y Unidad 1.}
 \end{frame}
 
-% Diapositiva 2: Serie de Taylor hacia adelante
-\begin{frame}{Serie de Taylor hacia adelante}
-\begin{equation*}
-  f(x_i + h) = f(x_i) + f'(x_i) h + \frac{f''(x_i)}{2} h^2 + \cdots
-\end{equation*}
-\begin{itemize}
-  \item De esta expresión se despeja:
-\end{itemize}
-\begin{equation*}
-  f'(x_i) = \frac{f(x_i + h) - f(x_i)}{h} - \frac{f''(x_i)}{2}h + O(h^2)
-\end{equation*}
+\begin{frame}{Fórmulas de mayor exactitud: idea}
+\small
+\textbf{Paso 1.} Taylor hacia adelante, despejando \(f'\):
+\[
+f'(x_i)=\frac{f_{i+1}-f_i}{h}-\frac{f''(x_i)}{2}h+O(h^2)
+\]
+\textbf{Paso 2.} En lugar de descartar el término en \(h\), se sustituye \(f''\) por su diferencia hacia adelante:
+\[
+f''(x_i)=\frac{f_{i+2}-2f_{i+1}+f_i}{h^2}+O(h)
+\]
+\textbf{Paso 3.} Agrupar:
+\begin{block}{Primera derivada hacia adelante \(O(h^2)\)}
+\[
+f'(x_i)=\frac{-f_{i+2}+4f_{i+1}-3f_i}{2h}+O(h^2)
+\]
+\end{block}
+Un punto más \(\Rightarrow\) un orden más. Igual para atrás, centradas y derivadas de orden superior.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~23.2 a 23.5, p.~511.}
 \end{frame}
 
-% Diapositiva 3: Aproximación mejorada
-\begin{frame}{Aproximación mejorada con O(h$^2$)}
-\begin{itemize}
-  \item Usamos una estimación de $f''(x_i)$ con diferencias finitas:
-\end{itemize}
-\begin{equation*}
-  f''(x_i) \approx \frac{f(x_i + 2h) - 2f(x_i + h) + f(x_i)}{h^2} + O(h)
-\end{equation*}
-\begin{itemize}
-  \item Sustituyendo en la ecuación anterior:
-\end{itemize}
-\begin{equation*}
-  f'(x_i) \approx \frac{-f(x_i + 2h) + 4f(x_i + h) - 3f(x_i)}{2h} + O(h^2)
-\end{equation*}
-\end{frame}
-%--- Diapositiva: Ejemplo 23.1 Diferenciación con alta exactitud ---
-\begin{frame}{Ejemplo 23.1: Estimación de la derivada}
-\textbf{Función:}
-\[f(x) = -0.1x^4 - 0.15x^3 - 0.5x^2 - 0.25x + 1.2\]
-
-\textbf{Punto de evaluación:} $x = 0.5$, $h = 0.25$
-
-\begin{itemize}
-  \item \textbf{Derivada exacta:} $f'(0.5) = -0.9125$
-  \item \textbf{Estimaciones:}
-  \begin{itemize}
-    \item Hacia adelante ($\mathcal{O}(h)$): $-1.155$ \quad $et = -26.5\%$
-    \item Hacia atrás ($\mathcal{O}(h)$): $-0.714$ \quad $et = 21.7\%$
-    \item Centrada ($\mathcal{O}(h^2)$): $-0.934$ \quad $et = -2.4\%$
-  \end{itemize}
-\end{itemize}
-
-\textbf{Conclusión:} La fórmula centrada es mucho más precisa al ser de orden $\mathcal{O}(h^2)$.
-\end{frame}
-
-%--- Diapositiva: Tabla de fórmulas hacia adelante ---
-\begin{frame}{Fórmulas hacia adelante: precisión creciente}
+\begin{frame}{Tabla de fórmulas (primera y segunda derivada)}
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
 \begin{center}
-\begin{tabular}{|c|l|c|}
-\hline
-\textbf{Orden} & \textbf{Fórmula} & \textbf{Error} \\
-\hline
-$f'(x_i)$ & $\frac{f(x_{i+1}) - f(x_i)}{h}$ & $\mathcal{O}(h)$ \\
-$f'(x_i)$ & $\frac{-f(x_{i+2}) + 4f(x_{i+1}) - 3f(x_i)}{2h}$ & $\mathcal{O}(h^2)$ \\
-\hline
-$f''(x_i)$ & $\frac{f(x_{i+2}) - 2f(x_{i+1}) + f(x_i)}{h^2}$ & $\mathcal{O}(h)$ \\
-$f''(x_i)$ & $\frac{-f(x_{i+3}) + 4f(x_{i+2}) - 5f(x_{i+1}) + 2f(x_i)}{h^2}$ & $\mathcal{O}(h^2)$ \\
-\hline
-$f'''(x_i)$ & $\frac{f(x_{i+3}) - 3f(x_{i+2}) + 3f(x_{i+1}) - f(x_i)}{h^3}$ & $\mathcal{O}(h)$ \\
-$f'''(x_i)$ & $\frac{-3f(x_{i+4}) + 14f(x_{i+3}) - 24f(x_{i+2}) + 18f(x_{i+1}) - 5f(x_i)}{2h^3}$ & $\mathcal{O}(h^2)$ \\
-\hline
-$f^{(4)}(x_i)$ & $\frac{f(x_{i+4}) - 4f(x_{i+3}) + 6f(x_{i+2}) - 4f(x_{i+1}) + f(x_i)}{h^4}$ & $\mathcal{O}(h)$ \\
-$f^{(4)}(x_i)$ & $\frac{-2f(x_{i+5}) + 11f(x_{i+4}) - 24f(x_{i+3}) + 26f(x_{i+2}) -14f(x_{i+1}) + 3f(x_i)}{h^4}$ & $\mathcal{O}(h^2)$ \\
-\hline
+\begin{tabular}{@{}llc|llc@{}}
+\toprule
+\multicolumn{3}{c|}{\textbf{Primera derivada}} & \multicolumn{3}{c}{\textbf{Segunda derivada}}\\
+\midrule
+Adel. & \(\frac{f_{i+1}-f_i}{h}\) & \(O(h)\) & Adel. & \(\frac{f_{i+2}-2f_{i+1}+f_i}{h^2}\) & \(O(h)\)\\
+Adel. & \(\frac{-f_{i+2}+4f_{i+1}-3f_i}{2h}\) & \(O(h^2)\) & Adel. & \(\frac{-f_{i+3}+4f_{i+2}-5f_{i+1}+2f_i}{h^2}\) & \(O(h^2)\)\\
+Atrás & \(\frac{f_i-f_{i-1}}{h}\) & \(O(h)\) & Atrás & \(\frac{2f_i-5f_{i-1}+4f_{i-2}-f_{i-3}}{h^2}\) & \(O(h^2)\)\\
+Atrás & \(\frac{3f_i-4f_{i-1}+f_{i-2}}{2h}\) & \(O(h^2)\) & Centr. & \(\frac{f_{i+1}-2f_i+f_{i-1}}{h^2}\) & \(O(h^2)\)\\
+Centr. & \(\frac{f_{i+1}-f_{i-1}}{2h}\) & \(O(h^2)\) & Centr. & \(\frac{-f_{i+2}+16f_{i+1}-30f_i+16f_{i-1}-f_{i-2}}{12h^2}\) & \(O(h^4)\)\\
+Centr. & \(\frac{-f_{i+2}+8f_{i+1}-8f_{i-1}+f_{i-2}}{12h}\) & \(O(h^4)\) & & &\\
+\bottomrule
 \end{tabular}
 \end{center}
+Comprobación: en una primera derivada, los coeficientes del numerador suman 0.
+
+\medskip
+Las de tercera y cuarta derivada están en las figuras del libro. \textbf{Errata:} en la cuarta derivada centrada
+\(O(h^4)\) (fig.~23.3) los términos correctos son \(-39f_{i+1}\) y \(-f_{i-3}\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), figs.~23.1 a 23.3, pp.~512--513.}
 \end{frame}
-% Diapositiva 4: Comentarios finales
-\begin{frame}{Comentarios finales}
+
+\begin{frame}{Ejemplo 3.1: fórmulas de mayor exactitud}
+\footnotesize
+\(f(x)=-0.1x^4-0.15x^3-0.5x^2-0.25x+1.2\), \(h=0.25\), exacta \(f'(0.5)=-0.9125\).
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\(x\) & 0 & 0.25 & 0.5 & 0.75 & 1\\
+\(f(x)\) & 1.2 & 1.1035156 & 0.925 & 0.6363281 & 0.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\text{Adel. }O(h^2):\ \frac{-0.2+4(0.6363281)-3(0.925)}{0.5}=-0.859375
+\]
+\[
+\text{Atrás }O(h^2):\ \frac{3(0.925)-4(1.1035156)+1.2}{0.5}=-0.878125
+\]
+\[
+\text{Centr. }O(h^4):\ \frac{-0.2+8(0.6363281)-8(1.1035156)+1.2}{3}=-0.9125
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 23.1, pp.~512--514.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.1: comparación}
+\small
+\begin{center}
+\begin{tabular}{@{}lcc|lcc@{}}
+\toprule
+Unidad 1 & \(f'\) & \(\varepsilon_t\) & Mayor exactitud & \(f'\) & \(\varepsilon_t\)\\
+\midrule
+Adel. \(O(h)\) & \(-1.154688\) & \(-26.5\,\%\) & Adel. \(O(h^2)\) & \(-0.859375\) & \(5.82\,\%\)\\
+Atrás \(O(h)\) & \(-0.714063\) & \(21.7\,\%\) & Atrás \(O(h^2)\) & \(-0.878125\) & \(3.77\,\%\)\\
+Centr. \(O(h^2)\) & \(-0.934375\) & \(-2.4\,\%\) & Centr. \(O(h^4)\) & \(-0.912500\) & \(0\,\%\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+La centrada \(O(h^4)\) es exacta: equivale a derivar el polinomio de grado 4 por los 5 puntos.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplos 4.4 (p.~74) y 23.1 (pp.~512--514).
+Programa: \texttt{codigo/derivadas\_alta\_exactitud.py}.}
+\end{frame}
+
+\begin{frame}{Error total: truncamiento más redondeo}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+Centrada, con error relativo de redondeo \(\varepsilon\approx2.2\times10^{-16}\) en cada \(f\):
+\[
+|E(h)|\le\underbrace{\frac{\varepsilon|f|}{h}}_{\text{redondeo}}+\underbrace{\frac{h^2|f'''|}{6}}_{\text{truncamiento}}
+\]
+Mínimo en
+\[
+h_{\text{ópt}}=\Bigl(\frac{3\varepsilon|f|}{|f'''|}\Bigr)^{1/3}\approx10^{-5}
+\]
+Adelante: \(h_{\text{ópt}}=\sqrt{4\varepsilon|f|/|f''|}\approx10^{-8}\).
+
+\medskip
+Por debajo de \(h_{\text{ópt}}\) el error \textbf{crece} como \(1/h\).
+\end{column}
+\begin{column}{0.55\textwidth}
+\includegraphics[width=\textwidth]{unidades/U5-derivacion-integracion/img/error-total-derivada.png}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio con la función del ejemplo 3.1, a partir de Chapra y Canale (2015),
+sección 4.3.1. Programa: \texttt{codigo/error\_total\_derivada.py}.}
+\end{frame}
+
+\begin{frame}{Derivada de una tabla de datos}
+\small
+Datos \(y_0,\dots,y_n\) igualmente espaciados, todas las fórmulas \(O(h^2)\):
 \begin{itemize}
-  \item La inclusión de términos adicionales mejora la exactitud de las derivadas numéricas.
-  \item La expresión obtenida tiene error de truncamiento de orden $O(h^2)$.
-  \item Se pueden desarrollar fórmulas análogas para diferencias centradas y hacia atrás.
+  \item Interior: centrada \(y'_i=\dfrac{y_{i+1}-y_{i-1}}{2h}\).
+  \item Primer punto: \(y'_0=\dfrac{-y_2+4y_1-3y_0}{2h}\).\qquad Último: \(y'_n=\dfrac{3y_n-4y_{n-1}+y_{n-2}}{2h}\).
+\end{itemize}
+Es lo que hace \texttt{np.gradient(y, h, edge\_order=2)}.
+
+\medskip
+\textbf{Espaciamiento desigual:} derivar el polinomio de Lagrange de grado 2 por tres puntos consecutivos:
+\[
+f'(x)\cong f_{i-1}\tfrac{2x-x_i-x_{i+1}}{(x_{i-1}-x_i)(x_{i-1}-x_{i+1})}
++f_i\tfrac{2x-x_{i-1}-x_{i+1}}{(x_i-x_{i-1})(x_i-x_{i+1})}
++f_{i+1}\tfrac{2x-x_{i-1}-x_i}{(x_{i+1}-x_{i-1})(x_{i+1}-x_i)}
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~23.9, p.~515.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.3: corriente de un condensador (Electrónica)}
+\footnotesize
+Voltaje medido cada 10~ms al cargar el condensador (\(C=100~\mu\)F, \(RC=0.1\)~s, \(V=5\)~V). \(i=C\,dv/dt\):
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\(t\) (ms) & 0 & 10 & 20 & 30 & 40 & 50\\
+\(v\) (V) & 0.0000 & 0.4758 & 0.9063 & 1.2959 & 1.6484 & 1.9673\\
+\midrule
+\(i\) numérica (mA) & 4.9845 & 4.5315 & 4.1005 & 3.7105 & 3.3570 & 3.0210\\
+\(i\) teórica (mA) & 5.0000 & 4.5242 & 4.0937 & 3.7041 & 3.3516 & 3.0327\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Paso 1.} Interior, \(t=20\)~ms: \(\frac{1.2959-0.4758}{0.02}=41.005\)~V/s \(\Rightarrow i=4.1005\)~mA.
+
+\textbf{Paso 2.} \(t=0\): \(\frac{-0.9063+4(0.4758)-0}{0.02}=49.845\)~V/s \(\Rightarrow i=4.9845\)~mA.
+
+\textbf{Paso 3.} \(t=50\): \(\frac{3(1.9673)-4(1.6484)+1.2959}{0.02}=30.21\)~V/s \(\Rightarrow i=3.0210\)~mA.
+
+\medskip
+Interior: error \(0.17\,\%\). Extremos: \(0.3\)--\(0.4\,\%\) (también \(O(h^2)\), pero con constante mayor).
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/corriente\_condensador.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.4: gradiente de temperatura en el suelo}
+\small
+\(T=13.5\), \(12\) y \(10\)~°C en \(z=0\), \(1.25\) y \(3.75\)~cm (espaciamiento desigual). Flujo
+\(q=-k\rho C\,dT/dz\) con \(k=3.5\times10^{-7}\)~m\(^2\)/s, \(\rho=1800\)~kg/m\(^3\), \(C=840\)~J/(kg·°C).
+
+\textbf{Paso 1.} Ecuación 23.9 en \(z=0\):
+\[
+\frac{dT}{dz}\Big|_0\cong13.5\,\frac{-5}{(-1.25)(-3.75)}+12\,\frac{-3.75}{(1.25)(-2.5)}+10\,\frac{-1.25}{(3.75)(2.5)}
+\]
+\[
+=-14.4+14.4-1.333333=-1.333333~\text{°C/cm}=-133.3333~\text{°C/m}
+\]
+\textbf{Paso 2.}
+\[
+q=-(3.5\times10^{-7})(1800)(840)(-133.3333)=70.56~\text{W/m}^2
+\]
+Positivo: el calor pasa del aire al suelo. Derivada en un extremo y con puntos desiguales.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 23.3, p.~516.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.5: velocidad desde un encoder con ruido (Mecatrónica)}
+\footnotesize
+\(x(t)=0.1\sin(2\pi t)\)~m leído cada 1~ms por un encoder de \(0.05\)~mm (error \(\pm0.025\)~mm).
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\textbf{Cotas de error de la centrada:}
+\begin{itemize}
+  \item Ruido: \(\frac{0.025\text{ mm}}{h}\): 25~mm/s con \(h=1\)~ms; 2.5~mm/s con \(h=10\)~ms.
+  \item Truncamiento con \(h=10\)~ms: \(\frac{h^2}{6}\max|x'''|=0.41\)~mm/s.
+\end{itemize}
+\textbf{Error medido:} 24.4~mm/s (\(h=1\)~ms) y 2.7~mm/s (\(h=10\)~ms).
+
+\medskip
+Derivar \textbf{amplifica el ruido}; integrar lo promedia. Con datos ruidosos: paso mayor, filtro o ajuste por
+mínimos cuadrados antes de derivar.
+\end{column}
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\textwidth]{unidades/U5-derivacion-integracion/img/encoder-velocidad.png}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio con datos simulados; Chapra y Canale (2015), sección 23.4, p.~516.
+Programa: \texttt{codigo/encoder\_velocidad.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Derivación numérica en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont,firstline=15,lastline=21]{unidades/U5-derivacion-integracion/codigo/corriente_condensador.py}
+\small
+Con NumPy:
+\begin{itemize}
+  \item \texttt{np.gradient(y, h, edge\_order=2)}: mismo tamaño que \texttt{y}, \(O(h^2)\) en todos los puntos.
+  \item \texttt{np.diff(y) / h}: \(n\) diferencias hacia adelante; aproximan mejor la derivada en los puntos
+        medios.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: Derivadas parciales ---
-\begin{frame}{Derivadas parciales: definiciones}
-\textbf{Para funciones de dos variables: }$f(x,y)$
+\begin{frame}{Resumen: derivación numérica}
+\small
 \begin{itemize}
-  \item Las derivadas parciales de primer orden se calculan como:
-  \[ \frac{\partial f}{\partial x} \approx \frac{f(x+\Delta x, y) - f(x - \Delta x, y)}{2\Delta x} \]
-  \[ \frac{\partial f}{\partial y} \approx \frac{f(x, y+\Delta y) - f(x, y - \Delta y)}{2\Delta y} \]
-  \item Se usan diferencias centradas, análogas a las univariadas.
+  \item Adelante y atrás \(O(h)\); con un punto más, \(O(h^2)\). Centrada \(O(h^2)\); con cinco puntos, \(O(h^4)\).
+  \item Una fórmula de orden \(p\) es exacta para polinomios de grado \(p\).
+  \item Error total = truncamiento \(+\) redondeo: existe un \(h_{\text{ópt}}\) (\(\approx10^{-5}\) centrada).
+  \item Tablas: centrada en el interior y \(O(h^2)\) hacia adelante/atrás en los extremos.
+  \item Con mediciones, el ruido se divide entre \(h\): no use el menor \(h\) posible.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: Derivadas parciales de segundo orden ---
-\begin{frame}{Derivadas parciales de orden superior y mixtas}
-\textbf{Derivadas parciales segundas y mixtas:}
-\begin{itemize}
-  \item Derivadas parciales segundas puras:
-  \[ \frac{\partial^2 f}{\partial x^2} \approx \frac{f(x+\Delta x, y) - 2f(x,y) + f(x - \Delta x, y)}{\Delta x^2} \]
-  \[ \frac{\partial^2 f}{\partial y^2} \approx \frac{f(x, y+\Delta y) - 2f(x,y) + f(x, y - \Delta y)}{\Delta y^2} \]
-  \item Derivada parcial mixta:
-  \[ \frac{\partial^2 f}{\partial x\partial y} \approx \frac{f(x + \Delta x, y + \Delta y) - f(x + \Delta x, y - \Delta y)}{2\Delta y} - \frac{f(x - \Delta x, y + \Delta y) - f(x - \Delta x, y - \Delta y)}{2\Delta y} \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Derivada parcial mixta simplificada ---
-\begin{frame}{Aproximación final para derivada mixta}
-Agrupando los términos anteriores, se obtiene:
-\[ \frac{\partial^2 f}{\partial x \partial y} \approx \frac{f(x + \Delta x, y + \Delta y) - f(x + \Delta x, y - \Delta y) - f(x - \Delta x, y + \Delta y) + f(x - \Delta x, y - \Delta y)}{4\Delta x \Delta y} \]
-
-\textbf{Conclusión:} Esta aproximación requiere 4 evaluaciones de la función alrededor del punto $(x,y)$ en una rejilla centrada.
-\end{frame}
 \end{document}
