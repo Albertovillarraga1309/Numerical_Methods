@@ -819,4 +819,69 @@ Con NumPy:
 \end{itemize}
 \end{frame}
 
+%==================================================
+% CIERRE
+%==================================================
+
+\subsection{Cierre de la unidad}
+
+\begin{frame}{Resumen de la unidad}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Newton-Cotes:} integrar un polinomio interpolante. Trapecio (grado 1, compuesto \(O(h^2)\)),
+        Simpson 1/3 (grado 2, exacta para cúbicas, \(O(h^4)\), \(n\) par), Simpson 3/8 (completa \(n\) impar).
+  \item \textbf{Error de integración:} \(E_a=-\frac{(b-a)^3}{12n^2}\bar f''\) (trapecio) y
+        \(E_a=-\frac{(b-a)^5}{180n^4}\bar f^{(4)}\) (Simpson 1/3).
+  \item \textbf{Datos:} trapecio con cualquier espaciamiento; Simpson en tramos de igual ancho.
+  \item \textbf{Derivación:} adelante/atrás \(O(h)\), centrada \(O(h^2)\); un punto más sube el orden. En tablas:
+        centrada en el interior y \(O(h^2)\) en los extremos.
+  \item \textbf{Error de derivación:} truncamiento \(+\) redondeo \(\Rightarrow\) paso óptimo. Derivar amplifica el
+        ruido; integrar lo promedia.
+  \item En Python: \texttt{np.trapezoid}, \texttt{scipy.integrate.simpson}, \texttt{scipy.integrate.quad},
+        \texttt{np.gradient(y, h, edge\_order=2)}.
+\end{itemize}
+\medskip
+\textbf{Unidad 6:} Euler es una diferencia hacia adelante y Heun equivale a la regla del trapecio.
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item \(\int_0^2e^{-x^2}dx\) con el trapecio para \(n=1,2,4,8\); cociente de errores al duplicar \(n\).
+  \item \(\int_0^1\frac{4}{1+x^2}dx=\pi\) con trapecio y Simpson 1/3 para \(n=2,4,8\).
+  \item Menor \(n\) para \(|E|<10^{-6}\) en \(\int_0^1e^x\,dx\) con trapecio y con Simpson.
+  \item Seis fórmulas de primera derivada para \(\sin x\) en \(\pi/4\) con \(h=0.1\).
+  \item Integrar y derivar los mismos datos con ruido: ¿cuál se afecta más?
+\end{enumerate}
+\medskip
+Son los ejercicios E1, E4, E7, E8 y E12 de la \textbf{guía paso a paso de la Unidad 5}, que trae las respuestas y
+ejercicios por programa: energía en una resistencia y voltaje en una bobina (Electrónica), distancia de un robot
+móvil y articulación de un brazo (Mecatrónica), curva ROC y datos de un servidor (Sistemas).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U5-derivacion-integracion/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U5.tex}): cuatro capítulos con teoría, ejemplos resueltos (del libro
+        y propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código y 12 ejercicios con respuestas.
+\end{itemize}
+Los programas de la guía están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py}.
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 6, diferenciación e integración numéricas: introducción
+        (p.~459), caps.~21 (Newton-Cotes, p.~471) y 23 (diferenciación numérica, p.~511); cap.~4 (diferencias
+        finitas y error). Base de la mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 4.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier.
+        Capítulos 20 y 21.
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{frame}
+
 \end{document}

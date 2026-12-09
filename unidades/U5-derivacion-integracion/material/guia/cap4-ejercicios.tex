@@ -1,0 +1,164 @@
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora (al menos los primeros pasos) y luego con Python, usando los
+programas de la unidad. Use 6 decimales salvo que se indique otra cosa. Las respuestas están al final del capítulo
+y se obtuvieron con \texttt{codigo/ejercicios\_respuestas.py}. Los ejercicios son propios de esta guía, sus datos son
+simulados y están ordenados por capítulo. Los que llevan el nombre de un programa son aplicaciones de ese campo,
+pero todos los estudiantes pueden resolverlos.
+
+\subsection*{Capítulo 1: regla del trapecio}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Trapecio y orden observado.} Calcule $\int_0^2e^{-x^2}\,dx$ con el trapecio para $n=1,2,4,8$. Tome
+        como referencia $0.882081$ (valor de \texttt{scipy.integrate.quad}) y calcule el cociente de errores
+        $E(n/2)/E(n)$. ¿Desde qué $n$ se acerca a 4?
+  \item \textbf{Energía disipada en una resistencia (Electrónica).} Por una resistencia de $10~\Omega$ circula una
+        corriente que se registró cada 1~ms:
+        \begin{center}
+        \begin{tabular}{c|ccccccc}
+        $t$ (ms) & 0 & 1 & 2 & 3 & 4 & 5 & 6\\ \hline
+        $i$ (A) & 2.000 & 1.433 & 1.027 & 0.736 & 0.527 & 0.378 & 0.271
+        \end{tabular}
+        \end{center}
+        Calcule la energía $W=\int_0^{6\,\text{ms}}R\,i^2\,dt$ con el trapecio y con Simpson 1/3. Los datos se
+        simularon con $i=2e^{-t/3\,\text{ms}}$; compare con el valor del modelo y explique cuál regla se acerca más.
+  \item \textbf{Área bajo una curva ROC (Sistemas).} Un clasificador produjo estos puntos de su curva ROC (tasa de
+        falsos positivos, tasa de verdaderos positivos):
+        \begin{center}
+        \begin{tabular}{c|cccccccc}
+        FPR & 0 & 0.05 & 0.10 & 0.20 & 0.35 & 0.50 & 0.70 & 1.00\\ \hline
+        TPR & 0 & 0.40 & 0.58 & 0.75 & 0.86 & 0.92 & 0.97 & 1.00
+        \end{tabular}
+        \end{center}
+        Calcule el área bajo la curva (AUC) con el trapecio de segmentos desiguales. ¿Qué valor tendría un
+        clasificador aleatorio?
+\end{enumerate}
+
+\subsection*{Capítulo 2: reglas de Simpson}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=4]
+  \item \textbf{Trapecio frente a Simpson.} Como $\int_0^1\frac{4}{1+x^2}\,dx=\pi$, calcule la integral con el
+        trapecio y con Simpson 1/3 para $n=2,4,8$. ¿Entre cuánto se divide el error de cada regla al duplicar $n$?
+  \item \textbf{Distancia de un robot móvil (Mecatrónica).} La odometría de un robot da la velocidad cada 0.5~s:
+        \begin{center}
+        \begin{tabular}{c|ccccccccc}
+        $t$ (s) & 0 & 0.5 & 1.0 & 1.5 & 2.0 & 2.5 & 3.0 & 3.5 & 4.0\\ \hline
+        $v$ (m/s) & 0 & 0.35 & 0.62 & 0.80 & 0.88 & 0.90 & 0.86 & 0.75 & 0.60
+        \end{tabular}
+        \end{center}
+        (a) Calcule la distancia recorrida entre 0 y 4~s con el trapecio y con Simpson 1/3. (b) Calcule la distancia
+        entre 0 y 3.5~s ($n=7$) combinando Simpson 3/8 en $[0,1.5]$ y 1/3 en $[1.5,3.5]$.
+  \item \textbf{Datos transferidos por un servidor (Sistemas).} La tasa de transferencia de un servidor se registró
+        con intervalos irregulares:
+        \begin{center}
+        \begin{tabular}{c|cccccccccc}
+        $t$ (s) & 0 & 10 & 20 & 30 & 35 & 40 & 45 & 60 & 75 & 90\\ \hline
+        $r$ (MB/s) & 12.0 & 15.5 & 18.2 & 20.1 & 20.8 & 21.0 & 20.6 & 17.9 & 14.1 & 10.3
+        \end{tabular}
+        \end{center}
+        Calcule los megabytes transferidos con el trapecio y con la combinación de reglas de Simpson del
+        ejemplo 2.4. Indique qué regla se aplica en cada tramo.
+  \item \textbf{¿Cuántos segmentos?} Para $\int_0^1e^x\,dx$, use la cota del error con $\max|f''|=\max|f^{(4)}|=e$
+        para hallar el menor $n$ que garantiza $|E|<10^{-6}$ con el trapecio y con Simpson 1/3. Compruebe con Python
+        el error real.
+\end{enumerate}
+
+\subsection*{Capítulo 3: derivación numérica}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=8]
+  \item \textbf{Comparar fórmulas.} Estime la derivada de $\sin x$ en $x=\pi/4$ con $h=0.1$ usando las seis fórmulas
+        de primera derivada de la tabla~\ref{tab:difs} y calcule el error relativo de cada una.
+  \item \textbf{Voltaje en una bobina (Electrónica).} La corriente en una bobina de $L=50$~mH se muestreó cada
+        0.25~ms:
+        \begin{center}
+        \begin{tabular}{c|ccccccccc}
+        $t$ (ms) & 0 & 0.25 & 0.50 & 0.75 & 1.00 & 1.25 & 1.50 & 1.75 & 2.00\\ \hline
+        $i$ (A) & 0 & 0.3399 & 0.6466 & 0.8899 & 1.0462 & 1.1000 & 1.0462 & 0.8899 & 0.6466
+        \end{tabular}
+        \end{center}
+        Calcule $v_L=L\,di/dt$ en cada instante (centrada en el interior y fórmulas $O(h^2)$ en los extremos).
+        Los datos vienen de $i=1.1\sin(2\pi\,200\,t)$; compare con el voltaje del modelo.
+  \item \textbf{Articulación de un brazo robótico (Mecatrónica).} El ángulo de una articulación que sigue un perfil
+        de movimiento suave se midió cada 0.1~s:
+        \begin{center}
+        \begin{tabular}{c|ccccccccccc}
+        $t$ (s) & 0 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 & 1.0\\ \hline
+        $\theta$ ($^\circ$) & 0 & 2.5 & 9.4 & 19.4 & 31.7 & 45.0 & 58.3 & 70.6 & 80.6 & 87.5 & 90.0
+        \end{tabular}
+        \end{center}
+        Calcule la velocidad angular en todos los puntos y la aceleración angular en los puntos interiores. ¿Dónde
+        es máxima la velocidad? El perfil teórico es $\theta=90(3t^2-2t^3)$; ¿por qué la velocidad calculada en
+        los extremos no es exactamente cero?
+  \item \textbf{Paso óptimo.} Para $f(x)=\ln x$ en $x=2$ con la diferencia centrada, calcule $h_{\text{ópt}}$ con la
+        fórmula del capítulo 3 ($|f'''(2)|=2/2^3$) y compruebe el error para $h=10^{-2},10^{-5},10^{-8},10^{-11}$.
+  \item \textbf{Integrar frente a derivar datos con ruido.} Se midió $y(t)=\sin(\pi t)$ cada 0.1~s con un error de
+        hasta $\pm0.02$:
+        \begin{center}
+        \begin{tabular}{c|ccccccccccc}
+        $t$ & 0 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 & 1.0\\ \hline
+        $y$ & 0 & 0.33 & 0.56 & 0.82 & 0.97 & 0.99 & 0.97 & 0.79 & 0.59 & 0.29 & 0
+        \end{tabular}
+        \end{center}
+        (a) Calcule $\int_0^1y\,dt$ con Simpson 1/3 y compare con $2/\pi$. (b) Calcule $y'(0.3)$ con la centrada y
+        compare con $\pi\cos(0.3\pi)$. ¿Cuál de los dos resultados se afecta más por el ruido?
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item $n=1$: $1.018316$; $n=2$: $0.877037$; $n=4$: $0.880619$; $n=8$: $0.881704$. Errores: $-0.136234$,
+        $0.005044$, $0.001463$, $0.000378$. Los cocientes son $3.45$ (de 2 a 4) y $3.87$ (de 4 a 8): se acercan a 4
+        desde $n\approx4$; con $n=1$ y $2$ el paso es demasiado grande para que valga la estimación $O(h^2)$ (el error
+        incluso cambia de signo).
+  \item Trapecio: $61.072$~mJ; Simpson 1/3 ($n=6$): $58.969$~mJ; modelo: $W=R\cdot4\cdot\frac{\tau}{2}(1-e^{-4})=58.901$~mJ con
+        $\tau=3$~ms. Simpson queda a $0.1\,\%$ y el trapecio sobrestima $3.7\,\%$, porque $i^2$ es cóncava
+        hacia arriba.
+  \item $\text{AUC}=0.839750$. Un clasificador aleatorio sigue la diagonal y tiene $\text{AUC}=0.5$.
+  \item Trapecio: $3.100000$, $3.131176$, $3.138988$ (errores $4.16\times10^{-2}$, $1.04\times10^{-2}$,
+        $2.60\times10^{-3}$: se dividen entre 4). Simpson: $3.133333$, $3.141569$, $3.141593$ (errores
+        $8.26\times10^{-3}$, $2.40\times10^{-5}$, $1.51\times10^{-7}$: se dividen entre 344 y entre 159, mucho más que 16).
+        Simpson converge aquí más rápido que $O(h^4)$ porque el término principal de su error es proporcional a
+        $f'''(1)-f'''(0)$, que vale cero para este integrando.
+  \item (a) Trapecio $2.730000$~m; Simpson 1/3 $2.753333$~m. (b) $2.413958$~m.
+  \item Trapecio: $1520.0$~MB. Combinación: Simpson 3/8 en $[0,30]$ ($h=10$): $499.50$; 3/8 en $[30,45]$ ($h=5$):
+        $311.44$; 3/8 en $[45,90]$ ($h=15$): $713.81$; total $1524.75$~MB.
+  \item Trapecio: $e/(12n^2)<10^{-6}\Rightarrow n\ge476$ (error real $6.3\times10^{-7}$). Simpson:
+        $e/(180n^4)<10^{-6}\Rightarrow n\ge11.1$, y como debe ser par, $n=12$ (error real $4.6\times10^{-7}$).
+        Simpson necesita 13 evaluaciones; el trapecio, 477.
+  \item \sloppy Exacta $\cos(\pi/4)=0.707107$. Adelante $O(h)$: $0.670603$ ($5.16\,\%$); atrás $O(h)$: $0.741255$
+        ($-4.83\,\%$); adelante $O(h^2)$: $0.709279$ ($-0.31\,\%$); atrás $O(h^2)$: $0.709632$ ($-0.36\,\%$);
+        centrada $O(h^2)$: $0.705929$ ($0.17\,\%$); centrada $O(h^4)$: $0.707104$ ($0.0003\,\%$).
+  \item $v_L$ (V): $71.30$, $64.66$, $55.00$, $39.96$, $21.01$, $0$, $-21.01$, $-39.96$, $-57.36$. Modelo: $69.12$,
+        $65.73$, $55.92$, $40.63$, $21.36$, $0$, $-21.36$, $-40.63$, $-55.92$. Errores de hasta $3\,\%$; los mayores, en
+        los extremos.
+  \item $\omega$ ($^\circ$/s): $3.0$, $47.0$, $84.5$, $111.5$, $128.0$, $133.0$, $128.0$, $111.5$, $84.5$, $47.0$,
+        $3.0$; máxima $133^\circ$/s en $t=0.5$~s (teórica $135^\circ$/s). $\alpha$ ($^\circ$/s$^2$) en $t=0.1,\dots,0.9$:
+        $440$, $310$, $230$, $100$, $0$, $-100$, $-230$, $-310$, $-440$. En los extremos las fórmulas $O(h^2)$
+        hacia adelante y hacia atrás dan $3^\circ$/s en lugar de 0, por el truncamiento y por el redondeo de los
+        datos a $0.1^\circ$.
+  \item $h_{\text{ópt}}=1.2\times10^{-5}$. Errores: $4.2\times10^{-6}$ ($h=10^{-2}$), $8.8\times10^{-12}$
+        ($h=10^{-5}$), $3.0\times10^{-9}$ ($h=10^{-8}$), $4.1\times10^{-8}$ ($h=10^{-11}$).
+  \item (a) $0.6353$ frente a $2/\pi=0.6366$ ($0.2\,\%$). (b) $2.0500$ frente a $1.8466$ ($11\,\%$; sin ruido la
+        centrada daría $1.8164$). Un error de $0.02$ en los datos se divide entre $2h=0.2$ al derivar y se
+        promedia al integrar: la derivada se afecta mucho más.
+\end{enumerate}
+
+% ==================================================================
+\section{Cierre de la unidad}
+% ==================================================================
+\begingroup\sloppy
+\begin{itemize}
+  \item \textbf{Integración (Newton-Cotes):} se integra un polinomio interpolante. Trapecio (grado 1, error
+        compuesto $O(h^2)$), Simpson 1/3 (grado 2, exacta para cúbicas, $O(h^4)$, $n$ par) y Simpson 3/8 (grado 3,
+        para completar $n$ impar).
+  \item \textbf{Error de integración:} $E_a=-\frac{(b-a)^3}{12n^2}\bar f''$ (trapecio) y
+        $E_a=-\frac{(b-a)^5}{180n^4}\bar f^{(4)}$ (Simpson 1/3). El signo de $f''$ dice si el trapecio sobrestima o
+        subestima.
+  \item \textbf{Datos:} el trapecio sirve con cualquier espaciamiento; Simpson, en los tramos de igual ancho.
+  \item \textbf{Derivación:} adelante y atrás $O(h)$, centrada $O(h^2)$; con más puntos se sube el orden. En tablas,
+        centrada en el interior y fórmulas $O(h^2)$ en los extremos.
+  \item \textbf{Error de derivación:} truncamiento más redondeo; existe un paso óptimo. Con mediciones, el ruido se
+        divide entre $h$: derivar amplifica el ruido e integrar lo promedia.
+  \item \textbf{En Python:} para integrar, \texttt{np.trapezoid}, \texttt{scipy.integrate.simpson} y
+        \texttt{scipy.integrate.quad}; para derivar datos, \texttt{np.gradient} con \texttt{edge\_order=2}.
+\end{itemize}
+\endgroup
+La Unidad 6 usa estas ideas para resolver ecuaciones diferenciales ordinarias: el método de Euler es una diferencia
+hacia adelante, y el método de Heun equivale a la regla del trapecio.
