@@ -1,0 +1,360 @@
+% ==================================================================
+\section{Interpolación de Lagrange, coeficientes y fenómeno de Runge}
+\lectura{Chapra y Canale (2015), cap.~18: sección 18.2, polinomios de Lagrange (pp.~392--395); 18.3, coeficientes de un
+polinomio de interpolación (pp.~395--396); 18.4, interpolación inversa (pp.~396--397); 18.5, comentarios adicionales
+y extrapolación (pp.~397--398).}
+% ==================================================================
+
+\subsection{Motivación}
+El capítulo 3 construyó el polinomio de interpolación con diferencias divididas. El syllabus de la USTA pide
+expresamente el polinomio de \textbf{Lagrange}, que es otra forma de escribir el mismo polinomio: no necesita una tabla
+de diferencias y es muy fácil de programar. Este capítulo también responde tres preguntas prácticas:
+\begin{itemize}[nosep]
+  \item ¿Cómo se obtienen los coeficientes $a_0,a_1,\dots,a_n$ del polinomio en su forma usual, por ejemplo para
+        programarlo en un microcontrolador?
+  \item ¿Cómo se halla $x$ cuando se conoce $f(x)$? Por ejemplo, la distancia que corresponde a un voltaje leído de un
+        sensor (interpolación inversa).
+  \item ¿Por qué no basta con subir el grado del polinomio para mejorar la interpolación?
+\end{itemize}
+
+\subsection{Fundamento matemático y método}
+\subsubsection*{El polinomio de Lagrange}
+\begin{definicion}{Polinomio de interpolación de Lagrange}
+\[
+f_n(x)=\sum_{i=0}^{n}L_i(x)\,f(x_i),\qquad
+L_i(x)=\prod_{\substack{j=0\\ j\neq i}}^{n}\frac{x-x_j}{x_i-x_j}\qquad\text{(ecs.~18.20 y 18.21)}.
+\]
+\end{definicion}
+Para $n=1$ y $n=2$ (Chapra y Canale, 2015, ecs.~18.22 y 18.23, p.~393):
+\[
+f_1(x)=\frac{x-x_1}{x_0-x_1}f(x_0)+\frac{x-x_0}{x_1-x_0}f(x_1),
+\]
+\[
+f_2(x)=\frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}f(x_0)+\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}f(x_1)
++\frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}f(x_2).
+\]
+
+\textbf{¿Por qué funciona?} Cada $L_i(x)$ es un polinomio de grado $n$ que vale 1 en $x_i$ y 0 en todos los demás
+puntos: en $x=x_k$ con $k\neq i$, el numerador tiene el factor $(x_k-x_k)=0$; en $x=x_i$, numerador y denominador son
+iguales. Por eso cada término $L_i(x)f(x_i)$ pasa por $(x_i,f(x_i))$ y se anula en los otros puntos, y la suma pasa por
+todos (Chapra y Canale, 2015, figura 18.10, p.~393). Como el polinomio de interpolación es único, es el mismo que da
+Newton. El cuadro 18.1 del libro (p.~394) deduce la forma de Lagrange a partir de la de Newton para $n=1$.
+
+Una propiedad útil para verificar cálculos: como el polinomio que interpola $f(x)=1$ es la constante 1,
+\[
+\sum_{i=0}^{n}L_i(x)=1\quad\text{para todo }x .
+\]
+
+\subsubsection*{Newton o Lagrange}
+El error de Lagrange es el mismo de Newton (ec.~18.17), pero como Lagrange no calcula diferencias divididas, rara vez se
+estima. Chapra y Canale (2015, p.~394) recomiendan:
+\begin{itemize}[nosep]
+  \item \textbf{Newton} cuando no se conoce el grado adecuado y se quiere explorar y estimar el error (capítulo 3).
+  \item \textbf{Lagrange} cuando el grado se conoce de antemano y se necesita un solo valor: el trabajo es parecido y
+        es más fácil de programar.
+\end{itemize}
+
+\subsubsection*{Algoritmo}
+Para un valor $x$ (Chapra y Canale, 2015, figura 18.11, p.~394):
+\begin{enumerate}[nosep]
+  \item $\text{suma}\leftarrow0$.
+  \item Para cada $i=0,\dots,n$: $\text{producto}\leftarrow f(x_i)$; para cada $j\neq i$,
+        $\text{producto}\leftarrow\text{producto}\cdot(x-x_j)/(x_i-x_j)$; luego $\text{suma}\leftarrow\text{suma}+\text{producto}$.
+  \item $f_n(x)=\text{suma}$.
+\end{enumerate}
+Cada evaluación cuesta del orden de $n^2$ multiplicaciones y divisiones.
+
+\begin{ejemplo}{Ejemplo 4.1. Lagrange para $\ln 2$}
+\fuente{Chapra y Canale (2015), ejemplo 18.6, p.~393.}
+\textbf{Enunciado.} Con $x_0=1$, $f(x_0)=0$; $x_1=4$, $f(x_1)=1.386294$; $x_2=6$, $f(x_2)=1.791760$, evalúe $\ln2$
+con polinomios de Lagrange de primer y segundo grado.
+
+\textbf{Paso 1. Grado 1} (puntos 1 y 4):
+\[
+f_1(2)=\frac{2-4}{1-4}(0)+\frac{2-1}{4-1}(1.386294)=0+\frac13(1.386294)=0.462098 .
+\]
+
+\textbf{Paso 2. Grado 2: los coeficientes de Lagrange en $x=2$.}
+\[
+L_0(2)=\frac{(2-4)(2-6)}{(1-4)(1-6)}=\frac{8}{15},\qquad
+L_1(2)=\frac{(2-1)(2-6)}{(4-1)(4-6)}=\frac{-4}{-6}=\frac23,
+\]
+\[
+L_2(2)=\frac{(2-1)(2-4)}{(6-1)(6-4)}=\frac{-2}{10}=-\frac15 .
+\]
+Verificación: $\frac8{15}+\frac23-\frac15=\frac{8+10-3}{15}=1$.
+
+\textbf{Paso 3. Suma.}
+\[
+f_2(2)=\frac8{15}(0)+\frac23(1.386294)-\frac15(1.791760)=0.924196-0.358352=0.565844 .
+\]
+
+\textbf{Interpretación.} Los resultados coinciden con los de Newton (ejemplos 3.1 y 3.2): es el mismo polinomio
+escrito de otra forma. Chapra y Canale (2015) reportan 0.4620981 y 0.5658444 porque usan más cifras en los datos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.2. Un dato faltante: velocidad del paracaidista}
+\fuente{Chapra y Canale (2015), ejemplo 18.7 y figura 18.12, p.~395. El libro no indica qué puntos usa para cada
+grado; la elección de esta guía (los más cercanos a $t=10$) es propia.}
+\textbf{Enunciado.} Un instrumento midió la velocidad de un paracaidista:
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+$t$ (s) & 1 & 3 & 5 & 7 & 13\\ \hline
+$v$ (cm/s) & 800 & 2310 & 3090 & 3940 & 4755
+\end{tabular}
+\end{center}
+Falta la medición en $t=10$~s. Estímela con polinomios de Lagrange de grado 4, 3, 2 y 1.
+
+\textbf{Paso 1. Grado 1} (puntos 7 y 13):
+\[
+v(10)=\frac{10-13}{7-13}(3940)+\frac{10-7}{13-7}(4755)=0.5(3940)+0.5(4755)=4347.5~\text{cm/s}.
+\]
+
+\textbf{Paso 2. Grado 2} (puntos 5, 7 y 13):
+\[
+L_0=\frac{(10-7)(10-13)}{(5-7)(5-13)}=\frac{-9}{16}=-0.5625,\qquad
+L_1=\frac{(10-5)(10-13)}{(7-5)(7-13)}=\frac{-15}{-12}=1.25,
+\]
+\[
+L_2=\frac{(10-5)(10-7)}{(13-5)(13-7)}=\frac{15}{48}=0.3125,
+\]
+\[
+v(10)=-0.5625(3090)+1.25(3940)+0.3125(4755)=4672.8~\text{cm/s}.
+\]
+
+\textbf{Paso 3. Grados 3 y 4.} Con el programa \texttt{lagrange.py}: $4874.8$~cm/s (puntos 3, 5, 7, 13) y
+$5430.2$~cm/s (los cinco puntos).
+
+\textbf{Interpretación.} Cuanto mayor es el grado, mayor es la estimación. La figura~\ref{fig:lagrange-par} muestra que
+los polinomios de grado 3 y 4 se salen de la tendencia de los datos entre 7 y 13~s: el de grado 4 sube por encima de
+5000~cm/s y luego baja. Los de grado 1 y 2 son más razonables. Pero como son mediciones con error, lo adecuado sería
+una regresión (capítulos 1 y 2), no una interpolación (Chapra y Canale, 2015, p.~395).
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{\rutaU/img/lagrange-paracaidista.png}
+\caption{Ejemplo 4.2: polinomios de interpolación de grado 4, 3, 2 y 1. El cuadrado rojo es la estimación en
+$t=10$~s.}
+\label{fig:lagrange-par}
+\end{figure}
+
+\subsection{Coeficientes del polinomio: la matriz de Vandermonde}
+Newton y Lagrange dan valores intermedios, pero no el polinomio en la forma usual
+$f(x)=a_0+a_1x+\dots+a_nx^n$ (ec.~18.24). Si se necesitan los coeficientes, cada uno de los $n+1$ puntos da una
+ecuación lineal (Chapra y Canale, 2015, sección 18.3, pp.~395--396). Para una parábola (ec.~18.26):
+\[
+\begin{aligned}
+f(x_0)&=a_0+a_1x_0+a_2x_0^2\\
+f(x_1)&=a_0+a_1x_1+a_2x_1^2\\
+f(x_2)&=a_0+a_1x_2+a_2x_2^2
+\end{aligned}
+\qquad\Longleftrightarrow\qquad
+\begin{bmatrix}1&x_0&x_0^2\\1&x_1&x_1^2\\1&x_2&x_2^2\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}f(x_0)\\f(x_1)\\f(x_2)\end{Bmatrix}.
+\]
+La matriz se llama \textbf{matriz de Vandermonde}. El sistema se resuelve con los métodos de la Unidad 3, pero está
+\textbf{notoriamente mal condicionado}: los coeficientes pueden ser muy inexactos para $n$ grande (Chapra y Canale,
+2015, p.~396). El programa \texttt{vandermonde\_inversa.py} calcula el número de condición con puntos
+equiespaciados en $[0,1]$:
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Grado $n$ & 3 & 5 & 10 & 15 & 20\\
+\midrule
+$\operatorname{Cond}[V]$ & $9.89\times10^{1}$ & $4.92\times10^{3}$ & $1.16\times10^{8}$ & $3.12\times10^{12}$ &
+$8.88\times10^{16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con la regla de la Unidad 3 (se pierden unas $\log_{10}\operatorname{Cond}$ cifras), con grado 10 se pierden unas 8 de
+las 16 cifras de la doble precisión, y con grado 20 prácticamente todas. Recomendación del libro: para valores
+intermedios, use Newton o Lagrange; si necesita la forma 18.24, limítese a grados bajos y verifique los resultados.
+
+\subsection{Interpolación inversa}
+En la \textbf{interpolación inversa} se conoce $f(x)$ y se busca $x$ (Chapra y Canale, 2015, sección 18.4,
+pp.~396--397). La tentación es intercambiar las columnas de la tabla e interpolar $x$ como función de $f$. El problema
+es que los valores de $f$ casi nunca quedan bien espaciados, y eso produce oscilaciones incluso con grados bajos. La
+estrategia recomendada es:
+\begin{enumerate}[nosep]
+  \item interpolar $f$ contra $x$ (normalmente $x$ está bien espaciada);
+  \item resolver la ecuación $f_n(x)=f_{\text{dado}}$ con los métodos de raíces de la Unidad 2;
+  \item quedarse con la raíz que está dentro del intervalo de los datos.
+\end{enumerate}
+
+\begin{ejemplo}{Ejemplo 4.3. Interpolación inversa en una tabla de $1/x$}
+\fuente{Chapra y Canale (2015), sección 18.4, pp.~396--397.}
+\textbf{Enunciado.} Con la tabla de $f(x)=1/x$ en $x=1,2,\dots,7$, determine el $x$ para el cual $f(x)=0.3$.
+
+\textbf{Paso 1. Ver el problema de invertir.} Si se intercambian los ejes, las nuevas abscisas son
+$0.1429,\ 0.1667,\ 0.2,\ 0.25,\ 0.3333,\ 0.5,\ 1$: muy juntas a la izquierda y muy separadas a la derecha.
+
+\textbf{Paso 2. Parábola por los puntos cercanos.} Con $(2,0.5)$, $(3,0.3333)$ y $(4,0.25)$ se obtiene (Vandermonde o
+Newton)
+\[
+f_2(x)=1.08333-0.375x+0.041667x^2 .
+\]
+
+\textbf{Paso 3. Resolver $f_2(x)=0.3$.} Es la ecuación $0.041667x^2-0.375x+0.78333=0$:
+\[
+x=\frac{0.375\pm\sqrt{(-0.375)^2-4(0.041667)(0.78333)}}{2(0.041667)}=5.704158\quad\text{o}\quad3.295842 .
+\]
+
+\textbf{Interpretación.} La raíz que está en el intervalo de los puntos usados (2 a 4) es $x=3.296$, cercana al valor
+verdadero $1/0.3=3.333$. Para más exactitud se puede usar un polinomio de grado mayor y un método de la Unidad 2, como
+Newton-Raphson. El programa da $5.704159$ y $3.295841$ porque usa $1/3$ con todas las cifras; el libro redondea los
+coeficientes.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.4. Distancia con un sensor infrarrojo (Mecatrónica)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Un sensor infrarrojo de distancia, como los que se usan en robots móviles, tiene esta curva de
+calibración:
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+$d$ (cm) & 10 & 15 & 20 & 30 & 40\\ \hline
+$V$ (V) & 2.30 & 1.65 & 1.30 & 0.92 & 0.72
+\end{tabular}
+\end{center}
+El robot lee $V=1.10$~V. ¿A qué distancia está el obstáculo?
+
+\textbf{Paso 1. Elegir los puntos.} $1.10$~V está entre $1.30$ (20~cm) y $0.92$ (30~cm). Se usan 15, 20 y 30~cm.
+
+\textbf{Paso 2. Parábola $V(d)$.} Resolviendo el sistema de Vandermonde:
+\[
+\begin{bmatrix}1&15&225\\1&20&400\\1&30&900\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}1.65\\1.30\\0.92\end{Bmatrix}
+\quad\Rightarrow\quad V(d)=3.34-0.144667\,d+0.0021333\,d^2 .
+\]
+
+\textbf{Paso 3. Resolver $V(d)=1.10$.} $0.0021333d^2-0.144667d+2.24=0$:
+\[
+d=\frac{0.144667\pm\sqrt{0.020928-0.019115}}{2(0.0021333)}=\frac{0.144667\pm0.042588}{0.0042667}
+=43.89~\text{cm}\ \text{o}\ 23.93~\text{cm}.
+\]
+
+\textbf{Interpretación.} La raíz válida es $d\approx23.9$~cm, dentro del intervalo 15--30~cm; la otra está fuera de los
+datos y no tiene sentido físico aquí. En un robot, este cálculo se haría con una tabla y una interpolación por tramos
+(capítulo 5), y la raíz se buscaría solo en el tramo que contiene la lectura.
+\end{ejemplo}
+
+\subsection{Extrapolación y fenómeno de Runge}
+\subsubsection*{Extrapolación}
+Extrapolar es estimar $f(x)$ fuera del intervalo $[x_0,x_n]$ de los datos. La interpolación es más exacta cerca de los
+puntos; fuera de ellos el polinomio puede alejarse mucho de la curva real. Es ``un paso a lo desconocido'' y se debe
+hacer con mucho cuidado (Chapra y Canale, 2015, sección 18.5 y figura 18.13, p.~397).
+
+\subsubsection*{Fenómeno de Runge}
+Podría pensarse que, con más puntos, un polinomio de mayor grado siempre aproxima mejor. No es así. El ejemplo clásico
+es la función
+\[
+f(x)=\frac{1}{1+25x^2},\qquad -1\le x\le1,
+\]
+interpolada con puntos equiespaciados: al subir el grado, el polinomio oscila cada vez más cerca de los extremos del
+intervalo y el error máximo \emph{crece}. Este comportamiento se conoce como \textbf{fenómeno de Runge}. Se explica con
+la fórmula del error (ec.~18.16): con puntos equiespaciados, el producto $(x-x_0)\cdots(x-x_n)$ es mucho mayor cerca de
+los extremos que en el centro, y las derivadas de esta función crecen muy rápido con el orden.
+
+Hay dos remedios:
+\begin{itemize}[nosep]
+  \item Si se pueden \textbf{elegir los puntos}, usar los nodos de Chebyshev,
+        $x_k=\cos\dfrac{(2k+1)\pi}{2n+2}$, $k=0,\dots,n$, que se agrupan cerca de los extremos y hacen pequeño el producto
+        en todo el intervalo.
+  \item Si los puntos están dados (una tabla, mediciones), usar polinomios de grado bajo \textbf{por tramos}: los
+        trazadores o \emph{splines} del capítulo 5.
+\end{itemize}
+
+\begin{ejemplo}{Ejemplo 4.5. Fenómeno de Runge}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Interpole $f(x)=1/(1+25x^2)$ en $[-1,1]$ con polinomios de grado 4, 8, 12, 16 y 20, usando
+puntos equiespaciados y nodos de Chebyshev. Compare el error máximo.
+
+\textbf{Solución.} El programa \texttt{runge.py} evalúa el error en 1001 puntos del intervalo:
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Grado & Error máximo, equiespaciados & Error máximo, Chebyshev\\
+\midrule
+4 & 0.4384 & 0.4020\\
+8 & 1.0452 & 0.1708\\
+12 & 3.6630 & 0.0692\\
+16 & 14.3863 & 0.0326\\
+20 & 59.7683 & 0.0153\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Con puntos equiespaciados el error se multiplica casi por 4 cada vez que el grado sube 4: con
+grado 20 el polinomio llega a valores de unas 60 unidades, cuando la función nunca pasa de 1
+(figura~\ref{fig:runge}). Con nodos de Chebyshev el error disminuye al subir el grado. En la práctica los datos casi
+nunca están en nodos de Chebyshev; por eso se prefieren los splines.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{\rutaU/img/runge.png}
+\caption{Ejemplo 4.5 con grado 10: a) con puntos equiespaciados el polinomio oscila cerca de los extremos; b) con nodos
+de Chebyshev sigue a la función.}
+\label{fig:runge}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/lagrange.py} sigue el algoritmo de la figura 18.11:
+\codigo[firstline=10,lastline=20]{lagrange.py}
+\begin{salida}
+f1(2) = 0.462098
+f2(2) = 0.565844
+grado 4 (t = [1, 3, 5, 7, 13]): v(10) =  5430.2 cm/s
+grado 3 (t = [3, 5, 7, 13]): v(10) =  4874.8 cm/s
+grado 2 (t = [5, 7, 13]): v(10) =  4672.8 cm/s
+grado 1 (t = [7, 13]): v(10) =  4347.5 cm/s
+\end{salida}
+
+El programa \texttt{vandermonde\_inversa.py} arma la matriz de Vandermonde con la instrucción
+\begin{center}\texttt{np.vander(x, increasing=True)},\end{center}
+que pone las columnas $1,x,x^2,\dots$; luego resuelve los ejemplos 4.3 y 4.4 con \texttt{np.roots}:
+\codigo[firstline=10,lastline=20]{vandermonde_inversa.py}
+\begin{salida}
+f2(x) = 1.08333 + (-0.37500) x + 0.041667 x²
+raíces: [5.704159 3.295841]   valor verdadero 1/0.3 = 3.333333
+grado  3: cond(V) = 9.89e+01
+grado  5: cond(V) = 4.92e+03
+grado 10: cond(V) = 1.16e+08
+grado 15: cond(V) = 3.12e+12
+grado 20: cond(V) = 8.88e+16
+Sensor: V(d) = 3.34000 + (-0.144667) d + 0.0021333 d²
+raíces: [43.888 23.925] -> d = 23.925 cm
+\end{salida}
+
+\texttt{codigo/runge.py} reutiliza la función \texttt{lagrange} y genera la tabla del ejemplo 4.5 y la
+figura~\ref{fig:runge}.
+
+\begin{cuidado}[Bibliotecas de Python]
+\texttt{scipy.interpolate.lagrange} devuelve el polinomio en la forma usual (con sus coeficientes) y por eso hereda el
+mal condicionamiento de la sección 4.3; su documentación advierte que no es numéricamente estable para más de unos 20
+puntos. Para interpolar con muchos puntos use \texttt{scipy.interpolate.BarycentricInterpolator} (una forma estable de
+Lagrange) o, mejor, splines (capítulo 5).
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Newton y Lagrange dan el mismo polinomio; la diferencia está en el costo y en la información adicional (Newton
+        estima el error).
+  \item Los coeficientes $a_i$ en la forma usual se calculan con un sistema mal condicionado: úselos solo con grados
+        bajos.
+  \item La interpolación inversa convierte un problema de interpolación en uno de raíces (Unidad 2). Hay que elegir la
+        raíz que está dentro del intervalo de los datos.
+  \item Subir el grado puede empeorar la interpolación (ejemplos 4.2 y 4.5). Con datos medidos se usa regresión; con
+        datos exactos y muchos puntos, splines.
+  \item Extrapolar con polinomios es poco confiable.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios del capítulo 6 marcados con ``capítulo 4'' corresponden a este capítulo.
+\end{nota}

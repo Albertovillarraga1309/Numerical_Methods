@@ -1,0 +1,54 @@
+% ==================================================================
+%  Guía paso a paso · Unidad 4: ajuste de curvas e interpolación
+%  Compilar con XeLaTeX desde la raíz del repositorio (ver estilo-material.tex de la Unidad 1)
+% ==================================================================
+\documentclass[11pt]{article}
+\newcommand{\rutaU}{unidades/U4-ajuste-interpolacion}
+\input{unidades/U1-errores-taylor-python/material/estilo-material}
+
+\begin{document}
+\portadaMaterial{Guía paso a paso}{Unidad 4: ajuste de curvas e interpolación}
+
+\tableofcontents
+\newpage
+
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+Esta guía desarrolla con detalle lo que las diapositivas de la Unidad 4 presentan en forma resumida.
+Cada capítulo sigue la misma secuencia: motivación, fundamento matemático, método y algoritmo, ejemplos
+resueltos paso a paso, implementación en Python, análisis de resultados y ejercicios.
+
+\begin{itemize}[nosep]
+  \item Todos los programas están en la carpeta \texttt{codigo/} de la unidad y se pueden ejecutar tal como aparecen.
+        Las salidas que se muestran son las que producen esos programas.
+  \item Los números se escriben con punto decimal, como en Python. Las matrices se escriben entre corchetes,
+        $[A]$, y los vectores columna entre llaves, $\{x\}$, como en Chapra y Canale (2015) y en la Unidad 3.
+  \item Cada ejemplo tomado de Chapra y Canale (2015) indica la página. Cuando un resultado de esta guía difiere del
+        libro, una nota ``Una diferencia con el libro'' explica por qué. Los ejemplos marcados como propios y los
+        ejercicios del capítulo 6 no están en el libro; los datos de los ejemplos propios son simulados.
+  \item Todos los programas usan NumPy, y los que dibujan figuras usan Matplotlib. Algunos usan además SciPy:
+        \texttt{aplicaciones\_cap2.py} e \texttt{intervalos\_confianza.py} (capítulo 2) y los programas de trazadores
+        del capítulo 5.
+\end{itemize}
+
+\input{\rutaU/material/guia/cap1-regresion-lineal}
+\input{\rutaU/material/guia/cap2-polinomial-multiple}
+\input{\rutaU/material/guia/cap3-newton}
+\input{\rutaU/material/guia/cap4-lagrange}
+\input{\rutaU/material/guia/cap5-splines}
+\input{\rutaU/material/guia/cap6-ejercicios}
+
+\section*{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \emph{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 5, ajuste de curvas: introducción (p.~347),
+        caps.~17 (regresión por mínimos cuadrados, p.~358) y 18 (interpolación, p.~384); cap.~20, estudio de caso 20.2
+        (trazadores, p.~441). La página de cada ejemplo
+        tomado del libro se indica en el ejemplo.
+  \item Burden, R. L. y Faires, J. D. (2010). \emph{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulos 3 y 8.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \emph{Python Programming and Numerical Methods: A Guide for
+        Engineers and Scientists}. Elsevier. Capítulos 16 y 17. Versión en línea:
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{document}

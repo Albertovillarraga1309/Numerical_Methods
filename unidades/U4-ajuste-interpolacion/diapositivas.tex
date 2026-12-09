@@ -1,1118 +1,1282 @@
 \documentclass[../../curso.tex]{subfiles}
-\newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Ajuste de curvas}
+\section{Ajuste de curvas e interpolación}
 
-%--------------------------------------------------
-% Diapositiva 1
-%--------------------------------------------------
-\subsection{Introducción}
-% Introducción al problema
-\begin{frame}{Estimaciones con datos discretos}
-\begin{itemize}
-  \item Los datos a menudo se presentan como valores \textbf{discretos} a lo largo de un continuo.
-  \item Es necesario estimar valores en puntos intermedios \textbf{(interpolación)} o ajustar una función \textbf{simplificada} \textbf{(regresión)}.
-  \item Estas estrategias se conocen como \textbf{ajuste de curvas}.
-\end{itemize}
-\end{frame}
+%==================================================
+% 1. ESTADÍSTICA Y REGRESIÓN LINEAL
+%==================================================
 
-% Métodos generales de ajuste
-\begin{frame}{Métodos generales de ajuste de curvas}
-\begin{block}{1. Regresión por mínimos cuadrados}
+\subsection{Estadística y regresión lineal}
+
+\begin{frame}{Motivación}
+\footnotesize
+Los datos de ingeniería suelen ser \textbf{valores discretos}: una tabla, una medición cada segundo, un ensayo por
+carga. Con frecuencia se necesita un valor que no está en la tabla o una función sencilla que resuma los datos.
 \begin{itemize}
-  \item Se usa cuando los datos tienen \textbf{error o ruido}.
-  \item La curva \textbf{no pasa por todos los puntos}, sino que representa la tendencia general.
-  \item Método común: \textbf{mínimos cuadrados}.
+  \item \textbf{Electrónica:} curva de calibración de un sensor, característica de un diodo o un termistor.
+  \item \textbf{Mecatrónica:} constante de un resorte, curva par-velocidad de un motor, trayectoria suave que pasa
+        por puntos de paso.
+  \item \textbf{Sistemas:} tiempo de ejecución contra tamaño de la entrada, tendencia de una serie de datos.
 \end{itemize}
+\medskip
+Dos estrategias (Chapra y Canale, 2015, PT5.1, p.~347):
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Regresión}
+Datos con \textbf{error o ruido}. La curva sigue la tendencia general y \textbf{no} pasa por todos los puntos.
 \end{block}
-
-\begin{block}{2. Interpolación}
-\begin{itemize}
-  \item Se usa con \textbf{datos precisos}, típicos de tablas.
-  \item La curva \textbf{pasa exactamente por todos los puntos}.
-  \item Ejemplos: tablas de densidad del agua, calor específico.
-\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Interpolación}
+Datos \textbf{precisos} (tablas). La curva pasa \textbf{exactamente} por todos los puntos.
 \end{block}
+\end{column}
+\end{columns}
 \end{frame}
 
-
-% Antecedentes matemáticos
-\begin{frame}{Antecedentes matemáticos}
-\begin{itemize}
-  \item Interpolación: basada en \textbf{series de Taylor} y \textbf{diferencias finitas divididas}.
-  \item Regresión: requiere fundamentos de \textbf{estadística descriptiva}.
-  \item Si conoce: media, desviación estándar, residuales, normalidad e intervalos, puede avanzar a la sección siguiente.
-\end{itemize}
-\end{frame}
-
-% Estadística descriptiva
 \begin{frame}{Estadística simple}
+\footnotesize
+Para \(n\) mediciones \(y_1,\dots,y_n\) de una misma cantidad:
+\begin{align*}
+\bar y&=\frac{\sum y_i}{n}&&\text{media (PT5.1)}\\
+S_t&=\sum (y_i-\bar y)^2&&\text{suma total de cuadrados (PT5.3)}\\
+s_y&=\sqrt{\frac{S_t}{n-1}}&&\text{desviación estándar (PT5.2)}\\
+s_y^2&=\frac{\sum (y_i-\bar y)^2}{n-1}=\frac{\sum y_i^2-\left(\sum y_i\right)^2/n}{n-1}&&\text{varianza (PT5.4)}\\
+\text{c.v.}&=\frac{s_y}{\bar y}\,100\,\%&&\text{coeficiente de variación (PT5.5)}
+\end{align*}
 \begin{itemize}
-  \item Se utilizan \textbf{estadísticos} para describir el centro y la dispersión de un conjunto de datos.
-  \item \textbf{Media aritmética:} $\bar{y} = \frac{\sum y_i}{n}$
-  \item \textbf{Desviación estándar:} $s_y = \sqrt{\frac{\sum (y_i - \bar{y})^2}{n-1}}   = \sqrt{\frac{S_t}{n-1}}  \Rightarrow s_t=\sum(y_i-\bar{y})^2$
-  \item \textbf{Varianza:} $s_y^2  = \frac{\sum (y_i - \bar{y})^2}{n-1} \Rightarrow  s_y^2  = \frac{(\sum y_i^2 - (\sum{y_i})^2)/n}{n-1} $ 
-  \item \textbf{Coeficiente de variación:} $\text{c.v.} = \frac{s_y}{\bar{y}} \times 100\%$
+  \item Se divide entre \(n-1\) (\textbf{grados de libertad}): las desviaciones \(y_i-\bar y\) suman cero, así que solo
+        \(n-1\) son libres.
+  \item Si los datos tienen distribución normal, \(\bar y\pm s_y\) contiene cerca del 68\,\% de los datos y
+        \(\bar y\pm2s_y\) cerca del 95\,\%.
 \end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección PT5.2, pp.~348--351.}
 \end{frame}
 
-
-% Cierre o resumen
-\begin{frame}{Resumen}
+\begin{frame}{Ejemplo: estadística de una muestra}
+\small
+24 lecturas del coeficiente de expansión térmica del acero \([\times10^{-6}\,\text{in}/(\text{in}\cdot{}^\circ\text{F})]\),
+entre 6.395 y 6.775.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{align*}
+\bar y&=\frac{158.4}{24}=6.6\\
+S_t&=0.217000\\
+s_y&=\sqrt{\frac{0.217000}{24-1}}=0.097133\\
+s_y^2&=0.009435\\
+\text{c.v.}&=\frac{0.097133}{6.6}\,100\,\%=1.47\,\%
+\end{align*}
+\end{column}
+\begin{column}{0.48\textwidth}
 \begin{itemize}
-  \item El ajuste de curvas permite obtener valores intermedios o simplificar funciones complejas.
-  \item Se escoge \textbf{regresión} si los datos son ruidosos, o \textbf{interpolación} si los datos son exactos.
-  \item Estadísticos como la media y la desviación estándar ayudan a analizar la confiabilidad de los datos.
+  \item Cerca del 95\,\% de las lecturas debe estar entre
+        \(\bar y-2s_y=6.405734\) y \(\bar y+2s_y=6.794266\).
+  \item Una lectura de 7.35 sería sospechosa de error.
+  \item En NumPy: \texttt{np.std(y, ddof=1)} (con \texttt{ddof=1} divide entre \(n-1\)).
 \end{itemize}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo PT5.1 y tabla PT5.1, pp.~349--351.
+Programa: \texttt{codigo/estadistica\_descriptiva.py}.}
 \end{frame}
 
-\subsection{Regresión por mínimos cuadrados}
+\begin{frame}{Regresión lineal: el modelo y el residuo}
+\small
+Se busca la recta que mejor representa \(n\) puntos \((x_i,y_i)\):
+\[
+y=a_0+a_1x+e,\qquad e_i=y_i-a_0-a_1x_i\ \text{(residuo)}.
+\]
+\textbf{¿Qué significa ``mejor''?} (Chapra y Canale, 2015, sección 17.1.1, pp.~358--359)
+\begin{enumerate}
+  \item Minimizar \(\sum e_i\): \textbf{no sirve}, los errores positivos y negativos se cancelan (cualquier recta por el
+        punto medio de dos datos da cero).
+  \item Minimizar \(\sum |e_i|\): \textbf{no da una recta única}.
+  \item Minimax (minimizar el mayor \(|e_i|\)): da demasiado peso a un \textbf{dato atípico}.
+  \item \textbf{Mínimos cuadrados}: minimizar la suma de los cuadrados de los residuos
+  \[
+  S_r=\sum_{i=1}^{n}e_i^2=\sum_{i=1}^{n}\bigl(y_{i,\text{medida}}-y_{i,\text{modelo}}\bigr)^2=\sum_{i=1}^{n}(y_i-a_0-a_1x_i)^2 .
+  \]
+  Da una recta \textbf{única}.
+\end{enumerate}
+\end{frame}
 
-% Regresión con datos ruidosos
-\begin{frame}{Ajuste con datos ruidosos: limitaciones de la interpolación}
+\begin{frame}{Ecuaciones normales}
+\small
+\(S_r\) es mínimo donde sus derivadas parciales valen cero:
+\[
+\frac{\partial S_r}{\partial a_0}=-2\sum (y_i-a_0-a_1x_i)=0,\qquad
+\frac{\partial S_r}{\partial a_1}=-2\sum (y_i-a_0-a_1x_i)\,x_i=0 .
+\]
+Como \(\sum a_0=na_0\), queda un sistema lineal de \(2\times2\) (ecuaciones normales 17.4 y 17.5):
+\[
+\begin{bmatrix} n & \sum x_i\\[2pt] \sum x_i & \sum x_i^2\end{bmatrix}
+\begin{Bmatrix} a_0\\ a_1\end{Bmatrix}=
+\begin{Bmatrix} \sum y_i\\[2pt] \sum x_iy_i\end{Bmatrix}
+\]
+Su solución (Cramer, Unidad 3):
+\[
+a_1=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{n\sum x_i^2-\left(\sum x_i\right)^2}\quad(17.6),
+\qquad
+a_0=\bar y-a_1\bar x\quad(17.7).
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.1.2, pp.~359--360.}
+\end{frame}
+
+\begin{frame}{Ejemplo 17.1: ajuste de una recta}
+\small
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(x_i\) & \(y_i\) & \(x_i^2\) & \(x_iy_i\)\\
+\midrule
+1 & 0.5 & 1 & 0.5\\
+2 & 2.5 & 4 & 5.0\\
+3 & 2.0 & 9 & 6.0\\
+4 & 4.0 & 16 & 16.0\\
+5 & 3.5 & 25 & 17.5\\
+6 & 6.0 & 36 & 36.0\\
+7 & 5.5 & 49 & 38.5\\
+\midrule
+28 & 24.0 & 140 & 119.5\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.62\textwidth}
+\textbf{Paso 1.} Sumas y medias: \(n=7\), \(\bar x=28/7=4\), \(\bar y=24/7=3.428571\).
+
+\smallskip
+\textbf{Paso 2.} Pendiente (17.6):
+\[
+a_1=\frac{7(119.5)-28(24)}{7(140)-28^2}=\frac{164.5}{196}=0.8392857
+\]
+\textbf{Paso 3.} Intersección (17.7):
+\[
+a_0=3.428571-0.8392857(4)=0.07142857
+\]
+\textbf{Resultado:}
+\[
+y=0.07142857+0.8392857\,x
+\]
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.1, p.~360.}
+\end{frame}
+
+\begin{frame}{Ejemplo 17.1: gráfica y residuos}
+\centering
+\includegraphics[width=0.72\textwidth]{unidades/U4-ajuste-interpolacion/img/regresion-lineal.png}
+
+\small
+Los segmentos punteados son los residuos \(e_i\): la distancia \textbf{vertical} entre cada dato y la recta.
+Cualquier otra recta da un \(S_r\) mayor.
+\par\vfill{\scriptsize Programa: \texttt{codigo/regresion\_lineal.py}.}
+\end{frame}
+
+\begin{frame}{Cuantificación del error}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Antes de la regresión} (dispersión alrededor de la media)
+\[
+S_t=\sum(y_i-\bar y)^2,\qquad s_y=\sqrt{\frac{S_t}{n-1}}
+\]
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Después de la regresión} (alrededor de la recta)
+\[
+S_r=\sum e_i^2,\qquad s_{y/x}=\sqrt{\frac{S_r}{n-2}}\ (17.9)
+\]
+\end{column}
+\end{columns}
 \begin{itemize}
-  \item Cuando hay \textbf{errores sustanciales}, la interpolación polinomial puede producir \textbf{oscilaciones indeseadas}.
-  \item Un polinomio de alto grado puede pasar por todos los puntos, pero \textbf{exagerar la variabilidad}.
-  \item Una mejor estrategia: \textbf{aproximar la tendencia general} sin forzar el paso por cada punto.
-  \item Esto se logra mediante \textbf{regresión por mínimos cuadrados}, minimizando la discrepancia entre datos y curva.
+  \item \(s_{y/x}\), \textbf{error estándar del estimado}: se divide entre \(n-2\) porque se estimaron \(a_0\) y \(a_1\).
+  \item Si \(s_{y/x}<s_y\), la recta describe los datos mejor que la media.
+  \item \textbf{Coeficiente de determinación} \(r^2\) y de correlación \(r\):
+  \[
+  r^2=\frac{S_t-S_r}{S_t}\ (17.10),\qquad
+  r=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{\sqrt{n\sum x_i^2-\left(\sum x_i\right)^2}\sqrt{n\sum y_i^2-\left(\sum y_i\right)^2}}\ (17.11)
+  \]
+  \item \(r^2=1\): ajuste perfecto (\(S_r=0\)). \(r^2=0\): la recta no mejora a la media (\(S_r=S_t\)).
 \end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.1.3, pp.~361--362.}
 \end{frame}
 
-% --- Definición inicial ---
-\begin{frame}{Introducción a la Regresión Lineal}
-  \begin{itemize}
-    \item Objetivo: Ajustar una línea recta a un conjunto de puntos \((x_i, y_i)\).
-    \item Modelo matemático: \( y = a_0 + a_1x + e \)
-    \item Donde:
-    \begin{itemize}
-      \item \(a_0\): Intersección con el eje y.
-      \item \(a_1\): Pendiente.
-      \item \(e\): Error o residuo \(e = y - a_0 - a_1x\)
-    \end{itemize}
-  \end{itemize}
+\begin{frame}{Ejemplo 17.2: error del ajuste anterior}
+\small
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(x_i\) & \(y_i\) & \((y_i-\bar y)^2\) & \(e_i^2\)\\
+\midrule
+1 & 0.5 & 8.5765 & 0.1687\\
+2 & 2.5 & 0.8622 & 0.5625\\
+3 & 2.0 & 2.0408 & 0.3473\\
+4 & 4.0 & 0.3265 & 0.3265\\
+5 & 3.5 & 0.0051 & 0.5896\\
+6 & 6.0 & 6.6122 & 0.7972\\
+7 & 5.5 & 4.2908 & 0.1993\\
+\midrule
+ & & 22.7143 & 2.9911\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{align*}
+s_y&=\sqrt{\tfrac{22.7143}{7-1}}=1.9457\\
+s_{y/x}&=\sqrt{\tfrac{2.9911}{7-2}}=0.7734\\
+r^2&=\tfrac{22.7143-2.9911}{22.7143}=0.868\\
+r&=\sqrt{0.868}=0.932
+\end{align*}
+Como \(s_{y/x}<s_y\), la recta es adecuada: explica el \textbf{86.8\,\%} de la variabilidad original.
+\end{column}
+\end{columns}
+\medskip
+{\footnotesize El libro da \(s_{y/x}=0.7735\); con \(S_r\) sin redondear (2.991071) resulta 0.7734.}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.2 y tabla 17.1, pp.~360--362.}
 \end{frame}
 
-% --- Criterios para mejor ajuste ---
-\begin{frame}{Criterios para un Mejor Ajuste}
+\begin{frame}{Cuidado con \(r\)}
+\small
+\begin{itemize}
+  \item Un \(r\) cercano a 1 \textbf{no garantiza} un buen ajuste: puede ser alto aunque la relación no sea lineal.
+  \item \textbf{Siempre} grafique los datos junto con la curva ajustada y mire los residuos: deben verse aleatorios,
+        sin tendencia.
+  \item La regresión por mínimos cuadrados da la mejor estimación de \(a_0\) y \(a_1\) (máxima verosimilitud) si:
   \begin{enumerate}
-    \item Minimizar \( \sum e_i = \sum (y_i - a_0 - a_1x_i) \)
-    \item Minimizar \[\sum_{i=1}^{n}  |e_i| = \sum_{i=1}^{n} |y_i - a_0 - a_1x_i| \]
-    \item Criterio Minimax: Minimizar el error máximo.
-    \item \textbf{Mejor criterio}: Minimizar la suma de los cuadrados de los residuos:
-    \[
-      S_r =\sum_{i=1}^{n}  |e_i| =\sum_{i=1}^n (y_{i,medida}-y_{i,modelo})^2 =\sum_{i=1}^n (y_i - a_0 - a_1x_i)^2
-    \]
+    \item la dispersión alrededor de la recta es parecida en todo el rango de los datos, y
+    \item los residuos tienen distribución normal.
   \end{enumerate}
+  \item Usar la recta \textbf{fuera} del rango de los datos (extrapolar) es arriesgado.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), pp.~361 y 363.}
 \end{frame}
 
-% --- Derivación de mínimos cuadrados ---
-\begin{frame}{Derivación del Método de Mínimos Cuadrados}
-  \begin{itemize}
-    \item Derivar \(S_r\) respecto a \(a_0\) y \(a_1\):
-    \begin{align*}
-      \frac{\partial S_r}{\partial a_0} &= -2 \sum (y_i - a_0 - a_1x_i) \\
-      \frac{\partial S_r}{\partial a_1} &= -2 \sum x_i(y_i - a_0 - a_1x_i)
-    \end{align*}
-    \item Igualar a cero para minimizar:
-    \begin{align*}
-      \sum y_i &= na_0 + a_1 \sum x_i \\
-      \sum x_iy_i &= a_0 \sum x_i + a_1 \sum x_i^2
-    \end{align*}
-  \end{itemize}
+\begin{frame}{Implementación en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,firstline=10,lastline=22]{unidades/U4-ajuste-interpolacion/codigo/regresion_lineal.py}
+\small
+Con los datos del ejemplo 17.1 imprime \texttt{a1 = 0.8392857}, \texttt{a0 = 0.07142857}, \texttt{s\_y/x = 0.7734},
+\texttt{r² = 0.8683}. La misma recta se obtiene con \texttt{np.polyfit(x, y, 1)}, que devuelve \([a_1,\ a_0]\).
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 17.6, p.~363.}
 \end{frame}
 
-% --- Ecuaciones normales ---
-\begin{frame}{Sistema de Ecuaciones Normales}
-  \begin{block}{Ecuaciones simultáneas}
-    \begin{align*}
-      na_0 + a_1 \sum x_i &= \sum y_i \\
-      a_0 \sum x_i + a_1 \sum x_i^2 &= \sum x_iy_i
-    \end{align*}
-  \end{block}
-  \begin{itemize}
-    \item Se resuelven para obtener \(a_0\) y \(a_1\)
-  \end{itemize}
+\begin{frame}{Ejemplo 17.3: ¿qué modelo del paracaidista es mejor?}
+\footnotesize
+Velocidades medidas \(v_{\text{medida}}\) en \(t=1,\dots,15\)~s, comparadas con dos modelos (\(g=9.8\), \(m=68.1\),
+\(c=12.5\)):
+\[
+v=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)\ \text{(teórico, Unidad 1)},\qquad
+v=\frac{gm}{c}\,\frac{t}{3.75+t}\ \text{(empírico)}.
+\]
+Se ajusta \(v_{\text{modelo}}=a_0+a_1v_{\text{medida}}\). Un modelo perfecto daría \(a_0=0\), \(a_1=1\), \(r=1\).
+\codigo[basicstyle=\ttfamily\fontsize{6.2}{7.4}\selectfont,firstline=17,lastline=22]{unidades/U4-ajuste-interpolacion/codigo/paracaidista_modelos.py}
+\vspace{-4pt}
+{\scriptsize\ttfamily
+Modelo teórico (1.10)\ \ \ \ \ : v\_modelo = -0.859 + 1.032 v\_medida\ \ \ r = 0.9979\\
+Modelo empírico (E17.3.1) : v\_modelo = \ 5.776 + 0.752 v\_medida\ \ \ r = 0.9950}
+
+\smallskip
+Ambos tienen \(r>0.99\), pero el teórico está mucho más cerca de \(a_0=0\), \(a_1=1\): \(r\) solo no decide.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.3 y tabla 17.2, pp.~363--365.}
 \end{frame}
 
-% --- Solución explícita ---
-\begin{frame}{Solución Explícita de los Coeficientes}
-  \begin{itemize}
-    \item Pendiente \(a_1\):
-    \[
-      a_1 = \frac{n \sum x_iy_i - \sum x_i \sum y_i}{n \sum x_i^2 - (\sum x_i)^2}
-    \]
-    \item Intersección \(a_0\):
-    \[
-      a_0 = \bar{y} - a_1 \bar{x}
-    \]
-    \item Donde \(\bar{x}\) y \(\bar{y}\) son las medias de los datos.
-  \end{itemize}
+\begin{frame}{Aplicaciones por programa (datos simulados)}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Caso & Modelo & \(a_0\) & \(a_1\) & \(r^2\)\\
+\midrule
+Electrónica: sensor de temperatura & \(V\,[\text{mV}]=a_0+a_1T\,[^\circ\text{C}]\) & 0.7143 & 10.01429 & 0.99974\\
+Mecatrónica: resorte & \(F\,[\text{N}]=a_0+a_1x\,[\text{mm}]\) & \(-0.0027\) & 0.24089 & 0.99938\\
+Sistemas: tiempo de un algoritmo & \(t\,[\text{ms}]=a_0+a_1n\,[\text{miles}]\) & 1.8071 & 1.02762 & 0.99865\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{itemize}
+  \item Sensor: una lectura de 450 mV corresponde a \(T=(450-a_0)/a_1=44.86\,^\circ\)C (se invierte la recta de
+        calibración).
+  \item Resorte: la pendiente es la constante \(k\approx0.2409\) N/mm \(=240.9\) N/m (ley de Hooke).
+  \item Algoritmo: para 200 mil registros, \(t\approx207.3\) ms. Es una \textbf{extrapolación}: los datos llegan
+        solo a 80 mil.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplos propios con datos simulados. Programa:
+\texttt{codigo/aplicaciones\_regresion\_lineal.py}.}
 \end{frame}
 
-% --- Ejemplo 17.1 ---
-\begin{frame}{Ejemplo 1: Planteamiento del Problema}
-  \begin{itemize}
-    \item Ajustar una recta a los datos de la tabla:
-  \end{itemize}
-  \begin{center}
-  \begin{tabular}{|c|c|}
-    \hline
-    $x_i$ & $y_i$ \\
-    \hline
-    1 & 0.5 \\
-    2 & 2.5 \\
-    3 & 2.0 \\
-    4 & 4.0 \\
-    5 & 3.5 \\
-    6 & 6.0 \\
-    7 & 5.5 \\
-    \hline
-  \end{tabular}
-  \end{center}
+%==================================================
+% 2. LINEALIZACIÓN, REGRESIÓN POLINOMIAL Y MÚLTIPLE
+%==================================================
+
+\subsection{Linealización, regresión polinomial y múltiple}
+
+\begin{frame}{Cuando los datos no siguen una recta}
+\footnotesize
+El primer paso de toda regresión es \textbf{graficar los datos}. Si la tendencia es curva, hay dos caminos:
+\begin{enumerate}
+  \item \textbf{Transformar} los datos para que el modelo quede lineal y aplicar regresión lineal
+        (linealización).
+  \item Ajustar un \textbf{polinomio} o, en general, una combinación lineal de funciones (mínimos cuadrados
+        lineales en general).
+\end{enumerate}
+\medskip
+\begin{tabular}{@{}llll@{}}
+\toprule
+Modelo & Transformación & Pendiente & Intersección\\
+\midrule
+Exponencial \(y=\alpha_1e^{\beta_1x}\) & \(\ln y\) vs. \(x\) & \(\beta_1\) & \(\ln\alpha_1\)\\
+Potencias \(y=\alpha_2x^{\beta_2}\) & \(\log y\) vs. \(\log x\) & \(\beta_2\) & \(\log\alpha_2\)\\
+Razón de crecimiento \(y=\alpha_3\dfrac{x}{\beta_3+x}\) & \(1/y\) vs. \(1/x\) & \(\beta_3/\alpha_3\) & \(1/\alpha_3\)\\
+\bottomrule
+\end{tabular}
+\medskip
+
+Exponencial: carga y descarga RC, decaimiento. Potencias: leyes empíricas. Razón de crecimiento: fenómenos que se
+\textbf{saturan}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.1.5 y figura 17.9, pp.~365--367.}
 \end{frame}
 
-\begin{frame}{Cálculos y Resultados}
-  \begin{itemize}
-    \item Sumas:
-    \begin{align*}
-      n &= 7, & \sum x_i &= 28, & \sum y_i &= 24 \\
-      \sum x_i^2 &= 140, & \sum x_iy_i &= 119.5 \\
-      \bar{x} &= 4, & \bar{y} &= 3.428571
-    \end{align*}
-    \item Cálculo de los coeficientes:
-    \begin{align*}
-      a_1 &= \frac{7(119.5) - 28(24)}{7(140) - (28)^2} = 0.8392857 \\
-      a_0 &= 3.428571 - 0.8392857(4) = 0.07142857
-    \end{align*}
-  \end{itemize}
+\begin{frame}{Ejemplo 17.4: ecuación de potencias}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(x\) & \(y\) & \(\log x\) & \(\log y\)\\
+\midrule
+1 & 0.5 & 0 & \(-0.301\)\\
+2 & 1.7 & 0.301 & 0.230\\
+3 & 3.4 & 0.477 & 0.531\\
+4 & 5.7 & 0.602 & 0.756\\
+5 & 8.4 & 0.699 & 0.924\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize La tabla 17.3 del libro trae 0.226, 0.534, 0.753 y 0.922 en \(\log y\); los valores correctos son los de
+arriba. El resultado del libro sí corresponde a los valores correctos.}
+\end{column}
+\begin{column}{0.58\textwidth}
+\textbf{Paso 1.} Transformar: \(Y=\log y\), \(X=\log x\).
+
+\textbf{Paso 2.} Regresión lineal de \(Y\) contra \(X\):
+\[
+\log y=1.75\log x-0.300
+\]
+\textbf{Paso 3.} Volver al modelo original:
+\(\alpha_2=10^{-0.300}=0.5\), \(\beta_2=1.75\):
+\[
+y=0.5\,x^{1.75}
+\]
+\end{column}
+\end{columns}
+\centering
+\includegraphics[width=0.33\textwidth]{unidades/U4-ajuste-interpolacion/img/linealizacion-potencias.png}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ej.~17.4 y tabla 17.3, pp.~367--368. Programa: \texttt{linealizacion.py}.}
 \end{frame}
 
-\begin{frame}{Ecuación de la Recta Ajustada}
-  \begin{block}{Resultado final}
-    \[
-      y = 0.07142857 + 0.8392857x
-    \]
-  \end{block}
-  \begin{itemize}
-    \item Esta es la línea de mejor ajuste por mínimos cuadrados.
-    \item Puede graficarse junto con los puntos originales.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Gráfica del Ajuste}
-  \begin{center}
-    \begin{tikzpicture}
-      \begin{axis}[
-        axis lines = left,
-        xlabel = $x$,
-        ylabel = $y$,
-        xmin=0, xmax=8,
-        ymin=0, ymax=7,
-        grid=both,
-        width=10cm, height=6cm
-      ]
-      \addplot[only marks, mark=*] coordinates {
-        (1,0.5) (2,2.5) (3,2.0) (4,4.0) (5,3.5) (6,6.0) (7,5.5)
-      };
-      \addplot[domain=0:8, samples=100, thick, red] {0.07142857 + 0.8392857*x};
-      \end{axis}
-    \end{tikzpicture}
-  \end{center}
+\begin{frame}{Aplicaciones de la linealización (datos simulados)}
+\footnotesize
+\textbf{Electrónica: descarga de un capacitor}, \(v=V_0e^{-t/\tau}\). Con \(\ln v\) contra \(t\):
+\[
+\ln v=1.6144-0.5017\,t\ \Rightarrow\ V_0=e^{1.6144}=5.025~\text{V},\quad \tau=\frac{1}{0.5017}=1.993~\text{ms}.
+\]
+\textbf{Sistemas: servidor que se satura}, \(X=\alpha_3\dfrac{N}{\beta_3+N}\) (peticiones/s contra usuarios). Con
+\(1/X\) contra \(1/N\):
+\[
+\frac1X=0.001086+0.009453\,\frac1N\ \Rightarrow\ \alpha_3=\frac{1}{0.001086}=920.9~\text{pet/s},\quad
+\beta_3=\frac{0.009453}{0.001086}=8.7~\text{usuarios}.
+\]
+\(\alpha_3\) es la capacidad máxima; con \(N=\beta_3\) el servidor atiende la mitad de esa capacidad.
+
+\medskip
+\begin{alertblock}{Cuidado}
+La linealización minimiza los residuos de los datos \textbf{transformados}, no de los originales. Con datos ruidosos,
+la regresión no lineal (\texttt{scipy.optimize.curve\_fit}) da otro resultado: en la descarga RC,
+\(\tau=1.9947\) ms y un \(S_r\) algo menor (0.002296 contra 0.002371 V\(^2\)).
+\end{alertblock}
+\par\vfill{\scriptsize Fuente: ejemplos propios. Programas: \texttt{codigo/linealizacion.py} y
+\texttt{codigo/aplicaciones\_cap2.py}.}
 \end{frame}
 
-\begin{frame}{Error en la Regresión Lineal}
-  \begin{itemize}
-    \item La línea obtenida por mínimos cuadrados es única.
-    \item Minimiza la suma de los cuadrados de los residuos:
-    \[
-      S_r =\sum_{i=1}^n (e_i)^2 = \sum_{i=1}^n (y_i - a_0 - a_1x_i)^2
-    \]
-    \item Cualquier otra línea genera mayor error.
-  \end{itemize}
+\begin{frame}{Regresión polinomial}
+\small
+Modelo de grado \(m\): \(y=a_0+a_1x+a_2x^2+\dots+a_mx^m+e\). Se minimiza \(S_r=\sum\left(y_i-a_0-a_1x_i-\dots-a_mx_i^m\right)^2\)
+y se igualan a cero las \(m+1\) derivadas. Para \(m=2\) (ecs.~17.19):
+\[
+\begin{bmatrix}
+n & \sum x_i & \sum x_i^2\\
+\sum x_i & \sum x_i^2 & \sum x_i^3\\
+\sum x_i^2 & \sum x_i^3 & \sum x_i^4
+\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}\sum y_i\\ \sum x_iy_i\\ \sum x_i^2y_i\end{Bmatrix}
+\]
+\begin{itemize}
+  \item En general: \(m+1\) ecuaciones lineales; el elemento \((i,j)\) es \(\sum x_k^{\,i+j}\) y el lado derecho
+        \(\sum y_kx_k^{\,i}\) (\(i,j=0,\dots,m\)). Se resuelve con los métodos de la Unidad 3.
+  \item Error estándar: \(s_{y/x}=\sqrt{\dfrac{S_r}{n-(m+1)}}\) (17.20); \(r^2\) igual que antes (17.10).
+  \item Se necesitan \(n\ge m+1\) datos; con \(n=m+1\) el polinomio interpola.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.2, pp.~369--371.}
 \end{frame}
 
-\begin{frame}{Analogía con la Media}
-  \begin{itemize}
-    \item El ajuste lineal minimiza la distancia vertical entre los puntos y la línea.
-    \item Similar a cómo la media minimiza la suma de las desviaciones cuadradas respecto a \(\bar{y}\).
-    \item La línea se interpreta como una tendencia central generalizada.
-  \end{itemize}
+\begin{frame}{Ejemplo 17.5: parábola por mínimos cuadrados}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+Datos: \(x=0,1,2,3,4,5\); \(y=2.1,\ 7.7,\ 13.6,\ 27.2,\ 40.9,\ 61.1\).
+
+\textbf{Paso 1. Sumas} (\(n=6\)): \(\sum x_i=15\), \(\sum x_i^2=55\), \(\sum x_i^3=225\), \(\sum x_i^4=979\),
+\(\sum y_i=152.6\), \(\sum x_iy_i=585.6\), \(\sum x_i^2y_i=2488.8\).
+
+\textbf{Paso 2. Ecuaciones normales}
+\[
+\begin{bmatrix}6&15&55\\15&55&225\\55&225&979\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}152.6\\585.6\\2488.8\end{Bmatrix}
+\]
+\textbf{Paso 3. Gauss:} \(a_0=2.47857\), \(a_1=2.35929\), \(a_2=1.86071\).
+
+\textbf{Paso 4. Error:} \(S_t=2513.39\), \(S_r=3.74657\),
+\(s_{y/x}=\sqrt{3.74657/(6-3)}=1.12\), \(r^2=0.99851\).
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.9\textwidth]{unidades/U4-ajuste-interpolacion/img/regresion-polinomial.png}
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Grado & \(s_{y/x}\) & \(r^2\)\\
+\midrule
+1 & 5.7664 & 0.94708\\
+2 & 1.1175 & 0.99851\\
+3 & 1.2987 & 0.99866\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Grado 3 sube \(r^2\) pero \textbf{empeora} \(s_{y/x}\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.5 y tabla 17.4, pp.~370--371.
+Programa: \texttt{codigo/regresion\_polinomial.py}.}
 \end{frame}
 
-\begin{frame}{Principio de Máxima Verosimilitud}
-  \begin{itemize}
-    \item Si se cumplen dos condiciones:
-    \begin{enumerate}
-      \item Varianza constante en todo el rango de datos.
-      \item Distribución normal de los errores.
-    \end{enumerate}
-    \item Entonces, el modelo lineal es óptimo según el criterio de máxima verosimilitud.
-    \item Fuente: Draper y Smith (1981).
-  \end{itemize}
+\begin{frame}{Regresión polinomial en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6}{7}\selectfont,firstline=10,lastline=26]{unidades/U4-ajuste-interpolacion/codigo/regresion_polinomial.py}
+\footnotesize
+\begin{itemize}
+  \item \texttt{np.polyfit(x, y, 2)} da el mismo resultado, en orden \([a_2,\ a_1,\ a_0]\).
+  \item Con grados altos las ecuaciones normales se \textbf{mal condicionan}: use grados bajos.
+\end{itemize}
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figuras 17.12 y 17.13, p.~371.}
 \end{frame}
 
-\begin{frame}{Error Estándar de la Estimación}
-  \begin{itemize}
-    \item Mide la dispersión de los datos respecto a la línea:
-    \[
-      s_{y/x} = \sqrt{\frac{S_r}{n - 2}}
-    \]
-    \item Se divide entre \(n - 2\) porque se estimaron dos parámetros: \(a_0\) y \(a_1\).
-    \item Similar al cálculo de la desviación estándar con pérdida de grados de libertad.
-  \end{itemize}
-  \begin{itemize}
-    \item \(s_y\): dispersión de los datos respecto a la media.
-    \item \(s_{y/x}\): dispersión de los datos respecto a la línea de regresión.
-    \item Permite evaluar la precisión del modelo lineal.
-  \end{itemize}
+\begin{frame}{Aplicación: posición medida con un encoder (Mecatrónica)}
+\small
+Un carro parte con velocidad \(v_0\) y aceleración constante \(a\): \(x(t)=x_0+v_0t+\tfrac{a}{2}t^2\).
+Se mide \(x\) cada 0.1~s entre 0 y 1~s (datos simulados con ruido) y se ajusta una parábola:
+\[
+x=5.103+19.160\,t+60.594\,t^2\ \text{mm},\qquad s_{y/x}=0.642~\text{mm},\quad r^2=0.99955 .
+\]
+\begin{itemize}
+  \item \(v_0=a_1=19.16\) mm/s y \(a=2a_2=121.19\) mm/s\(^2\).
+  \item Derivar los datos punto a punto amplificaría el ruido (Unidad 1, diferencias finitas). Ajustar primero
+        y derivar el modelo después \textbf{filtra} el ruido.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/aplicaciones\_cap2.py}.}
 \end{frame}
 
-\begin{frame}{Coeficiente de Determinación \(r^2\)}
-  \begin{itemize}
-    \item Mide la proporción de la variabilidad explicada por el modelo.
-    \item Definido como:
-    \[
-      r^2 = \frac{S_t - S_r}{S_t}
-    \]
-    \item Donde:
-    \begin{itemize}
-      \item \(S_t\): suma total de cuadrados respecto a \(\bar{y}\).
-      \item \(S_r\): suma de los residuos cuadráticos.
-    \end{itemize}
-    \item Valores:
-    \begin{itemize}
-      \item \(r^2 = 1\): ajuste perfecto.
-      \item \(r^2 = 0\): la recta no mejora respecto a la media.
-    \end{itemize}
-  \end{itemize}
+\begin{frame}{Regresión lineal múltiple}
+\small
+\(y\) depende linealmente de dos o más variables: \(y=a_0+a_1x_1+a_2x_2+e\) (un \textbf{plano}).
+Al minimizar \(S_r=\sum\left(y_i-a_0-a_1x_{1i}-a_2x_{2i}\right)^2\):
+\[
+\begin{bmatrix}
+n & \sum x_{1i} & \sum x_{2i}\\
+\sum x_{1i} & \sum x_{1i}^2 & \sum x_{1i}x_{2i}\\
+\sum x_{2i} & \sum x_{1i}x_{2i} & \sum x_{2i}^2
+\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}\sum y_i\\ \sum x_{1i}y_i\\ \sum x_{2i}y_i\end{Bmatrix}\quad(17.22)
+\]
+\textbf{Ejemplo 17.6.} Datos generados con \(y=5+4x_1-3x_2\):
+\(x_1=0,\,2,\,2.5,\,1,\,4,\,7\); \(x_2=0,\,1,\,2,\,3,\,6,\,2\); \(y=5,\,10,\,9,\,0,\,3,\,27\).
+\[
+\begin{bmatrix}6&16.5&14\\16.5&76.25&48\\14&48&54\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}54\\243.5\\100\end{Bmatrix}
+\ \Rightarrow\ a_0=5,\ a_1=4,\ a_2=-3 .
+\]
+Con \(m\) variables, \(s_{y/x}=\sqrt{S_r/(n-(m+1))}\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.3, ejemplo 17.6 y tabla 17.5, pp.~372--373.}
 \end{frame}
 
-\begin{frame}{Fórmula alternativa de \(r\)}
-  \begin{itemize}
-    \item El coeficiente de correlación también puede calcularse como:
-    \[
-    r = \frac{n\sum x_i y_i - \sum x_i \sum y_i}
-             {\sqrt{n \sum x_i^2 - (\sum x_i)^2} \sqrt{n \sum y_i^2 - (\sum y_i)^2}}
-    \]
-    \item Esta expresión es más adecuada para programación computacional.
-    \item \(r^2\) se obtiene simplemente elevando \(r\) al cuadrado.
-  \end{itemize}
+\begin{frame}{Mínimos cuadrados lineales en general}
+\small
+Recta, polinomio y regresión múltiple son casos de
+\[
+y=a_0z_0+a_1z_1+\dots+a_mz_m+e\quad(17.23),
+\]
+con \(z_j\) funciones conocidas: \(z_j=x^j\) (polinomio), \(z_j=x_j\) (múltiple), \(\cos\omega t\), \(\sin\omega t\)
+(Fourier)\dots{} ``Lineal'' se refiere a los \textbf{coeficientes} \(a_j\), no a \(x\).
+\[
+[Z]=\begin{bmatrix} z_0(x_1)&\cdots&z_m(x_1)\\ \vdots&&\vdots\\ z_0(x_n)&\cdots&z_m(x_n)\end{bmatrix},\qquad
+\bigl[[Z]^T[Z]\bigr]\{a\}=[Z]^T\{y\}\quad(17.25)
+\]
+\begin{itemize}
+  \item \([Z]\) tiene una fila por dato y una columna por función; en general no es cuadrada (\(n>m+1\)).
+  \item \(f(x)=a_0(1-e^{-a_1x})\) \textbf{no} es de esta forma: requiere regresión no lineal (sección 17.5).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.4.1, pp.~374--375.}
 \end{frame}
 
-\begin{frame}{Ejemplo 2 – Estimación de Errores}
-  \textbf{Datos base:} ejemplo 1 con \( n = 7 \)
-  \begin{itemize}
-    \item \(\sum (y_i - \bar{y})^2 = S_t = 22.7143\)
-    \item \(\sum (y_i - a_0 - a_1x_i)^2 = S_r = 2.9911\)
-  \end{itemize}
-  \textbf{Cálculos:}
-  \begin{itemize}
-    \item Desviación estándar total:
-    \[
-      s_y = \sqrt{\frac{22.7143}{6}} = 1.9457
-    \]
-    \item Error estándar del estimado:
-    \[
-      s_{y/x} = \sqrt{\frac{2.9911}{5}} = 0.7735
-    \]
-  \end{itemize}
+\begin{frame}{Mínimos cuadrados lineales en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,linerange={10-20,23-28}]{unidades/U4-ajuste-interpolacion/codigo/regresion_multiple.py}
+\small
+Imprime \(a_0=5\), \(a_1=4\), \(a_2=-3\) para el ejemplo 17.6. Con \(z_0=1\), \(z_1=x\), \(z_2=x^2\) la misma función
+reproduce la parábola del ejemplo 17.5.
 \end{frame}
 
-\begin{frame}{Interpretación del Ajuste}
-  \begin{itemize}
-    \item Como \( s_{y/x} < s_y \), el ajuste es adecuado.
-    \item Coeficiente de determinación:
-    \[
-      r^2 = \frac{22.7143 - 2.9911}{22.7143} = 0.868
-    \]
-    \item Coeficiente de correlación:
-    \[
-      r = \sqrt{0.868} = 0.932
-    \]
-    \item El modelo explicó el 86.8\% de la variabilidad.
-  \end{itemize}
+\begin{frame}{Aplicación: tiempo de respuesta de un servidor (Sistemas)}
+\small
+Se mide el tiempo de respuesta \(T\) (ms) con \(U\) usuarios simultáneos y peticiones de tamaño \(S\) (kB). Datos
+simulados: \(U=10,\dots,50\) con \(S=50\) y con \(S=200\) kB (10 datos). Con \(z_0=1\), \(z_1=U\), \(z_2=S\):
+\[
+T=11.497+0.9990\,U+0.1955\,S,\qquad s_{y/x}=0.840~\text{ms},\quad r^2=0.99881 .
+\]
+\begin{itemize}
+  \item Cada usuario adicional agrega cerca de 1 ms; cada kB, unos 0.2 ms.
+  \item Predicción para \(U=35\), \(S=120\) kB: \(T\approx69.9\) ms (dentro del rango medido).
+  \item \texttt{np.linalg.lstsq(Z, y)} resuelve el mismo problema sin formar \([Z]^T[Z]\), con mejor condicionamiento
+        (factorización QR).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/regresion\_multiple.py}.}
 \end{frame}
 
-\subsection{Linealización de Relaciones No Lineales}
-\begin{frame}{Linealización de Relaciones No Lineales}
-  \begin{itemize}
-    \item La regresión lineal requiere una relación lineal entre variables.
-    \item Muchas relaciones en ingeniería son no lineales.
-    \item Podemos aplicar transformaciones para linealizar modelos no lineales.
-    \item Esto permite usar métodos de regresión lineal para ajustarlos.
-  \end{itemize}
+\begin{frame}{Para profundizar: intervalos de confianza}
+\small
+La matriz \(\bigl[[Z]^T[Z]\bigr]^{-1}\) da las varianzas de los coeficientes:
+\(s(a_j)=\sqrt{z^{-1}_{jj}\,s_{y/x}^2}\) (17.27). Con la \(t\) de Student y \(n-2\) grados de libertad:
+\[
+a_j\pm t_{\alpha/2,\,n-2}\,s(a_j)\quad(17.29\text{--}17.30).
+\]
+\textbf{Ejemplo 17.7} (modelo teórico del paracaidista contra mediciones, 95\,\%, \(t=2.160369\)):
+\[
+a_0=-0.85872\pm1.54763=[-2.40634,\ 0.68891],
+\]
+\[
+a_1=1.031592\pm0.04024=[0.99136,\ 1.07183].
+\]
+El 0 está en el intervalo de \(a_0\) y el 1 en el de \(a_1\): hay fundamento para aceptar que el modelo concuerda con
+las mediciones. Así se decide con un criterio cuantitativo, y no a ojo, la pregunta del ejemplo 17.3.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.4.2 y ejemplo 17.7, pp.~375--377.
+Programa: \texttt{codigo/intervalos\_confianza.py}.}
 \end{frame}
 
-\begin{frame}{Modelo Exponencial}
-  \[
-    y = a_1 e^{b_1 x}
-  \]
-  \begin{itemize}
-    \item Se linealiza aplicando logaritmo natural:
-    \[
-      \ln y = \ln a_1 + b_1 x
-    \]
-    \item Forma lineal: \( Y = A + Bx \) donde:
-    \begin{itemize}
-      \item \( Y = \ln y \)
-      \item \( A = \ln a_1 \), \( B = b_1 \)
-    \end{itemize}
-    \item Gráfica de \( \ln y \) vs. \( x \): línea recta
-  \end{itemize}
+\begin{frame}{Resumen del capítulo}
+\small
+\begin{itemize}
+  \item Primero se grafica. Si la tendencia es curva: linealizar o usar un polinomio.
+  \item Linealización: \(\ln y\) vs. \(x\), \(\log y\) vs. \(\log x\), \(1/y\) vs. \(1/x\); luego se regresa al modelo
+        original. Minimiza el error de los datos transformados.
+  \item Polinomial, múltiple y general: un sistema lineal simétrico \(\bigl[[Z]^T[Z]\bigr]\{a\}=[Z]^T\{y\}\).
+  \item Para comparar modelos con distinto número de coeficientes, use \(s_{y/x}\) (penaliza los grados de libertad
+        perdidos), no solo \(r^2\).
+  \item Python: \texttt{np.polyfit}, \texttt{np.linalg.lstsq} y, para modelos no lineales,
+        \texttt{scipy.optimize.curve\_fit}.
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Modelo de Potencias}
-  \[
-    y = a_2 x^{b_2}
-  \]
-  \begin{itemize}
-    \item Se linealiza aplicando logaritmo en base 10:
-    \[
-      \log y = b_2 \log x + \log a_2
-    \]
-    \item Forma lineal: \( Y = B X + A \) donde:
-    \begin{itemize}
-      \item \( Y = \log y \), \( X = \log x \)
-      \item \( A = \log a_2 \), \( B = b_2 \)
-    \end{itemize}
-    \item Gráfica de \( \log y \) vs. \( \log x \): línea recta
-  \end{itemize}
+%==================================================
+% 3. INTERPOLACIÓN DE NEWTON
+%==================================================
+
+\subsection{Interpolación de Newton}
+
+\begin{frame}{Interpolación polinomial}
+\footnotesize
+Datos \textbf{precisos} (tablas de un fabricante, valores calculados): se busca una curva que pase
+\textbf{exactamente} por todos los puntos para estimar valores intermedios.
+\begin{block}{Unicidad}
+Por \(n+1\) puntos con abscisas distintas pasa \textbf{uno y solo un} polinomio de grado \(\le n\):
+\[
+f_n(x)=a_0+a_1x+a_2x^2+\dots+a_nx^n\quad(18.1).
+\]
+\end{block}
+Ese único polinomio se puede escribir de varias formas. Las dos más adecuadas para el computador son:
+\begin{itemize}
+  \item \textbf{Newton} en diferencias divididas (este capítulo): se le agregan términos sin rehacer los anteriores y
+        trae su propia estimación del error.
+  \item \textbf{Lagrange} (capítulo 4): fórmula directa, sin tabla de diferencias.
+\end{itemize}
+Aplicaciones: tablas de sensores (termistores, termopares), propiedades de materiales, tablas de consulta en
+microcontroladores, base de la integración numérica (Unidad 5).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), introducción al cap.~18, p.~384.}
 \end{frame}
 
-\begin{frame}{Modelo de Razón de Crecimiento}
-  \[
-    y = \frac{a_3 x}{b_3 + x}
-  \]
-  \begin{itemize}
-    \item Se linealiza tomando recíprocos:
-    \[
-      \frac{1}{y} = \frac{1}{a_3} + \frac{b_3}{a_3} \cdot \frac{1}{x}
-    \]
-    \item Forma lineal: \( Y = A + B X \) donde:
-    \begin{itemize}
-      \item \( Y = \frac{1}{y} \), \( X = \frac{1}{x} \)
-      \item \( A = \frac{1}{a_3} \), \( B = \frac{b_3}{a_3} \)
-    \end{itemize}
-    \item Gráfica de \( 1/y \) vs. \( 1/x \): línea recta
-  \end{itemize}
+\begin{frame}{Interpolación lineal (ejemplo 18.1)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+Por triángulos semejantes, la recta que une \((x_0,f(x_0))\) y \((x_1,f(x_1))\) es
+\[
+f_1(x)=f(x_0)+\frac{f(x_1)-f(x_0)}{x_1-x_0}\,(x-x_0)\quad(18.2).
+\]
+La pendiente es una diferencia dividida: aproxima \(f'\) (Unidad 1).
+
+\medskip
+\textbf{Estimar \(\ln2\)} (\(=0.6931472\)):
+\begin{itemize}
+  \item Entre \(\ln1=0\) y \(\ln6=1.791759\):\\ \(f_1(2)=0+\frac{1.791759}{5}(1)=0.3583519\), \(\varepsilon_t=48.3\,\%\).
+  \item Entre \(\ln1\) y \(\ln4=1.386294\):\\ \(f_1(2)=\frac{1.386294}{3}=0.4620981\), \(\varepsilon_t=33.3\,\%\).
+\end{itemize}
+Intervalo menor \(\Rightarrow\) mejor estimación.
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/newton-ln2.png}
+
+{\scriptsize Curvas lineal, cuadrática y cúbica de los ejemplos 18.1 a 18.3.}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.1 y ejemplo 18.1, pp.~384--385.}
 \end{frame}
 
-\begin{frame}{Ventajas de la Linealización}
-  \begin{itemize}
-    \item Permite aplicar regresión lineal a modelos originalmente no lineales.
-    \item Simplifica el cálculo de parámetros.
-    \item Se puede volver a la forma original del modelo para interpretación y predicción.
-    \item Aplicaciones frecuentes:
-    \begin{itemize}
-      \item Crecimiento poblacional
-      \item Decaimiento radiactivo
-      \item Transferencia de calor
-    \end{itemize}
-  \end{itemize}
+\begin{frame}{Interpolación cuadrática (ejemplo 18.2)}
+\small
+Con tres puntos se agrega curvatura:
+\[
+f_2(x)=b_0+b_1(x-x_0)+b_2(x-x_0)(x-x_1)\quad(18.3)
+\]
+Evaluando en \(x_0\), \(x_1\) y \(x_2\), uno tras otro:
+\[
+b_0=f(x_0),\qquad b_1=\frac{f(x_1)-f(x_0)}{x_1-x_0},\qquad
+b_2=\frac{\dfrac{f(x_2)-f(x_1)}{x_2-x_1}-\dfrac{f(x_1)-f(x_0)}{x_1-x_0}}{x_2-x_0}\quad(18.4\text{--}18.6)
+\]
+\textbf{Con \(x_0=1\), \(x_1=4\), \(x_2=6\):}
+\[
+b_0=0,\quad b_1=0.4620981,\quad b_2=\frac{\frac{1.791759-1.386294}{6-4}-0.4620981}{6-1}=-0.0518731
+\]
+\[
+f_2(2)=0+0.4620981(2-1)-0.0518731(2-1)(2-4)=0.5658444,\qquad \varepsilon_t=18.4\,\%.
+\]
+Los dos primeros términos son la interpolación lineal; \(b_2\) se parece a una segunda derivada.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.2 y ejemplo 18.2, pp.~385--387.}
 \end{frame}
 
-\begin{frame}{Resumen}
-  \begin{itemize}
-    \item Graficar los datos siempre es el primer paso.
-    \item Si no hay relación lineal, evaluar posibles transformaciones.
-    \item Aplicar la regresión lineal sobre los datos transformados.
-    \item Revertir la transformación para interpretar el modelo original.
-  \end{itemize}
+\begin{frame}{Forma general: diferencias divididas}
+\footnotesize
+\[
+f_n(x)=b_0+b_1(x-x_0)+b_2(x-x_0)(x-x_1)+\dots+b_n(x-x_0)(x-x_1)\cdots(x-x_{n-1})\quad(18.7)
+\]
+con \(b_0=f(x_0)\), \(b_1=f[x_1,x_0]\), \dots, \(b_n=f[x_n,\dots,x_0]\), donde
+\[
+f[x_i,x_j]=\frac{f(x_i)-f(x_j)}{x_i-x_j},\qquad
+f[x_i,x_j,x_k]=\frac{f[x_i,x_j]-f[x_j,x_k]}{x_i-x_k},\ \dots\quad(18.12\text{--}18.14)
+\]
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(i\) & \(x_i\) & \(f(x_i)\) & Primera & Segunda & Tercera\\
+\midrule
+0 & \(x_0\) & \(f(x_0)\) & \(\boldsymbol{f[x_1,x_0]}\) & \(\boldsymbol{f[x_2,x_1,x_0]}\) & \(\boldsymbol{f[x_3,x_2,x_1,x_0]}\)\\
+1 & \(x_1\) & \(f(x_1)\) & \(f[x_2,x_1]\) & \(f[x_3,x_2,x_1]\) & \\
+2 & \(x_2\) & \(f(x_2)\) & \(f[x_3,x_2]\) & & \\
+3 & \(x_3\) & \(f(x_3)\) & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Cada columna se calcula con la anterior (recursiva). La \textbf{primera fila} da los coeficientes \(b_j\).
+  \item Los puntos \textbf{no} tienen que estar igualmente espaciados ni ordenados.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.3 y figura 18.5, pp.~387--388.}
 \end{frame}
 
-\begin{frame}{Planteamiento del Problema}
-  \small
-  Ajustar el modelo:
-  \[
-    y = a_2 x^{b_2}
-  \]
-  a los siguientes datos experimentales mediante transformación logarítmica:
-
-  \begin{center}
-    \begin{tabular}{cc|cc}
-    \hline
-    \(x\) & \(y\) & \(\log x\) & \(\log y\) \\
-    \hline
-    1 & 0.5 & 0.000 & -0.301 \\
-    2 & 1.7 & 0.301 & 0.226 \\
-    3 & 3.4 & 0.477 & 0.534 \\
-    4 & 5.7 & 0.602 & 0.753 \\
-    5 & 8.4 & 0.699 & 0.922 \\
-    \hline
-    \end{tabular}
-  \end{center}
+\begin{frame}{Ejemplo 18.3: polinomio cúbico para \(\ln 2\)}
+\footnotesize
+Se agrega \(x_3=5\), \(f(x_3)=1.609438\) a los puntos \(x_0=1\), \(x_1=4\), \(x_2=6\).
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+\(i\) & \(x_i\) & \(f(x_i)\) & Primera & Segunda & Tercera\\
+\midrule
+0 & 1 & 0 & \textbf{0.4620981} & \textbf{\(-0.05187311\)} & \textbf{0.007865529}\\
+1 & 4 & 1.386294 & 0.2027326 & \(-0.02041100\) & \\
+2 & 6 & 1.791759 & 0.1823216 & & \\
+3 & 5 & 1.609438 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Por ejemplo, \(f[x_2,x_1]=\frac{1.791759-1.386294}{6-4}=0.2027326\) y
+\(f[x_3,x_2,x_1,x_0]=\frac{-0.02041100-(-0.05187311)}{5-1}=0.007865529\).
+\[
+f_3(x)=0.4620981(x-1)-0.05187311(x-1)(x-4)+0.007865529(x-1)(x-4)(x-6)
+\]
+\[
+f_3(2)=0.6287686,\qquad \varepsilon_t=9.3\,\%.
+\]
+{\scriptsize En el libro, el cálculo de \(f[x_1,x_0]\) aparece dividido entre \(4-0\); debe ser \(4-1\). El valor
+0.4620981 es el correcto.}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.3, pp.~388--389.}
 \end{frame}
 
-\begin{frame}{Transformación y Regresión}
-  \small
-  Se aplica logaritmo decimal a ambos lados:
-  \[
-    \log y = \log a_2 + b_2 \log x
-  \]
-  \textbf{Regresión lineal:}
-  \begin{itemize}
-    \item Pendiente \(b_2 = 1.329\)
-    \item Intersección \(\log a_2 = -0.300 \Rightarrow a_2 \approx 0.501\)
-  \end{itemize}
-  \textbf{Modelo ajustado:}
-  \[
-    y = 0.501 \, x^{1.329}
-  \]
+\begin{frame}{Error de la interpolación}
+\footnotesize
+Análogo al residuo de Taylor (Unidad 1), con \(\xi\) en el intervalo que contiene los datos y \(x\):
+\[
+R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)(x-x_1)\cdots(x-x_n)\quad(18.16)
+\]
+Casi nunca se conoce \(f\). Con un punto adicional \(x_{n+1}\):
+\[
+R_n\approx f[x_{n+1},x_n,\dots,x_0]\,(x-x_0)(x-x_1)\cdots(x-x_n)\quad(18.18),
+\]
+que equivale a \(R_n\approx f_{n+1}(x)-f_n(x)\) (18.19): lo que agrega el término siguiente.
+
+\textbf{Ejemplo 18.4.} Error de \(f_2(2)\) con el punto \(x_3=5\):
+\[
+R_2=0.007865529(2-1)(2-4)(2-6)=0.0629242,
+\]
+del mismo orden que el error verdadero \(0.6931472-0.5658444=0.1273028\).
+\begin{itemize}
+  \item Si \(f\) es un polinomio de grado \(n\), \(f_n\) es exacto.
+  \item El error es pequeño si los puntos están \textbf{cerca} de \(x\) y \textbf{a ambos lados}: el producto
+        \((x-x_0)\cdots(x-x_n)\) es pequeño.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.4 y ejemplo 18.4, pp.~389--390.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Originales}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos originales},
-      legend style={at={(0.95,0.05)}, anchor=south east}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1,0.5) (2,1.7) (3,3.4) (4,5.7) (5,8.4)
-    };
-    \addplot+[domain=1:5, samples=100, thick] {0.501*x^1.329};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Algoritmo y Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.2}{7.2}\selectfont,linerange={10-19,22-34}]{unidades/U4-ajuste-interpolacion/codigo/newton_interpolacion.py}
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 18.7, p.~391. Programa:
+\texttt{codigo/newton\_interpolacion.py}.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Transformados (log-log)}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$\log x$},
-      ylabel={$\log y$},
-      grid=both,
-      title={Datos transformados},
-      legend style={at={(0.05,0.95)}, anchor=north west}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (0.000, -0.301)
-      (0.301, 0.226)
-      (0.477, 0.534)
-      (0.602, 0.753)
-      (0.699, 0.922)
-    };
-    \addplot+[domain=0:0.75, samples=100, thick] {-0.300 + 1.329*x};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Ejemplo 18.5: ¿qué grado usar?}
+\small
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+Ocho puntos de \(\ln x\), en este orden:
+\(x=1,\ 4,\ 6,\ 5,\ 3,\ 1.5,\ 2.5,\ 3.5\).
+\medskip
+
+\centering
+\footnotesize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Grado & \(f_n(2)\) & Error estimado\\
+\midrule
+0 & 0.000000 & 0.462098\\
+1 & 0.462098 & 0.103746\\
+2 & 0.565844 & 0.062924\\
+3 & 0.628769 & 0.046953\\
+4 & 0.675722 & 0.021792\\
+5 & 0.697514 & \(-0.003616\)\\
+6 & 0.693898 & \(-0.000459\)\\
+7 & 0.693439 & \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+  \item El error estimado se parece al verdadero (\(\ln2=0.6931472\)).
+  \item Hasta grado 3 mejora poco: los puntos 4, 6 y 5 están lejos y a un solo lado de \(x=2\).
+  \item El gran salto es en grado 5, con \(x=1.5\): cerca de 2 y al otro lado.
+  \item Más allá de grado 5 casi no mejora: \textbf{ese} es el grado adecuado.
+  \item Orden de los puntos: primero los más cercanos al valor buscado.
+\end{itemize}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.5 y figura 18.8, pp.~391--392.}
 \end{frame}
 
-\begin{frame}{Comentarios Generales sobre la Regresión Lineal}
-  \begin{itemize}
-    \item La regresión lineal tiene supuestos estadísticos importantes:
-    \begin{enumerate}
-      \item Los valores de \(x\) son conocidos, fijos y sin error.
-      \item Los valores de \(y\) son variables aleatorias independientes con igual varianza.
-      \item Para un \(x\) dado, los \(y\) están normalmente distribuidos.
-    \end{enumerate}
-    \item Estos supuestos permiten una interpretación estadística rigurosa.
-    \item La regresión de \(y\) contra \(x\) no es igual a la regresión de \(x\) contra \(y\).
-  \end{itemize}
+\begin{frame}{Aplicación: tabla de un termistor NTC (Electrónica)}
+\small
+Hoja de datos (generada con el modelo B: \(R_0=10\) k\(\Omega\) a 25\,\(^\circ\)C, \(B=3950\) K):
+\begin{center}
+\footnotesize
+\begin{tabular}{c|cccccc}
+\(T\) (\(^\circ\)C) & 0 & 10 & 20 & 30 & 40 & 50\\ \hline
+\(R\) (k\(\Omega\)) & 33.6206 & 20.1746 & 12.5353 & 8.0371 & 5.3015 & 3.5882
+\end{tabular}
+\end{center}
+\(R(37\,^\circ\text{C})\) con Newton, tomando primero los puntos más cercanos (40, 30, 50, 20):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Grado & \(R(37)\) (k\(\Omega\)) & Error estimado & Error verdadero\\
+\midrule
+1 & 6.1222 & \(-0.1073\) & \(-0.1328\)\\
+2 & 6.0148 & \(-0.0337\) & \(-0.0254\)\\
+3 & 5.9812 & \(+0.0123\) & \(+0.0083\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Valor del modelo: 5.9894 k\(\Omega\). La interpolación lineal se equivoca en un 2.2\,\% porque la curva \(R(T)\) es
+muy curva; con grado 3 el error baja a 0.14\,\%.
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/termistor\_newton.py}.}
 \end{frame}
 
-\begin{frame}{Planteamiento del Problema}
-  \small
-  Ajustar el modelo exponencial:
-  \[
-    y = a_1 e^{b_1 x}
-  \]
-  a los siguientes datos experimentales mediante transformación logarítmica natural:
+%==================================================
+% 4. LAGRANGE, COEFICIENTES Y FENÓMENO DE RUNGE
+%==================================================
 
-  \begin{center}
-    \begin{tabular}{ccc}
-    \hline
-    \(x\) & \(y\) & \(\ln y\) \\
-    \hline
-    1 & 2.7 & 0.993 \\
-    2 & 7.4 & 2.001 \\
-    3 & 20.1 & 3.004 \\
-    4 & 54.6 & 4.000 \\
-    5 & 148.4 & 5.001 \\
-    \hline
-    \end{tabular}
-  \end{center}
+\subsection{Interpolación de Lagrange}
+
+\begin{frame}{Polinomio de Lagrange}
+\footnotesize
+Es el mismo polinomio único, escrito sin diferencias divididas:
+\[
+f_n(x)=\sum_{i=0}^{n}L_i(x)\,f(x_i),\qquad
+L_i(x)=\prod_{\substack{j=0\\ j\neq i}}^{n}\frac{x-x_j}{x_i-x_j}\quad(18.20\text{--}18.21)
+\]
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{Idea:} \(L_i(x_i)=1\) y \(L_i(x_j)=0\) para \(j\neq i\). Cada término pasa por un punto y se anula en los
+demás; la suma pasa por todos.
+
+\medskip
+Lineal y cuadrático (18.22--18.23):
+\[
+f_1(x)=\frac{x-x_1}{x_0-x_1}f(x_0)+\frac{x-x_0}{x_1-x_0}f(x_1)
+\]
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{block}{Newton o Lagrange}
+\begin{itemize}
+  \item Grado desconocido, exploración, estimación del error: \textbf{Newton}.
+  \item Grado conocido, una sola evaluación: \textbf{Lagrange} (más fácil de programar).
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\[
+f_2(x)=\frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}f(x_0)+\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}f(x_1)
++\frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}f(x_2)
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.2 y figura 18.10, pp.~392--394.}
 \end{frame}
 
-\begin{frame}{Transformación y Regresión}
-  \small
-  Se aplica logaritmo natural a ambos lados:
-  \[
-    \ln y = \ln a_1 + b_1 x
-  \]
-  \textbf{Regresión lineal:}
-  \begin{itemize}
-    \item Pendiente \(b_1 = 1.001\)
-    \item Intersección \(\ln a_1 = -0.010 \Rightarrow a_1 = e^{-0.010} \approx 0.990\)
-  \end{itemize}
-  \textbf{Modelo ajustado:}
-  \[
-    y = 0.990 \, e^{1.001x}
-  \]
+\begin{frame}{Ejemplo 18.6: \(\ln 2\) con Lagrange}
+\small
+Puntos: \(x_0=1\), \(f(x_0)=0\); \(x_1=4\), \(f(x_1)=1.386294\); \(x_2=6\), \(f(x_2)=1.791760\).
+
+\textbf{Grado 1} (puntos 1 y 4):
+\[
+f_1(2)=\frac{2-4}{1-4}(0)+\frac{2-1}{4-1}(1.386294)=0.462098
+\]
+\textbf{Grado 2} (puntos 1, 4 y 6):
+\[
+f_2(2)=\underbrace{\frac{(2-4)(2-6)}{(1-4)(1-6)}}_{L_0=8/15}(0)
++\underbrace{\frac{(2-1)(2-6)}{(4-1)(4-6)}}_{L_1=2/3}(1.386294)
++\underbrace{\frac{(2-1)(2-4)}{(6-1)(6-4)}}_{L_2=-1/5}(1.791760)=0.565844
+\]
+\begin{itemize}
+  \item Coinciden con Newton (ejemplos 18.1 y 18.2): es el mismo polinomio.
+  \item Verificación útil: \(\sum L_i(x)=1\) para todo \(x\) (aquí \(8/15+2/3-1/5=1\)).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.6, p.~393.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Originales}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos originales},
-      legend style={at={(0.95,0.05)}, anchor=south east}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1,2.7) (2,7.4) (3,20.1) (4,54.6) (5,148.4)
-    };
-    \addplot+[domain=1:5, samples=100, thick] {0.990*exp(1.001*x)};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Algoritmo de Lagrange en Python}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=20]{unidades/U4-ajuste-interpolacion/codigo/lagrange.py}
+\small
+\begin{itemize}
+  \item Dos ciclos: para cada \(i\), el producto \(L_i(x)\,f(x_i)\); luego la suma.
+  \item Costo: unas \(n^2\) multiplicaciones por cada valor de \(x\).
+  \item Con los datos del ejemplo 18.6 da \(f_1(2)=0.462098\) y \(f_2(2)=0.565844\).
+\end{itemize}
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 18.11, p.~394. Programa: \texttt{codigo/lagrange.py}.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Transformados (ln y vs. x)}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$\ln y$},
-      grid=both,
-      title={Datos transformados},
-      legend style={at={(0.05,0.95)}, anchor=north west}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1, 0.993)
-      (2, 2.001)
-      (3, 3.004)
-      (4, 4.000)
-      (5, 5.001)
-    };
-    \addplot+[domain=1:5, samples=100, thick] {-0.010 + 1.001*x};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Ejemplo 18.7: un dato faltante del paracaidista}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\scriptsize
+Un instrumento midió la velocidad del paracaidista:
+\begin{center}
+\begin{tabular}{@{}c|ccccc@{}}
+\(t\) (s) & 1 & 3 & 5 & 7 & 13\\ \hline
+\(v\) (cm/s) & 800 & 2310 & 3090 & 3940 & 4755
+\end{tabular}
+\end{center}
+Falta \(v(10)\). Se comparan polinomios de grado 4 a 1.
+
+\smallskip
+\begin{tabular}{@{}lr@{}}
+\toprule
+Puntos usados & \(v(10)\)\\
+\midrule
+grado 4: todos & 5430.2\\
+grado 3: 3, 5, 7, 13 & 4874.8\\
+grado 2: 5, 7, 13 & 4672.8\\
+grado 1: 7, 13 & 4347.5\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.54\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/lagrange-paracaidista.png}
+
+\small
+Los grados altos se salen de la tendencia de los datos. Como son mediciones con error, la regresión es más
+adecuada (capítulos 1 y 2).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.7 y figura 18.12, p.~395. La elección de
+puntos para cada grado es propia.}
 \end{frame}
 
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item El modelo ajustado representa crecimiento exponencial:
-    \[
-      y = 0.990 \, e^{1.001x}
-    \]
-    \item La transformación logarítmica natural permitió aplicar regresión lineal.
-    \item Se puede volver al modelo original para predicciones.
-    \item Técnica útil para crecimiento poblacional, procesos químicos, economía, etc.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Planteamiento del Problema}
-  \small
-  Ajustar el modelo:
-  \[
-    y = \frac{a_3 x}{b_3 + x}
-  \]
-  a los siguientes datos experimentales, mediante transformación recíproca:
-
-  \begin{center}
-    \begin{tabular}{ccc|cc}
-    \hline
-    \(x\) & \(y\) &  & \(1/x\) & \(1/y\) \\
-    \hline
-    1 & 0.33 &  & 1.000 & 3.030 \\
-    2 & 0.50 &  & 0.500 & 2.000 \\
-    4 & 0.67 &  & 0.250 & 1.493 \\
-    6 & 0.75 &  & 0.167 & 1.333 \\
-    10 & 0.83 & & 0.100 & 1.205 \\
-    \hline
-    \end{tabular}
-  \end{center}
+\begin{frame}{Coeficientes del polinomio: matriz de Vandermonde}
+\footnotesize
+Si se necesita la forma \(f(x)=a_0+a_1x+\dots+a_nx^n\) (18.24), cada punto da una ecuación (18.26):
+\[
+\begin{bmatrix}1&x_0&x_0^2&\cdots&x_0^n\\ 1&x_1&x_1^2&\cdots&x_1^n\\ \vdots&&&&\vdots\\ 1&x_n&x_n^2&\cdots&x_n^n\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\ \vdots\\a_n\end{Bmatrix}=
+\begin{Bmatrix}f(x_0)\\f(x_1)\\ \vdots\\f(x_n)\end{Bmatrix}
+\]
+Esta matriz (de Vandermonde) está \textbf{muy mal condicionada}. Con puntos equiespaciados en \([0,1]\):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Grado & 3 & 5 & 10 & 15 & 20\\
+\midrule
+\(\operatorname{Cond}[V]\) & \(9.9\times10^{1}\) & \(4.9\times10^{3}\) & \(1.2\times10^{8}\) & \(3.1\times10^{12}\) & \(8.9\times10^{16}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con grado 20 se pierden casi todas las cifras (Unidad 3). Para valores intermedios use Newton o Lagrange; si
+necesita los \(a_i\), limítese a grados bajos.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.3, pp.~395--396. Números de condición:
+\texttt{codigo/vandermonde\_inversa.py}.}
 \end{frame}
 
-\begin{frame}{Transformación y Regresión}
-  \small
-  Transformación:
-  \[
-    \frac{1}{y} = \frac{1}{a_3} + \frac{b_3}{a_3} \cdot \frac{1}{x}
-  \]
-  \textbf{Regresión lineal sobre \(\frac{1}{y}\) vs. \(\frac{1}{x}\):}
-  \begin{itemize}
-    \item Pendiente \(B = \frac{b_3}{a_3} = 2.000\)
-    \item Intersección \(A = \frac{1}{a_3} = 1.000 \Rightarrow a_3 = 1.000\)
-    \item Entonces \(b_3 = 2.000\)
-  \end{itemize}
-  \textbf{Modelo ajustado:}
-  \[
-    y = \frac{1.0 \, x}{2.0 + x}
-  \]
+\begin{frame}{Interpolación inversa}
+\small
+Dado \(f(x)\), hallar \(x\). Intercambiar los ejes suele dar abscisas mal espaciadas y oscilaciones. Mejor:
+interpolar \(f\) contra \(x\) y \textbf{resolver una ecuación} (Unidad 2).
+
+\medskip
+\textbf{Ejemplo (sección 18.4).} Tabla de \(f(x)=1/x\); ¿qué \(x\) da \(f(x)=0.3\)? Parábola por \(x=2,3,4\):
+\[
+f_2(x)=1.08333-0.375x+0.041667x^2=0.3
+\]
+\[
+x=\frac{0.375\pm\sqrt{(-0.375)^2-4(0.041667)(0.78333)}}{2(0.041667)}=
+\begin{cases}5.704\\ 3.296\end{cases}
+\]
+La raíz dentro del intervalo de los datos, 3.296, aproxima el valor verdadero \(1/0.3=3.333\).
+
+\medskip
+\textbf{Mecatrónica (datos simulados).} Sensor infrarrojo de distancia: \(V=1.65,\ 1.30,\ 0.92\)~V en
+\(d=15,\ 20,\ 30\)~cm. Parábola \(V(d)=3.34-0.144667d+0.0021333d^2\); para \(V=1.10\)~V:
+\(d=23.9\)~cm (la otra raíz, 43.9~cm, está fuera del intervalo).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.4, pp.~396--397; sensor: ejemplo propio.
+Programa: \texttt{codigo/vandermonde\_inversa.py}.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Originales}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos originales},
-      legend style={at={(0.95,0.05)}, anchor=south east}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1,0.33) (2,0.50) (4,0.67) (6,0.75) (10,0.83)
-    };
-    \addplot+[domain=1:10, samples=100, thick] {x/(2.0 + x)};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Extrapolación y fenómeno de Runge}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Extrapolar} (evaluar fuera de \([x_0,x_n]\)) es un ``paso a lo desconocido'': la curva real puede
+        separarse mucho del polinomio (Chapra y Canale, 2015, sección 18.5, p.~397).
+  \item \textbf{Más grado no es mejor}: con puntos equiespaciados, el polinomio de grado alto oscila cerca de los
+        extremos. Ejemplo clásico: \(f(x)=\dfrac{1}{1+25x^2}\) en \([-1,1]\).
+\end{itemize}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/runge.png}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Grado & Equiesp. & Chebyshev\\
+\midrule
+4 & 0.438 & 0.402\\
+8 & 1.045 & 0.171\\
+12 & 3.663 & 0.069\\
+16 & 14.386 & 0.033\\
+20 & 59.768 & 0.015\\
+\bottomrule
+\end{tabular}
+
+{\scriptsize Error máximo \(|f-f_n|\) en \([-1,1]\).}
+\end{column}
+\end{columns}
+\smallskip
+Remedios: nodos de Chebyshev \(x_k=\cos\frac{(2k+1)\pi}{2n+2}\) (si se pueden elegir los puntos) o, con datos dados,
+\textbf{polinomios de grado bajo por tramos: splines} (capítulo 5).
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/runge.py}.}
 \end{frame}
 
-\begin{frame}{Gráfica Transformada (1/y vs. 1/x)}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$\frac{1}{x}$},
-      ylabel={$\frac{1}{y}$},
-      grid=both,
-      title={Datos transformados},
-      legend style={at={(0.05,0.95)}, anchor=north west}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1.000, 3.030)
-      (0.500, 2.000)
-      (0.250, 1.493)
-      (0.167, 1.333)
-      (0.100, 1.205)
-    };
-    \addplot+[domain=0.09:1.05, samples=100, thick] {1.0 + 2.0*x};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+%==================================================
+% 5. TRAZADORES (SPLINES)
+%==================================================
+
+\subsection{Trazadores (splines)}
+
+\begin{frame}{Trazadores: polinomios de grado bajo por tramos}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+  \item En lugar de un polinomio de grado alto por todos los puntos, un polinomio de \textbf{grado bajo en cada
+        intervalo}, empalmados con suavidad.
+  \item Un trazador de grado \(m\) tiene derivadas continuas hasta el orden \(m-1\).
+  \item Nombre: la cinta flexible (\emph{spline}) del dibujante, que se vuelve recta en los extremos.
+  \item Usos: trayectorias de robots y CNC (Mecatrónica), tablas de calibración y reconstrucción de señales
+        (Electrónica), gráficos y tipografías (Sistemas).
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/splines-runge.png}
+
+{\scriptsize Función de Runge con 11 puntos: el trazador cúbico no oscila.}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.6 y figuras 18.14 y 18.15, pp.~398--399.
+Programa: \texttt{splines\_runge\_bilineal.py}.}
 \end{frame}
 
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item El modelo ajustado fue:
-    \[
-      y = \frac{1.0 \, x}{2.0 + x}
-    \]
-    \item Comportamiento típico de crecimiento limitado o saturado.
-    \item La linealización recíproca facilita aplicar regresión lineal simple.
-    \item Usado en:
-    \begin{itemize}
-      \item Cinética enzimática
-      \item Ecología
-      \item Procesos logísticos
-    \end{itemize}
-  \end{itemize}
+\begin{frame}{Trazadores lineales y cuadráticos (ejemplos 18.8 y 18.9)}
+\footnotesize
+Datos (tabla 18.1): \(x=3,\ 4.5,\ 7,\ 9\);\quad \(f(x)=2.5,\ 1,\ 2.5,\ 0.5\). Estimar \(f(5)\).
+
+\medskip
+\textbf{Lineal:} recta en cada tramo, \(m_i=\dfrac{f(x_{i+1})-f(x_i)}{x_{i+1}-x_i}\) (18.27).
+En \([4.5,7]\): \(m=\frac{2.5-1}{7-4.5}=0.6\), \(f(5)=1+0.6(0.5)=\mathbf{1.3}\). La pendiente salta en los nodos.
+
+\medskip
+\textbf{Cuadrático:} \(f_i(x)=a_ix^2+b_ix+c_i\); \(3n=9\) incógnitas y 9 condiciones:
+\begin{itemize}
+  \item pasar por los puntos: \(2n-2\) en nodos interiores \(+\,2\) en los extremos (18.29--18.32);
+  \item primera derivada continua en nodos interiores: \(n-1\) (18.33);
+  \item una condición elegida: \(a_1=0\) (18.34).
+\end{itemize}
+\[
+f_1=-x+5.5,\quad f_2=0.64x^2-6.76x+18.46,\quad f_3=-1.6x^2+24.6x-91.3
+\]
+\(f_2(5)=\mathbf{0.66}\). Defectos: el primer tramo es recta y el último sube hasta \(\approx3.26\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), secciones 18.6.1--18.6.2, pp.~399--403.
+Programa: \texttt{splines\_lineal\_cuadratico.py}.}
 \end{frame}
 
-\subsection{regresión polinomial}
-\begin{frame}{¿Por qué usar regresión polinomial?}
-  \begin{itemize}
-    \item Algunos datos presentan una tendencia curvilínea que no puede modelarse con una recta.
-    \item Alternativa a las transformaciones no lineales: ajustar un polinomio directamente.
-    \item Ampliación del modelo lineal para capturar comportamientos más complejos.
-  \end{itemize}
+\begin{frame}{Trazador cúbico natural}
+\footnotesize
+\(4n\) incógnitas. Además: segunda derivada continua en nodos interiores y \(f''(x_0)=f''(x_n)=0\)
+(\textbf{natural}). En cada intervalo \(f''\) es una recta; integrando dos veces (cuadro 18.3):
+\[
+\begin{aligned}
+f_i(x)={}&\tfrac{f''(x_{i-1})}{6h}(x_i-x)^3+\tfrac{f''(x_i)}{6h}(x-x_{i-1})^3\\
+&+\Bigl[\tfrac{f(x_{i-1})}{h}-\tfrac{f''(x_{i-1})h}{6}\Bigr](x_i-x)
++\Bigl[\tfrac{f(x_i)}{h}-\tfrac{f''(x_i)h}{6}\Bigr](x-x_{i-1})
+\end{aligned}
+\]
+con \(h=x_i-x_{i-1}\) (18.36). Primera derivada continua en cada nodo interior \(\Rightarrow\)
+\[
+\begin{aligned}
+&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\
+&\qquad=\tfrac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\tfrac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]
+\end{aligned}
+\]
+(18.37), para \(i=1,\dots,n-1\).
+\begin{itemize}
+  \item Solo \(n-1\) incógnitas: las segundas derivadas interiores.
+  \item Sistema \textbf{tridiagonal} y diagonalmente dominante: algoritmo de Thomas (Unidad 3), sin pivoteo.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.6.3 y cuadro 18.3, pp.~403--404.}
 \end{frame}
 
-\begin{frame}{Modelo Polinomial de Segundo Grado}
-  \[
-    y = a_0 + a_1 x + a_2 x^2 + e
-  \]
-  \begin{itemize}
-    \item El objetivo es minimizar la suma de los cuadrados de los residuos:
-    \[
-      S_r = \sum_{i=1}^{n} (y_i - a_0 - a_1 x_i - a_2 x_i^2)^2
-    \]
-    \item Se deriva con respecto a cada coeficiente \(a_0, a_1, a_2\) y se iguala a cero.
-  \end{itemize}
+\begin{frame}{Ejemplo 18.10: trazador cúbico natural}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{Paso 1.} Ec.~(18.37) en \(x_1=4.5\) y \(x_2=7\), con \(f''(3)=f''(9)=0\):
+\[
+\begin{aligned}
+8f''(4.5)+2.5f''(7)&=9.6\\
+2.5f''(4.5)+9f''(7)&=-9.6
+\end{aligned}
+\]
+\textbf{Paso 2.} \(f''(4.5)=1.67909\), \(f''(7)=-1.53308\).
+
+\textbf{Paso 3.} Ec.~(18.36) en \([4.5,7]\):
+\[
+\begin{aligned}
+f_2(x)={}&0.111939(7-x)^3-0.102205(x-4.5)^3\\
+&-0.299621(7-x)+1.638783(x-4.5)
+\end{aligned}
+\]
+\textbf{Paso 4.} \(f_2(5)=\mathbf{1.102886}\) (1.102890 sin redondear los coeficientes).
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Método & \(f(5)\)\\
+\midrule
+Lineal & 1.3\\
+Cuadrático & 0.66\\
+Cúbico natural & 1.102890\\
+Cúbico \texttt{not-a-knot} & 1.151852\\
+Polinomio cúbico & 1.151852\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize Con 4 puntos, \texttt{not-a-knot} da el polinomio de interpolación.}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.10, pp.~404--405. Programa: \texttt{spline\_cubico.py}.}
 \end{frame}
 
-\begin{frame}{Ecuaciones Normales para Polinomio Cuadrático}
-  \small
-  \[
-  \begin{aligned}
-    n a_0 + \sum x_i a_1 + \sum x_i^2 a_2 &= \sum y_i \\
-    \sum x_i a_0 + \sum x_i^2 a_1 + \sum x_i^3 a_2 &= \sum x_i y_i \\
-    \sum x_i^2 a_0 + \sum x_i^3 a_1 + \sum x_i^4 a_2 &= \sum x_i^2 y_i
-  \end{aligned}
-  \]
-  \begin{itemize}
-    \item Es un sistema de 3 ecuaciones lineales con 3 incógnitas.
-    \item Se resuelve usando métodos algebraicos o computacionales.
-  \end{itemize}
+\begin{frame}{Comparación de los tres trazadores}
+\centering
+\includegraphics[width=0.9\textwidth]{unidades/U4-ajuste-interpolacion/img/splines-comparacion.png}
+
+\footnotesize
+\begin{itemize}
+  \item Lineal: sin oscilaciones, pero con picos (derivada discontinua).
+  \item Cuadrático: derivada continua, pero recta al inicio y oscilación al final.
+  \item Cúbico: primera y segunda derivadas continuas; el más usado.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), figura 18.16, p.~401. Programa: \texttt{spline\_cubico.py}.}
 \end{frame}
 
-\begin{frame}{Modelo General de Grado \(m\)}
-  \[
-    y = a_0 + a_1 x + a_2 x^2 + \cdots + a_m x^m + e
-  \]
-  \begin{itemize}
-    \item Extensión natural del modelo cuadrático.
-    \item Requiere resolver un sistema de \(m + 1\) ecuaciones lineales.
-    \item Cada coeficiente se asocia a un grado del polinomio.
-  \end{itemize}
+\begin{frame}{Trazador cúbico en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,firstline=10,lastline=23]{unidades/U4-ajuste-interpolacion/codigo/spline_cubico.py}
+\scriptsize
+\texttt{evaluar\_spline(x, y, d2, xx)} aplica (18.36) en el intervalo que contiene \texttt{xx}.
+En la práctica: \texttt{CubicSpline(x, y, bc\_type=...)} de \texttt{scipy.interpolate}. Condiciones en los extremos:
+\texttt{"natural"} (\(f''=0\), la del libro), \texttt{"clamped"} (\(f'=0\)), \texttt{"not-a-knot"}
+(\textbf{la de defecto}) y \texttt{"periodic"}.\\ \texttt{np.interp} es el trazador lineal.
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 18.18, p.~406. Programa: \texttt{spline\_cubico.py}.}
 \end{frame}
 
-\begin{frame}{Error Estándar en Regresión Polinomial}
-  \[
-    s_{y/x} = \sqrt{ \frac{S_r}{n - (m + 1)} }
-  \]
-  \begin{itemize}
-    \item \(S_r\): suma de los cuadrados de los residuos.
-    \item \(n\): número de datos.
-    \item \(m + 1\): número de coeficientes ajustados.
-    \item Cuantifica la dispersión de los datos alrededor del polinomio ajustado.
-  \end{itemize}
+\begin{frame}{Aplicación: trayectoria de un robot (Mecatrónica)}
+\footnotesize
+Puntos de paso de una articulación (datos simulados): \(t=0,1,2,3,4\)~s; \(\theta=0,30,75,90,60\)~grados.
+Arranca y se detiene en reposo \(\Rightarrow\) trazador \textbf{sujeto}: \(\theta'(0)=\theta'(4)=0\).
+\begin{center}
+\includegraphics[width=0.88\textwidth]{unidades/U4-ajuste-interpolacion/img/trayectoria-spline.png}
+\end{center}
+\begin{itemize}
+  \item Lineal: la velocidad salta (30, 45, 15, \(-30\) grados/s) \(\Rightarrow\) golpes y vibración.
+  \item Cúbico: \(\omega_{\max}=47.32\) grados/s, \(\alpha_{\max}=138.21\) grados/s\(^2\), todo continuo.
+  \item Pero se pasa del dato: llega a 92.41 grados en \(t=2.76\)~s. ¡Revisar topes mecánicos!
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{trayectoria\_spline.py}.}
 \end{frame}
 
-\begin{frame}{Coeficiente de Determinación \(r^2\)}
-  \[
-    r^2 = \frac{S_t - S_r}{S_t}
-  \]
-  \begin{itemize}
-    \item Evalúa qué tan bien el modelo ajustado explica la variabilidad de los datos.
-    \item Valores:
-    \begin{itemize}
-      \item \(r^2 = 1\): ajuste perfecto.
-      \item \(r^2 = 0\): el modelo no mejora respecto a la media.
-    \end{itemize}
-    \item Se calcula igual que en regresión lineal simple.
-  \end{itemize}
+\begin{frame}{Estudio de caso: la termoclina de un lago}
+\footnotesize
+Temperatura del lago Platte (tabla 20.2):
+\begin{center}
+\begin{tabular}{c|cccccccc}
+\(z\) (m) & 0 & 2.3 & 4.9 & 9.1 & 13.7 & 18.3 & 22.9 & 27.2\\ \hline
+\(T\) (°C) & 22.8 & 22.8 & 22.8 & 20.6 & 13.9 & 11.7 & 11.1 & 11.1
+\end{tabular}
+\end{center}
+La termoclina es el punto de inflexión (\(T''=0\)), donde \(|T'|\) es máximo.
+\begin{enumerate}
+  \item Trazador cúbico natural \(T(z)\).
+  \item \(T''\) es lineal por tramos: \(T''(9.1)=-0.4007\), \(T''(13.7)=0.4199\) \(\Rightarrow\) raíz en \([9.1,13.7]\).
+  \item Raíz de \(T''(z)=0\) (Unidad 2): \(z=\mathbf{11.35}\)~m, \(T'=\mathbf{-1.61}\)~°C/m. Igual al libro.
+\end{enumerate}
+Los trazadores dan derivadas continuas que sirven para \textbf{analizar} los datos: inflexión de la curva de un
+sensor, pendiente máxima de una respuesta medida.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), estudio de caso 20.2, pp.~441--442. Programa: \texttt{termoclina.py}.}
 \end{frame}
 
-\begin{frame}{Resumen}
-  \begin{itemize}
-    \item La regresión polinomial permite ajustar curvas de mayor complejidad.
-    \item Se basa en el mismo criterio de mínimos cuadrados.
-    \item Es útil cuando los datos muestran patrones curvos.
-    \item Se deben evaluar tanto el error estándar como el \(r^2\) para validar el ajuste.
-  \end{itemize}
+\begin{frame}{Interpolación bilineal (ejemplo 18.11)}
+\footnotesize
+Para \(f(x,y)\) conocida en las esquinas de un rectángulo: interpolar en \(x\) con \(y\) fija y luego en \(y\)
+(ecs.~18.38--18.40).
+
+\medskip
+\textbf{Placa calentada:} \(T(2,1)=60\), \(T(9,1)=57.5\), \(T(2,6)=55\), \(T(9,6)=70\). Estimar \(T(5.25,\,4.8)\).
+\[
+T(5.25,1)=\tfrac{5.25-9}{2-9}(60)+\tfrac{5.25-2}{9-2}(57.5)=58.8393,\qquad
+T(5.25,6)=\tfrac{5.25-9}{2-9}(55)+\tfrac{5.25-2}{9-2}(70)=61.9643
+\]
+\[
+T(5.25,4.8)=\tfrac{4.8-6}{1-6}(58.8393)+\tfrac{4.8-1}{6-1}(61.9643)=0.24(58.8393)+0.76(61.9643)=\mathbf{61.2143}
+\]
+Usos: tablas de dos entradas (eficiencia de un motor según velocidad y par; corrección de un sensor según
+temperatura y humedad).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.7.1 y ejemplo 18.11, pp.~406--408 (el libro escribe
+\(f(5.5,4)\) en la solución; es \((5.25,4.8)\)). Programa: \texttt{splines\_runge\_bilineal.py}.}
 \end{frame}
 
-\begin{frame}{Ejemplo 5 – Regresión Polinomial Cuadrática}
-  \textbf{Objetivo:} Ajustar los datos a un polinomio de segundo grado:
-  \[
-  y = a_0 + a_1 x + a_2 x^2
-  \]
-  \textbf{Datos:}
-  \begin{tabular}{cc}
-  \hline
-  \(x_i\) & \(y_i\) \\
-  \hline
-  0 & 2.1 \\
-  1 & 7.7 \\
-  2 & 13.6 \\
-  3 & 27.2 \\
-  4 & 40.9 \\
-  5 & 61.1 \\
-  \hline
-  \end{tabular}
+%==================================================
+% CIERRE DE LA UNIDAD
+%==================================================
+
+\subsection{Cierre de la unidad}
+
+\begin{frame}{Resumen de la unidad}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Regresión} (datos con error): la curva no pasa por los puntos; minimiza \(S_r=\sum e_i^2\).
+        Calidad: \(s_{y/x}\) y \(r^2\), y siempre una gráfica de los datos y los residuos.
+  \item \textbf{Linealización}: exponencial, potencias y saturación se ajustan con una recta tras transformar; los
+        errores se minimizan en la variable transformada.
+  \item \textbf{Polinomial y múltiple}: mínimos cuadrados lineales, ecuaciones normales \([Z]^T[Z]\{a\}=[Z]^T\{y\}\);
+        en la práctica, \texttt{np.linalg.lstsq}.
+  \item \textbf{Interpolación} (datos precisos): un único polinomio de grado \(\le n\) por \(n+1\) puntos.
+        Newton (agrega términos y estima el error) o Lagrange (fórmula directa).
+  \item Grado alto con puntos equiespaciados \(\Rightarrow\) \textbf{Runge}; Vandermonde mal condicionada.
+  \item \textbf{Trazadores}: polinomios de grado bajo por tramos; el cúbico natural se reduce a un sistema
+        tridiagonal (Thomas). Elegir la condición en los extremos según el problema.
+  \item En Python: \texttt{np.polyfit}, \texttt{np.linalg.lstsq}, \texttt{scipy.optimize.curve\_fit},
+        \texttt{np.interp}, \texttt{scipy.interpolate.CubicSpline}.
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Ecuaciones Normales}
-  \small
-  A partir de los datos:
-  \[
-  \sum x = 15,\quad \sum x^2 = 55,\quad \sum x^3 = 225,\quad \sum x^4 = 979
-  \]
-  \[
-  \sum y = 152.6,\quad \sum x y = 585.6,\quad \sum x^2 y = 2488.8
-  \]
-
-  El sistema de ecuaciones normales es:
-  \[
-  \begin{aligned}
-  6 a_0 + 15 a_1 + 55 a_2 &= 152.6 \\
-  15 a_0 + 55 a_1 + 225 a_2 &= 585.6 \\
-  55 a_0 + 225 a_1 + 979 a_2 &= 2488.8
-  \end{aligned}
-  \]
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Regresión lineal a mano: \(x=1,\dots,6\); \(y=2.1,\ 3.9,\ 6.2,\ 7.8,\ 10.1,\ 12.2\). Calcule \(a_0\), \(a_1\),
+        \(s_{y/x}\) y \(r^2\).
+  \item Descarga RC: \(t=0,\dots,5\)~ms; \(V=5.00,\ 3.68,\ 2.70,\ 1.99,\ 1.47,\ 1.08\)~V. Obtenga \(V_0\) y \(\tau\)
+        linealizando y con \texttt{curve\_fit}.
+  \item Estime \(\sqrt7\) con Newton usando \(\sqrt4\), \(\sqrt9\), \(\sqrt{16}\); luego agregue \(x=1\).
+  \item Trazador cúbico natural por \((0,1)\), \((1,3)\), \((2,2)\), \((3,5)\): \(f''(1)\), \(f''(2)\) y \(f(1.5)\).
+\end{enumerate}
+\medskip
+Son los ejercicios E1, E4, E8 y E11 de la \textbf{guía paso a paso de la Unidad 4}, que trae las respuestas y
+ejercicios por programa: sensor de temperatura, termopar y batería (Electrónica), motor, frenado y temperatura de un
+devanado (Mecatrónica), complejidad de un algoritmo (Sistemas).
 \end{frame}
 
-\begin{frame}{Solución y Modelo Ajustado}
-  Resolviendo por eliminación de Gauss:
-  \[
-  \begin{aligned}
-  a_0 &= 2.47857 \\
-  a_1 &= 2.35929 \\
-  a_2 &= 1.86071
-  \end{aligned}
-  \]
-
-  El modelo cuadrático ajustado es:
-  \[
-  y = 2.47857 + 2.35929x + 1.86071x^2
-  \]
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U4-ajuste-interpolacion/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U4.tex}): seis capítulos con teoría, ejemplos resueltos (del libro y
+        propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código y 12 ejercicios con respuestas.
+\end{itemize}
+Los programas de la guía están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py}.
 \end{frame}
 
-\begin{frame}{Evaluación del Ajuste}
-  \small
-  \textbf{Error estándar:}
-  \[
-  s_{y/x} = \sqrt{ \frac{3.74657}{6 - 3} } = 1.12
-  \]
-
-  \textbf{Coeficiente de determinación:}
-  \[
-  r^2 = \frac{2513.39 - 3.74657}{2513.39} = 0.99851
-  \]
-  \[
-  r = \sqrt{0.99851} = 0.99925
-  \]
-
-  El modelo explica el 99.851\% de la variabilidad de los datos.
-\end{frame}
-
-\begin{frame}{Algoritmo para Regresión Polinomial}
-  \begin{enumerate}
-    \item Ingresar el grado del polinomio \(m\).
-    \item Ingresar el número de datos \(n\).
-    \item Si \(n < m + 1\), detener con error.
-    \item Calcular la matriz aumentada con sumatorias.
-    \item Resolver el sistema con eliminación de Gauss.
-    \item Imprimir coeficientes \(a_0, a_1, ..., a_m\).
-  \end{enumerate}
-\end{frame}
-
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item La regresión polinomial ajusta muy bien si se elige el grado adecuado.
-    \item Para el ejemplo, el ajuste cuadrático fue excelente con \(r^2 \approx 0.999\).
-    \item El algoritmo es fácilmente programable en cualquier lenguaje.
-    \item Validar siempre con error estándar y coeficiente de determinación.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Gráfica del Ajuste Polinomial}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=10cm,
-      height=6.5cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos y curva ajustada: $y = 2.47857 + 2.35929x + 1.86071x^2$},
-      legend style={at={(0.97,0.03)}, anchor=south east},
-      domain=0:5.5,
-      samples=100
-    ]
-    % Datos originales
-    \addplot+[only marks, mark=*] coordinates {
-      (0,2.1) (1,7.7) (2,13.6) (3,27.2) (4,40.9) (5,61.1)
-    };
-    % Curva ajustada
-    \addplot+[thick] {2.47857 + 2.35929*x + 1.86071*x^2};
-    \legend{Datos, Ajuste cuadrático}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-
-\begin{frame}{Introducción a la Regresión Múltiple}
-  \begin{itemize}
-    \item Extiende la regresión lineal simple a más de una variable independiente.
-    \item Modelo general:
-    \[
-      y = a_0 + a_1 x_1 + a_2 x_2 + \dots + a_m x_m + e
-    \]
-    \item En el caso de dos variables, el modelo representa un plano en 3D.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Suma de Cuadrados de los Residuos}
-  \[
-    S_r = \sum_{i=1}^{n} (y_i - a_0 - a_1 x_{1i} - a_2 x_{2i})^2
-  \]
-  \begin{itemize}
-    \item Derivando respecto a cada coeficiente se obtienen ecuaciones normales.
-    \item El sistema puede expresarse en forma matricial y resolverse por eliminación de Gauss.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Derivación de las Ecuaciones Normales}
-  \small
-  Se parte del modelo:
-  \[
-    y = a_0 + a_1 x_1 + a_2 x_2 + e
-  \]
-  La suma de los cuadrados de los residuos es:
-  \[
-    S_r = \sum_{i=1}^n \left( y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i} \right)^2
-  \]
-
-  Derivando respecto a los coeficientes:
-  \[
-  \begin{aligned}
-    \frac{\partial S_r}{\partial a_0} &= -2 \sum (y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i}) \\
-    \frac{\partial S_r}{\partial a_1} &= -2 \sum x_{1,i}(y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i}) \\
-    \frac{\partial S_r}{\partial a_2} &= -2 \sum x_{2,i}(y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i})
-  \end{aligned}
-  \]
-
-  Igualando a cero, se obtienen las ecuaciones normales.
-\end{frame}
-
-\begin{frame}{Ecuaciones Normales en Forma Matricial}
-  \small
-  Las derivadas igualadas a cero generan el siguiente sistema:
-
-  \[
-  \begin{bmatrix}
-    n & \sum x_1 & \sum x_2 \\
-    \sum x_1 & \sum x_1^2 & \sum x_1 x_2 \\
-    \sum x_2 & \sum x_1 x_2 & \sum x_2^2 \\
-  \end{bmatrix}
-  \begin{bmatrix}
-    a_0 \\ a_1 \\ a_2
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-    \sum y \\ \sum x_1 y \\ \sum x_2 y
-  \end{bmatrix}
-  \]
-
-  \vspace{1em}
-  Esta forma es generalizable para regresión múltiple con \(m\) variables.
-\end{frame}
-
-\begin{frame}{Ejemplo 17.6 – Datos de Entrada}
-  \small
-  \textbf{Modelo:} \( y = a_0 + a_1 x_1 + a_2 x_2 \)
-
-  \textbf{Datos:}
-  \begin{tabular}{ccc}
-    \hline
-    \(x_1\) & \(x_2\) & \(y\) \\
-    \hline
-    0 & 0 & 5 \\
-    2 & 1 & 10 \\
-    2.5 & 2 & 9 \\
-    1 & 3 & 0 \\
-    4 & 6 & 3 \\
-    7 & 2 & 27 \\
-    \hline
-  \end{tabular}
-\end{frame}
-
-\begin{frame}{Ejemplo 17.6 – Cálculo de Sumatorias}
-  \small
-  \[
-    \begin{aligned}
-      \sum y &= 54,\quad \sum x_1 = 16.5,\quad \sum x_2 = 14 \\
-      \sum x_1^2 &= 76.25,\quad \sum x_2^2 = 54,\quad \sum x_1 x_2 = 48 \\
-      \sum x_1 y &= 243.5,\quad \sum x_2 y = 100
-    \end{aligned}
-  \]
-  \textbf{Ecuaciones normales:}
-  \[
-    \begin{bmatrix}
-      6 & 16.5 & 14 \\
-      16.5 & 76.25 & 48 \\
-      14 & 48 & 54 \\
-    \end{bmatrix}
-    \begin{bmatrix}
-      a_0 \\ a_1 \\ a_2
-    \end{bmatrix}
-    =
-    \begin{bmatrix}
-      54 \\ 243.5 \\ 100
-    \end{bmatrix}
-  \]
-\end{frame}
-
-\begin{frame}{Solución del Sistema}
-  \textbf{Resolviendo:}
-  \[
-    a_0 = 5,\quad a_1 = 4,\quad a_2 = -3
-  \]
-
-  \textbf{Modelo final:}
-  \[
-    y = 5 + 4x_1 - 3x_2
-  \]
-
-  \textbf{Comentario:} El modelo recupera exactamente la ecuación usada para generar los datos.
-\end{frame}
-
-\begin{frame}{Error Estándar y Coeficiente de Determinación}
-  \small
-  \begin{itemize}
-    \item Suma total de cuadrados:
-    \[
-    S_t = \sum (y_i - \bar{y})^2
-    \]
-    \item Suma de residuos: \(S_r\)
-    \item Error estándar:
-    \[
-      s_{y/x} = \sqrt{\frac{S_r}{n - (m + 1)}}
-    \]
-    \item Coeficiente de determinación:
-    \[
-      r^2 = \frac{S_t - S_r}{S_t}
-    \]
-  \end{itemize}
-\end{frame}
-
-
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item La regresión múltiple permite modelar relaciones más complejas entre variables.
-    \item El sistema de ecuaciones normales crece con el número de variables.
-    \item Puede aplicarse también a modelos de potencias mediante logaritmos.
-    \item Se recomienda validar el ajuste con \(r^2\) y análisis gráfico.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Gráfica 3D del Modelo Ajustado}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      view={135}{30},
-      width=10cm,
-      height=7cm,
-      xlabel={$x_1$},
-      ylabel={$x_2$},
-      zlabel={$y$},
-      mesh/ordering=y varies,
-      domain=0:7,
-      y domain=0:6,
-      samples=15,
-      samples y=15,
-      colormap/cool,
-      title={Plano: $y = 5 + 4x_1 - 3x_2$}
-    ]
-    % Plano ajustado
-    \addplot3[surf, opacity=0.8] {5 + 4*x - 3*y};
-
-    % Puntos originales
-    \addplot3+[only marks, mark=*] coordinates {
-      (0,0,5) (2,1,10) (2.5,2,9)
-      (1,3,0) (4,6,3) (7,2,27)
-    };
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 5, ajuste de curvas: introducción (p.~347), caps.~17 (regresión
+        por mínimos cuadrados, p.~358) y 18 (interpolación, p.~384); estudio de caso 20.2 (p.~441). Base de la
+        mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulos 3 y 8.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier.
+        Capítulos 16 y 17.
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
 \end{frame}
 
 \end{document}
