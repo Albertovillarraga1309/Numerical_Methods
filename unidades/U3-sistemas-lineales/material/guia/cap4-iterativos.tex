@@ -1,0 +1,329 @@
+% ==================================================================
+\section{Métodos iterativos: Jacobi, Gauss-Seidel y relajación}
+\lectura{Chapra y Canale (2015), cap.~11, sección 11.2: método de Gauss-Seidel y método de Jacobi
+(pp.~241--243), criterio de convergencia (pp.~243--244), relajación (pp.~244--245), algoritmo y contextos de
+aplicación (p.~245). Complemento: Burden y Faires (2010), secciones 7.3 y 7.4.}
+% ==================================================================
+
+\subsection{Motivación}
+Los métodos de los capítulos 2 y 3 son \textbf{directos}: dan la solución en un número fijo de operaciones,
+$\approx\frac23n^3$. Para sistemas muy grandes tienen dos problemas (Chapra y Canale, 2015, p.~245):
+\begin{itemize}[nosep]
+  \item \textbf{Memoria.} Una matriz de $n=10^5$ incógnitas tiene $10^{10}$ elementos (80~GB en doble precisión),
+        aunque casi todos sean cero. La eliminación además llena de valores no nulos posiciones que eran cero.
+  \item \textbf{Tiempo.} $\frac23(10^5)^3\approx7\times10^{14}$ operaciones.
+\end{itemize}
+Las matrices grandes de ingeniería suelen ser \textbf{dispersas}: cada ecuación relaciona una incógnita con unas
+pocas vecinas.
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica.} En una malla de resistencias o en la discretización de un conductor, cada nodo se
+        conecta con 4 vecinos: la fila tiene 5 elementos no nulos de $n$.
+  \item \textbf{Mecatrónica.} La temperatura en una placa o en el disipador de un motor, y las deformaciones de una
+        pieza por elementos finitos, dan el mismo tipo de matriz.
+  \item \textbf{Sistemas.} El grafo de una red (enlaces entre servidores, páginas web, usuarios) es disperso;
+        algoritmos como PageRank resuelven un sistema lineal enorme por iteración.
+\end{itemize}
+Los métodos \textbf{iterativos} parten de una aproximación y la mejoran usando solo los coeficientes no nulos.
+Su error depende del número de iteraciones y no se acumula por redondeo como en la eliminación, pero
+\textbf{no siempre convergen} (Chapra y Canale, 2015, p.~237).
+
+\subsection{Fundamento matemático}
+Si los $a_{ii}\neq0$, cada ecuación se despeja para la incógnita de su diagonal (Chapra y Canale, 2015,
+ec.~11.5, p.~241):
+\[
+x_i=\frac{1}{a_{ii}}\Bigl(b_i-\sum_{j\neq i}a_{ij}x_j\Bigr),\qquad i=1,\dots,n .
+\]
+Es una iteración de punto fijo como la de la Unidad 2, pero en $n$ dimensiones.
+
+\begin{definicion}{Jacobi y Gauss-Seidel}
+\textbf{Jacobi}: todos los valores nuevos se calculan con los de la iteración anterior,
+\[
+x_i^{(k+1)}=\frac{1}{a_{ii}}\Bigl(b_i-\sum_{j<i}a_{ij}x_j^{(k)}-\sum_{j>i}a_{ij}x_j^{(k)}\Bigr).
+\]
+\textbf{Gauss-Seidel}: cada valor nuevo se usa de inmediato en las ecuaciones siguientes,
+\[
+x_i^{(k+1)}=\frac{1}{a_{ii}}\Bigl(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)}\Bigr).
+\]
+(Chapra y Canale, 2015, fig.~11.4, p.~243.) Gauss-Seidel necesita guardar un solo vector; Jacobi necesita dos, pero
+sus $n$ actualizaciones son independientes y se pueden calcular en paralelo.
+\end{definicion}
+
+\subsubsection*{Criterio de parada}
+Para cada incógnita (Chapra y Canale, 2015, ec.~11.6, p.~241):
+\[
+\varepsilon_{a,i}=\left|\frac{x_i^{(k+1)}-x_i^{(k)}}{x_i^{(k+1)}}\right|100\,\%<\varepsilon_s
+\quad\text{para todas las } i .
+\]
+Si algunas incógnitas pueden valer cero (voltajes de referencia, temperaturas en $^\circ$C), se usa el cambio
+absoluto $\max_i|x_i^{(k+1)}-x_i^{(k)}|$. Siempre se fija un número máximo de iteraciones.
+
+\subsubsection*{¿Cuándo convergen?}
+\begin{definicion}{Dominancia diagonal (condición suficiente)}
+Si en cada fila
+\[
+|a_{ii}|>\sum_{j\neq i}|a_{ij}| ,
+\]
+la matriz es \textbf{diagonalmente dominante} y Jacobi y Gauss-Seidel convergen desde cualquier valor inicial
+(Chapra y Canale, 2015, ec.~11.10, p.~244). La condición es suficiente, no necesaria: un sistema que no la cumple
+puede converger o no.
+\end{definicion}
+
+Para saber qué ocurre en general, se escribe $[A]=[D]+[L]+[U]$ (diagonal, parte estrictamente inferior y parte
+estrictamente superior). Las dos iteraciones tienen la forma $\{x\}^{(k+1)}=[T]\{x\}^{(k)}+\{c\}$, con
+\[
+[T_J]=-[D]^{-1}\bigl([L]+[U]\bigr),\qquad [T_{GS}]=-\bigl([D]+[L]\bigr)^{-1}[U].
+\]
+El error cumple $\{e\}^{(k+1)}=[T]\{e\}^{(k)}$. La iteración converge para todo valor inicial si y solo si el
+\textbf{radio espectral} $\rho([T])$ (el mayor valor absoluto de los valores propios de $[T]$) es menor que 1, y
+cada iteración reduce el error aproximadamente en el factor $\rho$ (Burden y Faires, 2010, sección 7.3). Cuanto más
+cerca de 1, más lenta es la convergencia.
+
+\begin{cuidado}[El cambio pequeño no es el error]
+Si $\rho$ está cerca de 1, dos iteraciones seguidas pueden diferir muy poco aunque la solución esté todavía lejos.
+Como el error se reduce en el factor $\rho$, el error que falta es aproximadamente
+$\frac{\rho}{1-\rho}$ veces el último cambio. Con $\rho=0.99$, un cambio de $10^{-6}$ corresponde a un error cercano a
+$10^{-4}$ (ejemplo 4.4).
+\end{cuidado}
+
+\subsubsection*{Relajación}
+Después de calcular cada valor nuevo con Gauss-Seidel, se combina con el anterior (Chapra y Canale, 2015,
+ec.~11.11, p.~244):
+\[
+x_i^{\text{nuevo}}\leftarrow\omega\,x_i^{\text{nuevo}}+(1-\omega)\,x_i^{\text{anterior}},\qquad 0<\omega<2 .
+\]
+\begin{itemize}[nosep]
+  \item $\omega=1$: Gauss-Seidel sin cambios.
+  \item $0<\omega<1$: \textbf{subrelajación}; amortigua oscilaciones y puede hacer converger un sistema que no
+        converge.
+  \item $1<\omega<2$: \textbf{sobrerrelajación} (SOR); acelera un sistema que ya converge.
+\end{itemize}
+El mejor $\omega$ depende del problema y se suele encontrar por ensayo (Chapra y Canale, 2015, p.~245). Para algunas
+matrices, como la del ejemplo 4.4, se conoce una fórmula:
+$\omega_{\text{opt}}=\dfrac{2}{1+\sqrt{1-\rho(T_J)^2}}$ (Burden y Faires, 2010, sección 7.4).
+
+\subsection{Algoritmo de Gauss-Seidel con relajación}
+\begin{enumerate}[nosep]
+  \item Verifique (o busque reordenando las ecuaciones) la dominancia diagonal. Escoja $\{x\}^{(0)}$ (por ejemplo,
+        ceros), $\varepsilon_s$, el máximo de iteraciones y $\omega$.
+  \item Para $k=1,2,\dots$: para $i=1,\dots,n$, guarde $x_i$ anterior, calcule
+        $x_i=\omega\,\frac{1}{a_{ii}}\bigl(b_i-\sum_{j\neq i}a_{ij}x_j\bigr)+(1-\omega)x_i^{\text{anterior}}$ y su
+        $\varepsilon_{a,i}$.
+  \item Si todos los $\varepsilon_{a,i}<\varepsilon_s$, termine; si se alcanza el máximo de iteraciones, avise que no
+        hubo convergencia.
+\end{enumerate}
+Es la figura 11.6 de Chapra y Canale (2015, p.~245). Para Jacobi se calcula todo el vector nuevo con el anterior y
+se reemplaza al final de la iteración.
+
+\begin{ejemplo}{Ejemplo 4.1. Método de Jacobi}
+\fuente{Sistema del ejemplo 11.3 de Chapra y Canale (2015), p.~241; las iteraciones de Jacobi son propias.}
+\textbf{Enunciado.} Resuelva con Jacobi, partiendo de $\{x\}^{(0)}=\{0,0,0\}$,
+\[
+3x_1-0.1x_2-0.2x_3=7.85,\qquad 0.1x_1+7x_2-0.3x_3=-19.3,\qquad 0.3x_1-0.2x_2+10x_3=71.4 .
+\]
+
+\textbf{Paso 1. Dominancia diagonal.} $3>0.1+0.2$, $7>0.1+0.3$ y $10>0.3+0.2$: converge.
+
+\textbf{Paso 2. Despejar.}
+\[
+x_1=\frac{7.85+0.1x_2+0.2x_3}{3},\qquad x_2=\frac{-19.3-0.1x_1+0.3x_3}{7},\qquad x_3=\frac{71.4-0.3x_1+0.2x_2}{10}.
+\]
+
+\textbf{Paso 3. Iteración 1} (todos con ceros): $x_1=7.85/3=2.616667$, $x_2=-19.3/7=-2.757143$,
+$x_3=71.4/10=7.140000$.
+
+\textbf{Paso 4. Iteración 2} (todos con los valores de la iteración 1):
+\[
+\begin{aligned}
+x_1&=\frac{7.85+0.1(-2.757143)+0.2(7.14)}{3}=3.000762,\\
+x_2&=\frac{-19.3-0.1(2.616667)+0.3(7.14)}{7}=-2.488524,\\
+x_3&=\frac{71.4-0.3(2.616667)+0.2(-2.757143)}{10}=7.006357 .
+\end{aligned}
+\]
+
+\textbf{Paso 5. Tabla} (salida de \texttt{codigo/jacobi.py}; $\varepsilon_t$ es el mayor de las tres incógnitas):
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$ & $x_1$ & $x_2$ & $x_3$ & $\max\varepsilon_t$ (\%)\\
+\midrule
+1 & 2.616667 & $-2.757143$ & 7.140000 & 12.78\\
+2 & 3.000762 & $-2.488524$ & 7.006357 & 0.459\\
+3 & 3.000806 & $-2.499738$ & 7.000207 & 0.0269\\
+4 & 3.000022 & $-2.500003$ & 6.999981 & 0.0007\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} El error baja unas 20 veces por iteración: $\rho(T_J)=0.048$
+(\texttt{convergencia\_iterativos.py}). Con $\varepsilon_s=10^{-5}\,\%$ se necesitan 7 iteraciones.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.2. Método de Gauss-Seidel}
+\fuente{Chapra y Canale (2015), ejemplo 11.3, pp.~241--242.}
+\textbf{Enunciado.} Resuelva el mismo sistema con Gauss-Seidel.
+
+\textbf{Paso 1. Iteración 1.} Con $x_2=x_3=0$: $x_1=7.85/3=2.616667$. Con ese $x_1$ \emph{nuevo} y $x_3=0$:
+\[
+x_2=\frac{-19.3-0.1(2.616667)+0}{7}=-2.794524 .
+\]
+Con los dos nuevos: $x_3=\dfrac{71.4-0.3(2.616667)+0.2(-2.794524)}{10}=7.005610$.
+
+\textbf{Paso 2. Iteración 2.}
+\[
+x_1=\frac{7.85+0.1(-2.794524)+0.2(7.005610)}{3}=2.990557,
+\]
+\[
+x_2=\frac{-19.3-0.1(2.990557)+0.3(7.005610)}{7}=-2.499625,
+\]
+\[
+x_3=\frac{71.4-0.3(2.990557)+0.2(-2.499625)}{10}=7.000291 .
+\]
+
+\textbf{Paso 3. Errores.} $\varepsilon_{t}$: $0.31\,\%$, $0.015\,\%$ y $0.0042\,\%$. Errores aproximados:
+\[
+\varepsilon_{a,1}=\left|\frac{2.990557-2.616667}{2.990557}\right|100=12.5\,\%,\qquad
+\varepsilon_{a,2}=11.8\,\%,\qquad \varepsilon_{a,3}=0.076\,\%.
+\]
+
+\textbf{Interpretación.} Tras dos iteraciones, Gauss-Seidel tiene $\max\varepsilon_t=0.31\,\%$ frente a
+$0.46\,\%$ de Jacobi, y llega a $\varepsilon_s=10^{-5}\,\%$ en 6 iteraciones frente a 7. Aquí
+$\rho(T_{GS})=0.0065$. Observe que $\varepsilon_a$ sobrestima el error: es una estimación conservadora (Chapra y
+Canale, 2015, p.~242).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.3. El orden de las ecuaciones decide la convergencia}
+\fuente{Sistema de la figura 11.5 de Chapra y Canale (2015), p.~244; los cálculos son propios.}
+\textbf{Enunciado.} Resuelva con Gauss-Seidel el sistema $u:\ 11x_1+13x_2=286$, $v:\ 11x_1-9x_2=99$ (solución
+$x_1=15.9545$, $x_2=8.5$), primero en el orden $u,v$ y después en el orden $v,u$.
+
+\textbf{Paso 1. Orden $u$, $v$.} Se despeja $x_1$ de $u$ y $x_2$ de $v$. Dominancia: $11<13$ y $|-9|<11$:
+\textbf{no} es diagonalmente dominante. Iteración 1: $x_1=286/11=26$, $x_2=(99-11(26))/(-9)=20.778$. Las
+siguientes: $(1.444,\,-9.235)$, $(36.914,\,34.117)$, $(-14.320,\,-28.502)$\dots{} Diverge:
+$\rho(T_{GS})=1.444>1$.
+
+\textbf{Paso 2. Orden $v$, $u$.} Se despeja $x_1$ de $v$ y $x_2$ de $u$. Dominancia: $11>9$ y $13>11$.
+Iteración 1: $x_1=99/11=9$, $x_2=(286-11(9))/13=14.385$. Las siguientes: $(20.769,\,4.426)$, $(12.621,\,11.320)$,
+$(18.262,\,6.547)$\dots{} Converge oscilando: $\rho(T_{GS})=0.692$.
+
+\textbf{Paso 3. Iteraciones.} Con $\varepsilon_s=10^{-4}\,\%$, Gauss-Seidel necesita 41 iteraciones y Jacobi 78
+($\rho(T_J)=0.832$).
+
+\textbf{Interpretación.} Las dos ecuaciones y la solución son las mismas; solo cambió cuál ecuación se usa para
+despejar cada incógnita. Antes de iterar, reordene para dejar los coeficientes grandes en la diagonal. Note
+además que $\rho(T_{GS})=0.692\approx0.832^2=\rho(T_J)^2$: Gauss-Seidel avanza en una iteración lo que Jacobi en
+dos, una relación que se cumple para matrices como esta y la del ejemplo 4.4.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.4. Malla de resistencias con 400 nodos: Jacobi, Gauss-Seidel y SOR (Electrónica)}
+\fuente{Ejemplo propio. Las mismas ecuaciones modelan la temperatura de una placa (Mecatrónica, Unidad 7).}
+\textbf{Enunciado.} Una malla cuadrada de resistencias iguales tiene $20\times20$ nodos internos. El borde superior
+está a 10~V y los otros tres a 0~V. Calcule los voltajes de los nodos con Jacobi, Gauss-Seidel y SOR, deteniéndose
+cuando el mayor cambio de voltaje en una iteración sea menor que $10^{-6}$~V.
+
+\textbf{Paso 1. Ecuaciones.} En el nodo $(i,j)$, la ley de corrientes de Kirchhoff con resistencias iguales $R$ da
+$\sum(V_{\text{vecino}}-V_{ij})/R=0$, es decir,
+\[
+4V_{ij}-V_{i-1,j}-V_{i+1,j}-V_{i,j-1}-V_{i,j+1}=0,
+\]
+donde los vecinos que están en el borde pasan al lado derecho. Son 400 ecuaciones; la matriz tiene $160\,000$
+elementos, de los cuales solo $1\,920$ son distintos de cero. La dominancia diagonal se cumple con desigualdad
+estricta solo en las filas de los nodos junto al borde ($4>3$ o $4>2$); en los nodos interiores hay igualdad
+($4=1+1+1+1$). La condición suficiente no basta, pero el radio espectral sí decide: $\rho(T_J)=0.9888<1$
+(paso 4), así que los métodos convergen, aunque lentamente.
+
+\textbf{Paso 2. Iteración sin matriz.} Despejando, cada voltaje es el promedio de sus cuatro vecinos:
+$V_{ij}=\frac14(V_{i-1,j}+V_{i+1,j}+V_{i,j-1}+V_{i,j+1})$. El programa recorre los nodos y nunca construye la
+matriz: solo guarda los $22\times22$ voltajes.
+
+\textbf{Paso 3. Resultados} (salida de \texttt{codigo/malla\_resistiva.py}; el error se mide contra
+\texttt{np.linalg.solve}, que da $V=2.698063$~V en el centro):
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Método & Iteraciones & Error máximo (V)\\
+\midrule
+Jacobi & 955 & $8.8\times10^{-5}$\\
+Gauss-Seidel & 505 & $4.3\times10^{-5}$\\
+SOR, $\omega=1.5$ & 176 & $1.3\times10^{-5}$\\
+SOR, $\omega=1.741$ & 57 & $2.0\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 4. El $\omega$ óptimo.} Para esta malla, $\rho(T_J)=\cos\frac{\pi}{N+1}=\cos\frac{\pi}{21}=0.9888$ y
+$\omega_{\text{opt}}=\dfrac{2}{1+\sin(\pi/21)}=1.741$. La figura~\ref{fig:sor} muestra las iteraciones para
+$\omega$ entre 1 y 1.95: bajan hasta el óptimo y suben rápidamente después.
+
+\textbf{Interpretación.} Gauss-Seidel necesita la mitad de las iteraciones de Jacobi
+($\rho_{GS}=\rho_J^2=0.978$), y SOR con el $\omega$ óptimo, casi la décima parte que Gauss-Seidel. El error final
+confirma la advertencia de la sección 4.2: con $\rho_J=0.989$, $\frac{\rho}{1-\rho}\approx88$ y un último cambio de
+$10^{-6}$~V deja un error de $8.8\times10^{-5}$~V en Jacobi.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{malla-sor.png}
+\caption{Izquierda: voltajes en la malla. Derecha: iteraciones de SOR según $\omega$. Figura generada con
+\texttt{codigo/malla\_resistiva.py}.}
+\label{fig:sor}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/jacobi.py} calcula el vector nuevo completo con el anterior:
+\codigo[firstline=10,lastline=27]{jacobi.py}
+\texttt{codigo/gauss\_seidel.py} actualiza \texttt{x} en el sitio (así \texttt{x[:i]} ya tiene los valores nuevos) e
+incluye la relajación:
+\codigo[firstline=10,lastline=29]{gauss_seidel.py}
+\begin{salida}
+ k        x1          x2          x3      max ε_t (%)
+ 0    0.000000    0.000000    0.000000    100.0000
+ 1    2.616667   -2.794524    7.005610     12.7778
+ 2    2.990557   -2.499625    7.000291      0.3148
+ 3    3.000032   -2.499988    6.999999      0.0011
+ 4    3.000000   -2.500000    7.000000      0.0000
+Gauss-Seidel: 6 iteraciones para ε_a < 1e-5 %: x = [ 3.  -2.5  7. ]
+\end{salida}
+
+\texttt{codigo/convergencia\_iterativos.py} verifica la dominancia diagonal y calcula los radios espectrales con
+\texttt{np.linalg.eigvals}:
+\codigo[firstline=13,lastline=27]{convergencia_iterativos.py}
+\begin{salida}
+Fig. 11.5, orden u, v: diagonal dominante = False
+   rho(T_J) = 1.2019   rho(T_GS) = 1.4444
+Fig. 11.5, orden v, u: diagonal dominante = True
+   rho(T_J) = 0.8321   rho(T_GS) = 0.6923
+   Jacobi: 78 iter., x = [15.9546  8.5   ]
+   Gauss-Seidel: 41 iter., x = [15.9545  8.5   ]
+\end{salida}
+
+La función de \texttt{codigo/malla\_resistiva.py} trabaja directamente sobre la rejilla de voltajes:
+\codigo[firstline=20,lastline=45]{malla_resistiva.py}
+
+\begin{nota}[En la práctica]
+Con matrices dispersas grandes se usan \texttt{scipy.sparse} para guardar solo los elementos no nulos y
+\texttt{scipy.sparse.linalg} para resolver, con métodos directos dispersos (\texttt{spsolve}) o con métodos
+iterativos más avanzados que Jacobi y Gauss-Seidel, como el gradiente conjugado (\texttt{cg}) para matrices
+simétricas definidas positivas. Jacobi, Gauss-Seidel y SOR siguen siendo la base para entenderlos.
+\end{nota}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item En sistemas pequeños, los métodos directos son más rápidos y seguros. Los iterativos ganan cuando la matriz
+        es grande y dispersa: en el ejemplo 4.4 basta guardar 484 voltajes en lugar de una matriz de
+        $160\,000$ elementos.
+  \item La dominancia diagonal garantiza la convergencia; reordenar las ecuaciones puede conseguirla
+        (ejemplo 4.3). Si no se cumple, calcule $\rho(T)$ o pruebe con subrelajación.
+  \item La velocidad la decide el radio espectral: el número de iteraciones para reducir el error en un factor
+        $10^{-m}$ es aproximadamente $m/(-\log_{10}\rho)$. Con $\rho=0.048$ (ejemplo 4.1) se gana más de una cifra por
+        iteración; con $\rho=0.989$ (Jacobi en la malla), una cifra cada 205 iteraciones.
+  \item Detenerse cuando el cambio es pequeño no garantiza un error pequeño si $\rho\approx1$. Use una tolerancia más
+        estricta o verifique el residuo $\{b\}-[A]\{x\}$.
+  \item SOR con buen $\omega$ puede reducir las iteraciones en un orden de magnitud; un $\omega$ demasiado grande
+        las aumenta.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E9 y E10 del capítulo 6 corresponden a este capítulo.
+\end{nota}

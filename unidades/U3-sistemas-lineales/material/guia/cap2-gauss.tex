@@ -1,0 +1,379 @@
+% ==================================================================
+\section{Eliminación de Gauss, pivoteo y Gauss-Jordan}
+\lectura{Chapra y Canale (2015), cap.~9: eliminación de Gauss simple, sección 9.2 (pp.~196--202); dificultades,
+sección 9.3 (pp.~202--206); pivoteo y escalamiento, sección 9.4 (pp.~206--212); Gauss-Jordan, sección 9.7
+(pp.~214--216).}
+% ==================================================================
+
+\subsection{Motivación}
+El capítulo 1 mostró que la regla de Cramer se vuelve impracticable desde $n\approx4$. La
+\textbf{eliminación de Gauss} organiza la eliminación de incógnitas en un algoritmo de costo proporcional a $n^3$.
+Es uno de los métodos más antiguos y sigue siendo la base de los programas que resuelven sistemas lineales
+(Chapra y Canale, 2015, p.~191): \texttt{numpy.linalg.solve}, MATLAB, los simuladores de circuitos tipo SPICE y
+los programas de elementos finitos usan variantes de él. Entender el algoritmo permite saber cuándo falla
+(división entre cero, redondeo) y cómo se protege (pivoteo).
+
+\subsection{Fundamento matemático}
+Tres operaciones con las ecuaciones de un sistema \textbf{no cambian su solución}:
+\begin{enumerate}[nosep]
+  \item multiplicar una ecuación por una constante distinta de cero;
+  \item restar a una ecuación un múltiplo de otra;
+  \item intercambiar dos ecuaciones.
+\end{enumerate}
+La eliminación de Gauss usa la operación 2 para transformar $[A]\{x\}=\{b\}$ en un sistema
+\textbf{triangular superior} $[U]\{x\}=\{d\}$, que se resuelve de abajo hacia arriba. El pivoteo usa la
+operación 3. Además, la operación 2 no cambia el determinante y la operación 3 le cambia el signo, así que el
+determinante de $[A]$ es el producto de la diagonal de $[U]$ con un signo por cada intercambio
+(Chapra y Canale, 2015, cuadro 9.1, p.~206):
+\[
+\det[A]=(-1)^p\,u_{11}u_{22}\cdots u_{nn},
+\qquad p=\text{número de intercambios de filas.}
+\]
+
+\subsection{Método y algoritmo}
+\subsubsection*{Eliminación hacia adelante}
+En el paso $k$ ($k=1,\dots,n-1$), la fila $k$ es la \textbf{ecuación pivote} y $a_{kk}$ el \textbf{coeficiente
+pivote}. Para cada fila $i>k$ se calcula el factor y se resta (Chapra y Canale, 2015, sección 9.2, pp.~197--198):
+\[
+f_{ik}=\frac{a_{ik}}{a_{kk}},\qquad
+a_{ij}\leftarrow a_{ij}-f_{ik}\,a_{kj}\quad(j=k,\dots,n),\qquad
+b_i\leftarrow b_i-f_{ik}\,b_k .
+\]
+Al terminar, debajo de la diagonal solo hay ceros.
+
+\subsubsection*{Sustitución hacia atrás}
+(Chapra y Canale, 2015, ecs.~9.16 y 9.17, p.~198):
+\[
+x_n=\frac{d_n}{u_{nn}},\qquad
+x_i=\frac{1}{u_{ii}}\Bigl(d_i-\sum_{j=i+1}^{n}u_{ij}x_j\Bigr),\quad i=n-1,\dots,1 .
+\]
+
+\subsubsection*{Costo}
+La eliminación necesita $\frac{2n^3}{3}+O(n^2)$ operaciones de punto flotante (\emph{flops}) y la sustitución
+$n^2$ (Chapra y Canale, 2015, ecs.~9.21 a 9.23, pp.~200--201). Casi todo el trabajo está en la eliminación, y al
+multiplicar $n$ por 10 el trabajo se multiplica por unos 1000 (tabla~\ref{tab:flops}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Flops de la eliminación de Gauss simple. Coincide con la tabla 9.1 de Chapra y Canale (2015, p.~202);
+salida de \texttt{codigo/conteo\_operaciones.py}.}
+\label{tab:flops}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Eliminación & Sustitución & Total & $2n^3/3$ & \% en la eliminación\\
+\midrule
+10 & 705 & 100 & 805 & 667 & 87.58\\
+100 & 671\,550 & 10\,000 & 681\,550 & 666\,667 & 98.53\\
+1000 & $6.67\times10^8$ & $1\times10^6$ & $6.68\times10^8$ & $6.67\times10^8$ & 99.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Dificultades}
+\begin{itemize}[nosep]
+  \item \textbf{División entre cero}: si un pivote $a_{kk}$ es cero, el factor no se puede calcular aunque el
+        sistema tenga solución. Ejemplo: $2x_2+3x_3=8$, $4x_1+6x_2+7x_3=-3$, $2x_1+x_2+6x_3=5$ tiene $a_{11}=0$
+        (Chapra y Canale, 2015, sección 9.3.1, p.~202).
+  \item \textbf{Errores de redondeo}: cada fila depende de las anteriores, así que los errores se propagan. Un pivote
+        pequeño frente a los demás coeficientes produce factores grandes y cancelación.
+  \item \textbf{Mal condicionamiento}: pequeños cambios en los datos producen grandes cambios en la solución
+        (capítulo 5).
+  \item \textbf{Singularidad}: si aparece un pivote nulo que no se puede evitar intercambiando filas, $\det[A]=0$.
+\end{itemize}
+
+\subsubsection*{Pivoteo parcial y escalamiento}
+Antes de eliminar la columna $k$, se busca en esa columna, de la fila $k$ hacia abajo, el coeficiente de mayor
+valor absoluto y se intercambia su fila con la fila $k$. Esto es el \textbf{pivoteo parcial}; el
+\textbf{pivoteo completo} busca también en las columnas, pero cambia el orden de las incógnitas y casi no se usa
+(Chapra y Canale, 2015, sección 9.4.2, p.~207).
+
+Si las ecuaciones tienen escalas muy distintas (por ejemplo, voltajes en microvoltios y en kilovoltios), conviene
+comparar los candidatos \textbf{escalados}, $|a_{ik}|/s_i$ con $s_i=\max_j|a_{ij}|$, pero operar con los
+coeficientes originales. Es la estrategia de la figura 9.6 de Chapra y Canale (2015, p.~211), que sigue el
+programa de esta guía.
+
+\begin{definicion}{Algoritmo de eliminación de Gauss con pivoteo parcial}
+\begin{enumerate}[nosep]
+  \item Calcule $s_i=\max_j|a_{ij}|$ para cada fila. Haga $p=0$.
+  \item Para $k=1,\dots,n-1$:
+  \begin{enumerate}[nosep]
+    \item escoja la fila $r\ge k$ con mayor $|a_{rk}|/s_r$; si $r\neq k$, intercambie las filas $r$ y $k$ de
+          $[A]$, $\{b\}$ y $\{s\}$, y sume 1 a $p$;
+    \item si $|a_{kk}|/s_k<\text{tol}$, detenga: la matriz es singular o casi singular;
+    \item para $i=k+1,\dots,n$: $f=a_{ik}/a_{kk}$, $a_{ij}\leftarrow a_{ij}-f\,a_{kj}$, $b_i\leftarrow b_i-f\,b_k$.
+  \end{enumerate}
+  \item Revise también $a_{nn}$ y resuelva por sustitución hacia atrás.
+  \item Si se necesita, $\det[A]=(-1)^p\prod_i a_{ii}$.
+\end{enumerate}
+\end{definicion}
+
+\subsubsection*{Gauss-Jordan}
+En el método de \textbf{Gauss-Jordan} cada incógnita se elimina de \emph{todas} las demás ecuaciones, no solo de
+las de abajo, y cada fila pivote se divide entre su pivote. La matriz de coeficientes se convierte en la
+identidad y la solución queda directamente en la última columna de la matriz aumentada, sin sustitución hacia
+atrás. El costo es de unos $n^3$ flops, aproximadamente 50\,\% más que la eliminación de Gauss (Chapra y Canale,
+2015, sección 9.7, pp.~214--216). Se usa sobre todo para calcular inversas a mano y en algunos algoritmos, como
+el método símplex.
+
+\begin{ejemplo}{Ejemplo 2.1. Eliminación de Gauss simple}
+\fuente{Chapra y Canale (2015), ejemplo 9.5, pp.~199--200.}
+\textbf{Enunciado.} Resuelva con seis cifras significativas
+\[
+\begin{aligned}
+3x_1-0.1x_2-0.2x_3&=7.85\\
+0.1x_1+7x_2-0.3x_3&=-19.3\\
+0.3x_1-0.2x_2+10x_3&=71.4
+\end{aligned}
+\]
+
+\textbf{Paso 1. Eliminar $x_1$ ($k=1$, pivote 3).} $f_{21}=0.1/3=0.0333333$ y $f_{31}=0.3/3=0.1$:
+\[
+\left[\begin{array}{ccc|c}3&-0.1&-0.2&7.85\\0&7.00333&-0.293333&-19.5617\\0&-0.190000&10.0200&70.6150\end{array}\right]
+\]
+Por ejemplo, $a_{22}=7-0.0333333(-0.1)=7.00333$ y $b_3=71.4-0.1(7.85)=70.6150$.
+
+\textbf{Paso 2. Eliminar $x_2$ ($k=2$, pivote 7.00333).} $f_{32}=-0.190000/7.00333=-0.0271300$:
+\[
+\begin{aligned}
+a_{33}&=10.0200-(-0.0271300)(-0.293333)=10.0120,\\
+b_3&=70.6150-(-0.0271300)(-19.5617)=70.0843 .
+\end{aligned}
+\]
+\[
+\left[\begin{array}{ccc|c}3&-0.1&-0.2&7.85\\0&7.00333&-0.293333&-19.5617\\0&0&10.0120&70.0843\end{array}\right]
+\]
+
+\textbf{Paso 3. Sustitución hacia atrás.}
+\[
+x_3=\frac{70.0843}{10.0120}=7.00000,\quad
+x_2=\frac{-19.5617+0.293333(7.00000)}{7.00333}=-2.50000,
+\]
+\[
+x_1=\frac{7.85+0.1(-2.50000)+0.2(7.00000)}{3}=3.00000 .
+\]
+
+\textbf{Paso 4. Verificar.} $3(3)-0.1(-2.5)-0.2(7)=7.85$, $0.1(3)+7(-2.5)-0.3(7)=-19.3$ y
+$0.3(3)-0.2(-2.5)+10(7)=71.4$.
+
+\textbf{Interpretación.} Con seis cifras la solución coincide con la exacta $\{3,-2.5,7\}$. El determinante es
+$3(7.00333)(10.0120)=210.35$, lejos de cero frente al tamaño de los coeficientes.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.2. Un pivote nulo y el pivoteo parcial}
+\fuente{Sistema de Chapra y Canale (2015), sección 9.3.1, p.~202; la solución paso a paso es propia.}
+\textbf{Enunciado.} Resuelva $2x_2+3x_3=8$, $4x_1+6x_2+7x_3=-3$, $2x_1+x_2+6x_3=5$ y calcule $\det[A]$.
+
+\textbf{Paso 1. Escalas.} $s=\{3,7,6\}$ (mayor coeficiente de cada fila).
+
+\textbf{Paso 2. Pivote de la columna 1.} Candidatos escalados: $0/3=0$, $4/7=0.571$, $2/6=0.333$. Gana la fila 2:
+se intercambian las filas 1 y 2 ($p=1$).
+\[
+\left[\begin{array}{ccc|c}4&6&7&-3\\0&2&3&8\\2&1&6&5\end{array}\right]
+\]
+
+\textbf{Paso 3. Eliminar $x_1$.} $f_{21}=0/4=0$ (la fila no cambia) y $f_{31}=2/4=0.5$:
+fila 3 $=\{2,1,6,5\}-0.5\{4,6,7,-3\}=\{0,-2,2.5,6.5\}$.
+
+\textbf{Paso 4. Pivote de la columna 2.} Candidatos: $|2|/3=0.667$ (fila 2) y $|-2|/6=0.333$ (fila 3). No hay
+intercambio. $f_{32}=-2/2=-1$: fila 3 $=\{0,-2,2.5,6.5\}+\{0,2,3,8\}=\{0,0,5.5,14.5\}$.
+
+\textbf{Paso 5. Sustitución.}
+\[
+x_3=\frac{14.5}{5.5}=2.636364,\qquad x_2=\frac{8-3(2.636364)}{2}=0.045455,
+\]
+\[
+x_1=\frac{-3-6(0.045455)-7(2.636364)}{4}=-5.431818 .
+\]
+
+\textbf{Paso 6. Determinante.} $\det[A]=(-1)^1(4)(2)(5.5)=-44$.
+
+\textbf{Interpretación.} Sin intercambio, el primer factor sería $4/0$. El sistema no era singular
+($\det=-44$); el problema era el orden de las ecuaciones.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.3. El pivoteo también reduce el redondeo}
+\fuente{Chapra y Canale (2015), ejemplo 9.9, pp.~207--208.}
+\textbf{Enunciado.} Resuelva $0.0003x_1+3.0000x_2=2.0001$, $1.0000x_1+1.0000x_2=1.0000$ (solución exacta
+$x_1=1/3$, $x_2=2/3$) con y sin pivoteo, guardando $x_2$ con 3 a 7 cifras significativas.
+
+\textbf{Paso 1. Sin pivoteo.} El factor es $1/0.0003=3333.3$; la eliminación da $-9999x_2=-6666$ y
+$x_2=2/3$. Luego
+\[
+x_1=\frac{2.0001-3x_2}{0.0003}.
+\]
+El numerador resta dos números casi iguales ($2.0001$ y $3x_2\approx2$) y el resultado se divide entre $0.0003$:
+cualquier error en $x_2$ se multiplica por $3/0.0003=10\,000$.
+
+\textbf{Paso 2. Con pivoteo.} Se intercambian las ecuaciones y el pivote es 1:
+\[
+x_1=\frac{1-x_2}{1}.
+\]
+Ahora el error de $x_2$ pasa a $x_1$ sin amplificarse.
+
+\textbf{Paso 3. Resultados} (salida de \texttt{codigo/pivoteo\_cifras.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Cifras & $x_2$ & $x_1$ sin pivoteo & Error (\%) & $x_1$ con pivoteo & Error (\%)\\
+\midrule
+3 & 0.667 & $-3.00$ & 1000 & 0.333 & 0.1\\
+4 & 0.6667 & 0.0000 & 100 & 0.3333 & 0.01\\
+5 & 0.66667 & 0.30000 & 10 & 0.33333 & 0.001\\
+6 & 0.666667 & 0.330000 & 1 & 0.333333 & 0.0001\\
+7 & 0.6666667 & 0.3330000 & 0.1 & 0.3333333 & 0.00001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Sin pivoteo se pierden cuatro cifras: hay que guardar 7 para que $x_1$ tenga 3 correctas.
+Con pivoteo, cada cifra de $x_2$ da una cifra de $x_1$.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+En la fila de 3 cifras, Chapra y Canale (2015, p.~208) dan $x_1=-3.33$ y un error de 1099\,\%. Ese valor resulta
+de redondear también $2.0001$ a $2.00$: $(2.00-2.001)/0.0003=-3.33$. Si $2.0001$ se conserva, como en las demás
+filas, $x_1=(2.0001-2.001)/0.0003=-3.00$ y el error es 1000\,\%. Las filas de 4 a 7 cifras coinciden con el
+libro.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 2.4. Escalamiento como criterio de pivoteo}
+\fuente{Chapra y Canale (2015), ejemplo 9.10, pp.~209--210.}
+\textbf{Enunciado.} Resuelva $2x_1+100\,000x_2=100\,000$, $x_1+x_2=2$ con tres cifras significativas
+(solución: $x_1=1.00002$, $x_2=0.99998$, es decir, $1.00$ y $1.00$ con tres cifras).
+
+\textbf{Paso 1. Pivoteo sin escalar.} En la columna 1, $|2|>|1|$, así que no se intercambia. El factor es
+$1/2=0.5$ y la segunda ecuación queda $(1-50\,000)x_2=2-50\,000$, que con tres cifras es
+$-50\,000x_2=-50\,000$: $x_2=1.00$. Luego $x_1=(100\,000-100\,000(1.00))/2=0.00$. Error del 100\,\%.
+
+\textbf{Paso 2. Pivoteo con escalamiento.} Escalas: $s_1=100\,000$, $s_2=1$. Candidatos escalados:
+$2/100\,000=0.00002$ y $1/1=1$. Gana la fila 2: se intercambian.
+
+\textbf{Paso 3. Eliminación con los coeficientes originales.} Factor $2/1=2$:
+$(100\,000-2)x_2=100\,000-4$, que con tres cifras es $100\,000x_2=100\,000$, $x_2=1.00$; y $x_1=2-1.00=1.00$.
+
+\textbf{Interpretación.} El coeficiente $100\,000$ hacía parecer pequeño al pivote 2, cuando en realidad era la
+fila 1 la que tenía otra escala. El escalamiento se usa solo para escoger el pivote; si se aplica a los
+coeficientes, introduce su propio redondeo (Chapra y Canale, 2015, p.~210).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.5. Tres paracaidistas unidos por cuerdas (Mecatrónica)}
+\fuente{Chapra y Canale (2015), ejemplo 9.11, pp.~210--212.}
+\textbf{Enunciado.} Tres paracaidistas unidos por cuerdas ligeras caen a $v=5$~m/s. Sus masas son 70, 60 y 40~kg y
+sus coeficientes de arrastre 10, 14 y 17~kg/s. Calcule la aceleración $a$ del grupo y las tensiones $T$ (entre los
+paracaidistas 1 y 2) y $R$ (entre 2 y 3).
+
+\textbf{Paso 1. Segunda ley de Newton en cada cuerpo.}
+\[
+m_1g-T-c_1v=m_1a,\qquad m_2g+T-c_2v-R=m_2a,\qquad m_3g-c_3v+R=m_3a .
+\]
+
+\textbf{Paso 2. Forma matricial.} Con $g=9.81$~m/s$^2$ y las incógnitas a la izquierda:
+\[
+\begin{bmatrix}70&1&0\\60&-1&1\\40&0&-1\end{bmatrix}
+\begin{Bmatrix}a\\T\\R\end{Bmatrix}=
+\begin{Bmatrix}636.7\\518.6\\307.4\end{Bmatrix},
+\]
+pues $70(9.81)-10(5)=636.7$, $60(9.81)-14(5)=518.6$ y $40(9.81)-17(5)=307.4$.
+
+\textbf{Paso 3. Pivoteo y eliminación.} Escalas $s=\{70,60,40\}$; candidatos $70/70=60/60=40/40=1$: no hay
+intercambio. Factores $f_{21}=60/70=0.857143$ y $f_{31}=40/70=0.571429$:
+\[
+\left[\begin{array}{ccc|c}70&1&0&636.7\\0&-1.857143&1&-27.1429\\0&-0.571429&-1&-56.4286\end{array}\right]
+\]
+En la columna 2: $1.857143/60=0.0310$ frente a $0.571429/40=0.0143$; no hay intercambio. $f_{32}=0.307692$ y
+$a_{33}=-1-0.307692(1)=-1.307692$, $b_3=-56.4286-0.307692(-27.1429)=-48.0769$.
+
+\textbf{Paso 4. Sustitución.} $R=-48.0769/(-1.307692)=36.7647$~N;
+$T=(-27.1429-36.7647)/(-1.857143)=34.4118$~N; $a=(636.7-34.4118)/70=8.6041$~m/s$^2$.
+
+\textbf{Interpretación.} El grupo acelera a $8.60$~m/s$^2$, menos que $g$ porque el arrastre frena; las cuerdas
+están tensas ($T,R>0$) porque el paracaidista de abajo tiene menos arrastre por unidad de masa y tira del grupo.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+El enunciado del ejemplo 9.11 dice $g=9.8$~m/s$^2$, pero el vector del lado derecho que da el libro
+($636.7$, $518.6$, $307.4$) corresponde a $g=9.81$~m/s$^2$; con $g=9.8$ sería $636$, $518$ y $307$. La solución del
+libro ($a=8.6041$, $T=34.4118$, $R=36.7647$) es la de $g=9.81$, que es la que se usa aquí.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 2.6. Gauss-Jordan}
+\fuente{Chapra y Canale (2015), ejemplo 9.12, pp.~215--216.}
+\textbf{Enunciado.} Resuelva el sistema del ejemplo 2.1 con Gauss-Jordan.
+
+\textbf{Paso 1. Normalizar la fila 1 y eliminar $x_1$ de las filas 2 y 3.}
+\[
+\left[\begin{array}{ccc|c}1&-0.0333333&-0.066667&2.61667\\0&7.00333&-0.293333&-19.5617\\0&-0.190000&10.0200&70.6150\end{array}\right]
+\]
+
+\textbf{Paso 2. Normalizar la fila 2 (entre 7.00333) y eliminar $x_2$ de las filas 1 y 3.}
+\[
+\left[\begin{array}{ccc|c}1&0&-0.0680629&2.52356\\0&1&-0.0418848&-2.79320\\0&0&10.0120&70.0843\end{array}\right]
+\]
+
+\textbf{Paso 3. Normalizar la fila 3 (entre 10.0120) y eliminar $x_3$ de las filas 1 y 2.}
+\[
+\left[\begin{array}{ccc|c}1&0&0&3.00000\\0&1&0&-2.50000\\0&0&1&7.00000\end{array}\right]
+\]
+Por ejemplo, $2.52356+0.0680629(7.00000)=3.00000$.
+
+\textbf{Interpretación.} La última columna es la solución. Se evitó la sustitución hacia atrás, pero cada paso
+modifica todas las filas: más operaciones que Gauss.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\texttt{codigo/gauss\_simple.py} separa las dos fases. La eliminación modifica la matriz por bloques de fila con
+NumPy (\texttt{A[i, k:]}):
+\codigo[firstline=10,lastline=29]{gauss_simple.py}
+Para el ejemplo 2.1:
+\begin{salida}
+Matriz triangular [U]:
+ [[ 3.       -0.1      -0.2     ]
+ [ 0.        7.003333 -0.293333]
+ [ 0.        0.       10.012042]]
+Lado derecho modificado {d}: [  7.85     -19.561667  70.084293]
+Solución x = [ 3.  -2.5  7. ]
+Residuo b - A x = [ 0.  0. -0.]
+\end{salida}
+
+\texttt{codigo/gauss\_pivoteo.py} agrega el pivoteo escalado, la detección de pivotes casi nulos y el
+determinante:
+\codigo[firstline=11,lastline=37]{gauss_pivoteo.py}
+\begin{salida}
+Sistema con a11 = 0:  x = [-5.431818  0.045455  2.636364]  det = -44.0  intercambios = 1
+Paracaidistas: a = 8.6041 m/s^2, T = 34.4118 N, R = 36.7647 N
+\end{salida}
+
+\texttt{codigo/gauss\_jordan.py} trabaja sobre la matriz aumentada:
+\codigo[firstline=10,lastline=21]{gauss_jordan.py}
+y da \texttt{x = [ 3.  -2.5  7. ]} para el ejemplo 2.6.
+
+Por último, \texttt{codigo/conteo\_operaciones.py} reproduce la tabla~\ref{tab:flops} y mide
+\texttt{np.linalg.solve}. En el computador donde se preparó esta guía, $n=500$, $1000$ y $2000$ tardaron
+aproximadamente 3, 11 y 47~ms: al duplicar $n$, el tiempo se multiplica por 4 a 8, cerca del factor
+$2^3=8$ que predice el costo $O(n^3)$ cuando $n$ es grande. Sus tiempos serán distintos.
+
+\begin{cuidado}[Intercambio de filas en NumPy]
+\texttt{A[[k, p]] = A[[p, k]]} intercambia las filas $k$ y $p$ porque el lado derecho crea una copia. En cambio,
+\texttt{A[k], A[p] = A[p], A[k]} \textbf{no} funciona: \texttt{A[p]} es una vista y, después de la primera
+asignación, ya contiene la fila nueva.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Los dos programas dan la solución exacta del ejemplo 2.1 con residuo nulo: con doble precisión
+        (unas 16 cifras), el redondeo no se nota en un sistema pequeño y bien condicionado.
+  \item El pivoteo parcial es necesario aunque ningún pivote sea cero: en el ejemplo 2.3 el pivote $0.0003$ hizo
+        perder cuatro cifras. Todo programa de uso general lo incluye.
+  \item El pivoteo no arregla un sistema mal condicionado; solo evita que el algoritmo empeore las cosas. El
+        capítulo 5 mide cuánto se puede perder por el propio sistema.
+  \item Un pivote casi nulo que no se elimina intercambiando filas indica una matriz singular o casi singular.
+        El programa se detiene con un mensaje en lugar de dividir entre un número cercano a cero.
+  \item Gauss-Jordan cuesta $\approx n^3$ flops frente a $\approx\frac23n^3$ de Gauss. Para resolver un sistema
+        se prefiere Gauss; para varios lados derechos, la descomposición LU del capítulo 3.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E3 a E5 del capítulo 6 corresponden a este capítulo.
+\end{nota}
