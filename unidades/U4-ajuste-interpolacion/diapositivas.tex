@@ -308,788 +308,289 @@ Sistemas: tiempo de un algoritmo & \(t\,[\text{ms}]=a_0+a_1n\,[\text{miles}]\) &
 \end{frame}
 
 %==================================================
-% (Contenido anterior, pendiente de revisión en los capítulos 2 a 5)
+% 2. LINEALIZACIÓN, REGRESIÓN POLINOMIAL Y MÚLTIPLE
 %==================================================
-\subsection{Linealización de Relaciones No Lineales}
-\begin{frame}{Linealización de Relaciones No Lineales}
-  \begin{itemize}
-    \item La regresión lineal requiere una relación lineal entre variables.
-    \item Muchas relaciones en ingeniería son no lineales.
-    \item Podemos aplicar transformaciones para linealizar modelos no lineales.
-    \item Esto permite usar métodos de regresión lineal para ajustarlos.
-  \end{itemize}
+
+\subsection{Linealización, regresión polinomial y múltiple}
+
+\begin{frame}{Cuando los datos no siguen una recta}
+\footnotesize
+El primer paso de toda regresión es \textbf{graficar los datos}. Si la tendencia es curva, hay dos caminos:
+\begin{enumerate}
+  \item \textbf{Transformar} los datos para que el modelo quede lineal y aplicar regresión lineal
+        (linealización).
+  \item Ajustar un \textbf{polinomio} o, en general, una combinación lineal de funciones (mínimos cuadrados
+        lineales en general).
+\end{enumerate}
+\medskip
+\begin{tabular}{@{}llll@{}}
+\toprule
+Modelo & Transformación & Pendiente & Intersección\\
+\midrule
+Exponencial \(y=\alpha_1e^{\beta_1x}\) & \(\ln y\) vs. \(x\) & \(\beta_1\) & \(\ln\alpha_1\)\\
+Potencias \(y=\alpha_2x^{\beta_2}\) & \(\log y\) vs. \(\log x\) & \(\beta_2\) & \(\log\alpha_2\)\\
+Razón de crecimiento \(y=\alpha_3\dfrac{x}{\beta_3+x}\) & \(1/y\) vs. \(1/x\) & \(\beta_3/\alpha_3\) & \(1/\alpha_3\)\\
+\bottomrule
+\end{tabular}
+\medskip
+
+Exponencial: carga y descarga RC, decaimiento. Potencias: leyes empíricas. Razón de crecimiento: fenómenos que se
+\textbf{saturan}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.1.5 y figura 17.9, pp.~365--367.}
 \end{frame}
 
-\begin{frame}{Modelo Exponencial}
-  \[
-    y = a_1 e^{b_1 x}
-  \]
-  \begin{itemize}
-    \item Se linealiza aplicando logaritmo natural:
-    \[
-      \ln y = \ln a_1 + b_1 x
-    \]
-    \item Forma lineal: \( Y = A + Bx \) donde:
-    \begin{itemize}
-      \item \( Y = \ln y \)
-      \item \( A = \ln a_1 \), \( B = b_1 \)
-    \end{itemize}
-    \item Gráfica de \( \ln y \) vs. \( x \): línea recta
-  \end{itemize}
+\begin{frame}{Ejemplo 17.4: ecuación de potencias}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(x\) & \(y\) & \(\log x\) & \(\log y\)\\
+\midrule
+1 & 0.5 & 0 & \(-0.301\)\\
+2 & 1.7 & 0.301 & 0.230\\
+3 & 3.4 & 0.477 & 0.531\\
+4 & 5.7 & 0.602 & 0.756\\
+5 & 8.4 & 0.699 & 0.924\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize La tabla 17.3 del libro trae 0.226, 0.534, 0.753 y 0.922 en \(\log y\); los valores correctos son los de
+arriba. El resultado del libro sí corresponde a los valores correctos.}
+\end{column}
+\begin{column}{0.58\textwidth}
+\textbf{Paso 1.} Transformar: \(Y=\log y\), \(X=\log x\).
+
+\textbf{Paso 2.} Regresión lineal de \(Y\) contra \(X\):
+\[
+\log y=1.75\log x-0.300
+\]
+\textbf{Paso 3.} Volver al modelo original:
+\(\alpha_2=10^{-0.300}=0.5\), \(\beta_2=1.75\):
+\[
+y=0.5\,x^{1.75}
+\]
+\end{column}
+\end{columns}
+\centering
+\includegraphics[width=0.52\textwidth]{unidades/U4-ajuste-interpolacion/img/linealizacion-potencias.png}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.4 y tabla 17.3, pp.~367--368.
+Programa: \texttt{codigo/linealizacion.py}.}
 \end{frame}
 
-\begin{frame}{Modelo de Potencias}
-  \[
-    y = a_2 x^{b_2}
-  \]
-  \begin{itemize}
-    \item Se linealiza aplicando logaritmo en base 10:
-    \[
-      \log y = b_2 \log x + \log a_2
-    \]
-    \item Forma lineal: \( Y = B X + A \) donde:
-    \begin{itemize}
-      \item \( Y = \log y \), \( X = \log x \)
-      \item \( A = \log a_2 \), \( B = b_2 \)
-    \end{itemize}
-    \item Gráfica de \( \log y \) vs. \( \log x \): línea recta
-  \end{itemize}
+\begin{frame}{Aplicaciones de la linealización (datos simulados)}
+\footnotesize
+\textbf{Electrónica: descarga de un capacitor}, \(v=V_0e^{-t/\tau}\). Con \(\ln v\) contra \(t\):
+\[
+\ln v=1.6144-0.5017\,t\ \Rightarrow\ V_0=e^{1.6144}=5.025~\text{V},\quad \tau=\frac{1}{0.5017}=1.993~\text{ms}.
+\]
+\textbf{Sistemas: servidor que se satura}, \(X=\alpha_3\dfrac{N}{\beta_3+N}\) (peticiones/s contra usuarios). Con
+\(1/X\) contra \(1/N\):
+\[
+\frac1X=0.001086+0.009453\,\frac1N\ \Rightarrow\ \alpha_3=\frac{1}{0.001086}=920.9~\text{pet/s},\quad
+\beta_3=\frac{0.009453}{0.001086}=8.7~\text{usuarios}.
+\]
+\(\alpha_3\) es la capacidad máxima; con \(N=\beta_3\) el servidor atiende la mitad de esa capacidad.
+
+\medskip
+\begin{alertblock}{Cuidado}
+La linealización minimiza los residuos de los datos \textbf{transformados}, no de los originales. Con datos ruidosos,
+la regresión no lineal (\texttt{scipy.optimize.curve\_fit}) da otro resultado: en la descarga RC,
+\(\tau=1.9947\) ms y un \(S_r\) algo menor (0.002296 contra 0.002371 V\(^2\)).
+\end{alertblock}
+\par\vfill{\scriptsize Fuente: ejemplos propios. Programas: \texttt{codigo/linealizacion.py} y
+\texttt{codigo/aplicaciones\_cap2.py}.}
 \end{frame}
 
-\begin{frame}{Modelo de Razón de Crecimiento}
-  \[
-    y = \frac{a_3 x}{b_3 + x}
-  \]
-  \begin{itemize}
-    \item Se linealiza tomando recíprocos:
-    \[
-      \frac{1}{y} = \frac{1}{a_3} + \frac{b_3}{a_3} \cdot \frac{1}{x}
-    \]
-    \item Forma lineal: \( Y = A + B X \) donde:
-    \begin{itemize}
-      \item \( Y = \frac{1}{y} \), \( X = \frac{1}{x} \)
-      \item \( A = \frac{1}{a_3} \), \( B = \frac{b_3}{a_3} \)
-    \end{itemize}
-    \item Gráfica de \( 1/y \) vs. \( 1/x \): línea recta
-  \end{itemize}
+\begin{frame}{Regresión polinomial}
+\small
+Modelo de grado \(m\): \(y=a_0+a_1x+a_2x^2+\dots+a_mx^m+e\). Se minimiza \(S_r=\sum\left(y_i-a_0-a_1x_i-\dots-a_mx_i^m\right)^2\)
+y se igualan a cero las \(m+1\) derivadas. Para \(m=2\) (ecs.~17.19):
+\[
+\begin{bmatrix}
+n & \sum x_i & \sum x_i^2\\
+\sum x_i & \sum x_i^2 & \sum x_i^3\\
+\sum x_i^2 & \sum x_i^3 & \sum x_i^4
+\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}\sum y_i\\ \sum x_iy_i\\ \sum x_i^2y_i\end{Bmatrix}
+\]
+\begin{itemize}
+  \item En general: \(m+1\) ecuaciones lineales; el elemento \((i,j)\) es \(\sum x_k^{\,i+j}\) y el lado derecho
+        \(\sum y_kx_k^{\,i}\) (\(i,j=0,\dots,m\)). Se resuelve con los métodos de la Unidad 3.
+  \item Error estándar: \(s_{y/x}=\sqrt{\dfrac{S_r}{n-(m+1)}}\) (17.20); \(r^2\) igual que antes (17.10).
+  \item Se necesitan \(n\ge m+1\) datos; con \(n=m+1\) el polinomio interpola.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.2, pp.~369--371.}
 \end{frame}
 
-\begin{frame}{Ventajas de la Linealización}
-  \begin{itemize}
-    \item Permite aplicar regresión lineal a modelos originalmente no lineales.
-    \item Simplifica el cálculo de parámetros.
-    \item Se puede volver a la forma original del modelo para interpretación y predicción.
-    \item Aplicaciones frecuentes:
-    \begin{itemize}
-      \item Crecimiento poblacional
-      \item Decaimiento radiactivo
-      \item Transferencia de calor
-    \end{itemize}
-  \end{itemize}
+\begin{frame}{Ejemplo 17.5: parábola por mínimos cuadrados}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+Datos: \(x=0,1,2,3,4,5\); \(y=2.1,\ 7.7,\ 13.6,\ 27.2,\ 40.9,\ 61.1\).
+
+\textbf{Paso 1. Sumas} (\(n=6\)): \(\sum x_i=15\), \(\sum x_i^2=55\), \(\sum x_i^3=225\), \(\sum x_i^4=979\),
+\(\sum y_i=152.6\), \(\sum x_iy_i=585.6\), \(\sum x_i^2y_i=2488.8\).
+
+\textbf{Paso 2. Ecuaciones normales}
+\[
+\begin{bmatrix}6&15&55\\15&55&225\\55&225&979\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}152.6\\585.6\\2488.8\end{Bmatrix}
+\]
+\textbf{Paso 3. Gauss:} \(a_0=2.47857\), \(a_1=2.35929\), \(a_2=1.86071\).
+
+\textbf{Paso 4. Error:} \(S_t=2513.39\), \(S_r=3.74657\),
+\(s_{y/x}=\sqrt{3.74657/(6-3)}=1.12\), \(r^2=0.99851\).
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.9\textwidth]{unidades/U4-ajuste-interpolacion/img/regresion-polinomial.png}
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Grado & \(s_{y/x}\) & \(r^2\)\\
+\midrule
+1 & 5.7664 & 0.94708\\
+2 & 1.1175 & 0.99851\\
+3 & 1.2987 & 0.99866\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Grado 3 sube \(r^2\) pero \textbf{empeora} \(s_{y/x}\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.5 y tabla 17.4, pp.~370--371.
+Programa: \texttt{codigo/regresion\_polinomial.py}.}
 \end{frame}
 
-\begin{frame}{Resumen}
-  \begin{itemize}
-    \item Graficar los datos siempre es el primer paso.
-    \item Si no hay relación lineal, evaluar posibles transformaciones.
-    \item Aplicar la regresión lineal sobre los datos transformados.
-    \item Revertir la transformación para interpretar el modelo original.
-  \end{itemize}
+\begin{frame}{Regresión polinomial en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6}{7}\selectfont,firstline=10,lastline=26]{unidades/U4-ajuste-interpolacion/codigo/regresion_polinomial.py}
+\footnotesize
+\begin{itemize}
+  \item \texttt{np.polyfit(x, y, 2)} da el mismo resultado, en orden \([a_2,\ a_1,\ a_0]\).
+  \item Con grados altos las ecuaciones normales se \textbf{mal condicionan}: use grados bajos.
+\end{itemize}
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figuras 17.12 y 17.13, p.~371.}
 \end{frame}
 
-\begin{frame}{Planteamiento del Problema}
-  \small
-  Ajustar el modelo:
-  \[
-    y = a_2 x^{b_2}
-  \]
-  a los siguientes datos experimentales mediante transformación logarítmica:
-
-  \begin{center}
-    \begin{tabular}{cc|cc}
-    \hline
-    \(x\) & \(y\) & \(\log x\) & \(\log y\) \\
-    \hline
-    1 & 0.5 & 0.000 & -0.301 \\
-    2 & 1.7 & 0.301 & 0.226 \\
-    3 & 3.4 & 0.477 & 0.534 \\
-    4 & 5.7 & 0.602 & 0.753 \\
-    5 & 8.4 & 0.699 & 0.922 \\
-    \hline
-    \end{tabular}
-  \end{center}
+\begin{frame}{Aplicación: posición medida con un encoder (Mecatrónica)}
+\small
+Un carro parte con velocidad \(v_0\) y aceleración constante \(a\): \(x(t)=x_0+v_0t+\tfrac{a}{2}t^2\).
+Se mide \(x\) cada 0.1~s entre 0 y 1~s (datos simulados con ruido) y se ajusta una parábola:
+\[
+x=5.103+19.160\,t+60.594\,t^2\ \text{mm},\qquad s_{y/x}=0.642~\text{mm},\quad r^2=0.99955 .
+\]
+\begin{itemize}
+  \item \(v_0=a_1=19.16\) mm/s y \(a=2a_2=121.19\) mm/s\(^2\).
+  \item Derivar los datos punto a punto amplificaría el ruido (Unidad 1, diferencias finitas). Ajustar primero
+        y derivar el modelo después \textbf{filtra} el ruido.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/aplicaciones\_cap2.py}.}
 \end{frame}
 
-\begin{frame}{Transformación y Regresión}
-  \small
-  Se aplica logaritmo decimal a ambos lados:
-  \[
-    \log y = \log a_2 + b_2 \log x
-  \]
-  \textbf{Regresión lineal:}
-  \begin{itemize}
-    \item Pendiente \(b_2 = 1.329\)
-    \item Intersección \(\log a_2 = -0.300 \Rightarrow a_2 \approx 0.501\)
-  \end{itemize}
-  \textbf{Modelo ajustado:}
-  \[
-    y = 0.501 \, x^{1.329}
-  \]
+\begin{frame}{Regresión lineal múltiple}
+\small
+\(y\) depende linealmente de dos o más variables: \(y=a_0+a_1x_1+a_2x_2+e\) (un \textbf{plano}).
+Al minimizar \(S_r=\sum\left(y_i-a_0-a_1x_{1i}-a_2x_{2i}\right)^2\):
+\[
+\begin{bmatrix}
+n & \sum x_{1i} & \sum x_{2i}\\
+\sum x_{1i} & \sum x_{1i}^2 & \sum x_{1i}x_{2i}\\
+\sum x_{2i} & \sum x_{1i}x_{2i} & \sum x_{2i}^2
+\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}\sum y_i\\ \sum x_{1i}y_i\\ \sum x_{2i}y_i\end{Bmatrix}\quad(17.22)
+\]
+\textbf{Ejemplo 17.6.} Datos generados con \(y=5+4x_1-3x_2\):
+\(x_1=0,\,2,\,2.5,\,1,\,4,\,7\); \(x_2=0,\,1,\,2,\,3,\,6,\,2\); \(y=5,\,10,\,9,\,0,\,3,\,27\).
+\[
+\begin{bmatrix}6&16.5&14\\16.5&76.25&48\\14&48&54\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}54\\243.5\\100\end{Bmatrix}
+\ \Rightarrow\ a_0=5,\ a_1=4,\ a_2=-3 .
+\]
+Con \(m\) variables, \(s_{y/x}=\sqrt{S_r/(n-(m+1))}\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.3, ejemplo 17.6 y tabla 17.5, pp.~372--373.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Originales}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos originales},
-      legend style={at={(0.95,0.05)}, anchor=south east}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1,0.5) (2,1.7) (3,3.4) (4,5.7) (5,8.4)
-    };
-    \addplot+[domain=1:5, samples=100, thick] {0.501*x^1.329};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Mínimos cuadrados lineales en general}
+\small
+Recta, polinomio y regresión múltiple son casos de
+\[
+y=a_0z_0+a_1z_1+\dots+a_mz_m+e\quad(17.23),
+\]
+con \(z_j\) funciones conocidas: \(z_j=x^j\) (polinomio), \(z_j=x_j\) (múltiple), \(\cos\omega t\), \(\sin\omega t\)
+(Fourier)\dots{} ``Lineal'' se refiere a los \textbf{coeficientes} \(a_j\), no a \(x\).
+\[
+[Z]=\begin{bmatrix} z_0(x_1)&\cdots&z_m(x_1)\\ \vdots&&\vdots\\ z_0(x_n)&\cdots&z_m(x_n)\end{bmatrix},\qquad
+\bigl[[Z]^T[Z]\bigr]\{a\}=[Z]^T\{y\}\quad(17.25)
+\]
+\begin{itemize}
+  \item \([Z]\) tiene una fila por dato y una columna por función; en general no es cuadrada (\(n>m+1\)).
+  \item \(f(x)=a_0(1-e^{-a_1x})\) \textbf{no} es de esta forma: requiere regresión no lineal (sección 17.5).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.4.1, pp.~374--375.}
 \end{frame}
 
-\begin{frame}{Gráfica de los Datos Transformados (log-log)}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$\log x$},
-      ylabel={$\log y$},
-      grid=both,
-      title={Datos transformados},
-      legend style={at={(0.05,0.95)}, anchor=north west}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (0.000, -0.301)
-      (0.301, 0.226)
-      (0.477, 0.534)
-      (0.602, 0.753)
-      (0.699, 0.922)
-    };
-    \addplot+[domain=0:0.75, samples=100, thick] {-0.300 + 1.329*x};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Mínimos cuadrados lineales en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,linerange={10-20,23-28}]{unidades/U4-ajuste-interpolacion/codigo/regresion_multiple.py}
+\small
+Imprime \(a_0=5\), \(a_1=4\), \(a_2=-3\) para el ejemplo 17.6. Con \(z_0=1\), \(z_1=x\), \(z_2=x^2\) la misma función
+reproduce la parábola del ejemplo 17.5.
 \end{frame}
 
-\begin{frame}{Comentarios Generales sobre la Regresión Lineal}
-  \begin{itemize}
-    \item La regresión lineal tiene supuestos estadísticos importantes:
-    \begin{enumerate}
-      \item Los valores de \(x\) son conocidos, fijos y sin error.
-      \item Los valores de \(y\) son variables aleatorias independientes con igual varianza.
-      \item Para un \(x\) dado, los \(y\) están normalmente distribuidos.
-    \end{enumerate}
-    \item Estos supuestos permiten una interpretación estadística rigurosa.
-    \item La regresión de \(y\) contra \(x\) no es igual a la regresión de \(x\) contra \(y\).
-  \end{itemize}
+\begin{frame}{Aplicación: tiempo de respuesta de un servidor (Sistemas)}
+\small
+Se mide el tiempo de respuesta \(T\) (ms) con \(U\) usuarios simultáneos y peticiones de tamaño \(S\) (kB). Datos
+simulados: \(U=10,\dots,50\) con \(S=50\) y con \(S=200\) kB (10 datos). Con \(z_0=1\), \(z_1=U\), \(z_2=S\):
+\[
+T=11.497+0.9990\,U+0.1955\,S,\qquad s_{y/x}=0.840~\text{ms},\quad r^2=0.99881 .
+\]
+\begin{itemize}
+  \item Cada usuario adicional agrega cerca de 1 ms; cada kB, unos 0.2 ms.
+  \item Predicción para \(U=35\), \(S=120\) kB: \(T\approx69.9\) ms (dentro del rango medido).
+  \item \texttt{np.linalg.lstsq(Z, y)} resuelve el mismo problema sin formar \([Z]^T[Z]\), con mejor condicionamiento
+        (factorización QR).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/regresion\_multiple.py}.}
 \end{frame}
 
-\begin{frame}{Planteamiento del Problema}
-  \small
-  Ajustar el modelo exponencial:
-  \[
-    y = a_1 e^{b_1 x}
-  \]
-  a los siguientes datos experimentales mediante transformación logarítmica natural:
-
-  \begin{center}
-    \begin{tabular}{ccc}
-    \hline
-    \(x\) & \(y\) & \(\ln y\) \\
-    \hline
-    1 & 2.7 & 0.993 \\
-    2 & 7.4 & 2.001 \\
-    3 & 20.1 & 3.004 \\
-    4 & 54.6 & 4.000 \\
-    5 & 148.4 & 5.001 \\
-    \hline
-    \end{tabular}
-  \end{center}
+\begin{frame}{Para profundizar: intervalos de confianza}
+\small
+La matriz \(\bigl[[Z]^T[Z]\bigr]^{-1}\) da las varianzas de los coeficientes:
+\(s(a_j)=\sqrt{z^{-1}_{jj}\,s_{y/x}^2}\) (17.27). Con la \(t\) de Student y \(n-2\) grados de libertad:
+\[
+a_j\pm t_{\alpha/2,\,n-2}\,s(a_j)\quad(17.29\text{--}17.30).
+\]
+\textbf{Ejemplo 17.7} (modelo teórico del paracaidista contra mediciones, 95\,\%, \(t=2.160369\)):
+\[
+a_0=-0.85872\pm1.54763=[-2.40634,\ 0.68891],
+\]
+\[
+a_1=1.031592\pm0.04024=[0.99136,\ 1.07183].
+\]
+El 0 está en el intervalo de \(a_0\) y el 1 en el de \(a_1\): hay fundamento para aceptar que el modelo concuerda con
+las mediciones. Así se decide con un criterio cuantitativo, y no a ojo, la pregunta del ejemplo 17.3.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.4.2 y ejemplo 17.7, pp.~375--377.
+Programa: \texttt{codigo/intervalos\_confianza.py}.}
 \end{frame}
 
-\begin{frame}{Transformación y Regresión}
-  \small
-  Se aplica logaritmo natural a ambos lados:
-  \[
-    \ln y = \ln a_1 + b_1 x
-  \]
-  \textbf{Regresión lineal:}
-  \begin{itemize}
-    \item Pendiente \(b_1 = 1.001\)
-    \item Intersección \(\ln a_1 = -0.010 \Rightarrow a_1 = e^{-0.010} \approx 0.990\)
-  \end{itemize}
-  \textbf{Modelo ajustado:}
-  \[
-    y = 0.990 \, e^{1.001x}
-  \]
-\end{frame}
-
-\begin{frame}{Gráfica de los Datos Originales}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos originales},
-      legend style={at={(0.95,0.05)}, anchor=south east}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1,2.7) (2,7.4) (3,20.1) (4,54.6) (5,148.4)
-    };
-    \addplot+[domain=1:5, samples=100, thick] {0.990*exp(1.001*x)};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Gráfica de los Datos Transformados (ln y vs. x)}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$\ln y$},
-      grid=both,
-      title={Datos transformados},
-      legend style={at={(0.05,0.95)}, anchor=north west}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1, 0.993)
-      (2, 2.001)
-      (3, 3.004)
-      (4, 4.000)
-      (5, 5.001)
-    };
-    \addplot+[domain=1:5, samples=100, thick] {-0.010 + 1.001*x};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item El modelo ajustado representa crecimiento exponencial:
-    \[
-      y = 0.990 \, e^{1.001x}
-    \]
-    \item La transformación logarítmica natural permitió aplicar regresión lineal.
-    \item Se puede volver al modelo original para predicciones.
-    \item Técnica útil para crecimiento poblacional, procesos químicos, economía, etc.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Planteamiento del Problema}
-  \small
-  Ajustar el modelo:
-  \[
-    y = \frac{a_3 x}{b_3 + x}
-  \]
-  a los siguientes datos experimentales, mediante transformación recíproca:
-
-  \begin{center}
-    \begin{tabular}{ccc|cc}
-    \hline
-    \(x\) & \(y\) &  & \(1/x\) & \(1/y\) \\
-    \hline
-    1 & 0.33 &  & 1.000 & 3.030 \\
-    2 & 0.50 &  & 0.500 & 2.000 \\
-    4 & 0.67 &  & 0.250 & 1.493 \\
-    6 & 0.75 &  & 0.167 & 1.333 \\
-    10 & 0.83 & & 0.100 & 1.205 \\
-    \hline
-    \end{tabular}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Transformación y Regresión}
-  \small
-  Transformación:
-  \[
-    \frac{1}{y} = \frac{1}{a_3} + \frac{b_3}{a_3} \cdot \frac{1}{x}
-  \]
-  \textbf{Regresión lineal sobre \(\frac{1}{y}\) vs. \(\frac{1}{x}\):}
-  \begin{itemize}
-    \item Pendiente \(B = \frac{b_3}{a_3} = 2.000\)
-    \item Intersección \(A = \frac{1}{a_3} = 1.000 \Rightarrow a_3 = 1.000\)
-    \item Entonces \(b_3 = 2.000\)
-  \end{itemize}
-  \textbf{Modelo ajustado:}
-  \[
-    y = \frac{1.0 \, x}{2.0 + x}
-  \]
-\end{frame}
-
-\begin{frame}{Gráfica de los Datos Originales}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos originales},
-      legend style={at={(0.95,0.05)}, anchor=south east}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1,0.33) (2,0.50) (4,0.67) (6,0.75) (10,0.83)
-    };
-    \addplot+[domain=1:10, samples=100, thick] {x/(2.0 + x)};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Gráfica Transformada (1/y vs. 1/x)}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=9cm,
-      height=6cm,
-      xlabel={$\frac{1}{x}$},
-      ylabel={$\frac{1}{y}$},
-      grid=both,
-      title={Datos transformados},
-      legend style={at={(0.05,0.95)}, anchor=north west}
-    ]
-    \addplot+[only marks, mark=*] coordinates {
-      (1.000, 3.030)
-      (0.500, 2.000)
-      (0.250, 1.493)
-      (0.167, 1.333)
-      (0.100, 1.205)
-    };
-    \addplot+[domain=0.09:1.05, samples=100, thick] {1.0 + 2.0*x};
-    \legend{Datos, Ajuste}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item El modelo ajustado fue:
-    \[
-      y = \frac{1.0 \, x}{2.0 + x}
-    \]
-    \item Comportamiento típico de crecimiento limitado o saturado.
-    \item La linealización recíproca facilita aplicar regresión lineal simple.
-    \item Usado en:
-    \begin{itemize}
-      \item Cinética enzimática
-      \item Ecología
-      \item Procesos logísticos
-    \end{itemize}
-  \end{itemize}
-\end{frame}
-
-\subsection{regresión polinomial}
-\begin{frame}{¿Por qué usar regresión polinomial?}
-  \begin{itemize}
-    \item Algunos datos presentan una tendencia curvilínea que no puede modelarse con una recta.
-    \item Alternativa a las transformaciones no lineales: ajustar un polinomio directamente.
-    \item Ampliación del modelo lineal para capturar comportamientos más complejos.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Modelo Polinomial de Segundo Grado}
-  \[
-    y = a_0 + a_1 x + a_2 x^2 + e
-  \]
-  \begin{itemize}
-    \item El objetivo es minimizar la suma de los cuadrados de los residuos:
-    \[
-      S_r = \sum_{i=1}^{n} (y_i - a_0 - a_1 x_i - a_2 x_i^2)^2
-    \]
-    \item Se deriva con respecto a cada coeficiente \(a_0, a_1, a_2\) y se iguala a cero.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Ecuaciones Normales para Polinomio Cuadrático}
-  \small
-  \[
-  \begin{aligned}
-    n a_0 + \sum x_i a_1 + \sum x_i^2 a_2 &= \sum y_i \\
-    \sum x_i a_0 + \sum x_i^2 a_1 + \sum x_i^3 a_2 &= \sum x_i y_i \\
-    \sum x_i^2 a_0 + \sum x_i^3 a_1 + \sum x_i^4 a_2 &= \sum x_i^2 y_i
-  \end{aligned}
-  \]
-  \begin{itemize}
-    \item Es un sistema de 3 ecuaciones lineales con 3 incógnitas.
-    \item Se resuelve usando métodos algebraicos o computacionales.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Modelo General de Grado \(m\)}
-  \[
-    y = a_0 + a_1 x + a_2 x^2 + \cdots + a_m x^m + e
-  \]
-  \begin{itemize}
-    \item Extensión natural del modelo cuadrático.
-    \item Requiere resolver un sistema de \(m + 1\) ecuaciones lineales.
-    \item Cada coeficiente se asocia a un grado del polinomio.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Error Estándar en Regresión Polinomial}
-  \[
-    s_{y/x} = \sqrt{ \frac{S_r}{n - (m + 1)} }
-  \]
-  \begin{itemize}
-    \item \(S_r\): suma de los cuadrados de los residuos.
-    \item \(n\): número de datos.
-    \item \(m + 1\): número de coeficientes ajustados.
-    \item Cuantifica la dispersión de los datos alrededor del polinomio ajustado.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Coeficiente de Determinación \(r^2\)}
-  \[
-    r^2 = \frac{S_t - S_r}{S_t}
-  \]
-  \begin{itemize}
-    \item Evalúa qué tan bien el modelo ajustado explica la variabilidad de los datos.
-    \item Valores:
-    \begin{itemize}
-      \item \(r^2 = 1\): ajuste perfecto.
-      \item \(r^2 = 0\): el modelo no mejora respecto a la media.
-    \end{itemize}
-    \item Se calcula igual que en regresión lineal simple.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Resumen}
-  \begin{itemize}
-    \item La regresión polinomial permite ajustar curvas de mayor complejidad.
-    \item Se basa en el mismo criterio de mínimos cuadrados.
-    \item Es útil cuando los datos muestran patrones curvos.
-    \item Se deben evaluar tanto el error estándar como el \(r^2\) para validar el ajuste.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Ejemplo 5 – Regresión Polinomial Cuadrática}
-  \textbf{Objetivo:} Ajustar los datos a un polinomio de segundo grado:
-  \[
-  y = a_0 + a_1 x + a_2 x^2
-  \]
-  \textbf{Datos:}
-  \begin{tabular}{cc}
-  \hline
-  \(x_i\) & \(y_i\) \\
-  \hline
-  0 & 2.1 \\
-  1 & 7.7 \\
-  2 & 13.6 \\
-  3 & 27.2 \\
-  4 & 40.9 \\
-  5 & 61.1 \\
-  \hline
-  \end{tabular}
-\end{frame}
-
-\begin{frame}{Ecuaciones Normales}
-  \small
-  A partir de los datos:
-  \[
-  \sum x = 15,\quad \sum x^2 = 55,\quad \sum x^3 = 225,\quad \sum x^4 = 979
-  \]
-  \[
-  \sum y = 152.6,\quad \sum x y = 585.6,\quad \sum x^2 y = 2488.8
-  \]
-
-  El sistema de ecuaciones normales es:
-  \[
-  \begin{aligned}
-  6 a_0 + 15 a_1 + 55 a_2 &= 152.6 \\
-  15 a_0 + 55 a_1 + 225 a_2 &= 585.6 \\
-  55 a_0 + 225 a_1 + 979 a_2 &= 2488.8
-  \end{aligned}
-  \]
-\end{frame}
-
-\begin{frame}{Solución y Modelo Ajustado}
-  Resolviendo por eliminación de Gauss:
-  \[
-  \begin{aligned}
-  a_0 &= 2.47857 \\
-  a_1 &= 2.35929 \\
-  a_2 &= 1.86071
-  \end{aligned}
-  \]
-
-  El modelo cuadrático ajustado es:
-  \[
-  y = 2.47857 + 2.35929x + 1.86071x^2
-  \]
-\end{frame}
-
-\begin{frame}{Evaluación del Ajuste}
-  \small
-  \textbf{Error estándar:}
-  \[
-  s_{y/x} = \sqrt{ \frac{3.74657}{6 - 3} } = 1.12
-  \]
-
-  \textbf{Coeficiente de determinación:}
-  \[
-  r^2 = \frac{2513.39 - 3.74657}{2513.39} = 0.99851
-  \]
-  \[
-  r = \sqrt{0.99851} = 0.99925
-  \]
-
-  El modelo explica el 99.851\% de la variabilidad de los datos.
-\end{frame}
-
-\begin{frame}{Algoritmo para Regresión Polinomial}
-  \begin{enumerate}
-    \item Ingresar el grado del polinomio \(m\).
-    \item Ingresar el número de datos \(n\).
-    \item Si \(n < m + 1\), detener con error.
-    \item Calcular la matriz aumentada con sumatorias.
-    \item Resolver el sistema con eliminación de Gauss.
-    \item Imprimir coeficientes \(a_0, a_1, ..., a_m\).
-  \end{enumerate}
-\end{frame}
-
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item La regresión polinomial ajusta muy bien si se elige el grado adecuado.
-    \item Para el ejemplo, el ajuste cuadrático fue excelente con \(r^2 \approx 0.999\).
-    \item El algoritmo es fácilmente programable en cualquier lenguaje.
-    \item Validar siempre con error estándar y coeficiente de determinación.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Gráfica del Ajuste Polinomial}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=10cm,
-      height=6.5cm,
-      xlabel={$x$},
-      ylabel={$y$},
-      grid=both,
-      title={Datos y curva ajustada: $y = 2.47857 + 2.35929x + 1.86071x^2$},
-      legend style={at={(0.97,0.03)}, anchor=south east},
-      domain=0:5.5,
-      samples=100
-    ]
-    % Datos originales
-    \addplot+[only marks, mark=*] coordinates {
-      (0,2.1) (1,7.7) (2,13.6) (3,27.2) (4,40.9) (5,61.1)
-    };
-    % Curva ajustada
-    \addplot+[thick] {2.47857 + 2.35929*x + 1.86071*x^2};
-    \legend{Datos, Ajuste cuadrático}
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-
-\begin{frame}{Introducción a la Regresión Múltiple}
-  \begin{itemize}
-    \item Extiende la regresión lineal simple a más de una variable independiente.
-    \item Modelo general:
-    \[
-      y = a_0 + a_1 x_1 + a_2 x_2 + \dots + a_m x_m + e
-    \]
-    \item En el caso de dos variables, el modelo representa un plano en 3D.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Suma de Cuadrados de los Residuos}
-  \[
-    S_r = \sum_{i=1}^{n} (y_i - a_0 - a_1 x_{1i} - a_2 x_{2i})^2
-  \]
-  \begin{itemize}
-    \item Derivando respecto a cada coeficiente se obtienen ecuaciones normales.
-    \item El sistema puede expresarse en forma matricial y resolverse por eliminación de Gauss.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Derivación de las Ecuaciones Normales}
-  \small
-  Se parte del modelo:
-  \[
-    y = a_0 + a_1 x_1 + a_2 x_2 + e
-  \]
-  La suma de los cuadrados de los residuos es:
-  \[
-    S_r = \sum_{i=1}^n \left( y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i} \right)^2
-  \]
-
-  Derivando respecto a los coeficientes:
-  \[
-  \begin{aligned}
-    \frac{\partial S_r}{\partial a_0} &= -2 \sum (y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i}) \\
-    \frac{\partial S_r}{\partial a_1} &= -2 \sum x_{1,i}(y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i}) \\
-    \frac{\partial S_r}{\partial a_2} &= -2 \sum x_{2,i}(y_i - a_0 - a_1 x_{1,i} - a_2 x_{2,i})
-  \end{aligned}
-  \]
-
-  Igualando a cero, se obtienen las ecuaciones normales.
-\end{frame}
-
-\begin{frame}{Ecuaciones Normales en Forma Matricial}
-  \small
-  Las derivadas igualadas a cero generan el siguiente sistema:
-
-  \[
-  \begin{bmatrix}
-    n & \sum x_1 & \sum x_2 \\
-    \sum x_1 & \sum x_1^2 & \sum x_1 x_2 \\
-    \sum x_2 & \sum x_1 x_2 & \sum x_2^2 \\
-  \end{bmatrix}
-  \begin{bmatrix}
-    a_0 \\ a_1 \\ a_2
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-    \sum y \\ \sum x_1 y \\ \sum x_2 y
-  \end{bmatrix}
-  \]
-
-  \vspace{1em}
-  Esta forma es generalizable para regresión múltiple con \(m\) variables.
-\end{frame}
-
-\begin{frame}{Ejemplo 17.6 – Datos de Entrada}
-  \small
-  \textbf{Modelo:} \( y = a_0 + a_1 x_1 + a_2 x_2 \)
-
-  \textbf{Datos:}
-  \begin{tabular}{ccc}
-    \hline
-    \(x_1\) & \(x_2\) & \(y\) \\
-    \hline
-    0 & 0 & 5 \\
-    2 & 1 & 10 \\
-    2.5 & 2 & 9 \\
-    1 & 3 & 0 \\
-    4 & 6 & 3 \\
-    7 & 2 & 27 \\
-    \hline
-  \end{tabular}
-\end{frame}
-
-\begin{frame}{Ejemplo 17.6 – Cálculo de Sumatorias}
-  \small
-  \[
-    \begin{aligned}
-      \sum y &= 54,\quad \sum x_1 = 16.5,\quad \sum x_2 = 14 \\
-      \sum x_1^2 &= 76.25,\quad \sum x_2^2 = 54,\quad \sum x_1 x_2 = 48 \\
-      \sum x_1 y &= 243.5,\quad \sum x_2 y = 100
-    \end{aligned}
-  \]
-  \textbf{Ecuaciones normales:}
-  \[
-    \begin{bmatrix}
-      6 & 16.5 & 14 \\
-      16.5 & 76.25 & 48 \\
-      14 & 48 & 54 \\
-    \end{bmatrix}
-    \begin{bmatrix}
-      a_0 \\ a_1 \\ a_2
-    \end{bmatrix}
-    =
-    \begin{bmatrix}
-      54 \\ 243.5 \\ 100
-    \end{bmatrix}
-  \]
-\end{frame}
-
-\begin{frame}{Solución del Sistema}
-  \textbf{Resolviendo:}
-  \[
-    a_0 = 5,\quad a_1 = 4,\quad a_2 = -3
-  \]
-
-  \textbf{Modelo final:}
-  \[
-    y = 5 + 4x_1 - 3x_2
-  \]
-
-  \textbf{Comentario:} El modelo recupera exactamente la ecuación usada para generar los datos.
-\end{frame}
-
-\begin{frame}{Error Estándar y Coeficiente de Determinación}
-  \small
-  \begin{itemize}
-    \item Suma total de cuadrados:
-    \[
-    S_t = \sum (y_i - \bar{y})^2
-    \]
-    \item Suma de residuos: \(S_r\)
-    \item Error estándar:
-    \[
-      s_{y/x} = \sqrt{\frac{S_r}{n - (m + 1)}}
-    \]
-    \item Coeficiente de determinación:
-    \[
-      r^2 = \frac{S_t - S_r}{S_t}
-    \]
-  \end{itemize}
-\end{frame}
-
-
-\begin{frame}{Comentarios Finales}
-  \begin{itemize}
-    \item La regresión múltiple permite modelar relaciones más complejas entre variables.
-    \item El sistema de ecuaciones normales crece con el número de variables.
-    \item Puede aplicarse también a modelos de potencias mediante logaritmos.
-    \item Se recomienda validar el ajuste con \(r^2\) y análisis gráfico.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Gráfica 3D del Modelo Ajustado}
-  \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      view={135}{30},
-      width=10cm,
-      height=7cm,
-      xlabel={$x_1$},
-      ylabel={$x_2$},
-      zlabel={$y$},
-      mesh/ordering=y varies,
-      domain=0:7,
-      y domain=0:6,
-      samples=15,
-      samples y=15,
-      colormap/cool,
-      title={Plano: $y = 5 + 4x_1 - 3x_2$}
-    ]
-    % Plano ajustado
-    \addplot3[surf, opacity=0.8] {5 + 4*x - 3*y};
-
-    % Puntos originales
-    \addplot3+[only marks, mark=*] coordinates {
-      (0,0,5) (2,1,10) (2.5,2,9)
-      (1,3,0) (4,6,3) (7,2,27)
-    };
-    \end{axis}
-  \end{tikzpicture}
-  \end{center}
+\begin{frame}{Resumen del capítulo}
+\small
+\begin{itemize}
+  \item Primero se grafica. Si la tendencia es curva: linealizar o usar un polinomio.
+  \item Linealización: \(\ln y\) vs. \(x\), \(\log y\) vs. \(\log x\), \(1/y\) vs. \(1/x\); luego se regresa al modelo
+        original. Minimiza el error de los datos transformados.
+  \item Polinomial, múltiple y general: un sistema lineal simétrico \(\bigl[[Z]^T[Z]\bigr]\{a\}=[Z]^T\{y\}\).
+  \item Para comparar modelos con distinto número de coeficientes, use \(s_{y/x}\) (penaliza los grados de libertad
+        perdidos), no solo \(r^2\).
+  \item Python: \texttt{np.polyfit}, \texttt{np.linalg.lstsq} y, para modelos no lineales,
+        \texttt{scipy.optimize.curve\_fit}.
+\end{itemize}
 \end{frame}
 
 \end{document}

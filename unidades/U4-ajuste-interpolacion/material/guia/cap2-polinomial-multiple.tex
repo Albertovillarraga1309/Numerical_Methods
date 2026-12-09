@@ -1,0 +1,533 @@
+% ==================================================================
+\section{Linealización, regresión polinomial y regresión múltiple}
+\lectura{Chapra y Canale (2015), cap.~17: sección 17.1.5, linealización (pp.~365--368); 17.2, regresión polinomial
+(pp.~369--371); 17.3, regresión lineal múltiple (pp.~372--374); 17.4, mínimos cuadrados lineales en general
+(pp.~374--377); 17.5, regresión no lineal (desde p.~377).}
+% ==================================================================
+
+\subsection{Motivación}
+La regresión lineal del capítulo 1 supone que la relación entre $x$ y $y$ es una recta. Muchos fenómenos de
+ingeniería no lo son:
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica.} El voltaje en un capacitor que se descarga decae exponencialmente; la corriente de un
+        diodo crece exponencialmente con el voltaje.
+  \item \textbf{Mecatrónica.} La posición de un carro con aceleración constante es una parábola en el tiempo; la
+        potencia de un motor depende de la velocidad y del par.
+  \item \textbf{Sistemas.} El rendimiento de un servidor crece con el número de usuarios hasta saturarse; el tiempo de
+        respuesta depende a la vez de varias variables (usuarios, tamaño de las peticiones).
+\end{itemize}
+Por eso el primer paso de cualquier regresión es \textbf{graficar los datos} (Chapra y Canale, 2015, p.~365). Si la
+tendencia es curva, hay dos caminos: transformar los datos para que el modelo quede lineal (linealización) o ajustar
+un modelo con más términos, como un polinomio (regresión polinomial). Si $y$ depende de varias variables, se usa la
+regresión múltiple. Las tres técnicas conducen a un sistema de ecuaciones lineales como los de la Unidad 3.
+
+\subsection{Linealización de modelos no lineales}
+Tres modelos no lineales se pueden convertir en una recta con una transformación sencilla (Chapra y Canale, 2015,
+sección 17.1.5 y figura 17.9, pp.~365--367):
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Modelo & Forma linealizada (se grafica) & Pendiente & Intersección\\
+\midrule
+$y=\alpha_1e^{\beta_1x}$ (17.12) & $\ln y=\ln\alpha_1+\beta_1x$ (17.15): $\ln y$ vs.\ $x$ & $\beta_1$ & $\ln\alpha_1$\\[3pt]
+$y=\alpha_2x^{\beta_2}$ (17.13) & $\log y=\beta_2\log x+\log\alpha_2$ (17.16): $\log y$ vs.\ $\log x$ & $\beta_2$ & $\log\alpha_2$\\[3pt]
+$y=\alpha_3\dfrac{x}{\beta_3+x}$ (17.14) & $\dfrac1y=\dfrac{1}{\alpha_3}+\dfrac{\beta_3}{\alpha_3}\dfrac1x$ (17.17): $1/y$ vs.\ $1/x$ &
+$\beta_3/\alpha_3$ & $1/\alpha_3$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Los tres modelos se llaman exponencial, de potencias y de razón de crecimiento, en ese orden. (El libro numera la
+forma linealizada de potencias como ``7.16''; es la ec.~17.16.)
+\end{center}
+
+\begin{itemize}[nosep]
+  \item El modelo exponencial describe cantidades que cambian a una razón proporcional a su propio valor:
+        crecimiento de poblaciones, decaimiento radiactivo, carga y descarga de un circuito RC.
+  \item La ecuación de potencias aparece en muchas leyes empíricas.
+  \item La ecuación de razón de crecimiento describe fenómenos que se \textbf{saturan}: $y\to\alpha_3$ cuando
+        $x\to\infty$, y $y=\alpha_3/2$ cuando $x=\beta_3$. Es la misma forma del modelo empírico del paracaidista
+        del ejemplo 1.4.
+\end{itemize}
+
+\subsubsection*{Algoritmo}
+\begin{enumerate}[nosep]
+  \item Graficar los datos y elegir el modelo.
+  \item Transformar los datos ($\ln y$; $\log x$ y $\log y$; $1/x$ y $1/y$).
+  \item Aplicar la regresión lineal del capítulo 1 a los datos transformados.
+  \item Recuperar los coeficientes del modelo original (antilogaritmo o inverso).
+  \item Graficar el modelo original con los datos originales.
+\end{enumerate}
+
+\begin{cuidado}[Lo que minimiza la linealización]
+La regresión sobre los datos transformados minimiza la suma de los cuadrados de los residuos \emph{transformados}
+(por ejemplo, de $\ln y$), no la de los residuos originales. Por eso el resultado puede diferir del que da la
+regresión no lineal, que minimiza directamente $\sum\left(y_i-f(x_i)\right)^2$ (Chapra y Canale, 2015,
+sección 17.5, p.~377). El ejemplo 2.2 compara los dos enfoques.
+\end{cuidado}
+
+\begin{ejemplo}{Ejemplo 2.1. Linealización de una ecuación de potencias}
+\fuente{Chapra y Canale (2015), ejemplo 17.4, tabla 17.3 y figura 17.10, pp.~367--368.}
+\textbf{Enunciado.} Ajuste la ecuación $y=\alpha_2x^{\beta_2}$ a los datos
+$x=1,2,3,4,5$; $y=0.5,\ 1.7,\ 3.4,\ 5.7,\ 8.4$ mediante una transformación logarítmica.
+
+\textbf{Paso 1. Transformar.} Con $X=\log x$ y $Y=\log y$:
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$x$ & $y$ & $X=\log x$ & $Y=\log y$\\
+\midrule
+1 & 0.5 & 0 & $-0.3010$\\
+2 & 1.7 & 0.3010 & 0.2304\\
+3 & 3.4 & 0.4771 & 0.5315\\
+4 & 5.7 & 0.6021 & 0.7559\\
+5 & 8.4 & 0.6990 & 0.9243\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 2. Sumas.} $n=5$, $\sum X_i=2.0792$, $\sum Y_i=2.1411$, $\sum X_i^2=1.1693$, $\sum X_iY_i=1.4241$;
+$\bar X=0.4158$, $\bar Y=0.4282$.
+
+\textbf{Paso 3. Regresión lineal de $Y$ contra $X$.}
+\[
+\beta_2=\frac{5(1.4241)-2.0792(2.1411)}{5(1.1693)-(2.0792)^2}=1.75,\qquad
+\log\alpha_2=0.4282-1.75(0.4158)=-0.300 .
+\]
+(Con todas las cifras: $1.7517$ y $-0.3002$.)
+
+\textbf{Paso 4. Volver al modelo original.} $\alpha_2=10^{-0.300}=0.5$ y $\beta_2=1.75$:
+\[
+y=0.5\,x^{1.75}.
+\]
+La figura~\ref{fig:linealizacion} muestra que la curva sigue bien los datos y que, en escala logarítmica, los datos
+quedan sobre una recta.
+
+\begin{nota}[Una diferencia con el libro]
+En la tabla 17.3 de Chapra y Canale (2015, p.~368), la columna $\log y$ trae $0.226$, $0.534$, $0.753$ y $0.922$. Los
+valores correctos son $\log 1.7=0.2304$, $\log 3.4=0.5315$, $\log 5.7=0.7559$ y $\log 8.4=0.9243$. El resultado que
+da el libro, $\log y=1.75\log x-0.300$, sí corresponde a los valores correctos.
+\end{nota}
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{\rutaU/img/linealizacion-potencias.png}
+\caption{Ejemplo 2.1: a) datos y curva $y=0.5x^{1.75}$; b) datos transformados y recta de regresión.}
+\label{fig:linealizacion}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 2.2. Descarga de un capacitor (Electrónica)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Un capacitor cargado se descarga a través de una resistencia. Se mide el voltaje cada
+milisegundo:
+\begin{center}
+\small
+\begin{tabular}{c|ccccccc}
+$t$ (ms) & 0 & 1 & 2 & 3 & 4 & 5 & 6\\ \hline
+$v$ (V) & 5.02 & 3.08 & 1.82 & 1.13 & 0.66 & 0.41 & 0.25
+\end{tabular}
+\end{center}
+Ajuste el modelo $v=V_0e^{-t/\tau}$ y estime la constante de tiempo $\tau=RC$.
+
+\textbf{Paso 1. Transformar.} $\ln v=\ln V_0-\dfrac1\tau\,t$: una recta en $t$ con pendiente $-1/\tau$ e intersección
+$\ln V_0$. Los valores de $\ln v$ son $1.6134$, $1.1249$, $0.5988$, $0.1222$, $-0.4155$, $-0.8916$ y $-1.3863$.
+
+\textbf{Paso 2. Sumas.} $n=7$, $\sum t_i=21$, $\sum t_i^2=91$, $\sum\ln v_i=0.7660$, $\sum t_i\ln v_i=-11.7486$;
+$\bar t=3$.
+
+\textbf{Paso 3. Regresión.}
+\[
+a_1=\frac{7(-11.7486)-21(0.7660)}{7(91)-21^2}=\frac{-98.326}{196}=-0.5017,
+\]
+\[
+a_0=\frac{0.7660}{7}-(-0.5017)(3)=1.6144 .
+\]
+
+\textbf{Paso 4. Volver al modelo.} $V_0=e^{1.6144}=5.025$~V y $\tau=-1/a_1=1.993$~ms.
+
+\textbf{Paso 5. Comparar con la regresión no lineal.} El programa \texttt{aplicaciones\_cap2.py} ajusta el modelo
+sin transformar con \texttt{scipy.optimize.curve\_fit} y obtiene $V_0=5.0308$~V y $\tau=1.9947$~ms. La suma de los
+cuadrados de los residuos de los voltajes es $S_r=0.002296$~V$^2$ con la regresión no lineal y $0.002371$~V$^2$ con la
+linealización.
+
+\textbf{Interpretación.} Las dos estimaciones de $\tau$ difieren en menos de 0.1\,\%, porque los datos tienen poco
+ruido. La regresión no lineal da el menor $S_r$ en las unidades originales, como debe ser. Si $R=10$~k$\Omega$, la
+capacitancia es $C=\tau/R\approx0.2~\mu$F.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.3. Servidor que se satura (Sistemas)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Se mide el rendimiento $X$ de un servidor web (peticiones atendidas por segundo) con $N$ usuarios
+simultáneos:
+\begin{center}
+\small
+\begin{tabular}{c|ccccccc}
+$N$ & 1 & 2 & 5 & 10 & 20 & 50 & 100\\ \hline
+$X$ (pet/s) & 95 & 172 & 330 & 488 & 645 & 800 & 868
+\end{tabular}
+\end{center}
+Ajuste el modelo de razón de crecimiento $X=\alpha_3\dfrac{N}{\beta_3+N}$ e interprete $\alpha_3$ y $\beta_3$.
+
+\textbf{Paso 1. Transformar.} Se calculan $1/N$ y $1/X$; por ejemplo, para $N=1$, $1/X=1/95=0.010526$.
+
+\textbf{Paso 2. Regresión lineal de $1/X$ contra $1/N$.} Con la función del capítulo 1:
+\[
+\frac1X=0.001086+0.009453\,\frac1N .
+\]
+
+\textbf{Paso 3. Volver al modelo.} $\alpha_3=1/0.001086=920.9$ pet/s y $\beta_3=0.009453/0.001086=8.7$ usuarios.
+
+\textbf{Interpretación.} $\alpha_3$ es la capacidad máxima del servidor: por muchos usuarios que lleguen, no atenderá
+más de unas 921 peticiones por segundo. Con $\beta_3\approx8.7$ usuarios alcanza la mitad de esa capacidad. El modelo
+predice, por ejemplo, $X=920.9(35)/(8.705+35)=737$ pet/s con 35 usuarios. La transformación $1/X$ da mucho peso a los
+valores pequeños de $X$ (los primeros datos), que es una desventaja de esta linealización.
+\end{ejemplo}
+
+\subsection{Regresión polinomial}
+\subsubsection*{Ecuaciones normales}
+Si los datos siguen una curva, otra opción es ajustar un polinomio de grado $m$:
+\[
+y=a_0+a_1x+a_2x^2+\dots+a_mx^m+e .
+\]
+Para $m=2$, la suma de los cuadrados de los residuos es $S_r=\sum\left(y_i-a_0-a_1x_i-a_2x_i^2\right)^2$
+(ec.~17.18). Al derivar con respecto a $a_0$, $a_1$ y $a_2$ e igualar a cero resultan las ecuaciones normales
+(Chapra y Canale, 2015, ec.~17.19, p.~369):
+\[
+\begin{bmatrix}
+n & \sum x_i & \sum x_i^2\\
+\sum x_i & \sum x_i^2 & \sum x_i^3\\
+\sum x_i^2 & \sum x_i^3 & \sum x_i^4
+\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}\sum y_i\\ \sum x_iy_i\\ \sum x_i^2y_i\end{Bmatrix}.
+\]
+Para un grado $m$ cualquiera el sistema tiene $m+1$ ecuaciones; el elemento de la fila $i$ y la columna $j$ es
+$\sum_k x_k^{\,i+j}$ y el lado derecho de la fila $i$ es $\sum_k x_k^{\,i}y_k$, con $i,j=0,\dots,m$. Los coeficientes
+se obtienen con los métodos de la Unidad 3; la matriz es simétrica.
+
+El error estándar del estimado se divide entre los grados de libertad que quedan después de calcular $m+1$
+coeficientes, y el coeficiente de determinación se calcula igual que en el capítulo 1 (Chapra y Canale, 2015,
+ec.~17.20, p.~370):
+\[
+s_{y/x}=\sqrt{\frac{S_r}{n-(m+1)}},\qquad r^2=\frac{S_t-S_r}{S_t}.
+\]
+
+\subsubsection*{Algoritmo}
+Chapra y Canale (2015, figura 17.12, p.~371) proponen: (1) leer el grado $m$ y los $n$ datos; (2) si $n<m+1$, la
+regresión no es posible; (3) formar la matriz aumentada de las ecuaciones normales; (4) resolverla por eliminación;
+(5) imprimir los coeficientes. Si $n=m+1$ el polinomio pasa por todos los puntos: es interpolación (capítulo 3).
+
+\begin{cuidado}[Mal condicionamiento]
+Con grados altos, las ecuaciones normales contienen sumas de potencias muy grandes y muy pequeñas, y quedan mal
+condicionadas: los coeficientes se vuelven muy sensibles al redondeo (Chapra y Canale, 2015, p.~371). Para el
+ejemplo 2.4, el número de condición de la matriz ya es de unos 1430 con solo grado 2 (Unidad 3, capítulo 5). En la
+práctica se usan grados bajos, y las bibliotecas resuelven el problema sin formar las ecuaciones normales
+(\texttt{np.polyfit} y \texttt{np.linalg.lstsq} usan factorizaciones ortogonales).
+\end{cuidado}
+
+\begin{ejemplo}{Ejemplo 2.4. Parábola por mínimos cuadrados}
+\fuente{Chapra y Canale (2015), ejemplo 17.5, tabla 17.4 y figura 17.11, pp.~370--371.}
+\textbf{Enunciado.} Ajuste un polinomio de segundo grado a los datos
+\begin{center}
+\small
+\begin{tabular}{c|cccccc}
+$x_i$ & 0 & 1 & 2 & 3 & 4 & 5\\ \hline
+$y_i$ & 2.1 & 7.7 & 13.6 & 27.2 & 40.9 & 61.1
+\end{tabular}
+\end{center}
+
+\textbf{Paso 1. Sumas.} $m=2$, $n=6$, $\bar x=2.5$, $\bar y=25.433$,
+\[
+\textstyle\sum x_i=15,\ \sum x_i^2=55,\ \sum x_i^3=225,\ \sum x_i^4=979,
+\]
+\[
+\textstyle\sum y_i=152.6,\ \sum x_iy_i=585.6,\ \sum x_i^2y_i=2488.8 .
+\]
+
+\textbf{Paso 2. Ecuaciones normales.}
+\[
+\begin{bmatrix}6&15&55\\15&55&225\\55&225&979\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}152.6\\585.6\\2488.8\end{Bmatrix}.
+\]
+
+\textbf{Paso 3. Eliminación de Gauss.} Se obtiene $a_0=2.47857$, $a_1=2.35929$ y $a_2=1.86071$:
+\[
+y=2.47857+2.35929\,x+1.86071\,x^2 .
+\]
+
+\textbf{Paso 4. Error.}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$x_i$ & $y_i$ & $(y_i-\bar y)^2$ & $(y_i-a_0-a_1x_i-a_2x_i^2)^2$\\
+\midrule
+0 & 2.1 & 544.44 & 0.14332\\
+1 & 7.7 & 314.47 & 1.00286\\
+2 & 13.6 & 140.03 & 1.08158\\
+3 & 27.2 & 3.12 & 0.80491\\
+4 & 40.9 & 239.22 & 0.61951\\
+5 & 61.1 & 1272.11 & 0.09439\\
+\midrule
+ & & $S_t=2513.39$ & $S_r=3.74657$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+s_{y/x}=\sqrt{\frac{3.74657}{6-3}}=1.12,\qquad r^2=\frac{2513.39-3.74657}{2513.39}=0.99851,\qquad r=0.99925 .
+\]
+
+\textbf{Paso 5. ¿Era necesario el grado 2?} El programa \texttt{regresion\_polinomial.py} compara grados 1, 2 y 3:
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Grado & $s_{y/x}$ & $r^2$\\
+\midrule
+1 (recta) & 5.7664 & 0.94708\\
+2 & 1.1175 & 0.99851\\
+3 & 1.2987 & 0.99866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} La parábola explica el 99.851\,\% de la variabilidad. Pasar de grado 1 a 2 reduce
+$s_{y/x}$ a la quinta parte; pasar a grado 3 sube un poco $r^2$ (siempre sube al agregar términos) pero
+\emph{aumenta} $s_{y/x}$, porque se pierde un grado de libertad sin una mejora real. El grado 2 es el adecuado
+(figura~\ref{fig:polinomial}).
+
+\begin{nota}[Una diferencia con el libro]
+Los residuos al cuadrado de la última columna son los de Chapra y Canale (2015, tabla 17.4). Con los coeficientes sin
+redondear, algunos cambian en la quinta cifra (por ejemplo, $0.80487$ en lugar de $0.80491$), pero la suma
+$S_r=3.74657$ es la misma. El libro da $s_{y/x}=1.12$; con más cifras es $1.1175$.
+\end{nota}
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{\rutaU/img/regresion-polinomial.png}
+\caption{Ejemplo 2.4: parábola de mínimos cuadrados y, para comparar, la recta de mínimos cuadrados.}
+\label{fig:polinomial}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 2.5. Velocidad y aceleración a partir de un encoder (Mecatrónica)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Un carro de una banda transportadora arranca con aceleración constante. Su posición, medida con
+un encoder cada 0.1~s, es:
+\begin{center}
+\small
+\begin{tabular}{c|ccccccccccc}
+$t$ (s) & 0 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 & 1.0\\ \hline
+$x$ (mm) & 4.6 & 7.5 & 12.4 & 16.8 & 21.6 & 30.0 & 38.2 & 48.5 & 58.4 & 71.7 & 85.1
+\end{tabular}
+\end{center}
+Estime la velocidad inicial y la aceleración.
+
+\textbf{Paso 1. Modelo.} Con aceleración constante, $x(t)=x_0+v_0t+\tfrac{a}{2}t^2$: una parábola en $t$ con
+$a_0=x_0$, $a_1=v_0$ y $a_2=a/2$.
+
+\textbf{Paso 2. Regresión polinomial de grado 2} (programa \texttt{aplicaciones\_cap2.py}):
+\[
+x=5.103+19.160\,t+60.594\,t^2~\text{mm},\qquad s_{y/x}=0.642~\text{mm},\qquad r^2=0.99955 .
+\]
+
+\textbf{Paso 3. Parámetros físicos.} $v_0=19.16$~mm/s y $a=2(60.594)=121.19$~mm/s$^2$.
+
+\textbf{Interpretación.} La aceleración se obtiene de la segunda derivada del modelo ajustado. Calcularla con
+diferencias finitas sobre los datos (Unidad 1) amplificaría el ruido del encoder: con $h=0.1$~s, un error de
+$0.6$~mm en la posición produce errores del orden de $0.6/0.1^2=60$~mm/s$^2$ en la segunda derivada. El ajuste
+por mínimos cuadrados promedia ese ruido.
+\end{ejemplo}
+
+\subsection{Regresión lineal múltiple}
+Si $y$ es una función lineal de dos variables, $y=a_0+a_1x_1+a_2x_2+e$, la ``recta'' de regresión se convierte en un
+plano. Al minimizar $S_r=\sum\left(y_i-a_0-a_1x_{1i}-a_2x_{2i}\right)^2$ (ec.~17.21) se obtienen las ecuaciones
+normales (Chapra y Canale, 2015, ec.~17.22, p.~372):
+\[
+\begin{bmatrix}
+n & \sum x_{1i} & \sum x_{2i}\\
+\sum x_{1i} & \sum x_{1i}^2 & \sum x_{1i}x_{2i}\\
+\sum x_{2i} & \sum x_{1i}x_{2i} & \sum x_{2i}^2
+\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}\sum y_i\\ \sum x_{1i}y_i\\ \sum x_{2i}y_i\end{Bmatrix}.
+\]
+Con $m$ variables, $s_{y/x}=\sqrt{S_r/(n-(m+1))}$ y $r^2$ se calcula con la ecuación 17.10. Al tomar logaritmos, la
+regresión múltiple también ajusta modelos de potencias de varias variables, $y=a_0x_1^{a_1}x_2^{a_2}\cdots$
+(Chapra y Canale, 2015, p.~373).
+
+\begin{ejemplo}{Ejemplo 2.6. Regresión lineal múltiple}
+\fuente{Chapra y Canale (2015), ejemplo 17.6 y tabla 17.5, pp.~372--373.}
+\textbf{Enunciado.} Los datos siguientes se calcularon con $y=5+4x_1-3x_2$. Ajuste el modelo
+$y=a_0+a_1x_1+a_2x_2$.
+
+\textbf{Paso 1. Tabla de sumas.}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$y$ & $x_1$ & $x_2$ & $x_1^2$ & $x_2^2$ & $x_1x_2$ & $x_1y$ & $x_2y$\\
+\midrule
+5 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+10 & 2 & 1 & 4 & 1 & 2 & 20 & 10\\
+9 & 2.5 & 2 & 6.25 & 4 & 5 & 22.5 & 18\\
+0 & 1 & 3 & 1 & 9 & 3 & 0 & 0\\
+3 & 4 & 6 & 16 & 36 & 24 & 12 & 18\\
+27 & 7 & 2 & 49 & 4 & 14 & 189 & 54\\
+\midrule
+54 & 16.5 & 14 & 76.25 & 54 & 48 & 243.5 & 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 2. Ecuaciones normales.}
+\[
+\begin{bmatrix}6&16.5&14\\16.5&76.25&48\\14&48&54\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\a_2\end{Bmatrix}=
+\begin{Bmatrix}54\\243.5\\100\end{Bmatrix}.
+\]
+
+\textbf{Paso 3. Solución} (Gauss): $a_0=5$, $a_1=4$, $a_2=-3$.
+
+\textbf{Interpretación.} Se recupera exactamente la ecuación con la que se generaron los datos, porque no tienen
+ruido. Es una buena prueba para verificar un programa.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.7. Tiempo de respuesta de un servidor (Sistemas)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Se mide el tiempo de respuesta $T$ de un servicio con distinto número de usuarios simultáneos
+$U$ y dos tamaños de petición $S$:
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+$U$ & 10 & 20 & 30 & 40 & 50\\ \hline
+$T$ (ms) con $S=50$~kB & 31.2 & 42.1 & 50.8 & 61.9 & 70.2\\
+$T$ (ms) con $S=200$~kB & 59.6 & 71.4 & 79.9 & 91.2 & 100.7
+\end{tabular}
+\end{center}
+Ajuste $T=a_0+a_1U+a_2S$ y prediga $T$ para $U=35$ y $S=120$~kB.
+
+\textbf{Solución.} Con los 10 datos y el programa \texttt{regresion\_multiple.py}:
+\[
+T=11.497+0.9990\,U+0.1955\,S,\qquad s_{y/x}=0.840~\text{ms},\qquad r^2=0.99881 .
+\]
+Para $U=35$ y $S=120$: $T=11.497+0.9990(35)+0.1955(120)=69.9$~ms.
+
+\textbf{Interpretación.} Cada usuario adicional agrega cerca de 1~ms y cada kB adicional unos 0.2~ms; los
+11.5~ms restantes son un costo fijo. La predicción está dentro del rango medido de $U$ y $S$, así que es una
+interpolación del modelo y no una extrapolación.
+\end{ejemplo}
+
+\subsection{Mínimos cuadrados lineales en general}
+La recta, el polinomio y la regresión múltiple son casos particulares de un solo modelo (Chapra y Canale, 2015,
+sección 17.4.1, pp.~374--375):
+\[
+y=a_0z_0+a_1z_1+a_2z_2+\dots+a_mz_m+e\qquad\text{(ec.~17.23)},
+\]
+donde $z_0,\dots,z_m$ son $m+1$ funciones conocidas. Para la regresión lineal múltiple, $z_0=1$, $z_1=x_1$,
+$z_2=x_2$, \dots; para la polinomial, $z_j=x^j$. Las funciones pueden ser muy no lineales, como
+$y=a_0+a_1\cos\omega t+a_2\sin\omega t$, que es la base del análisis de Fourier. ``Lineal'' significa que el modelo
+depende linealmente de los coeficientes $a_j$. En cambio, $f(x)=a_0\left(1-e^{-a_1x}\right)$ no se puede escribir en
+la forma 17.23: es un modelo no lineal.
+
+En forma matricial, $\{Y\}=[Z]\{A\}+\{E\}$ (ec.~17.24), donde $[Z]$ tiene una fila por dato y una columna por función,
+$z_{ji}=z_j(x_i)$. Como hay más datos que coeficientes, $[Z]$ no es cuadrada. Al minimizar $S_r$ resultan las
+ecuaciones normales (ec.~17.25):
+\[
+\bigl[[Z]^T[Z]\bigr]\{A\}=\bigl\{[Z]^T\{Y\}\bigr\}.
+\]
+Todas las ecuaciones normales de este capítulo y del anterior son casos de esta.
+
+\subsubsection*{Para profundizar: intervalos de confianza}
+La inversa $\bigl[[Z]^T[Z]\bigr]^{-1}$ tiene además un significado estadístico: sus elementos de la diagonal, multiplicados
+por $s_{y/x}^2$, son las varianzas de los coeficientes (Chapra y Canale, 2015, ec.~17.27, p.~375). Con ellas se
+construyen intervalos de confianza:
+\[
+a_j-t_{\alpha/2,\,n-2}\,s(a_j)\ \le\ a_j\ \le\ a_j+t_{\alpha/2,\,n-2}\,s(a_j),\qquad s(a_j)=\sqrt{z^{-1}_{jj}\,s_{y/x}^2}
+\quad\text{(ecs.~17.29 y 17.30)},
+\]
+donde $t_{\alpha/2,\,n-2}$ es el valor de la distribución $t$ de Student. En el ejemplo 17.7 del libro
+(pp.~376--377) se aplican al paracaidista del ejemplo 1.4. El programa \texttt{intervalos\_confianza.py} reproduce el
+resultado:
+\begin{salida}
+a0 = -0.85872, a1 = 1.031592, s_y/x = 0.863403
+s(a0) = 0.716372, s(a1) = 0.018625, t = 2.160369
+a0 = -0.85872 ± 1.54763  ->  [-2.40634, 0.68891]
+a1 = 1.03159 ± 0.04024  ->  [0.99136, 1.07183]
+\end{salida}
+Como 0 está en el intervalo de $a_0$ y 1 en el de $a_1$, hay fundamento para aceptar que el modelo teórico concuerda
+con las mediciones. Esta es la forma cuantitativa de responder la pregunta del ejemplo 1.4.
+
+\subsection{Implementación en Python}
+\texttt{codigo/linealizacion.py} resuelve los ejemplos 2.1 a 2.3 con la función \texttt{regresion\_lineal} del
+capítulo 1. La parte de la ecuación de potencias es:
+\codigo[firstline=11,lastline=16]{linealizacion.py}
+\begin{salida}
+Potencias:   log y = -0.3002 + 1.7517 log x  ->  y = 0.5009 x^1.7517
+Exponencial: ln v = 1.6144 + (-0.5017) t  ->  V0 = 5.0250 V, tau = 1.9934 ms
+Saturación:  1/X = 0.001086 + 0.009453 (1/N)  ->  a3 = 920.9, b3 = 8.705
+\end{salida}
+
+La regresión polinomial (ejemplo 2.4) forma las ecuaciones normales y las resuelve con la función
+\texttt{np.linalg.solve}:
+\codigo[firstline=10,lastline=26]{regresion_polinomial.py}
+\begin{salida}
+a0 = 2.47857, a1 = 2.35929, a2 = 1.86071
+s_y/x = 1.1175   r² = 0.99851   r = 0.99925
+np.polyfit(x, y, 2) = [1.86071429 2.35928571 2.47857143]  (orden: a2, a1, a0)
+grado 1: s_y/x =  5.7664   r² = 0.94708
+grado 2: s_y/x =  1.1175   r² = 0.99851
+grado 3: s_y/x =  1.2987   r² = 0.99866
+\end{salida}
+
+La forma general $\bigl[[Z]^T[Z]\bigr]\{A\}=[Z]^T\{Y\}$ está en \texttt{regresion\_multiple.py}. La misma función
+resuelve la regresión múltiple (ejemplos 2.6 y 2.7) y la polinomial, cambiando solo las columnas de $[Z]$:
+\codigo[firstline=10,lastline=28]{regresion_multiple.py}
+\begin{salida}
+a0 = 5.0000, a1 = 4.0000, a2 = -3.0000
+Servidor: T = 11.497 + 0.9990 U + 0.1955 S   s_y/x = 0.840 ms   r² = 0.99881
+Predicción U = 35, S = 120 kB: T = 69.9 ms
+Parábola con [Z]: a = [2.47857 2.35929 1.86071]
+np.linalg.lstsq: [2.47857 2.35929 1.86071]
+\end{salida}
+
+Finalmente, \texttt{aplicaciones\_cap2.py} resuelve el ejemplo 2.5 y compara la linealización con la regresión no
+lineal del ejemplo 2.2:
+\codigo[firstline=19,lastline=34]{aplicaciones_cap2.py}
+\begin{salida}
+Encoder: x = 5.103 + 19.160 t + 60.594 t²   s_y/x = 0.642 mm   r² = 0.99955
+  v0 = 19.16 mm/s,  aceleración a = 2 a2 = 121.19 mm/s²
+RC no lineal:   V0 = 5.0308 V, tau = 1.9947 ms, S_r = 0.002296 V²
+RC linealizado: V0 = 5.0250 V, tau = 1.9934 ms, S_r = 0.002371 V²
+\end{salida}
+
+\begin{cuidado}[Valores iniciales en \texttt{curve\_fit}]
+La regresión no lineal es iterativa (como Newton-Raphson en la Unidad 2) y necesita valores iniciales
+(\texttt{p0}). Si están lejos de la solución, puede no converger o converger a un mínimo local. Una buena práctica es
+usar como valores iniciales los coeficientes que da la linealización.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Linealizar es sencillo y suele bastar con datos de poco ruido (ejemplo 2.2), pero minimiza el error de los
+        datos transformados. Con mucho ruido o con transformaciones como $1/y$, que dan mucho peso a los valores
+        pequeños, conviene la regresión no lineal.
+  \item Al aumentar el grado de un polinomio, $r^2$ nunca baja. Para comparar modelos con distinto número de
+        coeficientes debe usarse $s_{y/x}$, que descuenta los grados de libertad perdidos (ejemplo 2.4), y siempre la
+        gráfica.
+  \item Las ecuaciones normales se mal condicionan con grados altos o con valores de $x$ grandes. Centrar los datos
+        (restar $\bar x$) o usar \texttt{np.linalg.lstsq} lo evita.
+  \item Ajustar un modelo y derivarlo (ejemplo 2.5) es una forma robusta de estimar derivadas a partir de datos con
+        ruido; se retoma en la Unidad 5.
+  \item La regresión múltiple solo es confiable dentro del rango de las variables medidas; fuera de él, como con la
+        recta, se extrapola.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios del capítulo 6 marcados con ``capítulo 2'' corresponden a este capítulo.
+\end{nota}
