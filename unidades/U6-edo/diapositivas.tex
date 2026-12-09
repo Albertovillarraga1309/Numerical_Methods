@@ -2,797 +2,1065 @@
 \newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Ecuaciones Diferenciales Ordinarias}
+\section{Ecuaciones diferenciales ordinarias}
 
-%--------------------------------------------------
-% Diapositiva 1
-%--------------------------------------------------
-%--- Diapositiva: Definici\'on de EDO ---
-\begin{frame}{\small Definici\'on de Ecuaci\'on Diferencial Ordinaria (EDO)}
+%==================================================
+% 1. EDO, PROBLEMAS DE VALOR INICIAL Y MÉTODO DE EULER
+%==================================================
+
+\subsection{EDO, problemas de valor inicial y método de Euler}
+
+\begin{frame}{Motivación: las leyes describen cambios}
+\footnotesize
+Las leyes físicas suelen decir \textbf{cómo cambia} una magnitud, no cuánto vale. Al escribirlas aparece una
+\textbf{ecuación diferencial}:
 \begin{itemize}
-  \item Una \textbf{Ecuaci\'on Diferencial Ordinaria (EDO)} contiene una funci\'on desconocida y sus derivadas respecto a una sola variable independiente.
-  \item Ejemplo (EDO de primer orden):
-  \[
-    \frac{dv}{dt} = \frac{g c}{m} - \frac{c}{m}v
-  \]
-  \item La variable \textbf{dependiente} es $v(t)$ (velocidad), y la \textbf{independiente} es $t$ (tiempo).
-  \item Este tipo de ecuaci\'on se conoce tambi\'en como ecuaci\'on de \emph{raz\'on de cambio}.
+  \item \textbf{Electrónica:} circuito RC, \(RC\,\dfrac{dv_C}{dt}+v_C=V\); bobina, \(v_L=L\,\dfrac{di}{dt}\).
+  \item \textbf{Mecatrónica:} segunda ley de Newton, \(\dfrac{dv}{dt}=\dfrac Fm\): paracaidista, motor DC, eslabón de un robot.
+  \item \textbf{Sistemas:} usuarios de una aplicación o propagación de un virus en una red,
+        \(\dfrac{dN}{dt}=rN\bigl(1-\tfrac NK\bigr)\).
 \end{itemize}
-\end{frame}
-
-%--- Diapositiva: Clasificaci\'on por orden ---
-\begin{frame}{\small Clasificaci\'on seg\'un el orden de la EDO}
-\begin{itemize}
-  \item El \textbf{orden} de una EDO est\'a determinado por la derivada de mayor orden presente.
-  \item Ejemplo de \textbf{primer orden}: \( \frac{dv}{dt} = \cdots \)
-  \item Ejemplo de \textbf{segundo orden}:
-  \[
-    m \frac{d^2x}{dt^2} + c \frac{dx}{dt} + kx = 0
-  \]
-  \item Este tipo de ecuaci\'on representa un sistema masa-resorte con amortiguamiento.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Reducci\'on a sistema de primer orden ---
-\begin{frame}{\small Reducci\'on de EDO de segundo orden a sistema de primer orden}
-\begin{itemize}
-  \item Se define una nueva variable auxiliar:
-  \[
-    y = \frac{dx}{dt}
-  \]
-  \item Derivando:
-  \[
-    \frac{dy}{dt} = \frac{d^2x}{dt^2}
-  \]
-  \item Sustituyendo en la ecuaci\'on original:
-  \[
-    m \frac{dy}{dt} + c y + k x = 0
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Sistema equivalente ---
-\begin{frame}{\small Sistema de ecuaciones equivalentes de primer orden}
-\begin{align*}
-  \frac{dx}{dt} &= y \\
-  \frac{dy}{dt} &= -\frac{c}{m} y - \frac{k}{m} x
-\end{align*}
-\begin{itemize}
-  \item Estas dos ecuaciones forman un sistema de primer orden equivalente a la EDO de segundo orden original.
-  \item Este m\'etodo es muy utilizado para resolver num\'ericamente EDOs de orden superior.
-\end{itemize}
-\end{frame}
-
-
-%--- Diapositiva: Resoluci\'on anal\'itica sin computadora ---
-\begin{frame}{\small Resoluci\'on de EDO sin computadora}
-\begin{itemize}
-  \item Algunas EDO pueden resolverse por \textbf{integraci\'on anal\'itica}:
-  \[
-    dv = \left(\frac{gc}{m} - \frac{c}{m}v\right)dt
-  \]
-  \item Integrando ambos lados (integral indefinida):
-  \[
-    \int dv = \int \left(\frac{gc}{m} - \frac{c}{m}v\right) dt
-  \]
-  \item Esta t\'ecnica solo es posible si la integral puede resolverse exactamente.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Soluci\'on del paracaidista ---
-\begin{frame}{\small Soluci\'on anal\'itica del paracaidista}
-\begin{itemize}
-  \item Para el problema del paracaidista (con $v=0$ en $t=0$):
-  \[
-    v(t) = \frac{gm}{c}(1 - e^{-\frac{c}{m}t})
-  \]
-  \item Esta es una \textbf{soluci\'on exacta} que se obtiene al resolver la integral anal\'itica.
-  \item Sin embargo, no todas las EDO tienen soluciones anal\'iticas.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Linealizaci\'on ---
-\begin{frame}{\small Linealizaci\'on de EDO no lineales}
-\begin{itemize}
-  \item Las EDO lineales tienen la forma:
-  \[
-    a_n(x) y^{(n)} + \dots + a_1(x) y' + a_0(x) y = f(x)
-  \]
-  \item Son m\'as f\'aciles de resolver anal\'iticamente.
-  \item Las EDO no lineales frecuentemente se \textbf{linealizan} para su estudio.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo del p\'endulo ---
-\begin{frame}{\small Ejemplo: Movimiento de un p\'endulo}
-\begin{itemize}
-  \item EDO original (no lineal):
-  \[
-    \frac{d^2\theta}{dt^2} + \frac{g}{l} \sin\theta = 0
-  \]
-  \item Para peque\~nos \( \theta \):
-  \[
-    \sin\theta \approx \theta \quad \Rightarrow \quad \frac{d^2\theta}{dt^2} + \frac{g}{l} \theta = 0
-  \]
-  \item Resultado: EDO lineal que puede resolverse anal\'iticamente.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Limitaciones de la linealizaci\'on ---
-\begin{frame}{\small Limitaciones de la linealizaci\'on}
-\begin{itemize}
-  \item Linealizaci\'on solo es v\'alida para \textbf{peque\~nos desplazamientos} o simplificaciones.
-  \item Para situaciones m\'as realistas (grandes desplazamientos):
-  \begin{itemize}
-    \item No es aplicable.
-    \item Se requieren \textbf{m\'etodos num\'ericos}.
-  \end{itemize}
-  \item Las computadoras modernas permiten resolver EDOs complejas sin recurrir a simplificaciones.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Introducci\'on a los m\'etodos de Runge-Kutta ---
-\begin{frame}{\small M\'etodos de Runge-Kutta}
-\begin{itemize}
-  \item Consideramos EDO de la forma:
-  \[
-    \frac{dy}{dx} = f(x, y)
-  \]
-  \item Todos los m\'etodos de un paso siguen la estructura:
-  \[
-    y_{i+1} = y_i + \phi h
-  \]
-  \item Lo que var\'ia es \textbf{c\'omo se estima la pendiente} $\phi$.
-  \item El m\'etodo m\'as simple es el \textbf{m\'etodo de Euler}.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: M\'etodo de Euler ---
-\begin{frame}{\small M\'etodo de Euler}
-\begin{itemize}
-  \item Se estima la pendiente en $x_i$:
-  \[
-    \phi = f(x_i, y_i)
-  \]
-  \item Se aplica:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i) h
-  \]
-  \item Es un m\'etodo simple pero con errores relativamente altos si $h$ no es peque\~no.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.1 (Paso 1) ---
-\begin{frame}{\small Ejemplo 1 - Paso 1}
-\textbf{EDO:}
+\medskip
+Muchas no tienen solución analítica sencilla. Los métodos numéricos las resuelven paso a paso:
 \[
-  \frac{dy}{dx} = -2x^3 + 12x^2 - 20x + 8.5
+\text{valor nuevo}=\text{valor anterior}+\text{pendiente}\times\text{tamaño de paso}
 \]
-\textbf{Condiciones:}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), parte 7, p.~545, y tabla PT7.1, p.~547.}
+\end{frame}
+
+\begin{frame}{Definiciones}
+\footnotesize
+\[
+\frac{dv}{dt}=g-\frac cm\,v\qquad
+\begin{cases}v:\ \text{variable dependiente}\\ t:\ \text{variable independiente}\end{cases}
+\]
 \begin{itemize}
-  \item $x=0$ a $x=4$ con $h=0.5$
-  \item $y(0)=1$
+  \item \textbf{EDO:} una sola variable independiente. Con dos o más: EDP (Unidad 7).
+  \item \textbf{Orden:} el de la derivada más alta.
+    \begin{itemize}
+      \item Primer orden: el paracaidista, el circuito RC.
+      \item Segundo orden: masa-resorte amortiguado \(m\ddot x+c\dot x+kx=0\); circuito RLC.
+    \end{itemize}
+  \item \textbf{Lineal:} \(y\) y sus derivadas aparecen a la primera potencia y sin productos entre ellas. Con
+        arrastre \(\propto v^2\) la EDO es \textbf{no lineal}.
+  \item Una EDO de orden \(n\) se reescribe como un \textbf{sistema de \(n\) EDO de primer orden} (sección 3 de
+        esta unidad).
 \end{itemize}
-\textbf{Paso 1:}
-\begin{align*}
-  f(0,1) &= -2(0)^3 + 12(0)^2 - 20(0) + 8.5 = 8.5 \\
-  y(0.5) &= 1.0 + 8.5(0.5) = 5.25
-\end{align*}
-\textbf{Valor exacto:} $y(0.5) = 3.21875$ \hfill \textbf{Error:} $-2.03125$
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT7.1 y PT7.2, pp.~545--546.}
 \end{frame}
 
-%--- Diapositiva: Ejemplo 25.1 (Paso 2) ---
-\begin{frame}{\small  - Paso 2}
-\textbf{Paso 2:}
-\begin{align*}
-  f(0.5, 5.25) &= -2(0.5)^3 + 12(0.5)^2 - 20(0.5) + 8.5 \\
-  &= -0.25 + 3 -10 + 8.5 = 1.25 \\
-  y(1) &= 5.25 + 0.5(1.25) = 5.875
-\end{align*}
-\textbf{Valor exacto:} $y(1) = 3.000$ \hfill \textbf{Error:} $-2.875$
+\begin{frame}{Solución de una EDO y condición inicial}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+EDO: \(\dfrac{dy}{dx}=-2x^3+12x^2-20x+8.5\)
+
+\medskip
+Integrando:
+\[
+y=-0.5x^4+4x^3-10x^2+8.5x+C
+\]
+Hay \textbf{infinitas soluciones}, una por cada \(C\).
+
+\medskip
+Con la condición inicial \(y(0)=1\) se obtiene \(C=1\):
+\[
+y=-0.5x^4+4x^3-10x^2+8.5x+1
+\]
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}
+  \begin{axis}[width=6.2cm, height=5cm, domain=0:4, samples=60, xlabel={$x$}, ylabel={$y$},
+               grid=both, legend style={font=\tiny}, legend pos=south east]
+    \foreach \C in {-2,-1,0,2,3}{
+      \addplot[gray, thin] {-0.5*x^4+4*x^3-10*x^2+8.5*x+\C};
+    }
+    \addplot[ColorPrimario, very thick] {-0.5*x^4+4*x^3-10*x^2+8.5*x+1};
+    \addplot[only marks, mark=*, red] coordinates {(0,1)};
+  \end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+\begin{block}{Problema de valor inicial (PVI)}
+\(\dfrac{dy}{dx}=f(x,y),\quad y(x_0)=y_0.\)\quad Orden \(n\Rightarrow n\) condiciones, todas en el mismo \(x_0\).
+(Si se dan en valores distintos de \(x\): problema de valores en la frontera.)
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT7.12 a PT7.16 y figura PT7.4, pp.~547--549.}
 \end{frame}
 
-%--- Diapositiva: Tabla resumen del ejemplo ---
-\begin{frame}{\small Resumen del Ejemplo 1}
+\begin{frame}{Métodos de un paso}
+\small
+Un método numérico entrega una \textbf{tabla} \(y_0,y_1,y_2,\dots\) en los nodos \(x_i=x_0+ih\):
+\[
+\boxed{\,y_{i+1}=y_i+\phi\,h\,}
+\qquad
+\begin{cases}
+h:\ \text{tamaño de paso}\\
+\phi:\ \text{estimación de la pendiente en }[x_i,x_{i+1}]
+\end{cases}
+\]
+\medskip
+Euler, Heun, punto medio y Runge-Kutta \textbf{solo difieren en cómo estiman \(\phi\)}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~25.1, p.~552.}
+\end{frame}
+
+\begin{frame}{Método de Euler}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+Pendiente al \textbf{inicio} del intervalo: \(\phi=f(x_i,y_i)\)
+\begin{block}{Método de Euler}
+\[
+y_{i+1}=y_i+f(x_i,y_i)\,h
+\]
+\end{block}
+\begin{itemize}
+  \item Sigue la \textbf{recta tangente} durante un paso.
+  \item Es una \textbf{diferencia hacia adelante} (Unidad 5):
+        \(\frac{y_{i+1}-y_i}{h}\approx f(x_i,y_i)\).
+\end{itemize}
+\textbf{Algoritmo}
+\begin{enumerate}
+  \item Datos: \(f\), \(x_0\), \(y_0\), \(x_f\), \(h\).
+  \item \(n=(x_f-x_0)/h\); \(x_i=x_0+ih\).
+  \item Para \(i=0,\dots,n-1\): \(y_{i+1}=y_i+f(x_i,y_i)h\).
+\end{enumerate}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}[scale=0.95]
+  \draw[->] (0,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4) node[above] {$y$};
+  \draw[black, very thick, domain=0.6:4.4, samples=50] plot (\x, {0.8+0.15*\x*\x});
+  \node at (2.6,3.7) {\scriptsize solución verdadera};
+  \fill (1,0.95) circle (2pt) node[above left] {\scriptsize $(x_i,y_i)$};
+  \draw[red, thick] (1,0.95) -- (4,1.85);
+  \fill[red] (4,1.85) circle (2pt) node[right] {\scriptsize $y_{i+1}$ predicho};
+  \fill (4,3.2) circle (2pt) node[right] {\scriptsize $y(x_{i+1})$};
+  \draw[<->] (3.85,1.9) -- (3.85,3.15) node[midway, left] {\scriptsize error};
+  \draw[dashed] (1,0) node[below] {\scriptsize $x_i$} -- (1,0.95);
+  \draw[dashed] (4,0) node[below] {\scriptsize $x_{i+1}$} -- (4,1.85);
+  \draw[<->] (1,-0.5) -- (4,-0.5) node[midway, below] {\scriptsize $h$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~25.2 y figura 25.2, p.~552; algoritmo, figura 25.6, p.~558.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: Euler para un polinomio (1/2)}
+\footnotesize
+\(\dfrac{dy}{dx}=-2x^3+12x^2-20x+8.5\), \(y(0)=1\), de \(x=0\) a \(4\) con \(h=0.5\).
+Verdadera: \(y=-0.5x^4+4x^3-10x^2+8.5x+1\).
+
+\textbf{Paso 1.} \(f(0,1)=8.5\Rightarrow y(0.5)\approx1+8.5(0.5)=5.25\).
+Verdadero: \(3.21875\).
+\[
+E_t=3.21875-5.25=-2.03125,\qquad \varepsilon_t=-63.1\,\%
+\]
+\textbf{Paso 2.} \(f(0.5,\,5.25)=-0.25+3-10+8.5=1.25\Rightarrow y(1)\approx5.25+1.25(0.5)=5.875\).
+Verdadero: \(3\).
+\[
+\varepsilon_t\ \text{global}=\frac{3-5.875}{3}\times100\,\%=-95.8\,\%
+\]
+\textbf{Paso 3. Error local.} Un solo paso desde el valor \textbf{verdadero} \(y(0.5)=3.21875\):
+\[
+3.21875+1.25(0.5)=3.84375,\qquad \varepsilon_t\ \text{local}=\frac{3-3.84375}{3}\times100\,\%=-28.1\,\%
+\]
+El error global incluye el error heredado del paso 1.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.1, p.~553.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: Euler para un polinomio (2/2)}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\scriptsize
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$x$ & $y$ verd. & $y$ Euler & glob.\,\% & loc.\,\%\\
+\midrule
+0.0 & 1.00000 & 1.00000 & & \\
+0.5 & 3.21875 & 5.25000 & $-63.1$ & $-63.1$\\
+1.0 & 3.00000 & 5.87500 & $-95.8$ & $-28.1$\\
+1.5 & 2.21875 & 5.12500 & $-131.0$ & $-1.4$\\
+2.0 & 2.00000 & 4.50000 & $-125.0$ & 20.3\\
+2.5 & 2.71875 & 4.75000 & $-74.7$ & 17.2\\
+3.0 & 4.00000 & 5.87500 & $-46.9$ & 3.9\\
+3.5 & 4.71875 & 7.12500 & $-51.0$ & $-11.3$\\
+4.0 & 3.00000 & 7.00000 & $-133.3$ & $-53.1$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Promedio de \(|\varepsilon_t|\): global \(90\,\%\), local \(24.8\,\%\).
+\end{column}
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/euler-tamano-paso.png}
+
+\scriptsize
+Euler capta la tendencia, pero la tangente al inicio del intervalo ``llega tarde'' a cada cambio de pendiente.
+Con \(h=0.25\) el error se reduce.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), tabla 25.1, p.~553. El libro omite el signo menos en
+\(x=1.5\) y \(x=3.0\). Programas: \texttt{codigo/euler.py} y \texttt{euler\_convergencia.py}.}
+\end{frame}
+
+\begin{frame}{Error de truncamiento local y global}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Truncamiento:} \textbf{local} (un paso) \(+\) \textbf{propagado} (pasos anteriores)
+        \(=\) \textbf{global}. Además hay \textbf{redondeo}.
+\end{itemize}
+Serie de Taylor de la solución, con \(y'=f\), \(y''=f'\), \ldots:
+\[
+y_{i+1}=\underbrace{y_i+f(x_i,y_i)\,h}_{\text{Euler}}+\underbrace{\frac{f'(x_i,y_i)}{2!}h^2+\frac{f''(x_i,y_i)}{3!}h^3+\cdots}_{E_t\ \text{(error local)}}
+\]
+\[
+E_a=\frac{f'(x_i,y_i)}{2}\,h^2=O(h^2)
+\]
+\begin{block}{Orden de un método}
+Euler: error local \(O(h^2)\), error global \(O(h)\) \(\Rightarrow\) \textbf{primer orden}.\\
+Para cubrir \([x_0,x_f]\) se dan \(n=(x_f-x_0)/h\) pasos: \(n\cdot h^2\sim h\).\\
+Un método de orden \(n\) es exacto si la solución es un polinomio de grado \(n\). Euler: solo rectas.
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 25.1.1, ecs.~25.4 a 25.9, pp.~554--557.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.2: error local con la serie de Taylor}
+\footnotesize
+Primer paso del ejemplo 1.1 (\(x_0=0\), \(h=0.5\)). Derivadas de \(f\):
+\[
+f'(x)=-6x^2+24x-20,\qquad f''(x)=-12x+24,\qquad f'''(x)=-12,\qquad f^{(4)}=0
+\]
+\begin{align*}
+E_{t,2}&=\frac{f'(0)}{2!}h^2=\frac{-20}{2}(0.25)=-2.5\\
+E_{t,3}&=\frac{f''(0)}{3!}h^3=\frac{24}{6}(0.125)=0.5\\
+E_{t,4}&=\frac{f'''(0)}{4!}h^4=\frac{-12}{24}(0.0625)=-0.03125
+\end{align*}
+\[
+E_t=-2.5+0.5-0.03125=-2.03125\quad\text{(el error exacto del paso 1)}
+\]
+\begin{itemize}
+  \item Domina el término de \(h^2\): justifica \(E_a=\frac{f'}{2}h^2\).
+  \item Limitaciones: solo da el error \textbf{local}; con \(f(x,y)\) las derivadas exigen la regla de la cadena.
+        En la práctica se compara \(h\) con \(h/2\).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.2, pp.~555--556. Programa: \texttt{codigo/euler\_error\_taylor.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.3: efecto del tamaño de paso}
+\footnotesize
+\textbf{Con \(h=0.25\)} (ejemplo 1.1): promedio de \(|\varepsilon_t|\) global \(90.1\%\to39.7\%\) (\(\div2\)),
+local \(24.8\%\to6.4\%\) (\(\div4\)).
+
+\medskip
+\textbf{Error global en \(x=5\)} (verdadero \(y=-19\)):
 \begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-$x$ & $y_{\text{exacto}}$ & $y_{\text{Euler}}$ & Error \% \\
-\hline
-0.0 & 1.00000 & 1.00000 & 0.0 \\
-0.5 & 3.21875 & 5.25000 & -63.1 \\
-1.0 & 3.00000 & 5.87500 & -95.8 \\
-1.5 & 2.21875 & 5.12500 & 131.0 \\
-2.0 & 2.00000 & 4.50000 & -125.0 \\
-2.5 & 2.71875 & 4.75000 & -74.7 \\
-3.0 & 4.00000 & 5.87500 & 46.9 \\
-3.5 & 4.71875 & 7.12500 & -51.0 \\
-4.0 & 3.00000 & 7.00000 & -133.3 \\
-\hline
+\scriptsize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & pasos & $y$ Euler & $|\varepsilon_t|$ (\%) & cociente\\
+\midrule
+1 & 5 & 3.5000 & 118.42 & \\
+0.5 & 10 & $-7.1250$ & 62.50 & 1.89\\
+0.1 & 50 & $-16.5250$ & 13.03 & 4.80\\
+0.05 & 100 & $-17.7562$ & 6.55 & 1.99\\
+0.01 & 500 & $-18.7503$ & 1.31 & 4.98\\
+0.005 & 1000 & $-18.8751$ & 0.66 & 2.00\\
+0.001 & 5000 & $-18.9750$ & 0.13 & 5.00\\
+\bottomrule
 \end{tabular}
 \end{center}
+\(h\div2\Rightarrow\) error \(\div2\); \(h\div5\Rightarrow\) error \(\div5\): \textbf{error global \(\propto h\)}.
+Con 5000 pasos el error aún supera \(0.1\,\%\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.3 y figura 25.5, pp.~557--558. Programa: \texttt{codigo/euler\_convergencia.py}.}
 \end{frame}
 
-%--- Diapositiva: An\'alisis del error del m\'etodo de Euler ---
-\begin{frame}{\small An\'alisis del Error del M\'etodo de Euler}
-\begin{itemize}
-  \item Existen dos tipos de errores en la soluci\'on num\'erica de EDO:
-  \begin{itemize}
-    \item \textbf{Errores de truncamiento (discretizaci\'on)}.
-    \item \textbf{Errores de redondeo (precisi\'on finita)}.
-  \end{itemize}
-  \item El \textbf{error de truncamiento local} es el error cometido en un solo paso.
-  \item El \textbf{error global} es la suma del error local y los errores propagados de pasos anteriores.
-\end{itemize}
-\end{frame}
+\begin{frame}{Ejemplo 1.4: paracaidista con arrastre no lineal (Mecatrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\[
+\frac{dv}{dt}=g-\frac cm\Bigl[v+a\Bigl(\frac v{v_{\max}}\Bigr)^b\Bigr]
+\]
+\(g=9.81\), \(m=68.1\), \(c=12.5\), \(a=8.3\), \(b=2.2\), \(v_{\max}=46\); \(v(0)=0\); \(h=0.1\)~s.
 
-%--- Diapositiva: Desarrollo con Serie de Taylor ---
-\begin{frame}{\small Desarrollo con Serie de Taylor}
-\begin{itemize}
-  \item Sea \( y' = f(x, y) \)
-  \item Expansi\'on de Taylor:
-  \[
-    y_{i+1} = y_i + y'_i h + \frac{y''_i}{2!}h^2 + \dots + \frac{y^{(n)}_i}{n!}h^n + R_n
-  \]
-  \item Sustituyendo derivadas sucesivas de $f$:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h + \frac{f'(x_i, y_i)}{2!}h^2 + \dots + O(h^{n+1})
-  \]
-\end{itemize}
-\end{frame}
+\medskip
+\textbf{Paso 1.} \(v_1=0+0.1(9.81)=0.981\)
 
-%--- Diapositiva: Error de truncamiento local ---
-\begin{frame}{\small Error de Truncamiento Local}
-\begin{itemize}
-  \item El m\'etodo de Euler utiliza:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h
-  \]
-  \item Comparado con la serie de Taylor:
-  \[
-    E_t = \frac{f'(x_i, y_i)}{2!}h^2 + O(h^3)
-  \]
-  \item Entonces, el error local es:
-  \[
-    E_a = O(h^2)
-  \]
-  \item \textbf{Conclusi\'on:} Reducir el paso $h$ reduce r\'apidamente el error local.
-\end{itemize}
-\end{frame}
+\textbf{Paso 2.}
+\(f=9.81-0.18355(0.981+0.00175)=9.6296\)
 
-%--- Diapositiva: Ejemplo 25.2 - Estimaci\'on del Error ---
-\begin{frame}{\small Ejemplo 25.2 - Estimaci\'on del Error de Euler}
-\begin{itemize}
-  \item EDO: \( \frac{dy}{dx} = -2x^3 + 12x^2 - 20x + 8.5 \)
-  \item Derivadas necesarias:
-  \begin{align*}
-    f'(x) &= -6x^2 + 24x - 20 \\
-    f''(x) &= -12x + 24 \\
-    f^{(3)}(x) &= -12
-  \end{align*}
-  \item Evaluamos en $x=0$ con $h=0.5$:
-  \begin{align*}
-    E_{t,2} &= \frac{f'(0)}{2!} h^2 = \frac{-20}{2} (0.5)^2 = -2.5 \\
-    E_{t,3} &= \frac{f''(0)}{3!} h^3 = \frac{24}{6} (0.5)^3 = 0.5 \\
-    E_{t,4} &= \frac{f^{(3)}(0)}{4!} h^4 = \frac{-12}{24} (0.5)^4 = -0.03125
-  \end{align*}
-\end{itemize}
-\end{frame}
+\(v_2=0.981+0.1(9.6296)=1.9440\)
 
-%--- Diapositiva: Resultado del Error Total ---
-\begin{frame}{\small Resultado del Error Total en el Paso 1}
-\begin{itemize}
-  \item Suma de errores de truncamiento:
-  \[
-    E_t = -2.5 + 0.5 - 0.03125 = -2.03125
-  \]
-  \item Coincide exactamente con el error obtenido en el Ejemplo 25.1 para $x=0.5$.
-  \item \textbf{Conclusi\'on:} El error de orden 2 es dominante: $|E_{t,2}| > |E_{t,3}| > |E_{t,4}|$.
-\end{itemize}
-\end{frame}
+\smallskip
+{\scriptsize\begin{tabular}{@{}rcc@{}}
+\toprule
+$t$ & lineal & no lineal\\
+\midrule
+5 & 32.28 & 31.26\\
+10 & 45.06 & 41.35\\
+15 & 50.13 & 44.27\\
+\bottomrule
+\end{tabular}}
 
-%--- Diapositiva: Limitaciones del An\'alisis de Error con Taylor ---
-\begin{frame}{\small Limitaciones del An\'alisis de Error con Taylor}
-\begin{itemize}
-  \item La serie de Taylor solo estima el \textbf{error de truncamiento local}.
-  \item No proporciona el \textbf{error global} (acumulado por varios pasos).
-  \item En problemas reales:
-  \begin{itemize}
-    \item Las soluciones exactas no se conocen.
-    \item Las derivadas requeridas pueden ser complicadas o no anal\'iticas.
-  \end{itemize}
-  \item Aun con estas limitaciones, Taylor ayuda a entender el comportamiento de los m\'etodos.
-\end{itemize}
-\end{frame}
+\smallskip
+\(v_t\): \(53.44\) (lineal) y \(45.39\)~m/s (no lineal).
+\end{column}
+\begin{column}{0.51\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/paracaidista-no-lineal.png}
 
-%--- Diapositiva: Conclusiones sobre el Error del M\'etodo de Euler ---
-\begin{frame}{\small Conclusiones sobre el Error del M\'etodo de Euler}
-\begin{itemize}
-  \item El \textbf{error local} es proporcional a $h^2$, el \textbf{error global} es proporcional a $h$.
-  \item Disminuir el tama\~no de paso $h$ reduce ambos errores.
-  \item El m\'etodo de Euler es exacto si la soluci\'on es una funci\'on \textbf{lineal}.
-  \item En general, el m\'etodo de Euler es un \textbf{m\'etodo de primer orden}.
-  \item Los m\'etodos de orden $n$ son exactos para polinomios de grado $n$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: An\'alisis del error del m\'etodo de Euler ---
-\begin{frame}{\small An\'alisis del Error del M\'etodo de Euler}
-\begin{itemize}
-  \item Existen dos tipos de errores en la soluci\'on num\'erica de EDO:
-  \begin{itemize}
-    \item \textbf{Errores de truncamiento (discretizaci\'on)}.
-    \item \textbf{Errores de redondeo (precisi\'on finita)}.
-  \end{itemize}
-  \item El \textbf{error de truncamiento local} es el error cometido en un solo paso.
-  \item El \textbf{error global} es la suma del error local y los errores propagados de pasos anteriores.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Desarrollo con Serie de Taylor ---
-\begin{frame}{\small Desarrollo con Serie de Taylor}
-\begin{itemize}
-  \item Sea \( y' = f(x, y) \)
-  \item Expansi\'on de Taylor:
-  \[
-    y_{i+1} = y_i + y'_i h + \frac{y''_i}{2!}h^2 + \dots + \frac{y^{(n)}_i}{n!}h^n + R_n
-  \]
-  \item Sustituyendo derivadas sucesivas de $f$:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h + \frac{f'(x_i, y_i)}{2!}h^2 + \dots + O(h^{n+1})
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Error de truncamiento local ---
-\begin{frame}{\small Error de Truncamiento Local}
-\begin{itemize}
-  \item El m\'etodo de Euler utiliza:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h
-  \]
-  \item Comparado con la serie de Taylor:
-  \[
-    E_t = \frac{f'(x_i, y_i)}{2!}h^2 + O(h^3)
-  \]
-  \item Entonces, el error local es:
-  \[
-    E_a = O(h^2)
-  \]
-  \item \textbf{Conclusi\'on:} Reducir el paso $h$ reduce r\'apidamente el error local.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.2 - Estimaci\'on del Error ---
-\begin{frame}{\small Ejemplo 25.2 - Estimaci\'on del Error de Euler}
-\begin{itemize}
-  \item EDO: \( \frac{dy}{dx} = -2x^3 + 12x^2 - 20x + 8.5 \)
-  \item Derivadas necesarias:
-  \begin{align*}
-    f'(x) &= -6x^2 + 24x - 20 \\
-    f''(x) &= -12x + 24 \\
-    f^{(3)}(x) &= -12
-  \end{align*}
-  \item Evaluamos en $x=0$ con $h=0.5$:
-  \begin{align*}
-    E_{t,2} &= \frac{f'(0)}{2!} h^2 = \frac{-20}{2} (0.5)^2 = -2.5 \\
-    E_{t,3} &= \frac{f''(0)}{3!} h^3 = \frac{24}{6} (0.5)^3 = 0.5 \\
-    E_{t,4} &= \frac{f^{(3)}(0)}{4!} h^4 = \frac{-12}{24} (0.5)^4 = -0.03125
-  \end{align*}
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Resultado del Error Total ---
-\begin{frame}{\small Resultado del Error Total en el Paso 1}
-\begin{itemize}
-  \item Suma de errores de truncamiento:
-  \[
-    E_t = -2.5 + 0.5 - 0.03125 = -2.03125
-  \]
-  \item Coincide exactamente con el error obtenido en el Ejemplo 25.1 para $x=0.5$.
-  \item \textbf{Conclusi\'on:} El error de orden 2 es dominante: $|E_{t,2}| > |E_{t,3}| > |E_{t,4}|$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Limitaciones del An\'alisis de Error con Taylor ---
-\begin{frame}{\small Limitaciones del An\'alisis de Error con Taylor}
-\begin{itemize}
-  \item La serie de Taylor solo estima el \textbf{error de truncamiento local}.
-  \item No proporciona el \textbf{error global} (acumulado por varios pasos).
-  \item En problemas reales:
-  \begin{itemize}
-    \item Las soluciones exactas no se conocen.
-    \item Las derivadas requeridas pueden ser complicadas o no anal\'iticas.
-  \end{itemize}
-  \item Aun con estas limitaciones, Taylor ayuda a entender el comportamiento de los m\'etodos.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Conclusiones sobre el Error del M\'etodo de Euler ---
-\begin{frame}{\small Conclusiones sobre el Error del M\'etodo de Euler}
-\begin{itemize}
-  \item El \textbf{error local} es proporcional a $h^2$, el \textbf{error global} es proporcional a $h$.
-  \item Disminuir el tama\~no de paso $h$ reduce ambos errores.
-  \item El m\'etodo de Euler es exacto si la soluci\'on es una funci\'on \textbf{lineal}.
-  \item En general, el m\'etodo de Euler es un \textbf{m\'etodo de primer orden}.
-  \item Los m\'etodos de orden $n$ son exactos para polinomios de grado $n$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Serie de Taylor de orden superior ---
-\begin{frame}{\small Serie de Taylor de Orden Superior}
-\begin{itemize}
-  \item Se puede mejorar Euler incluyendo t\'erminos de mayor orden:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i) h + \frac{f'(x_i, y_i)}{2!} h^2
-  \]
-  \item El error de truncamiento aproximado ser\'ia:
-  \[
-    E_a = \frac{f''(x_i, y_i)}{3!} h^3
-  \]
-  \item \textbf{Ventaja:} mejora la precisi\'on.
-  \item \textbf{Desventaja:} requiere derivadas m\'as complejas.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Complejidad en derivadas de orden superior ---
-\begin{frame}{\small Complejidad en Derivadas Superiores}
-\begin{itemize}
-  \item Para EDO dependientes de $x$ e $y$, se requiere la regla de la cadena:
-  \[
-    f' = \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} \cdot \frac{dy}{dx}
-  \]
-  \item La segunda derivada se vuelve m\'as compleja:
-  \[
-    f'' = \frac{\partial^2 f}{\partial x^2} + 2 \frac{\partial^2 f}{\partial x \partial y} \cdot \frac{dy}{dx} + \frac{\partial^2 f}{\partial y^2} \cdot \left( \frac{dy}{dx} \right)^2 + \frac{\partial f}{\partial y} \cdot \frac{d^2y}{dx^2}
-  \]
-  \item Esta complejidad limita la aplicaci\'on de Taylor de orden superior.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Mejoras del m\'etodo de Euler ---
-\begin{frame}{\small Mejoras del M\'etodo de Euler}
-\begin{itemize}
-  \item El error clave en el m\'etodo de Euler proviene de asumir que la pendiente inicial se mantiene constante.
-  \item Se pueden mejorar los resultados usando m\'etodos que consideren la pendiente al final del intervalo.
-  \item Uno de ellos es el \textbf{m\'etodo de Heun}, tambi\'en conocido como \textbf{Euler mejorado}.
-  \item Estos m\'etodos pertenecen a la clase de \textbf{m\'etodos de Runge-Kutta}.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: M\'etodo de Heun (predictor) ---
-\begin{frame}{\small M\'etodo de Heun: Paso Predictor}
-\begin{itemize}
-  \item Calcular la pendiente inicial:
-  \[
-    f(x_i, y_i)
-  \]
-  \item Predecir un valor intermedio:
-  \[
-    y^0_{i+1} = y_i + h f(x_i, y_i)
-  \]
-  \item Este paso es equivalente al m\'etodo de Euler y se conoce como \textbf{predictor}.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: M\'etodo de Heun (corrector) ---
-\begin{frame}{\small M\'etodo de Heun: Paso Corrector}
-\begin{itemize}
-  \item Calcular la pendiente final con la predicci\'on:
-  \[
-    f(x_{i+1}, y^0_{i+1})
-  \]
-  \item Promediar las pendientes:
-  \[
-    f_{\text{prom}} = \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}
-  \]
-  \item Calcular el valor corregido:
-  \[
-    y_{i+1} = y_i + h \cdot f_{\text{prom}}
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: M\'etodo de Heun: Interpretaci\'on ---
-\begin{frame}{\small M\'etodo de Heun: Interpretaci\'on}
-\begin{itemize}
-  \item El m\'etodo de Heun es un \textbf{m\'etodo predictor-corrector de un solo paso}.
-  \item Se puede repetir la correcci\'on iterativamente:
-  \[
-    \varepsilon_a = \frac{y^{(j)}_{i+1} - y^{(j-1)}_{i+1}}{y^{(j)}_{i+1}} \cdot 100\%
-  \]
-  \item Iterar hasta que el error relativo aproximado \( \varepsilon_a \) sea menor a una tolerancia predefinida.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.5 - Paso 1 ---
-\begin{frame}{\small Ejemplo 25.5 - Heun, Paso 1}
-\begin{itemize}
-  \item EDO: \( \frac{dy}{dx} = 4e^{0.8x} - 0.5y \), con \( y(0) = 2 \), paso $h=1$.
-  \item Calcular la pendiente inicial: \( f(0, 2) = 4 - 1 = 3 \)
-  \item Paso predictor:
-  \[
-    y^0_1 = 2 + 1 \cdot 3 = 5
-  \]
-  \item Calcular \( f(1, 5) = 4e^{0.8} - 2.5 = 6.402164 \)
-  \item Pendiente promedio:
-  \[
-    f_{prom} = \frac{3 + 6.402164}{2} = 4.701082
-  \]
-  \item Paso corrector:
-  \[
-    y_1 = 2 + 1 \cdot 4.701082 = 6.701082
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.5 - Iteraciones del corrector ---
-\begin{frame}{\small Ejemplo 25.5 - Iteraciones del Corrector}
-\begin{itemize}
-  \item Segunda iteraci\'on:
-  \[
-    f(1, 6.701082) = 3.275811 \Rightarrow y_1^{(2)} = 2 + 1 \cdot \frac{3 + 3.275811}{2} = 6.275811
-  \]
-  \item Tercera iteraci\'on:
-  \[
-    f(1, 6.275811) = 3.382129 \Rightarrow y_1^{(3)} = 2 + \frac{3 + 3.382129}{2} = 6.382129
-  \]
-  \item Iterar hasta que:
-  \[
-    \varepsilon_a = \left| \frac{y_1^{(j)} - y_1^{(j-1)}}{y_1^{(j)}} \right| \cdot 100\% < \text{tolerancia}
-  \]
-  \item Con 15 iteraciones: \( y_1 \approx 6.360865 \) con error \( \approx 2.68\% \).
-\end{itemize}
-\end{frame}
-%--- Diapositiva: Método de Heun para f(x) ---
-\begin{frame}{\small Método de Heun cuando \( f = f(x) \)}
-\begin{itemize}
-  \item Si la EDO es \( \frac{dy}{dx} = f(x) \), no depende de \( y \).
-  \item No se requiere predictor iterativo.
-  \item Se aplica directamente:
-  \[
-    y_{i+1} = y_i + \frac{f(x_i) + f(x_{i+1})}{2} h
-  \]
-  \item Esta es la \textbf{regla del trapecio} aplicada a la integral de la EDO:
-  \[
-    y(x_{i+1}) = y(x_i) + \int_{x_i}^{x_{i+1}} f(x)dx
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Relación con la regla del trapecio ---
-\begin{frame}{\small Relación con la Regla del Trapecio}
-\begin{itemize}
-  \item Partimos de:
-  \[
-    \frac{dy}{dx} = f(x) \Rightarrow y_{i+1} = y_i + \int_{x_i}^{x_{i+1}} f(x) dx
-  \]
-  \item Aplicando la regla del trapecio:
-  \[
-    \int_{x_i}^{x_{i+1}} f(x) dx \approx \frac{f(x_i) + f(x_{i+1})}{2} h
-  \]
-  \item Resulta en:
-  \[
-    y_{i+1} = y_i + \frac{f(x_i) + f(x_{i+1})}{2} h
-  \]
-  \item El error de truncamiento local:
-  \[
-    E_t = -\frac{f''(\xi)}{12} h^3, \quad \xi \in (x_i, x_{i+1})
-  \]
-\end{itemize}
-\end{frame}
-%--- Diapositiva: Métodos de Runge-Kutta ---
-\begin{frame}{\small Métodos de Runge-Kutta}
-\begin{itemize}
-  \item Logran exactitud tipo Taylor sin derivadas de orden superior.
-  \item Todos tienen la forma general:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i, h) \cdot h
-  \]
-  \item Donde la \textbf{función incremento} es una combinación ponderada:
-  \[
-    f = a_1 k_1 + a_2 k_2 + \dots + a_n k_n
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Cálculo de los coeficientes k ---
-\begin{frame}{\small Cálculo de los coeficientes \( k \) en Runge-Kutta}
-\begin{itemize}
-  \item Cada \( k \) representa una evaluación funcional:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f(x_i + p_1 h, y_i + q_{11} k_1 h) \\
-    k_3 &= f(x_i + p_2 h, y_i + q_{21} k_1 h + q_{22} k_2 h) \\
-    \vdots \\
-    k_n &= f(x_i + p_{n-1} h, y_i + \sum q_{n-1,j} k_j h)
-  \end{align*}
-  \item Los valores \( a, p, q \) se eligen para coincidir con la serie de Taylor.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Orden y precisión ---
-\begin{frame}{\small Orden y Precisión de los Métodos RK}
-\begin{itemize}
-  \item RK de orden 1: equivalente al método de Euler.
-  \item RK de orden 2: como el método del punto medio o Heun.
-  \item RK de orden 3 y 4: mayor precisión sin derivadas de orden superior.
-  \item Errores:
-  \begin{itemize}
-    \item Local: \( O(h^{n+1}) \)
-    \item Global: \( O(h^n) \)
-  \end{itemize}
-\end{itemize}
-\end{frame}
-%--- Diapositiva: RK de segundo orden ---
-\begin{frame}{\small Runge-Kutta de Segundo Orden}
-\begin{itemize}
-  \item Fórmula general:
-  \[
-    y_{i+1} = y_i + (a_1 k_1 + a_2 k_2) h
-  \]
-  \item Donde:
-  \[
-    k_1 = f(x_i, y_i), \quad k_2 = f(x_i + p_1 h, y_i + q_{11} k_1 h)
-  \]
-  \item Se elige un valor para una constante (por ejemplo, \( a_2 \)) y se despejan las otras para hacer coincidir con la expansión de Taylor.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Versiones comunes de RK2 ---
-\begin{frame}{\small Versiones comunes de RK de Segundo Orden}
-\begin{itemize}
-  \item \textbf{Heun (}\( a_2 = 1/2 \)): \( a_1 = 1/2,\; p_1 = q_{11} = 1 \)
-  \[
-    y_{i+1} = y_i + \frac{1}{2}(k_1 + k_2) h
-  \]
-  \item \textbf{Punto medio (}\( a_2 = 1 \)): \( a_1 = 0,\; p_1 = q_{11} = 1/2 \)
-  \[
-    y_{i+1} = y_i + k_2 h
-  \]
-  \item \textbf{Ralston (}\( a_2 = 2/3 \)): \( a_1 = 1/3,\; p_1 = q_{11} = 3/4 \)
-  \[
-    y_{i+1} = y_i + \left(\frac{1}{3}k_1 + \frac{2}{3}k_2\right) h
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.6 Punto Medio y Ralston ---
-\begin{frame}{\small Ejemplo 25.6: Comparación de Métodos RK2}
-\textbf{EDO:} \( f(x) = -2x^3 + 12x^2 - 20x + 8.5 \)
-\\
-\textbf{Condición inicial:} \( y(0) = 1 \), \( h = 0.5 \), integrar hasta \( x = 4 \)
-\begin{itemize}
-  \item Punto medio:
-  \[ k_1 = f(0) = 8.5 \quad \Rightarrow \quad k_2 = f(0.25) = 4.21875 \]
-  \[ y_1 = 1 + 4.21875 \cdot 0.5 = 3.109375 \]
-  \item Ralston:
-  \[ k_1 = 8.5 \quad \Rightarrow \quad k_2 = f(0.375) = 2.58203125 \]
-  \[ y_1 = 1 + \left(\frac{1}{3}\cdot 8.5 + \frac{2}{3}\cdot 2.58203125\right) \cdot 0.5 \approx 3.2773 \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Resultados Comparativos ---
-\begin{frame}{\small Comparación de Resultados: Tabla 25.3}
 \scriptsize
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$x$ & $y_{\text{verdadero}}$ & Heun & $\%\varepsilon_t$ & Punto medio & $\%\varepsilon_t$ & Ralston & $\%\varepsilon_t$ \\
-\hline
-0.0 & 1.0000 & 1.0000 & 0 & 1.0000 & 0 & 1.0000 & 0 \\
-0.5 & 3.2188 & 3.4375 & 6.8 & 3.1094 & 3.4 & 3.2773 & 1.8 \\
-1.0 & 3.0000 & 3.3750 & 12.5 & 2.8125 & 6.3 & 3.1016 & 3.4 \\
-1.5 & 2.2188 & 2.6875 & 21.1 & 1.9844 & 10.6 & 2.3477 & 5.8 \\
-2.0 & 2.0000 & 2.5000 & 25.0 & 1.7500 & 12.5 & 2.1406 & 7.0 \\
-2.5 & 2.7188 & 3.1875 & 17.2 & 2.4844 & 8.6 & 2.8555 & 5.0 \\
-3.0 & 4.0000 & 4.3750 & 9.4 & 3.8125 & 4.7 & 4.1172 & 2.9 \\
-3.5 & 4.7188 & 4.9375 & 4.6 & 4.6094 & 2.3 & 4.8008 & 1.7 \\
-4.0 & 3.0000 & 3.0000 & 0 & 3.0000 & 0 & 3.0313 & 1.0 \\
-\hline
+Mismo programa, solo cambia \(f\). Con \(h=0.1\)~s el modelo lineal tiene error \(<0.4\,\%\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.4, pp.~559--560. Programa: \texttt{codigo/paracaidista\_no\_lineal.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.5: carga de un condensador (Electrónica)}
+\footnotesize
+\(V=5\)~V, \(R=1\)~k\(\Omega\), \(C=100~\mu\)F, \(v(0)=0\):\quad
+\(\dfrac{dv}{dt}=\dfrac{V-v}{RC}\), \(\tau=RC=0.1\)~s.\quad Exacta: \(v=V(1-e^{-t/\tau})\).
+
+\medskip
+\textbf{Pasos con \(h=0.02\)~s:}
+\[
+v_1=0+0.02\,\tfrac{5-0}{0.1}=1.00,\quad v_2=1+0.02\,\tfrac{5-1}{0.1}=1.80,\quad v_3=1.8+0.02\,\tfrac{5-1.8}{0.1}=2.44
+\]
+\(V-v_{i+1}=(1-h/\tau)(V-v_i)\ \Rightarrow\ v_i=V\bigl[1-(1-h/\tau)^i\bigr]\);\ \(v_{10}=5(1-0.8^{10})=4.46313\)~V.
+
+\medskip
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\scriptsize
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$h$ (s) & $v(0.2)$ & error (V)\\
+\midrule
+0.05 & 4.68750 & $-0.36418$\\
+0.02 & 4.46313 & $-0.13981$\\
+0.01 & 4.39212 & $-0.06879$\\
+0.005 & 4.35744 & $-0.03412$\\
+\bottomrule
 \end{tabular}
+
+Exacta: \(4.32332\)~V. Primer orden.
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{Estabilidad:} el error se multiplica por \(1-h/\tau\) en cada paso.
+\begin{itemize}
+  \item \(h<\tau\): converge sin oscilar.
+  \item \(\tau<h<2\tau\): oscila y se amortigua.
+  \item \(h>2\tau\): \textbf{diverge}.
+\end{itemize}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/circuito\_rc\_euler.py}.}
 \end{frame}
 
-%--- Diapositiva: RK de tercer orden ---
-\begin{frame}{\small Runge-Kutta de Tercer Orden}
-\begin{itemize}
-  \item Forma común:
-  \[
-    y_{i+1} = y_i + \frac{1}{6}(k_1 + 4k_2 + k_3) h
-  \]
-  \item Donde:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{1}{2}h, y_i + \frac{1}{2}k_1 h\right) \\
-    k_3 &= f(x_i + h, y_i - k_1 h + 2 k_2 h)
-  \end{align*}
-  \item Exacto para ecuaciones cúbicas cuando la solución es polinómica de orden ≤ 3.
-  \item Si \( f = f(x) \), equivale a la regla de Simpson 1/3.
-\end{itemize}
+\begin{frame}{Inestabilidad numérica de Euler}
+\begin{center}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/rc-euler.png}
+\end{center}
+\small
+El circuito real \textbf{nunca} oscila: las oscilaciones son un artefacto del método. Con Euler, \(h\) debe ser una
+fracción pequeña de la escala de tiempo del sistema (\(\tau\), periodo, \ldots). Si \(\tau=1~\mu\)s, hace falta
+\(h<2~\mu\)s.
+\par\vfill{\scriptsize Programa: \texttt{codigo/circuito\_rc\_euler.py}.}
 \end{frame}
 
-%--- Diapositiva: RK de cuarto orden ---
-\begin{frame}{\small Runge-Kutta de Cuarto Orden (Clásico)}
-\begin{itemize}
-  \item Fórmula:
-  \[
-    y_{i+1} = y_i + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4) h
-  \]
-  \item Donde:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_1\right) \\
-    k_3 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_2\right) \\
-    k_4 &= f(x_i + h, y_i + h k_3)
-  \end{align*}
-  \item Promedio ponderado de pendientes.
-  \item Similitud con Heun, pero con mayor precisión: \( O(h^5) \) local, \( O(h^4) \) global.
-\end{itemize}
+\begin{frame}[fragile]{Euler en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.8}{7.9}\selectfont,firstline=10,lastline=24]{unidades/U6-edo/codigo/euler.py}
+\footnotesize
+La EDO se pasa como una función \texttt{f(x, y)}; para otro problema solo cambia \texttt{f}. Los nodos se calculan
+como \(x_0+ih\), sin acumular \(x\leftarrow x+h\) (acumular \(h=0.01\) hasta 4 en simple precisión da 3.999997).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 25.1.2, pp.~558--559.}
 \end{frame}
-%--- Diapositiva: Ejemplo RK4 clásico ---
-\begin{frame}{\small Ejemplo RK4 clásico: Caso (a)}
-\textbf{EDO:} \( f(x, y) = -2x^3 + 12x^2 - 20x + 8.5 \),\quad \( h = 0.5,\; y(0) = 1 \)
+
+\begin{frame}{Resumen: método de Euler}
+\small
 \begin{itemize}
-  \item \( k_1 = f(0,1) = 8.5 \)
-  \item \( k_2 = f(0.25, 2.125) = 4.21875 \)
-  \item \( k_3 = f(0.25, 2.0546875) = 4.21875 \)
-  \item \( k_4 = f(0.5, 3.0546875) = 1.25 \)
-  \item Resultado:
-  \[
-    y(0.5) = 1 + \frac{1}{6}(8.5 + 2\cdot4.21875 + 2\cdot4.21875 + 1.25)(0.5) = 3.21875
-  \]
+  \item PVI: \(y'=f(x,y)\), \(y(x_0)=y_0\). Métodos de un paso: \(y_{i+1}=y_i+\phi h\).
+  \item Euler: \(\phi=f(x_i,y_i)\), la pendiente al \textbf{inicio} del intervalo.
+  \item Error local \(O(h^2)\), global \(O(h)\): \textbf{primer orden}. Exacto solo para rectas.
+  \item El error global incluye el propagado; en la práctica se estima comparando \(h\) y \(h/2\).
+  \item Inestable si \(h\) es grande frente a la escala de tiempo del sistema.
+  \item Mejora: estimar mejor la pendiente evaluando \(f\) en más puntos del intervalo \(\Rightarrow\)
+        \textbf{Heun} y \textbf{punto medio}.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: Ejemplo RK4 clásico: Caso (b) ---
-\begin{frame}{\small Ejemplo RK4 clásico: Caso (b)}
-\textbf{EDO:} \( f(x, y) = 4e^{0.8x} - 0.5y \),\quad \( h = 0.5,\; y(0) = 2 \)
-\begin{itemize}
-  \item \( k_1 = 4e^{0} - 0.5(2) = 3 \)
-  \item \( k_2 = 4e^{0.2} - 0.5(2.75) = 3.510611 \)
-  \item \( k_3 = 4e^{0.2} - 0.5(2.877653) = 3.446785 \)
-  \item \( k_4 = 4e^{0.5} - 0.5(3.723392) = 4.105603 \)
-  \item Resultado:
-  \[
-    y(0.5) = 2 + \frac{1}{6}(3 + 2\cdot3.510611 + 2\cdot3.446785 + 4.105603)(0.5) = 3.751669
-  \]
-\end{itemize}
+%==================================================
+% 2. MEJORAS DEL MÉTODO DE EULER: HEUN Y PUNTO MEDIO
+%==================================================
+
+\subsection{Mejoras de Euler: Heun y punto medio}
+
+\begin{frame}{Idea: estimar mejor la pendiente promedio}
+\footnotesize
+Integrando \(y'=f(x,y)\) en un paso (relación exacta):
+\[
+y_{i+1}=y_i+\int_{x_i}^{x_{i+1}}f\bigl(x,y(x)\bigr)\,dx
+\qquad\Bigl(\tfrac1h\textstyle\int=\text{pendiente promedio}\Bigr)
+\]
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Método & Aproximación de la integral & Unidad 5\\
+\midrule
+Euler & \(h\,f(x_i,y_i)\) & rectángulo izquierdo\\
+Heun & \(\frac h2\bigl[f(x_i,y_i)+f(x_{i+1},y_{i+1})\bigr]\) & trapecio\\
+Punto medio & \(h\,f(x_{i+1/2},y_{i+1/2})\) & punto medio\\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+Problema: \(y_{i+1}\) y \(y_{i+1/2}\) no se conocen \(\Rightarrow\) se \textbf{predicen con un paso de Euler}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 25.2 y ecs.~25.19 a 25.21, pp.~561--565.}
 \end{frame}
-%--- Diapositiva: RK de cuarto orden ---
-\begin{frame}{\small Runge-Kutta de Cuarto Orden (Clásico)}
+
+\begin{frame}{Método de Heun (Euler mejorado)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{block}{Predictor-corrector}
+\vspace{-1ex}
+\begin{align*}
+y^0_{i+1}&=y_i+f(x_i,y_i)\,h\qquad\text{(predictor)}\\
+y_{i+1}&=y_i+\frac{f(x_i,y_i)+f(x_{i+1},y^0_{i+1})}{2}\,h\quad\text{(corrector)}
+\end{align*}
+\end{block}
+\textbf{Algoritmo:} \(k_1=f(x_i,y_i)\); \(y^0=y_i+k_1h\); \(k_2=f(x_{i+1},y^0)\);
+\(y_{i+1}=y_i+\frac{k_1+k_2}{2}h\).
+
+\medskip
+\textbf{Heun iterativo:} repetir el corrector con el último \(y_{i+1}\) hasta
+\(|\varepsilon_a|=\bigl|\frac{y^j-y^{j-1}}{y^j}\bigr|100\%\le\varepsilon_s\). Converge a la solución del
+\textbf{trapecio}, no a la verdadera.
+
+\medskip
+Si \(f=f(x)\): Heun \(=\) trapecio, \(E_t=-\frac{f''(\xi)}{12}h^3\) \(\Rightarrow\) local \(O(h^3)\),
+global \(O(h^2)\): \textbf{segundo orden}.
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[->] (0,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.2) node[above] {$y$};
+  \draw[black, very thick, domain=0.6:4.4, samples=50] plot (\x, {0.8+0.15*\x*\x});
+  \fill (1,0.95) circle (2pt) node[above left] {\scriptsize $y_i$};
+  \draw[gray, dashed] (1,0.95) -- (4,1.85);
+  \fill[gray] (4,1.85) circle (1.5pt) node[right] {\scriptsize $y^0_{i+1}$};
+  \draw[orange, thick] (3.3,1.85-0.45) -- (4.7,1.85+0.45);
+  \node[orange] at (4.6,1.0) {\scriptsize pend.\ final};
+  \draw[red, thick] (1,0.95) -- (4,2.36);
+  \fill[red] (4,2.36) circle (2pt) node[right] {\scriptsize $y_{i+1}$};
+  \fill (4,3.2) circle (2pt);
+  \draw[dashed] (1,0) node[below] {\scriptsize $x_i$} -- (1,0.95);
+  \draw[dashed] (4,0) node[below] {\scriptsize $x_{i+1}$} -- (4,1.85);
+\end{tikzpicture}
+
+\scriptsize Rojo: promedio de la pendiente inicial y la pendiente en el punto predicho.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.15 a 25.18 y 25.24, figuras 25.9 y 25.13, pp.~561--566.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.1: método de Heun}
+\scriptsize
+\(y'=4e^{0.8x}-0.5y\), \(y(0)=2\), \(h=1\), hasta \(x=4\).
+Exacta: \(y=\frac{4}{1.3}(e^{0.8x}-e^{-0.5x})+2e^{-0.5x}\), \(y(1)=6.194631\).
+
+\medskip
+\textbf{Paso 1.} \(k_1=f(0,2)=4-1=3\).\quad
+\textbf{Paso 2.} Predictor: \(y^0_1=2+3(1)=5\) (Euler, error \(19.3\%\)).
+\quad\textbf{Paso 3.} \(k_2=f(1,5)=4e^{0.8}-2.5=6.402164\).
+
+\textbf{Paso 4.} Corrector: \(y_1=2+\frac{3+6.402164}{2}(1)=6.701082\), \(\varepsilon_t=-8.18\%\)
+(pendiente promedio verdadera: \(4.1946\)).
+
+\textbf{Paso 5.} Iterar: \(6.275811\) (\(1.31\%\)) \(\to\) \(6.382129\) (\(3.03\%\)) \(\to\cdots\to\) \(6.360865\) (\(2.68\%\), 15 it.)
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ccrcrc@{}}
+\toprule
+$x$ & $y$ verdadero & Heun 1 it. & $|\varepsilon_t|$ & Heun 15 it. & $|\varepsilon_t|$\\
+\midrule
+1 & 6.1946314 & 6.7010819 & 8.18 & 6.3608655 & 2.68\\
+2 & 14.8439219 & 16.3197819 & 9.94 & 15.3022367 & 3.09\\
+3 & 33.6771718 & 37.1992489 & 10.46 & 34.7432761 & 3.17\\
+4 & 75.3389626 & 83.3377673 & 10.62 & 77.7350962 & 3.18\\
+\bottomrule
+\end{tabular}
+\end{center}
+El error no siempre baja al iterar: el corrector converge al trapecio, que tiene su propio error.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.5 y tabla 25.2, pp.~562--563. Programa: \texttt{codigo/heun\_punto\_medio.py}.}
+\end{frame}
+
+\begin{frame}{Método del punto medio}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{block}{Punto medio (polígono mejorado)}
+\vspace{-1ex}
+\begin{align*}
+y_{i+1/2}&=y_i+f(x_i,y_i)\,\frac h2\\
+y_{i+1}&=y_i+f\bigl(x_{i+1/2},y_{i+1/2}\bigr)\,h
+\end{align*}
+\end{block}
+\textbf{Algoritmo:} \(k_1=f(x_i,y_i)\); \(y_m=y_i+k_1\frac h2\); \(k_2=f(x_i+\frac h2,y_m)\);
+\(y_{i+1}=y_i+k_2h\).
 \begin{itemize}
-  \item Fórmula:
-  \[
-    y_{i+1} = y_i + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4) h
-  \]
-  \item Donde:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_1\right) \\
-    k_3 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_2\right) \\
-    k_4 &= f(x_i + h, y_i + h k_3)
-  \end{align*}
-  \item Promedio ponderado de pendientes.
-  \item Similitud con Heun, pero con mayor precisión: \( O(h^5) \) local, \( O(h^4) \) global.
+  \item La pendiente en el centro es una \textbf{diferencia centrada}: \(O(h^2)\) frente a \(O(h)\) de Euler.
+  \item Local \(O(h^3)\), global \(O(h^2)\): \textbf{segundo orden}.
+  \item No se puede iterar (\(y_{i+1}\) no está a la derecha).
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[->] (0,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.2) node[above] {$y$};
+  \draw[black, very thick, domain=0.6:4.4, samples=50] plot (\x, {0.8+0.15*\x*\x});
+  \fill (1,0.95) circle (2pt) node[above left] {\scriptsize $y_i$};
+  \draw[gray, dashed] (1,0.95) -- (2.5,1.4);
+  \fill[gray] (2.5,1.4) circle (1.5pt) node[below right] {\scriptsize $y_{i+1/2}$};
+  \draw[orange, thick] (1.9,1.4-0.39) -- (3.1,1.4+0.39);
+  \draw[red, thick] (1,0.95) -- (4,2.9);
+  \fill[red] (4,2.9) circle (2pt) node[right] {\scriptsize $y_{i+1}$};
+  \fill (4,3.2) circle (2pt) node[left] {\scriptsize verdadero};
+  \draw[dashed] (1,0) node[below] {\scriptsize $x_i$} -- (1,0.95);
+  \draw[dashed] (2.5,0) node[below] {\scriptsize $x_{i+1/2}$} -- (2.5,1.4);
+  \draw[dashed] (4,0) node[below] {\scriptsize $x_{i+1}$} -- (4,2.9);
+\end{tikzpicture}
+
+\scriptsize Rojo: paso completo con la pendiente del punto medio (naranja).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.25 a 25.27 y figura 25.12, pp.~564--565.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.2: punto medio con la EDO del ejemplo 2.1}
+\footnotesize
+\textbf{Paso 1.} \(k_1=3\); \(y_{1/2}=2+3(0.5)=3.5\).
+
+\textbf{Paso 2.} \(k_2=f(0.5,\,3.5)=4e^{0.4}-1.75=4.217299\) (verdadera: \(4.1946\); Heun: \(4.701082\)).
+
+\textbf{Paso 3.} \(y_1=2+4.217299(1)=6.217299\),\quad \(|\varepsilon_t|=0.37\%\).
+
+\medskip
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$x$ & 1 & 2 & 3 & 4\\
+\midrule
+Punto medio & 6.2172988 & 14.9407385 & 33.9411535 & 75.9686317\\
+\(|\varepsilon_t|\) (\%) & 0.37 & 0.65 & 0.78 & 0.84\\
+Heun, \(|\varepsilon_t|\) (\%) & 8.18 & 9.94 & 10.46 & 10.62\\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+Mismo trabajo (2 evaluaciones de \(f\) por paso). Aquí gana el punto medio porque la pendiente crece rápido y
+la pendiente final sobrestima; \textbf{no es una regla general}.
+\par\vfill{\scriptsize Fuente: Ejemplo propio con la EDO del ejemplo 25.5 de Chapra y Canale (2015). Programa: \texttt{codigo/heun\_punto\_medio.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.3: orden 1 frente a orden 2}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+EDO del ejemplo 1.1. Primer paso, \(h=0.5\) (\(f=f(x)\)):
+
+Heun: \(1+\frac{8.5+1.25}{2}(0.5)=3.43750\)
+
+P.\,medio: \(1+f(0.25)(0.5)=3.10938\)
+
+Verdadero: \(3.21875\); Euler: \(5.25\).
+
+\medskip
+Error en \(x=3\) (\(y=4\)):
+
+\scriptsize
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$h$ & Euler & Heun & P.\,medio\\
+\midrule
+0.5 & 1.87500 & 0.37500 & 0.18750\\
+0.25 & 0.84375 & 0.09375 & 0.04688\\
+0.125 & 0.39844 & 0.02344 & 0.01172\\
+0.0625 & 0.19336 & 0.00586 & 0.00293\\
+\midrule
+\(\div\) & \(\approx2\) & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/euler-heun-punto-medio.png}
+
+\scriptsize Con 24 evaluaciones de \(f\): Euler (\(h=0.125\)) \(0.398\); Heun (\(h=0.25\)) \(0.094\).
+En \(x=4\) Heun y PM aciertan porque \(f'(4)=f'(0)\) y los errores se compensan.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: ejemplo 25.1 y figura 25.11 de Chapra y Canale (2015), pp.~553 y 564, con el punto medio añadido. Programa: \texttt{codigo/comparacion\_orden.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.4: calentamiento de un transistor (Electrónica)}
+\footnotesize
+\(C_{th}\dfrac{dT}{dt}=P-\dfrac{T-T_a}{R_{th}}\), \(P=10\)~W, \(R_{th}=2.5\)~°C/W, \(C_{th}=20\)~J/°C,
+\(T(0)=T_a=25\)~°C; \(\tau=50\)~s. Exacta: \(T(100)=46.6166\)~°C.
+
+\medskip
+\textbf{Primer paso, \(h=10\)~s:}
+\begin{align*}
+\text{Euler: }& k_1=\tfrac{10-0}{20}=0.5, && T_1=30.0000\\
+\text{Heun: }& k_2=f(10,30)=\tfrac{10-2}{20}=0.4, && T_1=25+\tfrac{0.5+0.4}{2}(10)=29.5000\\
+\text{P. medio: }& k_2=f(5,27.5)=\tfrac{10-1}{20}=0.45, && T_1=25+0.45(10)=29.5000
+\end{align*}
+Exacta: \(T(10)=29.5317\)~°C.
+
+\medskip
+\textbf{Mismo trabajo (20 evaluaciones de \(f\))}, \(T(100)\):
+Euler \(h=5\)~s: \(46.9606\) (error \(-0.344\)); Heun y P.\,medio \(h=10\)~s: \(46.5638\) (error \(0.053\)).
+
+\medskip
+EDO lineal y autónoma \(\Rightarrow\) Heun y punto medio coinciden.
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/temperatura\_transistor.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.5: usuarios de una aplicación (Sistemas)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\(\dfrac{dN}{dt}=rN\Bigl(1-\dfrac NK\Bigr)\), \(r=0.5\)/día, \(K=10\,000\), \(N_0=100\), \(h=2\) días.
+
+\medskip
+\(k_1=f(0,100)=49.5\);\ Euler: \(N_1=199.00\)
+
+\(k_2=f(2,199)=97.5199\);\ Heun: \(N_1=247.02\)
+
+\(k_m=f(1,149.5)=73.6325\);\ PM: \(N_1=247.26\)
+
+Exacta: \(N(2)=267.24\)
+
+\medskip
+\scriptsize
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$t$ & exacta & Euler & Heun & PM\\
+\midrule
+4 & 694.5 & 394.0 & 599.5 & 601.6\\
+8 & 3554.6 & 1485.4 & 2956.6 & 3015.1\\
+12 & 8029.6 & 4744.0 & 7368.8 & 7649.7\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/usuarios-logistico.png}
+
+\scriptsize \(h=2\) días es grande frente a \(1/r=2\) días: todos se atrasan. Euler predice la mitad de usuarios
+en el día 8 (servidores subdimensionados).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/usuarios\_logistico.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Heun en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6}{6.9}\selectfont,firstline=18,lastline=37]{unidades/U6-edo/codigo/heun_punto_medio.py}
+\footnotesize
+\texttt{iteraciones=1} es el Heun estándar; con \texttt{es} se detiene cuando \(|\varepsilon_a|\le\varepsilon_s\).
+\end{frame}
+
+\begin{frame}[fragile]{Punto medio en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.8}{7.9}\selectfont,firstline=40,lastline=50]{unidades/U6-edo/codigo/heun_punto_medio.py}
+\footnotesize
+Misma forma de llamado que \texttt{euler}: \texttt{metodo(f, x0, y0, xf, h)} devuelve los nodos y las
+aproximaciones. Para comparar métodos basta cambiar el nombre de la función.
+\end{frame}
+
+\begin{frame}{Resumen: Heun y punto medio}
+\small
+\begin{itemize}
+  \item Ambos estiman la pendiente promedio con \textbf{dos evaluaciones de \(f\)}: al inicio y al final
+        (Heun), o en el centro (punto medio), usando un paso de Euler como predictor.
+  \item \textbf{Segundo orden}: error local \(O(h^3)\), global \(O(h^2)\); \(h\div2\Rightarrow\) error \(\div4\).
+  \item Si \(f=f(x)\): Heun \(=\) trapecio y punto medio \(=\) regla del punto medio (Unidad 5).
+  \item Iterar el corrector de Heun converge al trapecio, no a la solución verdadera.
+  \item Comparar métodos con el \textbf{mismo número de evaluaciones de \(f\)}: aun así ganan a Euler.
+  \item Siguiente: ambos son casos de \textbf{Runge-Kutta de segundo orden}; RK4 usa cuatro pendientes.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: RK de quinto orden de Butcher ---
-\begin{frame}{\small Runge-Kutta de Quinto Orden (Butcher)}
+
+%==================================================
+% 3. MÉTODOS DE RUNGE-KUTTA Y SISTEMAS DE EDO
+%==================================================
+
+\subsection{Métodos de Runge-Kutta y sistemas de EDO}
+
+\begin{frame}{Forma general de Runge-Kutta}
+\footnotesize
+\[
+y_{i+1}=y_i+\phi\,h,\qquad \phi=a_1k_1+a_2k_2+\cdots+a_nk_n\quad\text{(función incremento)}
+\]
+\[
+k_1=f(x_i,y_i),\quad k_2=f(x_i+p_1h,\;y_i+q_{11}k_1h),\quad k_3=f(x_i+p_2h,\;y_i+q_{21}k_1h+q_{22}k_2h),\ \dots
+\]
 \begin{itemize}
-  \item Fórmula:
-  \[
-    y_{i+1} = y_i + \frac{1}{90}(7k_1 + 32k_3 + 12k_4 + 32k_5 + 7k_6) h
-  \]
-  \item Coeficientes:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{1}{4}h, y_i + \frac{1}{4}k_1 h\right) \\
-    k_3 &= f\left(x_i + \frac{1}{4}h, y_i + \frac{1}{8}k_1 h + \frac{1}{8}k_2 h\right) \\
-    k_4 &= f\left(x_i + \frac{1}{2}h, y_i - \frac{1}{2}k_2 h + k_3 h\right) \\
-    k_5 &= f\left(x_i + \frac{3}{4}h, y_i + \frac{3}{16}k_1 h + \frac{9}{16}k_4 h\right) \\
-    k_6 &= f\left(x_i + h, y_i - \frac{3}{7}k_1 h + \frac{2}{7}k_2 h + \frac{12}{7}k_3 h - \frac{12}{7}k_4 h + \frac{8}{7}k_5 h\right)
-  \end{align*}
-  \item Mayor precisión pero con más evaluaciones de la función.
+  \item Las \(k\) son pendientes calculadas \textbf{en cadena}.
+  \item \(a,p,q\) se eligen para coincidir con la serie de Taylor hasta \(h^n\), \textbf{sin derivar \(f\)}.
+  \item \(n=1\): Euler. Para órdenes bajos, \(n=\) orden: local \(O(h^{n+1})\), global \(O(h^n)\).
+\end{itemize}
+\begin{block}{RK de segundo orden: \(y_{i+1}=y_i+(a_1k_1+a_2k_2)h\)}
+Igualando con Taylor: \(a_1+a_2=1,\ a_2p_1=\tfrac12,\ a_2q_{11}=\tfrac12\)
+\(\Rightarrow\ a_1=1-a_2,\ p_1=q_{11}=\frac1{2a_2}\).\quad Infinitos métodos RK2.
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.28 a 25.35 y cuadro 25.1, pp.~566--568.}
+\end{frame}
+
+\begin{frame}{Tres métodos RK2}
+\scriptsize
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Método & \(a_2\) & \(a_1\) & \(p_1=q_{11}\) & Fórmula\\
+\midrule
+Heun & \(1/2\) & \(1/2\) & 1 & \(y_{i+1}=y_i+\frac{k_1+k_2}{2}h\), \(k_2=f(x_i+h,\,y_i+k_1h)\)\\[3pt]
+Punto medio & 1 & 0 & \(1/2\) & \(y_{i+1}=y_i+k_2h\), \(k_2=f(x_i+\frac h2,\,y_i+\frac12k_1h)\)\\[3pt]
+Ralston & \(2/3\) & \(1/3\) & \(3/4\) & \(y_{i+1}=y_i+\bigl(\frac13k_1+\frac23k_2\bigr)h\), \(k_2=f(x_i+\frac34h,\,y_i+\frac34k_1h)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ejemplo 3.1} (\(y'=-2x^3+12x^2-20x+8.5\), \(h=0.5\)), primer paso:
+\begin{itemize}
+  \item Punto medio: \(k_2=f(0.25)=4.21875\Rightarrow y(0.5)=3.109375\)
+  \item Ralston: \(k_2=f(0.375)=2.58203125\), \(\phi=\frac13(8.5)+\frac23(2.58203)=4.5546875\Rightarrow y(0.5)=3.277344\)
+\end{itemize}
+\begin{center}
+\tiny
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & verdadero & Heun (\(|\varepsilon_t|\)) & P.\,medio (\(|\varepsilon_t|\)) & Ralston (\(|\varepsilon_t|\))\\
+\midrule
+0.5 & 3.21875 & 3.43750 (6.8) & 3.109375 (3.4) & 3.277344 (1.8)\\
+2.0 & 2.00000 & 2.50000 (25.0) & 1.750000 (12.5) & 2.140625 (7.0)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.36 a 25.38, ejemplo 25.6 y tabla 25.3, pp.~567--570. Programa: \texttt{codigo/runge\_kutta.py}.}
+\end{frame}
+
+\begin{frame}{Runge-Kutta clásico de cuarto orden (RK4)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{block}{RK4}
+\vspace{-1ex}
+\[
+y_{i+1}=y_i+\tfrac16(k_1+2k_2+2k_3+k_4)\,h
+\]
+\vspace{-3ex}
+\begin{align*}
+k_1&=f(x_i,\,y_i)\\
+k_2&=f\bigl(x_i+\tfrac h2,\;y_i+\tfrac12k_1h\bigr)\\
+k_3&=f\bigl(x_i+\tfrac h2,\;y_i+\tfrac12k_2h\bigr)\\
+k_4&=f\bigl(x_i+h,\;y_i+k_3h\bigr)
+\end{align*}
+\end{block}
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{itemize}
+  \item Promedio ponderado de 4 pendientes: inicio, dos en el centro, final.
+  \item Si \(f=f(x)\): \(k_2=k_3\) y RK4 \(=\) \textbf{Simpson 1/3}.
+  \item Local \(O(h^5)\), global \(O(h^4)\): \(h\div2\Rightarrow\) error \(\div16\).
+  \item Exacto si la solución es de grado \(\le4\).
+\end{itemize}
+\end{column}
+\end{columns}
+\medskip
+RK3 y RK5 (Butcher) existen, pero más allá del cuarto orden el trabajo crece más que la exactitud:
+\textbf{RK4 es el estándar}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~25.40 y figura 25.15, pp.~571--572.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.2: RK4 paso a paso}
+\footnotesize
+\textbf{(a)} \(y'=-2x^3+12x^2-20x+8.5\), \(h=0.5\): \(k_1=8.5\), \(k_2=k_3=4.21875\), \(k_4=1.25\)
+\[
+y(0.5)=1+\tfrac16[8.5+2(4.21875)+2(4.21875)+1.25](0.5)=3.21875\quad\textbf{exacto}
+\]
+\textbf{(b)} \(y'=4e^{0.8x}-0.5y\), \(y(0)=2\), \(h=0.5\). Verdadero: \(y(0.5)=3.751521\).
+\begin{align*}
+k_1&=f(0,2)=3\\
+k_2&=f(0.25,\;2+3(0.25)=2.75)=4.885611-1.375=3.510611\\
+k_3&=f(0.25,\;2+3.510611(0.25)=2.877653)=3.446785\\
+k_4&=f(0.5,\;2+3.446785(0.5)=3.723392)=5.967299-1.861696=4.105603
+\end{align*}
+\[
+\phi=\tfrac16[3+2(3.510611)+2(3.446785)+4.105603]=3.503399,\qquad y(0.5)=3.751699\ (|\varepsilon_t|=0.005\%)
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.7, pp.~571--572. El libro escribe \(3.071785\) en lugar de
+\(k_3=3.446785\) y da \(3.751669\) en lugar de \(3.751699\).}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.3: error contra trabajo computacional}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\(y'=4e^{0.8x}-0.5y\), error en \(x=4\).
+
+Trabajo \(=n_f\,\frac{b-a}{h}\) (evaluaciones de \(f\)).
+
+\medskip
+\scriptsize
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$h$ & Euler & Heun & Ralston & RK4\\
+\midrule
+0.5 & 12.3 & 2.52 & 1.37 & 8.5e-3\\
+0.25 & 6.14 & 0.610 & 0.341 & 5.3e-4\\
+0.125 & 3.06 & 0.150 & 0.085 & 3.3e-5\\
+\midrule
+\(\div\) & 2.0 & 4.1 & 4.0 & 16.1\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+Con 64 evaluaciones: Euler \(1.5\%\), Heun \(0.15\%\), RK4 \(0.00053\%\).
+\end{column}
+\begin{column}{0.53\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/error-trabajo.png}
+
+\scriptsize Mayor orden \(\Rightarrow\) más exactitud con el mismo trabajo.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.8 y figura 25.16, p.~573. Programa: \texttt{codigo/error\_vs\_trabajo.py}.}
+\end{frame}
+
+\begin{frame}{Sistemas de EDO y reducción de orden}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Sistema} (\(n\) condiciones iniciales en \(x_0\)):
+\[
+\mathbf y'=\mathbf f(x,\mathbf y),\quad
+\mathbf y=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix},\
+\mathbf f=\begin{pmatrix}f_1\\ \vdots\\ f_n\end{pmatrix}
+\]
+Mismas fórmulas, con vectores. En RK4: \textbf{todas} las \(k_1\), luego todas las \(k_2\), \ldots
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{EDO de orden \(n\) \(\to\) \(n\) EDO de orden 1:}
+\begin{enumerate}
+  \item Despejar \(y^{(n)}=g(x,y,\dots,y^{(n-1)})\).
+  \item \(z_1=y,\ z_2=y',\dots,z_n=y^{(n-1)}\).
+  \item \(z_1'=z_2,\ \dots,\ z_n'=g(x,z_1,\dots,z_n)\).
+\end{enumerate}
+\end{column}
+\end{columns}
+\medskip
+\begin{block}{Masa-resorte: \(m\ddot x+c\dot x+kx=0\)}
+\[
+v=\frac{dx}{dt}\ \Rightarrow\ \frac{dx}{dt}=v,\qquad \frac{dv}{dt}=-\frac{c\,v+k\,x}{m},\qquad x(0)=x_0,\ v(0)=v_0
+\]
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT7.2 a PT7.6, pp.~545--546, y sección 25.4, pp.~574--577.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.4: sistema con Euler y RK4}
+\scriptsize
+\(y_1'=-0.5y_1\),\ \ \(y_2'=4-0.3y_2-0.1y_1\),\ \ \(y_1(0)=4\), \(y_2(0)=6\), \(h=0.5\).
+
+\textbf{Euler:} \(y_1=4+(-2)(0.5)=3\);\ \(y_2=6+(4-1.8-0.4)(0.5)=6.9\) (con \(y_1=4\), no con 3).
+
+\textbf{RK4} (\(k_{j,m}\): pendiente \(j\), variable \(m\)):
+\begin{align*}
+k_{1,1}&=-2, & k_{1,2}&=1.8 &&\to\ (y_1,y_2)=(3.5,\ 6.45)\\
+k_{2,1}&=-1.75, & k_{2,2}&=1.715 &&\to\ (3.5625,\ 6.42875)\\
+k_{3,1}&=-1.78125, & k_{3,2}&=1.715125 &&\to\ (3.109375,\ 6.857563)\\
+k_{4,1}&=-1.554688, & k_{4,2}&=1.631794
+\end{align*}
+\(y_1(0.5)=4+\frac16[-2+2(-1.75-1.78125)-1.554688](0.5)=3.115234\);\quad \(y_2(0.5)=6.857670\)
+
+\begin{center}
+\vspace{-1ex}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & $y_1$ Euler & $y_2$ Euler & $y_1$ RK4 & $y_2$ RK4\\
+\midrule
+1.0 & 2.250000 & 7.715000 & 2.426171 & 7.632106\\
+2.0 & 1.265625 & 9.094088 & 1.471577 & 8.946865\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exacto: \(y_1(2)=4e^{-1}=1.471518\). Error: Euler \(14\%\), RK4 \(0.004\%\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplos 25.9 y 25.10, pp.~574--576. Programa: \texttt{codigo/sistemas\_edo.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.5: masa-resorte amortiguado (Mecatrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\(m=2\)~kg, \(c=1.2\)~N·s/m, \(k=50\)~N/m, \(x_0=0.1\)~m, \(v_0=0\); \(h=0.05\)~s.
+
+\(\omega_n=5\)~rad/s, \(\zeta=0.06\), \(T=1.259\)~s.
+
+\medskip
+\textbf{Primer paso RK4}, \(\mathbf y=(x,v)\):
+
+\(\mathbf k_1=(0,\,-2.5)\), \(\mathbf k_2=(-0.0625,\,-2.4625)\),
+
+\(\mathbf k_3=(-0.06156,\,-2.4240)\), \(\mathbf k_4=(-0.1212,\,-2.3503)\)
+
+\(x(0.05)=0.096922\)~m (exacto igual).
+
+\medskip
+\scriptsize
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$t$ & exacta & Euler & RK4\\
+\midrule
+2 & $-0.04832$ & $-0.17181$ & $-0.04833$\\
+10 & 0.00456 & 1.87699 & 0.00456\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/masa-resorte.png}
+
+\scriptsize Energía: \(0.25\)~J al inicio; en \(t=10\)~s, RK4 \(0.0006\)~J y Euler \(141.7\)~J.
+\textbf{Euler crea energía}: predice vibraciones que no existen.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/masa\_resorte.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.6: circuito RLC serie (Electrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\(R=10~\Omega\), \(L=0.1\)~H, \(C=100~\mu\)F, \(V=10\)~V, descargado.
+\[
+\frac{dv_C}{dt}=\frac iC,\qquad \frac{di}{dt}=\frac{V-Ri-v_C}{L}
+\]
+\(\alpha=50\)~s\(^{-1}\) \(<\omega_0=316.2\)~rad/s: subamortiguado.
+
+\medskip
+\textbf{Primer paso RK4} (\(h=0.5\)~ms):
+
+\(\mathbf k_1=(0,\,100)\), \(\mathbf k_2=(250,\,97.5)\),
+
+\(\mathbf k_3=(243.75,\,96.94)\), \(\mathbf k_4=(484.69,\,93.93)\)
+
+\(v_C=0.122682\)~V (exacto \(0.122687\)).
+
+\medskip
+Pico: \(16.05\)~V (\(60\%\) de sobrepaso). Error máx.: \(1.2\times10^{-4}\)~V; con \(h=1\)~ms, \(2.0\times10^{-3}\) (\(\div16\)).
+\end{column}
+\begin{column}{0.51\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/circuito-rlc.png}
+
+\scriptsize Regla práctica: \(h\) pequeño frente al periodo (\(20\)~ms) y a \(1/\alpha\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/circuito\_rlc.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{RK4 en Python (una EDO o un sistema)}
+\codigo[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont,firstline=24,lastline=35]{unidades/U6-edo/codigo/runge_kutta.py}
+\footnotesize
+Si \texttt{y0} es un vector, cada \(k\) es un vector. Para el RLC:
+\texttt{f = lambda t, y: np.array([y[1]/C, (V - R*y[1] - y[0])/L])}.
+
+\medskip
+\textbf{SciPy:} \texttt{solve\_ivp(f, (0, 0.1), [0, 0], method="RK45", rtol=1e-8, atol=1e-10)}: RK de orden 5(4)
+con paso adaptativo. Ojo: \texttt{f(t, y)} en ese orden; \texttt{sol.y[0]} es la primera variable (filas).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), figuras 25.17 y 25.18, pp.~573 y 577.}
+\end{frame}
+
+\begin{frame}{Resumen: Runge-Kutta y sistemas}
+\small
+\begin{itemize}
+  \item RK: \(y_{i+1}=y_i+\phi h\), \(\phi=\) promedio ponderado de pendientes calculadas en cadena.
+  \item RK2 (Heun, punto medio, Ralston): orden 2. RK4 clásico: orden 4, 4 evaluaciones por paso.
+  \item Con el mismo trabajo, mayor orden \(\Rightarrow\) mucho menor error. RK4 es el estándar.
+  \item \(f=f(x)\): Heun \(=\) trapecio, RK4 \(=\) Simpson 1/3.
+  \item Orden \(n\) \(\to\) \(n\) EDO de primer orden; mismas fórmulas con vectores.
+  \item Euler puede crear energía en sistemas oscilatorios; RK4 con 20--40 pasos por periodo es confiable.
 \end{itemize}
 \end{frame}
+
+
+%==================================================
+% CIERRE DE LA UNIDAD
+%==================================================
+
+\subsection{Cierre de la unidad}
+
+\begin{frame}{Resumen de la unidad}
+\footnotesize
+\begin{itemize}
+  \item \textbf{PVI:} \(y'=f(x,y)\), \(y(x_0)=y_0\). Métodos de un paso: \(y_{i+1}=y_i+\phi h\).
+  \item \textbf{Euler} (orden 1), \textbf{Heun} y \textbf{punto medio} (orden 2), \textbf{RK4} (orden 4): error
+        local \(O(h^{n+1})\), global \(O(h^n)\). Se verifica repitiendo con \(h/2\).
+  \item \textbf{Unidad 5:} si \(f=f(x)\), Euler \(=\) rectángulo, Heun \(=\) trapecio, RK4 \(=\) Simpson 1/3.
+  \item \textbf{Sistemas:} orden \(n\to n\) EDO de primer orden; mismas fórmulas con vectores.
+  \item \textbf{Estabilidad:} \(h\) pequeño frente a la escala de tiempo del sistema; Euler puede crear energía.
+\end{itemize}
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Método & Orden & Evaluaciones/paso & Uso\\
+\midrule
+Euler & 1 & 1 & Idea; estimaciones rápidas\\
+Heun, punto medio, Ralston & 2 & 2 & Cálculos a mano\\
+RK4 & 4 & 4 & Referencia (problemas no rígidos)\\
+\texttt{solve\_ivp} (RK45) & 5(4) & 6, adaptativo & Trabajo profesional\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Unidad 7:} discretizar el espacio convierte una EDP en un sistema de EDO en el tiempo.
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Orden observado de Euler en \(y'=x-y\), \(y(0)=1\), con \(h=0.2,\,0.1,\,0.05\).
+  \item Circuito RL con Euler: exactitud y límite de estabilidad \(h<2L/R\).
+  \item Heun con y sin iteración y punto medio para \(y'=-2xy^2\).
+  \item RK4 a mano para \(y'=y-x^2\) y orden observado.
+  \item Una EDO de tercer orden reducida a sistema y resuelta con RK4.
+\end{enumerate}
+\medskip
+Son los ejercicios E1, E2, E4, E7 y E12 de la \textbf{guía paso a paso de la Unidad 6}, que trae las respuestas y
+ejercicios por programa: cola de un servidor y propagación de malware con el modelo SIR (Sistemas), arranque de un
+ventilador y resonancia masa-resorte (Mecatrónica), circuito RLC sobreamortiguado (Electrónica).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U6-edo/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U6.tex}): cuatro capítulos con teoría, ejemplos resueltos (del libro
+        y propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código y 12 ejercicios con respuestas.
+\end{itemize}
+Los programas de la guía están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py}.
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 7, ecuaciones diferenciales ordinarias: introducción
+        (pp.~545--551) y cap.~25 (métodos de Runge-Kutta, p.~552; sistemas de ecuaciones, p.~574). Base de la
+        mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 5.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier.
+        Capítulo 22.
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{frame}
+
 \end{document}

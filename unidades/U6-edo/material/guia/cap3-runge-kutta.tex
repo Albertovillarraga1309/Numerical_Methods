@@ -1,0 +1,519 @@
+% ==================================================================
+\section{Métodos de Runge-Kutta y sistemas de EDO}
+\lectura{Chapra y Canale (2015), cap.~25: métodos de Runge-Kutta, sección 25.3 (pp.~566--574), y sistemas de
+ecuaciones, sección 25.4 (pp.~574--578); reducción de una EDO de orden superior, parte 7 (pp.~545--546).}
+% ==================================================================
+
+\subsection{Motivación}
+Euler, Heun y el punto medio tienen la misma estructura: avanzan con una pendiente que se obtiene evaluando $f$
+en uno o dos puntos del intervalo. Los métodos de \textbf{Runge-Kutta} (RK) generalizan esa idea: combinan varias
+pendientes, elegidas de modo que el resultado coincida con la serie de Taylor hasta un orden alto, \textbf{sin
+tener que derivar $f$} (Chapra y Canale, 2015, p.~566). El más usado en ingeniería es el \textbf{RK clásico de
+cuarto orden} (RK4): con cuatro evaluaciones de $f$ por paso, el error global es $O(h^4)$.
+
+La mayoría de los sistemas de ingeniería no se describen con una sola EDO de primer orden:
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica:} un circuito RLC serie tiene dos elementos que almacenan energía (bobina y condensador);
+        su modelo es una EDO de segundo orden o, equivalentemente, dos EDO de primer orden en $i$ y $v_C$.
+  \item \textbf{Mecatrónica:} un sistema masa-resorte-amortiguador (una suspensión, un eje flexible, un brazo con
+        articulación elástica) obedece $m\ddot x+c\dot x+kx=F(t)$: posición y velocidad evolucionan juntas.
+  \item \textbf{Sistemas:} modelos de varias poblaciones que interactúan (usuarios activos e inactivos, equipos
+        susceptibles e infectados en una red) son sistemas de EDO.
+\end{itemize}
+Todos los métodos de esta unidad se extienden a sistemas sin cambiar las fórmulas: basta con que $y$ y $f$ sean
+vectores.
+
+\subsection{Fundamento matemático}
+\subsubsection*{Forma general de los métodos de Runge-Kutta}
+Todos tienen la forma (Chapra y Canale, 2015, ecs.~25.28 y 25.29, p.~566)
+\[
+y_{i+1}=y_i+\phi\,h,\qquad \phi=a_1k_1+a_2k_2+\cdots+a_nk_n ,
+\]
+donde $\phi$ es la \textbf{función incremento} (una pendiente representativa del intervalo) y las $k$ son
+pendientes que se calculan en cadena:
+\[
+k_1=f(x_i,y_i),\qquad
+k_2=f(x_i+p_1h,\;y_i+q_{11}k_1h),\qquad
+k_3=f(x_i+p_2h,\;y_i+q_{21}k_1h+q_{22}k_2h),\ \dots
+\]
+Las constantes $a$, $p$ y $q$ se eligen para que el método coincida con la serie de Taylor hasta el término
+$h^n$. Con $n=1$ se obtiene Euler. Para los órdenes bajos, $n$ es también el orden del método: error local
+$O(h^{n+1})$ y global $O(h^n)$ (p.~567).
+
+\subsubsection*{Runge-Kutta de segundo orden}
+Con dos pendientes (ec.~25.30, p.~567),
+\[
+y_{i+1}=y_i+(a_1k_1+a_2k_2)h,\qquad k_1=f(x_i,y_i),\qquad k_2=f(x_i+p_1h,\;y_i+q_{11}k_1h).
+\]
+Para obtener las constantes, $k_2$ se desarrolla en serie de Taylor de dos variables y se compara con la serie de
+segundo orden de la solución, $y_{i+1}=y_i+fh+\frac{f'}{2}h^2$, con $f'=\frac{\partial f}{\partial x}+
+\frac{\partial f}{\partial y}f$ (cuadro 25.1, p.~568). Igualando coeficientes resultan tres ecuaciones con cuatro
+incógnitas (ecs.~25.31 a 25.33):
+\[
+a_1+a_2=1,\qquad a_2p_1=\tfrac12,\qquad a_2q_{11}=\tfrac12
+\quad\Longrightarrow\quad
+a_1=1-a_2,\qquad p_1=q_{11}=\frac1{2a_2}.
+\]
+Como $a_2$ es libre, hay \textbf{infinitos métodos RK de segundo orden}. Los tres más usados son:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Método & $a_2$ & $a_1$ & $p_1=q_{11}$ & Fórmula\\
+\midrule
+Heun (sin iterar) & $1/2$ & $1/2$ & 1 & $y_{i+1}=y_i+\bigl(\tfrac12k_1+\tfrac12k_2\bigr)h$, $k_2=f(x_i+h,\,y_i+k_1h)$\\
+Punto medio & 1 & 0 & $1/2$ & $y_{i+1}=y_i+k_2h$, $k_2=f\bigl(x_i+\tfrac h2,\,y_i+\tfrac12k_1h\bigr)$\\
+Ralston & $2/3$ & $1/3$ & $3/4$ & $y_{i+1}=y_i+\bigl(\tfrac13k_1+\tfrac23k_2\bigr)h$, $k_2=f\bigl(x_i+\tfrac34h,\,y_i+\tfrac34k_1h\bigr)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Así, Heun y el punto medio del capítulo 2 son casos particulares de RK2 (ecs.~25.36 y 25.37). El método de
+Ralston (ec.~25.38) usa el valor de $a_2$ que minimiza una cota del error de truncamiento (p.~569). Los tres dan el
+mismo resultado si la solución es cuadrática, lineal o constante.
+
+\subsubsection*{Runge-Kutta clásico de cuarto orden}
+\begin{definicion}{RK4 clásico (ec.~25.40, p.~571)}
+\[
+y_{i+1}=y_i+\frac16\bigl(k_1+2k_2+2k_3+k_4\bigr)h
+\]
+\[
+\begin{aligned}
+k_1&=f(x_i,\,y_i) &&\text{pendiente al inicio}\\
+k_2&=f\bigl(x_i+\tfrac h2,\;y_i+\tfrac12k_1h\bigr) &&\text{en el punto medio, predicho con }k_1\\
+k_3&=f\bigl(x_i+\tfrac h2,\;y_i+\tfrac12k_2h\bigr) &&\text{en el punto medio, predicho con }k_2\\
+k_4&=f\bigl(x_i+h,\;y_i+k_3h\bigr) &&\text{al final, predicho con }k_3
+\end{aligned}
+\]
+\end{definicion}
+La pendiente final es un promedio ponderado de cuatro pendientes, con más peso en las del punto medio (figura
+25.15, p.~571). Si $f$ depende solo de $x$, entonces $k_2=k_3$ y RK4 se reduce a la regla de Simpson 1/3 de la
+Unidad 5 con dos segmentos de ancho $h/2$:
+$\frac h6\bigl[f(x_i)+4f(x_{i+1/2})+f(x_{i+1})\bigr]$. Por eso es exacto cuando la solución es un polinomio de
+grado 4 o menor. El error local es $O(h^5)$ y el global $O(h^4)$: \textbf{al dividir $h$ entre dos, el error se
+divide entre 16}.
+
+Existen métodos RK de tercer orden (ec.~25.39) y de órdenes superiores, como el de quinto orden de Butcher
+(ec.~25.41). En general, pasar del cuarto orden aumenta el trabajo y la complejidad más de lo que mejora la
+exactitud (p.~572); por eso RK4 es el estándar, y esta unidad no estudia los otros.
+
+\subsubsection*{Sistemas de EDO}
+Un sistema de $n$ EDO de primer orden (ec.~25.42, p.~574)
+\[
+\frac{dy_1}{dx}=f_1(x,y_1,\dots,y_n),\quad
+\frac{dy_2}{dx}=f_2(x,y_1,\dots,y_n),\quad\dots,\quad
+\frac{dy_n}{dx}=f_n(x,y_1,\dots,y_n)
+\]
+necesita $n$ condiciones iniciales, todas en el mismo $x_0$. En notación vectorial,
+$\mathbf y=(y_1,\dots,y_n)$ y $\mathbf f=(f_1,\dots,f_n)$, el sistema es $\mathbf y'=\mathbf f(x,\mathbf y)$:
+\textbf{la misma forma que una sola EDO}. Cada método se aplica a todas las variables en cada paso antes de pasar al
+siguiente. En RK4 hay que calcular primero las $k_1$ de \emph{todas} las variables, luego todas las $k_2$, y así
+sucesivamente, porque cada $k$ de una variable depende de las predicciones de todas (p.~575).
+
+\subsubsection*{Reducción de una EDO de orden superior}
+Una EDO de orden $n$ se convierte en un sistema de $n$ EDO de primer orden definiendo como nuevas variables la
+función y sus derivadas hasta el orden $n-1$ (Chapra y Canale, 2015, ecs.~PT7.2 a PT7.6, pp.~545--546). Para el
+sistema masa-resorte con amortiguamiento,
+\[
+m\frac{d^2x}{dt^2}+c\frac{dx}{dt}+kx=0 ,
+\]
+se define la velocidad $v=dx/dt$; entonces $dv/dt=d^2x/dt^2$ y la ecuación queda
+\[
+\frac{dx}{dt}=v,\qquad \frac{dv}{dt}=-\frac{c\,v+k\,x}{m},\qquad x(0)=x_0,\quad v(0)=v_0 .
+\]
+\begin{definicion}{Receta para reducir una EDO de orden $n$}
+\begin{enumerate}[nosep]
+  \item Despejar la derivada de mayor orden: $y^{(n)}=g\bigl(x,y,y',\dots,y^{(n-1)}\bigr)$.
+  \item Definir $z_1=y$, $z_2=y'$, \dots, $z_n=y^{(n-1)}$.
+  \item Escribir $z_1'=z_2$, $z_2'=z_3$, \dots, $z_{n-1}'=z_n$ y $z_n'=g(x,z_1,\dots,z_n)$.
+  \item Las $n$ condiciones iniciales son $y(x_0),\,y'(x_0),\dots,y^{(n-1)}(x_0)$.
+\end{enumerate}
+\end{definicion}
+
+\subsection{Método y algoritmo}
+\begin{definicion}{Algoritmo RK4 para una EDO o un sistema (figuras 25.17 y 25.18, pp.~573 y 577)}
+\begin{enumerate}[nosep]
+  \item Datos: $\mathbf f(x,\mathbf y)$, $x_0$, $\mathbf y_0$ (vector si es un sistema), $x_f$, $h$.
+  \item $n=(x_f-x_0)/h$; $x_i=x_0+ih$.
+  \item Para $i=0,\dots,n-1$:
+    \begin{itemize}[nosep]
+      \item $\mathbf k_1=\mathbf f(x_i,\mathbf y_i)$
+      \item $\mathbf k_2=\mathbf f\bigl(x_i+\frac h2,\;\mathbf y_i+\mathbf k_1\frac h2\bigr)$
+      \item $\mathbf k_3=\mathbf f\bigl(x_i+\frac h2,\;\mathbf y_i+\mathbf k_2\frac h2\bigr)$
+      \item $\mathbf k_4=\mathbf f\bigl(x_i+h,\;\mathbf y_i+\mathbf k_3h\bigr)$
+      \item $\mathbf y_{i+1}=\mathbf y_i+\frac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)$
+    \end{itemize}
+\end{enumerate}
+Si $\mathbf y$ es un vector, cada $\mathbf k$ también lo es y todas las operaciones se hacen componente a
+componente.
+\end{definicion}
+
+\begin{ejemplo}{Ejemplo 3.1. Tres métodos RK de segundo orden}
+\fuente{Chapra y Canale (2015), ejemplo 25.6 y tabla 25.3, pp.~569--570.}
+\textbf{Enunciado.} Integre $y'=-2x^3+12x^2-20x+8.5$, $y(0)=1$, de $x=0$ a $x=4$ con $h=0.5$, con Heun, punto
+medio y Ralston.
+
+\textbf{Paso 1. Primer paso del punto medio.} $k_1=f(0)=8.5$ no interviene, porque $f$ solo depende de $x$:
+\[
+k_2=f(0.25)=-2(0.25)^3+12(0.25)^2-20(0.25)+8.5=4.21875,
+\]
+\[
+y(0.5)=1+4.21875(0.5)=3.109375 .
+\]
+La pendiente promedio verdadera en $[0,0.5]$ es $(3.21875-1)/0.5=4.4375$; la del punto medio está mucho más cerca
+que la de Euler ($8.5$).
+
+\textbf{Paso 2. Primer paso de Ralston.} $k_1=8.5$ y
+\[
+k_2=f(0.375)=-2(0.375)^3+12(0.375)^2-20(0.375)+8.5=2.58203125,
+\]
+\[
+\phi=\tfrac13(8.5)+\tfrac23(2.58203125)=4.5546875,\qquad y(0.5)=1+4.5546875(0.5)=3.27734375 .
+\]
+
+\textbf{Paso 3. Tabla completa} (salida de \texttt{codigo/runge\_kutta.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}cc cr cr cr@{}}
+\toprule
+& & \multicolumn{2}{c}{Heun} & \multicolumn{2}{c}{Punto medio} & \multicolumn{2}{c}{Ralston}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$x$ & $y$ verdadero & $y$ & $|\varepsilon_t|$ & $y$ & $|\varepsilon_t|$ & $y$ & $|\varepsilon_t|$\\
+\midrule
+0.5 & 3.21875 & 3.43750 & 6.8 & 3.109375 & 3.4 & 3.277344 & 1.8\\
+1.0 & 3.00000 & 3.37500 & 12.5 & 2.812500 & 6.2 & 3.101562 & 3.4\\
+1.5 & 2.21875 & 2.68750 & 21.1 & 1.984375 & 10.6 & 2.347656 & 5.8\\
+2.0 & 2.00000 & 2.50000 & 25.0 & 1.750000 & 12.5 & 2.140625 & 7.0\\
+2.5 & 2.71875 & 3.18750 & 17.2 & 2.484375 & 8.6 & 2.855469 & 5.0\\
+3.0 & 4.00000 & 4.37500 & 9.4 & 3.812500 & 4.7 & 4.117188 & 2.9\\
+3.5 & 4.71875 & 4.93750 & 4.6 & 4.609375 & 2.3 & 4.800781 & 1.7\\
+4.0 & 3.00000 & 3.00000 & 0.0 & 3.000000 & 0.0 & 3.031250 & 1.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Los tres son muy superiores a Euler (tabla 25.1, con errores de hasta $133\,\%$). En este
+problema Ralston da el menor error en casi todos los nodos, pero con otras EDO el orden puede cambiar. En $x=4$ Heun y
+el punto medio coinciden con el valor verdadero por la compensación de errores vista en el capítulo 2.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+Dos valores son empates exactos de redondeo: el error del punto medio en $x=1$ es exactamente $6.25\,\%$ y el
+valor de Ralston en $x=1$ es $3.1015625$. El libro los redondea hacia arriba ($6.3$ y $3.101563$); Python los
+redondea al dígito par ($6.2$ y $3.101562$). Los demás valores coinciden con la tabla 25.3.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.2. Método clásico RK de cuarto orden}
+\fuente{Chapra y Canale (2015), ejemplo 25.7, pp.~571--572.}
+\textbf{Enunciado.} (a) Integre $y'=-2x^3+12x^2-20x+8.5$, $y(0)=1$, con RK4 y $h=0.5$.
+(b) Dé un paso de RK4 con $h=0.5$ para $y'=4e^{0.8x}-0.5y$, $y(0)=2$. Valor verdadero: $y(0.5)=3.751521$.
+
+\textbf{Parte (a).} Como $f$ solo depende de $x$: $k_1=f(0)=8.5$, $k_2=k_3=f(0.25)=4.21875$ y $k_4=f(0.5)=1.25$.
+\[
+y(0.5)=1+\frac16\bigl[8.5+2(4.21875)+2(4.21875)+1.25\bigr](0.5)=3.21875 ,
+\]
+que es \textbf{exacto}: la solución es un polinomio de cuarto grado. El programa confirma que el error es cero en
+todos los nodos hasta $x=4$.
+
+\textbf{Parte (b). Paso 1.} Pendiente al inicio: $k_1=f(0,2)=4-1=3$.
+
+\textbf{Paso 2.} Predicción en el punto medio con $k_1$: $y=2+3(0.25)=2.75$, y
+\[
+k_2=f(0.25,\,2.75)=4e^{0.2}-0.5(2.75)=4.885611-1.375=3.510611 .
+\]
+
+\textbf{Paso 3.} Nueva predicción en el punto medio con $k_2$: $y=2+3.510611(0.25)=2.877653$, y
+\[
+k_3=f(0.25,\,2.877653)=4.885611-1.438826=3.446785 .
+\]
+
+\textbf{Paso 4.} Predicción al final con $k_3$: $y=2+3.446785(0.5)=3.723392$, y
+\[
+k_4=f(0.5,\,3.723392)=4e^{0.4}-0.5(3.723392)=5.967299-1.861696=4.105603 .
+\]
+
+\textbf{Paso 5.} Pendiente promedio y resultado:
+\[
+\phi=\frac16\bigl[3+2(3.510611)+2(3.446785)+4.105603\bigr]=3.503399,
+\]
+\[
+y(0.5)=2+3.503399(0.5)=3.751699 .
+\]
+El error es $|\varepsilon_t|=0.005\,\%$, con un solo paso de $h=0.5$.
+\end{ejemplo}
+
+\begin{nota}[Dos diferencias con el libro]
+En la solución del ejemplo 25.7b, Chapra y Canale (2015, p.~572) escriben $y(0.5)=2+3.071785(0.5)$ para la
+predicción del paso 4; la pendiente correcta es $k_3=3.446785$, que sí da el $3.723392$ del libro. Al final, el
+libro da $y(0.5)=3.751669$; el producto correcto es $2+3.503399(0.5)=3.751699$.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.3. Error contra trabajo computacional}
+\fuente{Chapra y Canale (2015), ejemplo 25.8 y figura 25.16, p.~573 (con Euler, Heun, Ralston y RK4).}
+\textbf{Enunciado.} Resuelva $y'=4e^{0.8x}-0.5y$, $y(0)=2$, hasta $x=4$, donde $y(4)=75.33896$, con varios tamaños
+de paso. Compare los métodos según el \textbf{trabajo computacional}, el número total de evaluaciones de $f$
+(ec.~E25.8.1):
+\[
+\text{trabajo}=n_f\,\frac{b-a}{h},\qquad n_f=1\ \text{(Euler)},\ 2\ \text{(RK2)},\ 4\ \text{(RK4)}.
+\]
+
+\textbf{Resultados} (salida de \texttt{codigo/error\_vs\_trabajo.py}, $|\varepsilon_t|$ en \%):
+\begin{center}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$h$ & Euler & Heun & Ralston & RK4\\
+\midrule
+1 & $2.45\times10^{1}$ & $1.06\times10^{1}$ & $5.39$ & $1.33\times10^{-1}$\\
+0.5 & $1.23\times10^{1}$ & $2.52$ & $1.37$ & $8.46\times10^{-3}$\\
+0.25 & $6.14$ & $6.10\times10^{-1}$ & $3.41\times10^{-1}$ & $5.28\times10^{-4}$\\
+0.125 & $3.06$ & $1.50\times10^{-1}$ & $8.48\times10^{-2}$ & $3.28\times10^{-5}$\\
+0.0625 & $1.53$ & $3.70\times10^{-2}$ & $2.12\times10^{-2}$ & $2.05\times10^{-6}$\\
+\midrule
+cociente al dividir $h$ entre 2 & 2.0 & 4.1 & 4.0 & 16.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con el mismo trabajo, 64 evaluaciones de $f$, el error es $1.5\,\%$ con Euler ($h=0.0625$), $0.15\,\%$ con Heun
+($h=0.125$), $0.085\,\%$ con Ralston y $0.00053\,\%$ con RK4 ($h=0.25$).
+
+\textbf{Interpretación.} Los cocientes confirman los órdenes 1, 2 y 4. En la figura~\ref{fig:error-trabajo}, cada
+método es una recta en escala logarítmica cuya pendiente es su orden: \textbf{los métodos de mayor orden dan más
+exactitud con el mismo trabajo} (p.~573). RK4 con 16 evaluaciones ya es más exacto que Euler con 128.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{error-trabajo.png}
+\caption{Error relativo en $x=4$ contra trabajo computacional (compárese con la figura 25.16 de Chapra y Canale,
+2015, p.~573). Figura generada con \texttt{codigo/error\_vs\_trabajo.py}.}
+\label{fig:error-trabajo}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 3.4. Un sistema de dos EDO con Euler y con RK4}
+\fuente{Chapra y Canale (2015), ejemplos 25.9 y 25.10, pp.~574--576.}
+\textbf{Enunciado.} Resuelva hasta $x=2$ con $h=0.5$:
+\[
+\frac{dy_1}{dx}=-0.5y_1,\qquad \frac{dy_2}{dx}=4-0.3y_2-0.1y_1,\qquad y_1(0)=4,\quad y_2(0)=6 .
+\]
+
+\textbf{Paso 1. Euler.} Se aplica a cada variable con los valores \emph{del inicio} del intervalo:
+\[
+y_1(0.5)=4+[-0.5(4)](0.5)=3,\qquad y_2(0.5)=6+[4-0.3(6)-0.1(4)](0.5)=6.9 .
+\]
+En la segunda ecuación se usa $y_1=4$, no el $y_1=3$ recién calculado.
+
+\textbf{Paso 2. RK4: pendientes al inicio} ($k_{j,m}$: pendiente $j$ de la variable $m$):
+\[
+k_{1,1}=f_1(0,4,6)=-2,\qquad k_{1,2}=f_2(0,4,6)=4-1.8-0.4=1.8 .
+\]
+
+\textbf{Paso 3. Primera predicción en el punto medio} (con las dos $k_1$):
+$y_1=4+(-2)(0.25)=3.5$, $y_2=6+1.8(0.25)=6.45$, y
+\[
+k_{2,1}=f_1(0.25,\,3.5,\,6.45)=-1.75,\qquad k_{2,2}=f_2(0.25,\,3.5,\,6.45)=4-1.935-0.35=1.715 .
+\]
+
+\textbf{Paso 4. Segunda predicción en el punto medio} (con las $k_2$): $y_1=4+(-1.75)(0.25)=3.5625$,
+$y_2=6+1.715(0.25)=6.42875$, y
+\[
+k_{3,1}=-1.78125,\qquad k_{3,2}=4-1.928625-0.35625=1.715125 .
+\]
+
+\textbf{Paso 5. Predicción al final} (con las $k_3$): $y_1=4-1.78125(0.5)=3.109375$,
+$y_2=6+1.715125(0.5)=6.857563$, y
+\[
+k_{4,1}=-1.554688,\qquad k_{4,2}=1.631794 .
+\]
+
+\textbf{Paso 6. Combinar:}
+\[
+\begin{aligned}
+y_1(0.5)&=4+\tfrac16\bigl[-2+2(-1.75-1.78125)-1.554688\bigr](0.5)=3.115234,\\
+y_2(0.5)&=6+\tfrac16\bigl[1.8+2(1.715+1.715125)+1.631794\bigr](0.5)=6.857670 .
+\end{aligned}
+\]
+
+\textbf{Paso 7. Resto del intervalo} (salida de \texttt{codigo/sistemas\_edo.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & $y_1$ Euler & $y_2$ Euler & $y_1$ RK4 & $y_2$ RK4\\
+\midrule
+0.5 & 3.000000 & 6.900000 & 3.115234 & 6.857670\\
+1.0 & 2.250000 & 7.715000 & 2.426171 & 7.632106\\
+1.5 & 1.687500 & 8.445250 & 1.889523 & 8.326886\\
+2.0 & 1.265625 & 9.094088 & 1.471577 & 8.946865\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} La primera ecuación tiene solución $y_1=4e^{-0.5x}$, con $y_1(2)=1.471518$: RK4 tiene un
+error de $0.004\,\%$ y Euler de $14\,\%$. Los valores coinciden con los del libro (el último de Euler difiere en la
+sexta cifra decimal por redondeo: $9.094087$ en el libro).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.5. Sistema masa-resorte amortiguado (Mecatrónica)}
+\fuente{Ejemplo propio; la reducción a sistema sigue las ecs.~PT7.2 a PT7.6 de Chapra y Canale (2015).}
+\textbf{Enunciado.} Una masa $m=2$~kg está unida a un resorte $k=50$~N/m y a un amortiguador $c=1.2$~N·s/m. Se
+desplaza $x_0=0.1$~m y se suelta desde el reposo. Simule 10~s con Euler y con RK4, $h=0.05$~s.
+
+\textbf{Paso 1. Reducir a sistema.} Con $v=dx/dt$:
+\[
+\frac{dx}{dt}=v,\qquad \frac{dv}{dt}=-\frac{1.2\,v+50\,x}{2},\qquad x(0)=0.1,\quad v(0)=0 .
+\]
+Datos del sistema: $\omega_n=\sqrt{k/m}=5$~rad/s, razón de amortiguamiento $\zeta=c/(2\sqrt{km})=0.06$
+(subamortiguado), periodo $T=2\pi/\omega_d=1.2589$~s. La solución exacta es
+$x=e^{-\zeta\omega_nt}\bigl(x_0\cos\omega_dt+\frac{\zeta\omega_nx_0}{\omega_d}\sin\omega_dt\bigr)$, con
+$\omega_d=\omega_n\sqrt{1-\zeta^2}$.
+
+\textbf{Paso 2. Primer paso de RK4.} Con $\mathbf y=(x,v)$:
+\[
+\begin{aligned}
+\mathbf k_1&=\mathbf f(0;\,0.1,\,0)=\bigl(0,\;-\tfrac{0+5}{2}\bigr)=(0,\,-2.5)\\
+\mathbf k_2&=\mathbf f(0.025;\,0.1,\,-0.0625)=(-0.0625,\,-2.4625)\\
+\mathbf k_3&=\mathbf f(0.025;\,0.0984375,\,-0.0615625)=(-0.0615625,\,-2.4240)\\
+\mathbf k_4&=\mathbf f(0.05;\,0.0969219,\,-0.1212)=(-0.1212,\,-2.3503)
+\end{aligned}
+\]
+\[
+x(0.05)=0.1+\tfrac{0.05}{6}\bigl[0+2(-0.0625)+2(-0.0615625)-0.1212\bigr]=0.096922~\text{m},
+\]
+igual a la solución exacta con seis cifras.
+
+\textbf{Paso 3. Simulación completa} (salida de \texttt{codigo/masa\_resorte.py}, $x$ en metros):
+\begin{center}
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$t$ (s) & exacta & Euler & RK4\\
+\midrule
+1 & 0.01609 & 0.02607 & 0.01608\\
+2 & $-0.04832$ & $-0.17181$ & $-0.04833$\\
+5 & 0.02172 & 0.46043 & 0.02172\\
+10 & 0.00456 & 1.87699 & 0.00456\\
+\bottomrule
+\end{tabular}
+\end{center}
+El error máximo de RK4 en los 10~s es $2\times10^{-5}$~m. La energía mecánica $\frac12mv^2+\frac12kx^2$ empieza en
+$0.25$~J y debe disminuir por el amortiguador: con RK4 queda en $0.0006$~J, pero con Euler sube a $141.7$~J.
+
+\textbf{Interpretación.} Euler hace que la oscilación \textbf{crezca} en vez de amortiguarse
+(figura~\ref{fig:masa-resorte}): ``crea'' energía, algo físicamente imposible. Es la misma falla que Chapra y Canale
+(2015, p.~642) señalan para el péndulo resuelto con Euler. En un sistema oscilatorio poco amortiguado, Euler es
+inestable salvo con pasos muy pequeños; RK4 reproduce la solución con pasos de $1/25$ del periodo. Para
+Mecatrónica la lección es directa: un simulador de un mecanismo con Euler y un paso ``razonable'' puede predecir
+vibraciones que no existen.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{masa-resorte.png}
+\caption{Oscilación amortiguada con Euler y RK4, $h=0.05$~s. Figura generada con \texttt{codigo/masa\_resorte.py}.}
+\label{fig:masa-resorte}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 3.6. Respuesta al escalón de un circuito RLC serie (Electrónica)}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Un circuito RLC serie con $R=10~\Omega$, $L=0.1$~H y $C=100~\mu$F, inicialmente descargado,
+se conecta en $t=0$ a una fuente de $V=10$~V. Calcule el voltaje del condensador durante 100~ms con RK4 y $h=0.5$~ms.
+
+\textbf{Paso 1. Modelo.} Por la ley de voltajes de Kirchhoff, $L\frac{di}{dt}+Ri+v_C=V$, y en el condensador
+$C\frac{dv_C}{dt}=i$. Con $\mathbf y=(v_C,\,i)$:
+\[
+\frac{dv_C}{dt}=\frac iC,\qquad \frac{di}{dt}=\frac{V-Ri-v_C}{L},\qquad v_C(0)=0,\quad i(0)=0 .
+\]
+(Es la reducción de la EDO de segundo orden $LC\,\ddot v_C+RC\,\dot v_C+v_C=V$.) Con $\alpha=R/2L=50$~s$^{-1}$ y
+$\omega_0=1/\sqrt{LC}=316.23$~rad/s, como $\alpha<\omega_0$ la respuesta es \textbf{subamortiguada}, con
+$\omega_d=\sqrt{\omega_0^2-\alpha^2}=312.25$~rad/s (periodo $20.12$~ms). La solución exacta es
+$v_C=V\bigl[1-e^{-\alpha t}\bigl(\cos\omega_dt+\frac{\alpha}{\omega_d}\sin\omega_dt\bigr)\bigr]$.
+
+\textbf{Paso 2. Primer paso de RK4} ($h=0.0005$~s):
+\[
+\begin{aligned}
+\mathbf k_1&=\mathbf f(0;\;0,\;0)=\bigl(0,\;\tfrac{10}{0.1}\bigr)=(0~\text{V/s},\;100~\text{A/s})\\
+\mathbf k_2&=\mathbf f(0.25~\text{ms};\;0,\;0.025)=(250,\;97.5)\\
+\mathbf k_3&=\mathbf f(0.25~\text{ms};\;0.0625,\;0.024375)=(243.75,\;96.9375)\\
+\mathbf k_4&=\mathbf f(0.5~\text{ms};\;0.121875,\;0.048469)=(484.69,\;93.934)
+\end{aligned}
+\]
+\[
+v_C(0.5~\text{ms})=0+\tfrac{0.0005}{6}\bigl[0+2(250)+2(243.75)+484.69\bigr]=0.122682~\text{V}
+\]
+(exacto: $0.122687$~V).
+
+\textbf{Paso 3. Resultados} (salida de \texttt{codigo/circuito\_rlc.py}): el pico de $v_C$ es $16.05$~V cerca de
+$t=10$~ms (exacto: $16.0468$~V en $t=\pi/\omega_d=10.06$~ms), un sobrepaso del $60\,\%$ sobre los 10~V de la
+fuente. El error máximo de RK4 en los 100~ms es $1.2\times10^{-4}$~V; con $h=1$~ms sube a $2.0\times10^{-3}$~V
+(cociente 16, orden 4) y con $h=2$~ms, a $3.2\times10^{-2}$~V.
+
+\textbf{Interpretación.} El condensador sobrepasa el voltaje de la fuente y oscila antes de estabilizarse
+(figura~\ref{fig:rlc}). Un diseñador debe elegir componentes que soporten ese pico. Con unos 40 pasos por periodo,
+RK4 es más que suficiente; la regla práctica es que $h$ sea una fracción pequeña del periodo de oscilación y de la
+constante de tiempo $1/\alpha$.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{circuito-rlc.png}
+\caption{Voltaje del condensador en el circuito RLC subamortiguado. Figura generada con \texttt{codigo/circuito\_rlc.py}.}
+\label{fig:rlc}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/runge\_kutta.py} contiene \texttt{rk2} (con el parámetro $a_2$ para elegir Heun, punto medio o
+Ralston) y \texttt{rk4}. Las dos funciones aceptan una sola EDO o un sistema: si \texttt{y0} es un vector, cada
+$k$ es un vector y NumPy hace las operaciones componente a componente.
+\codigo[firstline=24,lastline=35]{runge_kutta.py}
+Para un sistema, la función \texttt{f} recibe el vector de estado y devuelve el vector de pendientes. Para el
+circuito RLC:
+\codigo[firstline=20,lastline=22]{circuito_rlc.py}
+y la llamada es \texttt{t, y = rk4(f, 0, np.array([0.0, 0.0]), 0.1, 0.5e-3)}; la columna \texttt{y[:, 0]} es $v_C$
+y \texttt{y[:, 1]} es $i$.
+
+\subsubsection*{La función de SciPy}
+En la práctica profesional se usa \texttt{scipy.integrate.solve\_ivp}, que por omisión aplica un método RK de
+orden 5(4) con \textbf{paso adaptativo}: ajusta $h$ automáticamente para cumplir una tolerancia (Chapra y Canale,
+2015, sección 25.5, describe la idea). Para el circuito RLC:
+\begin{salida}
+sol = solve_ivp(f, (0, 0.1), [0.0, 0.0], method="RK45",
+                rtol=1e-8, atol=1e-10, t_eval=t)
+solve_ivp (RK45 adaptativo): 201 puntos de salida, 1772 evaluaciones
+de f, máximo error 6.71e-08 V
+\end{salida}
+\begin{cuidado}[Convenciones de \texttt{solve\_ivp}]
+La función \texttt{f} debe tener la forma \texttt{f(t, y)}, en ese orden, como las de esta guía. El intervalo se
+da como una tupla \texttt{(t0, tf)}. El resultado \texttt{sol.y} tiene una \emph{fila} por variable
+(\texttt{sol.y[0]} es $v_C$), al revés que \texttt{rk4} de esta guía, que devuelve una columna por variable. Las
+tolerancias por omisión ($\texttt{rtol}=10^{-3}$) son bajas para trabajos de precisión: conviene indicarlas.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Los métodos RK combinan varias pendientes para igualar la serie de Taylor sin derivar $f$. Heun, el punto
+        medio y Ralston son RK2; Euler es RK1.
+  \item RK4 cuesta cuatro evaluaciones de $f$ por paso, pero su error global es $O(h^4)$: con el mismo trabajo es
+        mucho más exacto que los métodos de orden 1 y 2. Es el método de referencia para problemas no rígidos.
+  \item Si $f$ depende solo de $x$, RK2 (Heun) es el trapecio y RK4 es Simpson 1/3: los métodos para EDO
+        generalizan la integración numérica.
+  \item Toda EDO de orden $n$ se reduce a $n$ EDO de primer orden. Los métodos se aplican sin cambios, con vectores;
+        en RK4 se calculan todas las $k_1$, luego todas las $k_2$, etc.
+  \item En sistemas oscilatorios, Euler puede crear energía y volverse inestable; RK4 conserva el comportamiento
+        físico con pasos razonables (unos 20 a 40 por periodo).
+  \item Para elegir $h$, compare con la escala de tiempo más rápida del sistema y verifique repitiendo con $h/2$. Si
+        el sistema tiene escalas de tiempo muy distintas (EDO rígidas), se necesitan métodos implícitos, que están
+        fuera del alcance de esta unidad (Chapra y Canale, 2015, cap.~26).
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Dé un paso de RK4 con $h=0.2$ para $y'=-2xy$, $y(0)=1$. Compare con la solución exacta $y=e^{-x^2}$.
+        \emph{Respuesta:} $k_1=0$, $k_2=-0.2$, $k_3=-0.196$, $k_4=-0.38432$; $y(0.2)=0.960789$; exacta
+        $0.960789$.
+  \item Reduzca a un sistema de primer orden la EDO $\ddot\theta+0.5\dot\theta+9\theta=0$, con $\theta(0)=0.2$,
+        $\dot\theta(0)=0$, y dé un paso de Euler con $h=0.1$. \emph{Respuesta:} $\theta'=\omega$,
+        $\omega'=-0.5\omega-9\theta$; $\theta(0.1)=0.2$, $\omega(0.1)=-0.18$.
+  \item Con \texttt{rk4}, resuelva el ejemplo 3.4 con $h=0.25$ y compare $y_1(2)$ con el valor exacto
+        $4e^{-1}$. ¿Cuánto bajó el error respecto a $h=0.5$? \emph{Respuesta:} $y_1(2)=1.471521$; el error baja
+        de $5.9\times10^{-5}$ a $3.3\times10^{-6}$ (cociente 18, cercano al 16 del orden 4).
+\end{enumerate}

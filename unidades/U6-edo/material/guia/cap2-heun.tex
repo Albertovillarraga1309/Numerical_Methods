@@ -1,0 +1,394 @@
+% ==================================================================
+\section{Mejoras del método de Euler: Heun y punto medio}
+\lectura{Chapra y Canale (2015), cap.~25, sección 25.2, mejoras del método de Euler (pp.~561--566).}
+% ==================================================================
+
+\subsection{Motivación}
+El defecto principal de Euler es suponer que la pendiente al inicio del intervalo vale en todo el intervalo
+(Chapra y Canale, 2015, p.~561). En el ejemplo 1.1, la tangente ``llegaba tarde'' a cada cambio de tendencia, y en
+el ejemplo 1.3 hicieron falta 5000 pasos para bajar el error de $0.1\,\%$. Hay dos correcciones sencillas que
+evalúan la EDO en un segundo punto del intervalo para estimar mejor la pendiente promedio:
+\begin{itemize}[nosep]
+  \item \textbf{Heun} (Euler mejorado): promedia las pendientes al inicio y al final del intervalo.
+  \item \textbf{Punto medio} (polígono mejorado o Euler modificado): usa la pendiente en el centro del intervalo.
+\end{itemize}
+Ambos son de \textbf{segundo orden}: al dividir $h$ entre dos, el error global se divide entre cuatro. Cuestan dos
+evaluaciones de $f$ por paso en lugar de una, pero, como se verá, la exactitud ganada compensa con creces ese costo.
+En el capítulo 3 se mostrará que los dos son casos particulares de los métodos de Runge-Kutta de segundo orden.
+
+\subsection{Fundamento matemático}
+Integrando la EDO $y'=f(x,y)$ entre $x_i$ y $x_{i+1}$ se obtiene una relación exacta (Chapra y Canale, 2015,
+ecs.~25.19 a 25.21, p.~564):
+\[
+y_{i+1}=y_i+\int_{x_i}^{x_{i+1}}f\bigl(x,y(x)\bigr)\,dx .
+\]
+La integral dividida entre $h$ es la \textbf{pendiente promedio} del intervalo. Cada método de un paso es una
+manera de aproximar esa integral:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Método & Aproximación de la integral & Fórmula de la Unidad 5\\
+\midrule
+Euler & $h\,f(x_i,y_i)$ & rectángulo con el punto izquierdo\\
+Heun & $\frac h2\bigl[f(x_i,y_i)+f(x_{i+1},y_{i+1})\bigr]$ & regla del trapecio\\
+Punto medio & $h\,f\bigl(x_{i+1/2},y_{i+1/2}\bigr)$ & regla del punto medio (Newton-Cotes abierta)\\
+\bottomrule
+\end{tabular}
+\end{center}
+El problema es que Heun y el punto medio necesitan $y$ en puntos donde todavía no se conoce ($x_{i+1}$ o
+$x_{i+1/2}$). La solución de ambos es \textbf{predecirlo con un paso de Euler}.
+
+\subsection{Método y algoritmo}
+\subsubsection*{Método de Heun}
+\begin{definicion}{Método de Heun (ecs.~25.15 y 25.16, p.~562)}
+\[
+\begin{aligned}
+\text{Predictor:}\quad & y^0_{i+1}=y_i+f(x_i,y_i)\,h\\[2pt]
+\text{Corrector:}\quad & y_{i+1}=y_i+\frac{f(x_i,y_i)+f\bigl(x_{i+1},y^0_{i+1}\bigr)}{2}\,h
+\end{aligned}
+\]
+\end{definicion}
+El predictor es un paso de Euler; con él se calcula la pendiente al final del intervalo, y el corrector avanza con
+el promedio de las dos pendientes (figura 25.9, p.~561). Es un método \textbf{predictor-corrector}.
+
+\textbf{Heun iterativo.} Como $y_{i+1}$ aparece a ambos lados del corrector, este se puede aplicar varias veces,
+cada vez con el último valor obtenido, hasta que el error aproximado (ec.~25.17, p.~562)
+\[
+|\varepsilon_a|=\left|\frac{y^j_{i+1}-y^{j-1}_{i+1}}{y^j_{i+1}}\right|100\,\%
+\]
+sea menor que una tolerancia $\varepsilon_s$. Las iteraciones \textbf{no convergen a la solución verdadera}, sino a la
+solución de la regla del trapecio, que tiene su propio error de truncamiento (p.~562). En esta guía, ``Heun'' sin más
+indicación significa una sola aplicación del corrector, que es la versión que pide el syllabus y la que se
+relaciona con Runge-Kutta.
+
+\textbf{Error de Heun.} Si $f$ depende solo de $x$, el predictor no hace falta y Heun es exactamente la regla del
+trapecio (ecs.~25.18 a 25.23, pp.~563--564). Su error local es el del trapecio (ec.~25.24):
+\[
+E_t=-\frac{f''(\xi)}{12}\,h^3 ,
+\]
+donde $f''$ es la tercera derivada de la solución. Error local $O(h^3)$ y global $O(h^2)$: \textbf{segundo orden}.
+Es exacto si la solución es una cuadrática.
+
+\subsubsection*{Método del punto medio}
+\begin{definicion}{Método del punto medio (ecs.~25.25 a 25.27, pp.~564--565)}
+\[
+\begin{aligned}
+& y_{i+1/2}=y_i+f(x_i,y_i)\,\frac h2\\[2pt]
+& y_{i+1}=y_i+f\bigl(x_{i+1/2},\,y_{i+1/2}\bigr)\,h,\qquad x_{i+1/2}=x_i+\frac h2
+\end{aligned}
+\]
+\end{definicion}
+Euler predice $y$ en el centro del intervalo; la pendiente allí se usa para avanzar el paso completo (figura 25.12,
+p.~565). Como $y_{i+1}$ no aparece a la derecha, no se puede iterar. La pendiente en el centro es una
+\textbf{diferencia centrada} (Unidad 5), con error $O(h^2)$ frente al $O(h)$ de la diferencia hacia adelante de
+Euler; por eso los errores local y global del punto medio son $O(h^3)$ y $O(h^2)$ (p.~565).
+
+\begin{definicion}{Algoritmos (figura 25.13, p.~566)}
+En cada paso $i=0,1,\dots,n-1$:
+
+\textbf{Heun:} $k_1=f(x_i,y_i)$;\; $y^0=y_i+k_1h$;\; $k_2=f(x_{i+1},y^0)$;\; $y_{i+1}=y_i+\frac{k_1+k_2}{2}h$.
+(Para Heun iterativo, repetir el cálculo de $k_2$ y del corrector con el último $y_{i+1}$ hasta que
+$|\varepsilon_a|\le\varepsilon_s$ o se alcance un número máximo de iteraciones.)
+
+\textbf{Punto medio:} $k_1=f(x_i,y_i)$;\; $y_m=y_i+k_1\frac h2$;\; $k_2=f\bigl(x_i+\frac h2,y_m\bigr)$;\;
+$y_{i+1}=y_i+k_2h$.
+\end{definicion}
+
+\begin{ejemplo}{Ejemplo 2.1. Método de Heun, con y sin iteración del corrector}
+\fuente{Chapra y Canale (2015), ejemplo 25.5 y tabla 25.2, pp.~562--563.}
+\textbf{Enunciado.} Integre $y'=4e^{0.8x}-0.5y$ desde $x=0$ hasta $x=4$ con $h=1$ y $y(0)=2$. La solución
+analítica es (ec.~E25.5.1)
+\[
+y=\frac{4}{1.3}\bigl(e^{0.8x}-e^{-0.5x}\bigr)+2e^{-0.5x},\qquad y(1)=6.194631 .
+\]
+
+\textbf{Paso 1. Pendiente inicial.} $k_1=f(0,2)=4e^0-0.5(2)=3$.
+
+\textbf{Paso 2. Predictor} (un paso de Euler): $y^0_1=2+3(1)=5$, con un error de $19.3\,\%$.
+
+\textbf{Paso 3. Pendiente al final del intervalo:}
+\[
+k_2=f(1,5)=4e^{0.8}-0.5(5)=8.902164-2.5=6.402164 .
+\]
+
+\textbf{Paso 4. Corrector.} La pendiente promedio es $\frac{3+6.402164}{2}=4.701082$ (la verdadera es
+$4.1946$, p.~563), y
+\[
+y_1=2+4.701082(1)=6.701082,\qquad \varepsilon_t=\frac{6.194631-6.701082}{6.194631}100\,\%=-8.18\,\%.
+\]
+Heun sin iteración reduce el error de Euler en un factor de 2.4.
+
+\textbf{Paso 5. Iterar el corrector} con el último valor:
+\[
+\begin{aligned}
+y_1&=2+\frac{3+4e^{0.8}-0.5(6.701082)}{2}(1)=6.275811 && |\varepsilon_t|=1.31\,\%\\
+y_1&=2+\frac{3+4e^{0.8}-0.5(6.275811)}{2}(1)=6.382129 && |\varepsilon_t|=3.03\,\%\\
+&\;\;\vdots\\
+y_1&=6.360865\ \text{(15 iteraciones)} && |\varepsilon_t|=2.68\,\%
+\end{aligned}
+\]
+
+\textbf{Paso 6. Tabla completa} (salida de \texttt{codigo/heun\_punto\_medio.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}ccrcrc@{}}
+\toprule
+& & \multicolumn{2}{c}{Heun, 1 iteración} & \multicolumn{2}{c}{Heun, 15 iteraciones}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$x$ & $y$ verdadero & $y$ & $|\varepsilon_t|$ (\%) & $y$ & $|\varepsilon_t|$ (\%)\\
+\midrule
+0 & 2.0000000 & 2.0000000 & 0.00 & 2.0000000 & 0.00\\
+1 & 6.1946314 & 6.7010819 & 8.18 & 6.3608655 & 2.68\\
+2 & 14.8439219 & 16.3197819 & 9.94 & 15.3022367 & 3.09\\
+3 & 33.6771718 & 37.1992489 & 10.46 & 34.7432761 & 3.17\\
+4 & 75.3389626 & 83.3377673 & 10.62 & 77.7350962 & 3.18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} El error no baja de forma monótona con las iteraciones: pasó de $1.31\,\%$ a $3.03\,\%$.
+Las iteraciones convergen a $6.360865$, que es la solución de la ecuación del trapecio
+$y_1=2+\frac{3+4e^{0.8}-0.5y_1}{2}$, no al valor verdadero. Iterar mejora la estimación del trapecio, pero no
+elimina su error de truncamiento; con un paso tan grande ($h=1$), ese error sigue siendo de casi $3\,\%$.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+Los valores coinciden con la tabla 25.2 de Chapra y Canale (2015, p.~562), salvo la última cifra de $y(4)$ con una
+iteración ($83.3377674$ en el libro), que es un efecto del redondeo. En la p.~563 el libro dice que, si la EDO solo
+depende de $x$, ``no se requiere el paso predictor [ecuación (25.16)]''; el predictor es la ecuación 25.15.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 2.2. Método del punto medio}
+\fuente{Ejemplo propio con la EDO del ejemplo 25.5 de Chapra y Canale (2015).}
+\textbf{Enunciado.} Resuelva el problema del ejemplo 2.1 con el método del punto medio y $h=1$.
+
+\textbf{Paso 1. Predecir $y$ en el centro del intervalo.} $k_1=f(0,2)=3$ y
+\[
+y_{1/2}=2+3\,\frac12=3.5 .
+\]
+
+\textbf{Paso 2. Pendiente en el punto medio.}
+\[
+k_2=f(0.5,\,3.5)=4e^{0.4}-0.5(3.5)=5.967299-1.75=4.217299 .
+\]
+Está mucho más cerca de la pendiente promedio verdadera, $4.1946$, que la de Heun ($4.701082$).
+
+\textbf{Paso 3. Avanzar el paso completo.}
+\[
+y_1=2+4.217299(1)=6.217299,\qquad |\varepsilon_t|=\frac{|6.194631-6.217299|}{6.194631}100\,\%=0.37\,\%.
+\]
+
+\textbf{Paso 4. Resto del intervalo} (salida de \texttt{codigo/heun\_punto\_medio.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & 1 & 2 & 3 & 4\\
+\midrule
+$y$ punto medio & 6.2172988 & 14.9407385 & 33.9411535 & 75.9686317\\
+$|\varepsilon_t|$ (\%) & 0.37 & 0.65 & 0.78 & 0.84\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Con el mismo trabajo (dos evaluaciones de $f$ por paso), el punto medio da aquí un error
+doce veces menor que Heun sin iterar. No es una regla general: los dos son de segundo orden, y cuál resulta mejor
+depende de la EDO. En este problema la pendiente crece rápido (por $e^{0.8x}$) y la pendiente al final del
+intervalo, que usa Heun, la sobrestima mucho.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.3. Orden 1 frente a orden 2}
+\fuente{Ejemplo 25.1 y figura 25.11 de Chapra y Canale (2015, pp.~553 y 564), extendido con el punto medio.}
+\textbf{Enunciado.} Resuelva $y'=-2x^3+12x^2-20x+8.5$, $y(0)=1$, con Euler, Heun y punto medio, y compare
+cómo baja el error en $x=3$ (donde $y=4$) al reducir $h$.
+
+\textbf{Paso 1. Primer paso con $h=0.5$.} Como $f$ solo depende de $x$, Heun es la regla del trapecio y el punto
+medio no necesita predictor:
+\[
+\begin{aligned}
+\text{Heun:}\quad & y_1=1+\frac{f(0)+f(0.5)}{2}(0.5)=1+\frac{8.5+1.25}{2}(0.5)=3.43750,\\
+\text{Punto medio:}\quad & y_1=1+f(0.25)(0.5)=1+4.21875(0.5)=3.10938,
+\end{aligned}
+\]
+con $f(0.25)=-2(0.015625)+12(0.0625)-20(0.25)+8.5=4.21875$. El valor verdadero es $3.21875$ y Euler daba $5.25$.
+
+\textbf{Paso 2. Error en $x=3$} (salida de \texttt{codigo/comparacion\_orden.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$h$ & Euler & Heun & Punto medio & evaluaciones de $f$ (Euler / Heun y PM)\\
+\midrule
+0.5 & 1.87500 & 0.37500 & 0.18750 & 6 / 12\\
+0.25 & 0.84375 & 0.09375 & 0.04688 & 12 / 24\\
+0.125 & 0.39844 & 0.02344 & 0.01172 & 24 / 48\\
+0.0625 & 0.19336 & 0.00586 & 0.00293 & 48 / 96\\
+\midrule
+cociente & $\approx2$ & 4 & 4 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Al dividir $h$ entre dos, el error de Euler se divide entre dos y el de Heun y el punto
+medio, entre cuatro. Con el mismo número de evaluaciones de $f$ (por ejemplo, 24: Euler con $h=0.125$ y Heun con
+$h=0.25$), Heun tiene un error cuatro veces menor, y la ventaja crece al reducir $h$. Como la EDO solo depende de
+$x$, el error de Heun en $x=3$ es exactamente el del trapecio compuesto de la Unidad 5:
+$-\frac{h^2}{12}\bigl[f'(3)-f'(0)\bigr]=-\frac{h^2}{12}(18)$, que para $h=0.5$ da $-0.375$. La
+figura~\ref{fig:heun-pm} muestra los tres métodos con $h=0.5$.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{euler-heun-punto-medio.png}
+\caption{Euler, Heun y punto medio con $h=0.5$ para la EDO del ejemplo 1.1 (compárese con la figura 25.11 de
+Chapra y Canale, 2015, p.~564). En $x=4$ Heun y el punto medio coinciden con la solución porque los errores de los
+pasos se compensan: $f'(4)=f'(0)$. Figura generada con \texttt{codigo/comparacion\_orden.py}.}
+\label{fig:heun-pm}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 2.4. Calentamiento de un transistor de potencia (Electrónica)}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Un transistor disipa $P=10$~W sobre un disipador. Con el modelo térmico de primer orden
+\[
+C_{th}\frac{dT}{dt}=P-\frac{T-T_a}{R_{th}},\qquad T(0)=T_a ,
+\]
+con $R_{th}=2.5$~°C/W, $C_{th}=20$~J/°C y $T_a=25$~°C, calcule la temperatura a los 100~s. La solución exacta es
+$T=T_a+PR_{th}\bigl(1-e^{-t/\tau}\bigr)$ con $\tau=R_{th}C_{th}=50$~s; la temperatura final es $50$~°C y
+$T(100)=46.6166$~°C.
+
+\textbf{Paso 1. Primer paso con $h=10$~s.} $f(t,T)=\bigl[P-(T-T_a)/R_{th}\bigr]/C_{th}$.
+\[
+\begin{aligned}
+\text{Euler:}\quad & k_1=f(0,25)=\tfrac{10-0}{20}=0.5~\text{°C/s}, & T_1&=25+0.5(10)=30.0000,\\
+\text{Heun:}\quad & k_2=f(10,\,30)=\tfrac{10-5/2.5}{20}=0.4, & T_1&=25+\tfrac{0.5+0.4}{2}(10)=29.5000,\\
+\text{Punto medio:}\quad & k_2=f(5,\,27.5)=\tfrac{10-2.5/2.5}{20}=0.45, & T_1&=25+0.45(10)=29.5000.
+\end{aligned}
+\]
+Exacta: $T(10)=29.5317$~°C.
+
+\textbf{Paso 2. Mismo trabajo, 20 evaluaciones de $f$} (salida de \texttt{codigo/temperatura\_transistor.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Método & $T(100)$ (°C) & error (°C)\\
+\midrule
+Euler, $h=5$~s & 46.9606 & $-0.3440$\\
+Heun, $h=10$~s & 46.5638 & 0.0528\\
+Punto medio, $h=10$~s & 46.5638 & 0.0528\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Con el mismo costo, Heun y el punto medio dan un error seis veces menor que Euler. Aquí los
+dos métodos de segundo orden coinciden: cuando $f$ es lineal en $T$ y no depende de $t$, ambos se reducen a
+$T_{i+1}=T_i+h\,k_1\bigl(1-\frac{h}{2\tau}\bigr)$. En problemas no lineales, como el siguiente, difieren.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.5. Crecimiento de usuarios de una aplicación (Sistemas)}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Una aplicación tiene $N_0=100$ usuarios y su crecimiento sigue el modelo logístico
+\[
+\frac{dN}{dt}=rN\Bigl(1-\frac NK\Bigr),\qquad r=0.5~\text{día}^{-1},\quad K=10\,000~\text{usuarios}.
+\]
+Al principio el crecimiento es casi exponencial; después se satura en la capacidad $K$ (servidores, mercado). La
+solución exacta es $N=K/\bigl[1+(K/N_0-1)e^{-rt}\bigr]$. Compare los tres métodos con $h=2$ días hasta $t=20$ días.
+
+\textbf{Paso 1. Primer paso.}
+{\small\[
+\begin{aligned}
+k_1&=f(0,100)=0.5(100)(1-0.01)=49.5, & \text{Euler: } N_1&=100+49.5(2)=199.00,\\
+k_2&=f(2,\,199)=0.5(199)(1-0.0199)=97.5199, & \text{Heun: } N_1&=100+\tfrac{49.5+97.5199}{2}(2)=247.02,\\
+k_m&=f(1,\,149.5)=0.5(149.5)(1-0.01495)=73.6325, & \text{P. medio: } N_1&=100+73.6325(2)=247.26.
+\end{aligned}
+\]}
+Exacta: $N(2)=10\,000/(1+99e^{-1})=267.24$.
+
+\textbf{Paso 2. Evolución} (salida de \texttt{codigo/usuarios\_logistico.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$t$ (días) & exacta & Euler & Heun & Punto medio\\
+\midrule
+4 & 694.5 & 394.0 & 599.5 & 601.6\\
+8 & 3554.6 & 1485.4 & 2956.6 & 3015.1\\
+12 & 8029.6 & 4744.0 & 7368.8 & 7649.7\\
+16 & 9678.6 & 9236.9 & 9328.6 & 9468.8\\
+20 & 9955.3 & 9999.7 & 9832.1 & 9871.9\\
+\bottomrule
+\end{tabular}
+\end{center}
+En $t=10$ días los errores son de $3248$ (Euler), $751$ (Heun) y $570$ usuarios (punto medio).
+
+\textbf{Interpretación.} El paso $h=2$ días es grande frente a la escala de tiempo del crecimiento ($1/r=2$ días),
+así que todos los métodos se atrasan en la fase de crecimiento rápido (figura~\ref{fig:logistico}). Euler llega a
+predecir la mitad de los usuarios en el día 8, lo que llevaría a subdimensionar los servidores; los métodos de
+segundo orden reducen ese error a menos de una cuarta parte. Para una predicción confiable hay que reducir $h$ o
+usar un método de mayor orden (capítulo 3).
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{usuarios-logistico.png}
+\caption{Modelo logístico de usuarios con $h=2$ días. Figura generada con \texttt{codigo/usuarios\_logistico.py}.}
+\label{fig:logistico}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/heun\_punto\_medio.py} contiene las dos funciones, con la misma forma de llamado que
+\texttt{euler}: \texttt{metodo(f, x0, y0, xf, h)} devuelve los arreglos de nodos y aproximaciones.
+\codigo[firstline=18,lastline=37]{heun_punto_medio.py}
+El argumento \texttt{iteraciones} controla cuántas veces se aplica el corrector; el valor por omisión, 1, es el
+Heun estándar. Con \texttt{es} se detiene antes si $|\varepsilon_a|\le\varepsilon_s$, como en el pseudocódigo de
+la figura 25.13c del libro.
+\codigo[firstline=40,lastline=50]{heun_punto_medio.py}
+La salida del programa para los ejemplos 2.1 y 2.2:
+\begin{salida}
+Pendiente inicial k1 = 3.000000;  predictor y1^0 = 5.000000
+  corrector  1: y1 = 6.701082   |et| =  8.18 %
+  corrector  2: y1 = 6.275811   |et| =  1.31 %
+  corrector  3: y1 = 6.382129   |et| =  3.03 %
+  corrector  4: y1 = 6.355550   |et| =  2.60 %
+  corrector 15: y1 = 6.360865   |et| =  2.68 %
+
+ x   y verdadero    Heun 1 it.  |et| %    Heun 15 it.  |et| %   Punto medio  |et| %
+ 1    6.1946314    6.7010819    8.18    6.3608655    2.68    6.2172988    0.37
+ ...
+ 4   75.3389626   83.3377673   10.62   77.7350962    3.18   75.9686317    0.84
+\end{salida}
+
+\begin{cuidado}[Comparar métodos con el mismo trabajo]
+Heun y el punto medio evalúan $f$ dos veces por paso. Para comparar con Euler de forma justa, Euler debe usar la
+mitad del paso. En los ejemplos 2.3 y 2.4, aun así, los métodos de segundo orden ganan. El costo de un método se mide
+en evaluaciones de $f$, que en problemas reales (un modelo de un robot, un circuito con muchos componentes) es la
+operación más cara.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Heun y el punto medio estiman la pendiente promedio con dos evaluaciones de $f$: al inicio y al final, o en
+        el centro. Son de \textbf{segundo orden}: error local $O(h^3)$, global $O(h^2)$.
+  \item Si la EDO solo depende de $x$, Heun es la regla del trapecio y el punto medio es la regla del punto medio:
+        resolver una EDO generaliza la integración numérica de la Unidad 5.
+  \item Iterar el corrector de Heun converge a la solución del trapecio, no a la verdadera, y el error puede crecer
+        entre iteraciones. Con un paso adecuado, una sola iteración suele bastar.
+  \item Ninguno de los dos es siempre mejor que el otro; en problemas lineales coinciden. Ambos superan a Euler aun
+        comparando con el mismo número de evaluaciones de $f$.
+  \item Con pasos grandes frente a la escala de tiempo del sistema, todos los métodos fallan. Para más exactitud con
+        pasos razonables se usa Runge-Kutta de cuarto orden (capítulo 3).
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Resuelva $\dfrac{dy}{dx}=y$, $y(0)=1$, hasta $x=1$ con Heun y con punto medio para $h=0.5$ y $h=0.25$.
+        Compare con $e$ y con los resultados de Euler del ejercicio 1 del capítulo 1.
+        \emph{Respuesta:} en este problema ambos dan $y_{i+1}=(1+h+h^2/2)\,y_i$: $2.640625$ ($h=0.5$) y
+        $2.694856$ ($h=0.25$); el error baja de $0.0777$ a $0.0234$ (cociente $3.3$).
+  \item Para $\dfrac{dy}{dx}=x+y$, $y(0)=1$, dé un paso de $h=0.1$ con Heun y con punto medio. La solución exacta
+        es $y=2e^x-x-1$. \emph{Respuesta:} ambos dan $1.11$; exacta $1.110342$.
+  \item En el ejemplo 2.1, aplique Heun con $h=0.5$ (una iteración) y verifique que el error en $x=4$ baja a una
+        cuarta parte aproximadamente. \emph{Respuesta:} $y(4)\approx77.2385$, $|\varepsilon_t|=2.52\,\%$ (frente a
+        $10.62\,\%$ con $h=1$; cociente $4.2$).
+\end{enumerate}
