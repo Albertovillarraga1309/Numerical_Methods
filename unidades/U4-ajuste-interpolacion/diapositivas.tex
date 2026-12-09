@@ -1213,4 +1213,70 @@ temperatura y humedad).
 \(f(5.5,4)\) en la solución; es \((5.25,4.8)\)). Programa: \texttt{splines\_runge\_bilineal.py}.}
 \end{frame}
 
+%==================================================
+% CIERRE DE LA UNIDAD
+%==================================================
+
+\subsection{Cierre de la unidad}
+
+\begin{frame}{Resumen de la unidad}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Regresión} (datos con error): la curva no pasa por los puntos; minimiza \(S_r=\sum e_i^2\).
+        Calidad: \(s_{y/x}\) y \(r^2\), y siempre una gráfica de los datos y los residuos.
+  \item \textbf{Linealización}: exponencial, potencias y saturación se ajustan con una recta tras transformar; los
+        errores se minimizan en la variable transformada.
+  \item \textbf{Polinomial y múltiple}: mínimos cuadrados lineales, ecuaciones normales \([Z]^T[Z]\{a\}=[Z]^T\{y\}\);
+        en la práctica, \texttt{np.linalg.lstsq}.
+  \item \textbf{Interpolación} (datos precisos): un único polinomio de grado \(\le n\) por \(n+1\) puntos.
+        Newton (agrega términos y estima el error) o Lagrange (fórmula directa).
+  \item Grado alto con puntos equiespaciados \(\Rightarrow\) \textbf{Runge}; Vandermonde mal condicionada.
+  \item \textbf{Trazadores}: polinomios de grado bajo por tramos; el cúbico natural se reduce a un sistema
+        tridiagonal (Thomas). Elegir la condición en los extremos según el problema.
+  \item En Python: \texttt{np.polyfit}, \texttt{np.linalg.lstsq}, \texttt{scipy.optimize.curve\_fit},
+        \texttt{np.interp}, \texttt{scipy.interpolate.CubicSpline}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Regresión lineal a mano: \(x=1,\dots,6\); \(y=2.1,\ 3.9,\ 6.2,\ 7.8,\ 10.1,\ 12.2\). Calcule \(a_0\), \(a_1\),
+        \(s_{y/x}\) y \(r^2\).
+  \item Descarga RC: \(t=0,\dots,5\)~ms; \(V=5.00,\ 3.68,\ 2.70,\ 1.99,\ 1.47,\ 1.08\)~V. Obtenga \(V_0\) y \(\tau\)
+        linealizando y con \texttt{curve\_fit}.
+  \item Estime \(\sqrt7\) con Newton usando \(\sqrt4\), \(\sqrt9\), \(\sqrt{16}\); luego agregue \(x=1\).
+  \item Trazador cúbico natural por \((0,1)\), \((1,3)\), \((2,2)\), \((3,5)\): \(f''(1)\), \(f''(2)\) y \(f(1.5)\).
+\end{enumerate}
+\medskip
+Son los ejercicios E1, E4, E8 y E11 de la \textbf{guía paso a paso de la Unidad 4}, que trae las respuestas y
+ejercicios por programa: sensor de temperatura, termopar y batería (Electrónica), motor, frenado y temperatura de un
+devanado (Mecatrónica), complejidad de un algoritmo (Sistemas).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U4-ajuste-interpolacion/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U4.tex}): seis capítulos con teoría, ejemplos resueltos (del libro y
+        propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código y 12 ejercicios con respuestas.
+\end{itemize}
+Los programas de la guía están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py}.
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 5, ajuste de curvas: introducción (p.~347), caps.~17 (regresión
+        por mínimos cuadrados, p.~358) y 18 (interpolación, p.~384); estudio de caso 20.2 (p.~441). Base de la
+        mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulos 3 y 8.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier.
+        Capítulos 16 y 17.
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{frame}
+
 \end{document}

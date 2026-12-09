@@ -1,0 +1,178 @@
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora (al menos los primeros pasos) y luego con Python, usando los
+programas de la unidad. Use 6 decimales salvo que se indique otra cosa. Las respuestas están al final del capítulo
+y se obtuvieron con \texttt{codigo/ejercicios\_respuestas.py}. Los ejercicios son propios de esta guía, sus datos son
+simulados y están ordenados por capítulo; los marcados con un programa son aplicaciones de ese campo, pero todos
+pueden resolverlos.
+
+\subsection*{Capítulo 1: estadística y regresión lineal}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Regresión lineal a mano.} Para los datos
+        \begin{center}
+        \begin{tabular}{c|cccccc}
+        $x$ & 1 & 2 & 3 & 4 & 5 & 6\\ \hline
+        $y$ & 2.1 & 3.9 & 6.2 & 7.8 & 10.1 & 12.2
+        \end{tabular}
+        \end{center}
+        calcule la media, la desviación estándar y el coeficiente de variación de $y$. Arme la tabla de sumas,
+        obtenga $a_0$ y $a_1$, y calcule $S_r$, $S_t$, $s_{y/x}$ y $r^2$.
+  \item \textbf{Calibración de un sensor de temperatura (Electrónica).} Un sensor analógico entrega
+        \begin{center}
+        \begin{tabular}{c|cccccc}
+        $T$ ($^\circ$C) & 20 & 30 & 40 & 50 & 60 & 70\\ \hline
+        $V$ (mV) & 201 & 302 & 398 & 503 & 597 & 702
+        \end{tabular}
+        \end{center}
+        (a) Ajuste $V=a_0+a_1T$ y dé la sensibilidad en mV/$^\circ$C, el error estándar y $r^2$. (b) ¿Qué temperatura
+        corresponde a una lectura de 455~mV? (c) Repita la regresión con $T$ como variable dependiente y compare la
+        temperatura estimada en (b). ¿Por qué no son exactamente las mismas rectas?
+\end{enumerate}
+
+\subsection*{Capítulo 2: linealización, regresión polinomial y múltiple}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=3]
+  \item \textbf{Complejidad de un algoritmo (Sistemas).} El tiempo de ejecución de un programa con entradas de
+        tamaño $n$ fue
+        \begin{center}
+        \begin{tabular}{c|ccccc}
+        $n$ & 1000 & 2000 & 4000 & 8000 & 16000\\ \hline
+        $t$ (ms) & 2.1 & 8.5 & 33.0 & 135 & 540
+        \end{tabular}
+        \end{center}
+        Ajuste el modelo de potencias $t=\alpha n^\beta$ linealizando con logaritmos base 10. ¿Qué orden de
+        complejidad sugiere $\beta$? Estime $t$ para $n=32000$ y diga por qué esa estimación es una extrapolación.
+  \item \textbf{Descarga de un condensador (Electrónica).} En un circuito RC se midió
+        \begin{center}
+        \begin{tabular}{c|cccccc}
+        $t$ (ms) & 0 & 1 & 2 & 3 & 4 & 5\\ \hline
+        $V$ (V) & 5.00 & 3.68 & 2.70 & 1.99 & 1.47 & 1.08
+        \end{tabular}
+        \end{center}
+        Ajuste $V=V_0e^{-t/\tau}$ linealizando con $\ln V$ y obtenga $V_0$ y la constante de tiempo $\tau$. Compare con
+        \texttt{scipy.optimize.curve\_fit} y explique por qué los dos resultados no son idénticos.
+  \item \textbf{Eficiencia de un motor.} La eficiencia de un motor según el porcentaje de carga es
+        \begin{center}
+        \begin{tabular}{c|cccccc}
+        carga $c$ (\%) & 10 & 20 & 40 & 60 & 80 & 100\\ \hline
+        $\eta$ (\%) & 55 & 70 & 82 & 86 & 85 & 80
+        \end{tabular}
+        \end{center}
+        Ajuste una parábola por mínimos cuadrados (escriba las ecuaciones normales), calcule $s_{y/x}$ y $r^2$, y
+        halle la carga de máxima eficiencia.
+  \item \textbf{Temperatura de un motor (Mecatrónica).} Se registró la temperatura del devanado $T_m$ con distintas
+        corrientes $I$ y temperaturas ambiente $T_a$:
+        \begin{center}
+        \begin{tabular}{c|cccccccc}
+        $I$ (A) & 2 & 4 & 6 & 8 & 4 & 6 & 8 & 2\\
+        $T_a$ ($^\circ$C) & 20 & 20 & 25 & 25 & 30 & 30 & 35 & 35\\ \hline
+        $T_m$ ($^\circ$C) & 28.1 & 37.9 & 54.2 & 67.8 & 47.6 & 59.1 & 77.3 & 42.8
+        \end{tabular}
+        \end{center}
+        Ajuste $T_m=a_0+a_1I+a_2T_a$ (escriba $[Z]^T[Z]$ y $[Z]^T\{y\}$). Estime $T_m$ con $I=7$~A y $T_a=28~^\circ$C,
+        y la corriente máxima para que $T_m\le80~^\circ$C cuando $T_a=35~^\circ$C.
+\end{enumerate}
+
+\subsection*{Capítulo 3: interpolación de Newton}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=7]
+  \item \textbf{Tabla de un termopar (Electrónica).} Una tabla de calibración da
+        \begin{center}
+        \begin{tabular}{c|ccccc}
+        $T$ ($^\circ$C) & 0 & 100 & 200 & 300 & 400\\ \hline
+        $E$ (mV) & 0.000 & 4.096 & 8.138 & 12.209 & 16.397
+        \end{tabular}
+        \end{center}
+        (a) Calcule la tabla de diferencias divididas. (b) Estime $E(250)$ con Newton de grados 0 a 4, tomando primero
+        los puntos más cercanos (200, 300, 100, 400, 0), y el error estimado de cada grado. (c) Con el polinomio
+        cúbico por 100, 200, 300 y 400~$^\circ$C, halle la temperatura que corresponde a 10~mV (interpolación inversa
+        y un método de raíces).
+  \item \textbf{Newton a mano.} Con $\sqrt4$, $\sqrt9$ y $\sqrt{16}$, estime $\sqrt7$ con Newton de grado 1 (puntos 4 y
+        9) y de grado 2, y calcule el error relativo verdadero. Agregue el punto $x=1$ y calcule el grado 3. ¿Mejoró?
+        Explíquelo con la forma del error (ec.~18.17).
+\end{enumerate}
+
+\subsection*{Capítulo 4: Lagrange, Vandermonde y fenómeno de Runge}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=9]
+  \item \textbf{Distancia de frenado de un vehículo autónomo (Mecatrónica).} Se midió
+        \begin{center}
+        \begin{tabular}{c|cccc}
+        $v$ (km/h) & 20 & 40 & 60 & 80\\ \hline
+        $d$ (m) & 6.1 & 16.3 & 31.2 & 51.0
+        \end{tabular}
+        \end{center}
+        (a) Calcule $L_0(50)$, $L_1(50)$ y $L_2(50)$ con los puntos 40, 60 y 80, verifique que suman 1 y estime
+        $d(50)$. (b) Estime $d(50)$ con los cuatro puntos. (c) Obtenga los coeficientes de la parábola de (a) con la
+        matriz de Vandermonde y halle la velocidad a la que la distancia de frenado es 40~m.
+  \item \textbf{Fenómeno de Runge.} Interpole $g(x)=1/(1+x^2)$ en $[-5,5]$ con polinomios de grado 6, 10 y 14, usando
+        puntos equiespaciados y nodos de Chebyshev $x_k=5\cos\frac{(2k+1)\pi}{2n+2}$. Calcule el error máximo en 2001
+        puntos y el número de condición de la matriz de Vandermonde con puntos equiespaciados. Comente los resultados.
+\end{enumerate}
+
+\subsection*{Capítulo 5: trazadores (splines)}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=11]
+  \item \textbf{Trazador cúbico natural a mano.} Para los puntos $(0,1)$, $(1,3)$, $(2,2)$ y $(3,5)$: (a) escriba las
+        dos ecuaciones (18.37) y halle $f''(1)$ y $f''(2)$; (b) evalúe el trazador en $x=0.5$, $1.5$ y $2.5$ con
+        (18.36); (c) compare con el trazador sujeto con $f'=0$ en los extremos (\texttt{bc\_type="clamped"}) y con el
+        polinomio de interpolación cúbico. ¿Dónde difieren más y por qué?
+  \item \textbf{Curva de descarga de una batería (Electrónica).} El voltaje en circuito abierto de una celda de litio
+        según su estado de carga (SoC) es
+        \begin{center}
+        \begin{tabular}{c|ccccccc}
+        SoC (\%) & 0 & 10 & 20 & 40 & 60 & 80 & 100\\ \hline
+        $V$ (V) & 3.00 & 3.45 & 3.60 & 3.70 & 3.80 & 3.95 & 4.20
+        \end{tabular}
+        \end{center}
+        Con un trazador cúbico natural: (a) estime $V$ en 30~\% y 90~\% y compare con el trazador lineal; (b) halle el
+        SoC que corresponde a 3.75~V; (c) halle dónde es mínima la pendiente $dV/d\text{SoC}$ entre 20 y 80~\% y
+        explique por qué es difícil estimar el SoC midiendo solo el voltaje en esa zona.
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Ej. & Respuesta\\
+\midrule
+E1 & $\bar y=7.05$, $s_y=3.782460$, c.v.\ $=53.65\,\%$. $\sum x_i=21$, $\sum y_i=42.3$, $\sum x_iy_i=183.4$,
+     $\sum x_i^2=91$. $a_1=2.02$, $a_0=-0.02$; $S_r=0.128$, $S_t=71.535$, $s_{y/x}=0.178885$, $r^2=0.998211$.\\
+E2 & (a) $V=1.1429+9.985714\,T$: sensibilidad $9.99$~mV/$^\circ$C, $s_{y/x}=2.6992$~mV, $r^2=0.999833$.
+     (b) $T=(455-1.1429)/9.985714=45.451~^\circ$C. (c) $T=-0.1069+0.100126\,V$, $T(455)=45.451~^\circ$C. Las rectas no
+     son inversas exactas: cada una minimiza los errores en una variable distinta (aquí la diferencia es mínima
+     porque $r^2\approx1$).\\
+E3 & $\log t=-5.678338+2.000221\log n$, $r^2=0.999974$; $t=2.0973\times10^{-6}\,n^{2.0002}$: complejidad
+     cuadrática, $O(n^2)$. $t(32000)\approx2152.6$~ms; es extrapolación porque $32000$ está fuera del rango medido.\\
+E4 & $\ln V=1.608407-0.306299\,t$, $r^2=0.999991$; $V_0=4.9948$~V, $\tau=3.2648$~ms. \texttt{curve\_fit}:
+     $V_0=4.9990$~V, $\tau=3.2595$~ms. Difieren porque la linealización minimiza los errores de $\ln V$, no
+     los de $V$.\\
+E5 & $\left[\begin{smallmatrix}6&310&22100\\310&22100&1801000\\22100&1801000&156650000\end{smallmatrix}\right]\{a\}
+     =\{458,\ 25190,\ 1818300\}$; $\eta=46.2926+1.217049\,c-0.00891588\,c^2$, $s_{y/x}=2.7238$, $r^2=0.968623$.
+     Máximo en $c=-a_1/(2a_2)=68.25\,\%$, con $\eta=87.83\,\%$.\\
+E6 & $[Z]^T[Z]=\left[\begin{smallmatrix}8&40&220\\40&240&1120\\220&1120&6300\end{smallmatrix}\right]$,
+     $[Z]^T\{y\}=\{414.8,\ 2324.4,\ 11774.5\}$; $T_m=-4.6896+5.7552\,I+1.0096\,T_a$, $s_{y/x}=1.1571$,
+     $r^2=0.996320$. $T_m(7,28)=63.87~^\circ$C. Corriente máxima: $8.58$~A.\\
+E7 & (a) $b_0=0$, $b_1=4.096\times10^{-2}$, $b_2=-2.7\times10^{-6}$, $b_3=1.383333\times10^{-8}$,
+     $b_4=2.083333\times10^{-12}$. (b) $E(250)$: 8.138, 10.1735, 10.169875, 10.164375, 10.164492~mV; errores
+     estimados $2.0355$, $-0.003625$, $-0.0055$, $0.000117$. (c) $T=245.957~^\circ$C.\\
+E8 & Diferencias: $b_0=2$, $b_1=0.2$, $b_2=-0.004762$. $f_1(7)=2.6$ ($\varepsilon_t=1.73\,\%$), $f_2(7)=2.628571$
+     ($0.65\,\%$). Con $x=1$: $f_3(7)=2.671429$ ($0.97\,\%$): empeora, porque el factor
+     $(7-4)(7-9)(7-16)(7-1)$ crece y las derivadas de $\sqrt x$ son grandes cerca de $x=1$.\\
+E9 & (a) $L_0=0.375$, $L_1=0.75$, $L_2=-0.125$ (suman 1); $d(50)=23.1375$~m. (b) $23.15$~m.
+     (c) $d=1.2+0.1325\,v+0.006125\,v^2$; $d=40$~m en $v=69.506$~km/h (la otra raíz, $-91.1$, no tiene sentido).\\
+E10 & Grado 6: error equiespaciado $0.6169$, Chebyshev $0.2642$, $\operatorname{cond}(V)=2.51\times10^4$.
+      Grado 10: $1.9156$, $0.1092$, $3.05\times10^7$. Grado 14: $7.1949$, $0.0466$, $4.66\times10^{10}$. Con puntos
+      equiespaciados el error crece con el grado; con Chebyshev disminuye. La condición crece muy rápido.\\
+E11 & (a) $4f''(1)+f''(2)=-18$, $f''(1)+4f''(2)=24$; $f''(1)=-6.4$, $f''(2)=7.6$. (b) Natural: $f(0.5)=2.4$,
+      $f(1.5)=2.425$, $f(2.5)=3.025$. (c) Sujeto: $1.95$, $2.375$, $3.675$; polinomio: $2.8125$, $2.4375$,
+      $2.5625$. Difieren más en los intervalos de los extremos, donde actúan las condiciones de frontera.\\
+E12 & (a) $V(30)=3.6557$~V y $V(90)=4.0662$~V (lineal: $3.65$ y $4.075$). (b) SoC $=50.68\,\%$ (lineal: $50\,\%$).
+      (c) Pendiente mínima $4.32$~mV/\% en SoC $\approx37\,\%$: un error de 10~mV en la medición equivale a más de
+      2~\% de SoC.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{nota}[Sobre los datos]
+Los datos de estos ejercicios son simulados para fines didácticos. No los use como especificaciones de sensores,
+motores o baterías reales: para eso se consultan las hojas de datos del fabricante.
+\end{nota}
