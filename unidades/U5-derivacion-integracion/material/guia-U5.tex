@@ -1,0 +1,52 @@
+% ==================================================================
+%  Guía paso a paso · Unidad 5: derivación e integración numérica
+%  Compilar con XeLaTeX desde la raíz del repositorio (ver estilo-material.tex de la Unidad 1)
+% ==================================================================
+\documentclass[11pt]{article}
+\newcommand{\rutaU}{unidades/U5-derivacion-integracion}
+\input{unidades/U1-errores-taylor-python/material/estilo-material}
+
+\begin{document}
+\portadaMaterial{Guía paso a paso}{Unidad 5: derivación e integración numérica}
+
+\tableofcontents
+\newpage
+
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+Esta guía desarrolla con detalle lo que las diapositivas de la Unidad 5 presentan en forma resumida.
+Cada capítulo sigue la misma secuencia: motivación, fundamento matemático, método y algoritmo, ejemplos
+resueltos paso a paso, implementación en Python, análisis de resultados y ejercicios.
+
+\begin{itemize}[nosep]
+  \item Todos los programas están en la carpeta \texttt{codigo/} de la unidad y se pueden ejecutar tal como aparecen.
+        Las salidas que se muestran son las que producen esos programas.
+  \item Los números se escriben con punto decimal, como en Python. El error verdadero es $E_t=$ valor exacto $-$
+        aproximación, y el error relativo porcentual $\varepsilon_t=100\,E_t/\text{valor exacto}$, como en Chapra y
+        Canale (2015).
+  \item Cada ejemplo tomado de Chapra y Canale (2015) indica la página. Cuando un resultado de esta guía difiere del
+        libro, una nota ``Una diferencia con el libro'' explica por qué. Los ejemplos marcados como propios y los
+        ejercicios del último capítulo no están en el libro.
+  \item Todos los programas usan NumPy. Las figuras se generan con Matplotlib, y el programa de las
+        respuestas de los ejercicios usa además SciPy.
+\end{itemize}
+
+\input{\rutaU/material/guia/cap1-trapecio}
+\input{\rutaU/material/guia/cap2-simpson}
+\input{\rutaU/material/guia/cap3-derivacion}
+\input{\rutaU/material/guia/cap4-ejercicios}
+
+\section*{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \emph{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 6, diferenciación e integración numéricas: introducción
+        (p.~459), cap.~21 (Newton-Cotes, p.~471) y cap.~23 (diferenciación numérica, p.~511); además,
+        cap.~4 (diferencias finitas y análisis del error). La página de cada ejemplo tomado del
+        libro se indica en el ejemplo.
+  \item Burden, R. L. y Faires, J. D. (2010). \emph{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 4.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \emph{Python Programming and Numerical Methods: A Guide for
+        Engineers and Scientists}. Elsevier. Capítulos 20 y 21. Versión en línea:
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{document}

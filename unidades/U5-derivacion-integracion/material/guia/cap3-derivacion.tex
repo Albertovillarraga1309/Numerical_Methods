@@ -1,0 +1,416 @@
+% ==================================================================
+\section{Derivación numérica por diferencias finitas}
+\lectura{Chapra y Canale (2015), cap.~4, diferencias finitas (sección 4.1.3) y análisis del error de la
+diferenciación numérica (sección 4.3.1); cap.~23: fórmulas de alta exactitud, sección 23.1 (pp.~511--514);
+datos irregularmente espaciados, sección 23.3 (pp.~515--516); datos con errores, sección 23.4 (p.~516).}
+% ==================================================================
+
+\subsection{Motivación}
+Derivar es medir una \textbf{razón de cambio}. En ingeniería casi nunca se deriva una fórmula: se derivan
+\textbf{mediciones}.
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica:} la corriente de un condensador es $i=C\,dv/dt$ y el voltaje de una bobina
+        $v=L\,di/dt$; con un osciloscopio se tiene $v$ o $i$ en instantes discretos.
+  \item \textbf{Mecatrónica:} un encoder da posiciones cada pocos milisegundos; la velocidad y la aceleración que
+        necesita un controlador se obtienen derivando esas lecturas.
+  \item \textbf{Sistemas:} la tasa de crecimiento de usuarios, de tráfico o de consumo de memoria se calcula a
+        partir de registros.
+\end{itemize}
+La Unidad 1 (capítulo 4 de su guía) dedujo las diferencias hacia adelante, hacia atrás y centradas con la serie de
+Taylor. Este capítulo agrega fórmulas más exactas, estudia el error total (truncamiento más redondeo) y aplica las
+fórmulas a tablas de datos, incluso con ruido.
+
+\subsection{Fundamento matemático}
+\subsubsection*{Repaso: el orden del error}
+Con puntos igualmente espaciados $x_{i\pm k}=x_i\pm kh$ (Chapra y Canale, 2015, ecs.~23.1 a 23.3, p.~511):
+\[
+f'(x_i)=\underbrace{\frac{f(x_{i+1})-f(x_i)}{h}}_{\text{adelante}}+O(h),\qquad
+f'(x_i)=\underbrace{\frac{f(x_{i+1})-f(x_{i-1})}{2h}}_{\text{centrada}}+O(h^2).
+\]
+El error de una fórmula $O(h^p)$ se divide entre $2^p$ cuando $h$ se divide entre 2.
+
+\subsubsection*{Fórmulas de mayor exactitud}
+La fórmula hacia adelante se obtiene cortando la serie de Taylor después del término de primer orden:
+\[
+f(x_{i+1})=f(x_i)+f'(x_i)h+\frac{f''(x_i)}{2}h^2+O(h^3)
+\quad\Longrightarrow\quad
+f'(x_i)=\frac{f(x_{i+1})-f(x_i)}{h}-\frac{f''(x_i)}{2}h+O(h^2).
+\]
+Si en lugar de descartar el término $-\frac{f''(x_i)}{2}h$ se sustituye $f''(x_i)$ por su diferencia hacia
+adelante (Chapra y Canale, 2015, ec.~23.4, p.~511),
+\[
+f''(x_i)=\frac{f(x_{i+2})-2f(x_{i+1})+f(x_i)}{h^2}+O(h),
+\]
+el término de error $O(h)$ desaparece:
+\[
+\begin{aligned}
+f'(x_i)&=\frac{f(x_{i+1})-f(x_i)}{h}-\frac{f(x_{i+2})-2f(x_{i+1})+f(x_i)}{2h}+O(h^2)\\
+&=\frac{-f(x_{i+2})+4f(x_{i+1})-3f(x_i)}{2h}+O(h^2).
+\end{aligned}
+\]
+Es la ecuación 23.5 de Chapra y Canale (2015, p.~511). Con la misma idea se obtienen las fórmulas de la
+tabla~\ref{tab:difs}: usan un punto más y ganan un orden.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fórmulas de diferencias finitas para la primera y la segunda derivada (Chapra y Canale, 2015,
+figs.~23.1 a 23.3, pp.~512--513; las de tercera y cuarta derivada están en esas figuras).}
+\label{tab:difs}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tipo & Fórmula & Error\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Primera derivada}}\\
+Adelante & $\dfrac{f_{i+1}-f_i}{h}$ & $O(h)$\\
+Adelante & $\dfrac{-f_{i+2}+4f_{i+1}-3f_i}{2h}$ & $O(h^2)$\\
+Atrás & $\dfrac{f_i-f_{i-1}}{h}$ & $O(h)$\\
+Atrás & $\dfrac{3f_i-4f_{i-1}+f_{i-2}}{2h}$ & $O(h^2)$\\
+Centrada & $\dfrac{f_{i+1}-f_{i-1}}{2h}$ & $O(h^2)$\\
+Centrada & $\dfrac{-f_{i+2}+8f_{i+1}-8f_{i-1}+f_{i-2}}{12h}$ & $O(h^4)$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Segunda derivada}}\\
+Adelante & $\dfrac{f_{i+2}-2f_{i+1}+f_i}{h^2}$ & $O(h)$\\
+Adelante & $\dfrac{-f_{i+3}+4f_{i+2}-5f_{i+1}+2f_i}{h^2}$ & $O(h^2)$\\
+Atrás & $\dfrac{2f_i-5f_{i-1}+4f_{i-2}-f_{i-3}}{h^2}$ & $O(h^2)$\\
+Centrada & $\dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}$ & $O(h^2)$\\
+Centrada & $\dfrac{-f_{i+2}+16f_{i+1}-30f_i+16f_{i-1}-f_{i-2}}{12h^2}$ & $O(h^4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Aquí $f_{i\pm k}=f(x_{i\pm k})$. Una comprobación rápida: los coeficientes del numerador de una primera derivada
+suman 0 (la fórmula da 0 para una constante).
+
+\begin{nota}[Una diferencia con el libro]
+En la figura 23.3 (p.~513), la cuarta derivada centrada $O(h^4)$ aparece con signos equivocados en dos términos.
+La fórmula correcta, verificada con la serie de Taylor, es
+\[
+f^{(4)}(x_i)=\frac{-f_{i+3}+12f_{i+2}-39f_{i+1}+56f_i-39f_{i-1}+12f_{i-2}-f_{i-3}}{6h^4}+O(h^4);
+\]
+el libro escribe $+39f_{i+1}$ y $+f_{i-3}$. Con esos signos los coeficientes no suman cero y la fórmula no daría
+0 para una constante.
+\end{nota}
+
+\subsubsection*{Error total: truncamiento más redondeo}
+Las fórmulas tienen dos fuentes de error. El \textbf{truncamiento} baja al reducir $h$. El \textbf{redondeo} sube:
+el numerador resta dos números casi iguales y el resultado se divide entre $h$. Para la diferencia centrada,
+si cada valor de $f$ tiene un error de redondeo de hasta $\varepsilon|f|$, con $\varepsilon\approx2.2\times10^{-16}$
+en doble precisión (Chapra y Canale, 2015, sección 4.3.1),
+\[
+|E(h)|\le\underbrace{\frac{\varepsilon|f|}{h}}_{\text{redondeo}}+\underbrace{\frac{h^2|f'''|}{6}}_{\text{truncamiento}}.
+\]
+Derivando respecto a $h$ e igualando a cero se obtiene el \textbf{paso óptimo}
+\[
+h_{\text{ópt}}=\Bigl(\frac{3\varepsilon|f|}{|f'''|}\Bigr)^{1/3}\approx10^{-5}\quad\text{(centrada)},\qquad
+h_{\text{ópt}}=\Bigl(\frac{4\varepsilon|f|}{|f''|}\Bigr)^{1/2}\approx10^{-8}\quad\text{(adelante)}.
+\]
+Con datos medidos, el papel de $\varepsilon|f|$ lo hace el \textbf{error de medición}, que es mucho mayor; por eso
+derivar datos con $h$ pequeño amplifica el ruido (Chapra y Canale, 2015, sección 23.4, p.~516).
+
+\subsection{Método y algoritmo}
+\begin{definicion}{Derivada de una tabla de datos igualmente espaciados}
+\begin{enumerate}[nosep]
+  \item Datos: $y_0,\dots,y_n$ en $x_i=x_0+ih$, con $n\ge2$.
+  \item Puntos interiores ($i=1,\dots,n-1$): centrada $y'_i=(y_{i+1}-y_{i-1})/(2h)$.
+  \item Primer punto: adelante $O(h^2)$, $y'_0=(-y_2+4y_1-3y_0)/(2h)$.
+  \item Último punto: atrás $O(h^2)$, $y'_n=(3y_n-4y_{n-1}+y_{n-2})/(2h)$.
+\end{enumerate}
+Todas las fórmulas son $O(h^2)$. Es lo que hace \texttt{numpy.gradient(y, h, edge\_order=2)}.
+\end{definicion}
+
+\paragraph{Elección del paso.} Si se puede evaluar la función, use $h$ cercano al óptimo (del orden de $10^{-5}$
+con la centrada en doble precisión), no el menor posible. Si son datos, $h$ es el periodo de muestreo: si son
+ruidosos, conviene usar muestras más separadas ($y_{i+m}$ y $y_{i-m}$, paso $mh$) o ajustar primero una curva suave
+por mínimos cuadrados (Unidad 4) y derivarla.
+
+\paragraph{Datos con espaciamiento desigual.} Se ajusta un polinomio de Lagrange de grado 2 a tres puntos
+consecutivos y se deriva (Chapra y Canale, 2015, ec.~23.9, p.~515):
+\[
+\begin{aligned}
+f'(x)\cong{}& f(x_{i-1})\frac{2x-x_i-x_{i+1}}{(x_{i-1}-x_i)(x_{i-1}-x_{i+1})}
++f(x_i)\frac{2x-x_{i-1}-x_{i+1}}{(x_i-x_{i-1})(x_i-x_{i+1})}\\
+&+f(x_{i+1})\frac{2x-x_{i-1}-x_i}{(x_{i+1}-x_{i-1})(x_{i+1}-x_i)} .
+\end{aligned}
+\]
+Sirve en cualquier $x$ del intervalo y, con puntos igualmente espaciados y $x=x_i$, se reduce a la centrada.
+
+\begin{ejemplo}{Ejemplo 3.1. Fórmulas de mayor exactitud}
+\fuente{Chapra y Canale (2015), ejemplo 23.1, pp.~512--514 (repite el ejemplo 4.4, p.~74).}
+\textbf{Enunciado.} Estime $f'(0.5)$ para $f(x)=-0.1x^4-0.15x^3-0.5x^2-0.25x+1.2$ con $h=0.25$, primero con las
+fórmulas de la Unidad 1 y luego con las de mayor exactitud. Valor exacto: $f'(0.5)=-0.9125$.
+
+\textbf{Paso 1. Tabla de valores.}
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$x$ & $0$ & $0.25$ & $0.5$ & $0.75$ & $1$\\
+$f(x)$ & $1.2$ & $1.1035156$ & $0.925$ & $0.6363281$ & $0.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 2. Fórmulas de la Unidad 1.}
+\[
+\text{adelante: }\frac{0.6363281-0.925}{0.25}=-1.154688,\qquad
+\text{atrás: }\frac{0.925-1.1035156}{0.25}=-0.714063,
+\]
+\[
+\text{centrada: }\frac{0.6363281-1.1035156}{0.5}=-0.934375 .
+\]
+
+\textbf{Paso 3. Adelante $O(h^2)$.}
+\[
+f'(0.5)\cong\frac{-0.2+4(0.6363281)-3(0.925)}{2(0.25)}=\frac{-0.4296876}{0.5}=-0.859375,\qquad\varepsilon_t=5.82\,\%.
+\]
+
+\textbf{Paso 4. Atrás $O(h^2)$.}
+\[
+f'(0.5)\cong\frac{3(0.925)-4(1.1035156)+1.2}{0.5}=\frac{-0.4390624}{0.5}=-0.878125,\qquad\varepsilon_t=3.77\,\%.
+\]
+
+\textbf{Paso 5. Centrada $O(h^4)$.}
+\[
+f'(0.5)\cong\frac{-0.2+8(0.6363281)-8(1.1035156)+1.2}{12(0.25)}=\frac{-2.7375}{3}=-0.9125,\qquad\varepsilon_t=0\,\%.
+\]
+
+\textbf{Resumen} (salida de \texttt{codigo/derivadas\_alta\_exactitud.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Fórmula & Puntos & $f'(0.5)$ & $\varepsilon_t$ (\%)\\
+\midrule
+Adelante $O(h)$ & 2 & $-1.154688$ & $-26.54$\\
+Atrás $O(h)$ & 2 & $-0.714063$ & $21.75$\\
+Centrada $O(h^2)$ & 2 & $-0.934375$ & $-2.40$\\
+Adelante $O(h^2)$ & 3 & $-0.859375$ & $5.82$\\
+Atrás $O(h^2)$ & 3 & $-0.878125$ & $3.77$\\
+Centrada $O(h^4)$ & 4 & $-0.912500$ & $0.00$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Con un punto más, las fórmulas hacia adelante y hacia atrás pasan de errores de más del
+$20\,\%$ a menos del $6\,\%$. La centrada $O(h^4)$ da el valor exacto porque equivale a derivar el polinomio de
+grado 4 que pasa por los cinco puntos, y $f$ es de grado 4 (p.~514).
+\end{ejemplo}
+
+\begin{nota}[Una corrección de las diapositivas anteriores]
+Una versión anterior de las diapositivas titulaba ``Ejemplo 23.1'' una tabla con los valores $-1.155$, $-0.714$ y
+$-0.934$. Esos son los resultados del ejemplo 4.4 (fórmulas de la Unidad 1); el ejemplo 23.1 es el de las
+fórmulas de mayor exactitud, como en el paso 3 en adelante.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.2. Orden observado y error total al reducir $h$}
+\fuente{Ejemplo propio con la función del ejemplo 3.1.}
+\textbf{Enunciado.} Para la misma función, a) divida $h$ entre 2 varias veces y estime el orden observado
+$p=\log_2\bigl(E(h)/E(h/2)\bigr)$ de la adelante $O(h^2)$ y la centrada $O(h^2)$; b) reduzca $h$ de $10^{-1}$ a
+$10^{-13}$ con las fórmulas adelante $O(h)$ y centrada $O(h^2)$.
+
+\textbf{Paso 1 (a). Orden observado} (salida de \texttt{codigo/derivadas\_alta\_exactitud.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$h$ & Error adelante $O(h^2)$ & $p$ & Error centrada $O(h^2)$ & $p$\\
+\midrule
+0.5 & 0.250000 & -- & 0.087500 & --\\
+0.25 & 0.053125 & 2.23 & 0.021875 & 2.00\\
+0.125 & 0.012109 & 2.13 & 0.005469 & 2.00\\
+0.0625 & 0.002881 & 2.07 & 0.001367 & 2.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+El orden observado tiende a 2 en las dos, como dice la teoría.
+
+\textbf{Paso 2 (b). Valores en $x=0.5$.} $f=0.925$, $f''=-1.75$, $f'''=-2.1$, de modo que
+\[
+h_{\text{ópt}}^{\text{adel}}=\sqrt{\frac{4(2.2\times10^{-16})(0.925)}{1.75}}=2.2\times10^{-8},
+\]
+\[
+h_{\text{ópt}}^{\text{cent}}=\Bigl(\frac{3(2.2\times10^{-16})(0.925)}{2.1}\Bigr)^{1/3}=6.6\times10^{-6}.
+\]
+
+\textbf{Paso 3 (b). Errores medidos} (salida de \texttt{codigo/error\_total\_derivada.py}, figura~\ref{fig:errtotal}):
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$h$ & Error adelante & Error centrada\\
+\midrule
+$10^{-1}$ & $9.1\times10^{-2}$ & $3.5\times10^{-3}$\\
+$10^{-3}$ & $8.8\times10^{-4}$ & $3.5\times10^{-7}$\\
+$10^{-5}$ & $8.8\times10^{-6}$ & $3.3\times10^{-11}$\\
+$10^{-7}$ & $8.7\times10^{-8}$ & $5.5\times10^{-10}$\\
+$10^{-9}$ & $3.6\times10^{-8}$ & $2.0\times10^{-8}$\\
+$10^{-11}$ & $3.4\times10^{-6}$ & $3.4\times10^{-6}$\\
+$10^{-13}$ & $1.0\times10^{-4}$ & $1.0\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Mientras $h$ es grande, el error baja como $h$ (adelante) o $h^2$ (centrada). Por debajo
+del paso óptimo, el redondeo domina, el error crece como $1/h$ y se vuelve irregular. El mejor error de la
+centrada ($\sim10^{-11}$) es unas mil veces menor que el de la adelante ($\sim10^{-8}$). Con $h=10^{-13}$ las dos
+fórmulas son peores que con $h=10^{-3}$.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{error-total-derivada.png}
+\caption{Error de $f'(0.5)$ según $h$ para la función del ejemplo 3.1. Las líneas continuas son las cotas
+$\varepsilon|f|/h+h^2|f'''|/6$ (centrada) y $2\varepsilon|f|/h+h|f''|/2$ (adelante); las verticales marcan el
+paso óptimo. Figura generada con \texttt{codigo/error\_total\_derivada.py}.}
+\label{fig:errtotal}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 3.3. Corriente de un condensador a partir del voltaje medido (Electrónica)}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Al cargar el condensador del ejemplo 1.4 ($C=100~\mu$F, $RC=0.1$~s, $V=5$~V), un osciloscopio
+registra el voltaje cada 10~ms:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$t$ (ms) & 0 & 10 & 20 & 30 & 40 & 50\\
+$v$ (V) & 0.0000 & 0.4758 & 0.9063 & 1.2959 & 1.6484 & 1.9673\\
+\bottomrule
+\end{tabular}
+\end{center}
+Estime la corriente $i=C\,dv/dt$ en cada instante.
+
+\textbf{Paso 1. Interior (centrada).} Por ejemplo, en $t=20$~ms:
+\[
+\frac{dv}{dt}\cong\frac{1.2959-0.4758}{2(0.01)}=41.005~\text{V/s},\qquad i=100\times10^{-6}(41.005)=4.1005~\text{mA}.
+\]
+
+\textbf{Paso 2. Primer punto (adelante $O(h^2)$).}
+\[
+\frac{dv}{dt}\Big|_{0}\cong\frac{-0.9063+4(0.4758)-3(0)}{0.02}=49.845~\text{V/s},\qquad i=4.9845~\text{mA}.
+\]
+
+\textbf{Paso 3. Último punto (atrás $O(h^2)$).}
+\[
+\frac{dv}{dt}\Big|_{50}\cong\frac{3(1.9673)-4(1.6484)+1.2959}{0.02}=30.21~\text{V/s},\qquad i=3.0210~\text{mA}.
+\]
+
+\textbf{Paso 4. Comparar} con la corriente teórica $i=\frac VRe^{-t/RC}$ (salida de
+\texttt{codigo/corriente\_condensador.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$t$ (ms) & 0 & 10 & 20 & 30 & 40 & 50\\
+$i$ numérica (mA) & 4.9845 & 4.5315 & 4.1005 & 3.7105 & 3.3570 & 3.0210\\
+$i$ teórica (mA) & 5.0000 & 4.5242 & 4.0937 & 3.7041 & 3.3516 & 3.0327\\
+Error (\%) & $-0.31$ & 0.16 & 0.17 & 0.17 & 0.16 & $-0.38$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Las fórmulas centradas dan errores de $0.17\,\%$; en los extremos el error es un poco
+mayor, aunque las fórmulas también son $O(h^2)$, porque su constante de error es mayor
+($\frac13h^2f'''$ frente a $\frac16h^2f'''$).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.4. Gradiente de temperatura con datos irregularmente espaciados}
+\fuente{Chapra y Canale (2015), ejemplo 23.3, p.~516.}
+\textbf{Enunciado.} Bajo el suelo se mide $T=13.5$~°C en $z=0$, $12$~°C en $z=1.25$~cm y $10$~°C en
+$z=3.75$~cm. Calcule $dT/dz$ en $z=0$ y el flujo de calor $q=-k\rho C\,dT/dz$, con $k=3.5\times10^{-7}$~m$^2$/s,
+$\rho=1800$~kg/m$^3$ y $C=840$~J/(kg·°C).
+
+\textbf{Paso 1. Ecuación 23.9 con $x=0$, $x_{i-1}=0$, $x_i=1.25$, $x_{i+1}=3.75$.}
+\[
+\frac{dT}{dz}\Big|_0\cong13.5\,\frac{0-1.25-3.75}{(0-1.25)(0-3.75)}+12\,\frac{0-0-3.75}{(1.25-0)(1.25-3.75)}
++10\,\frac{0-0-1.25}{(3.75-0)(3.75-1.25)}
+\]
+\[
+=13.5(-1.066667)+12(1.2)+10(-0.133333)=-14.4+14.4-1.333333=-1.333333~\text{°C/cm}.
+\]
+
+\textbf{Paso 2. Flujo.} $dT/dz=-133.3333$~°C/m:
+\[
+q=-(3.5\times10^{-7})(1800)(840)(-133.3333)=70.56~\text{W/m}^2 .
+\]
+
+\textbf{Interpretación.} El flujo es positivo: el calor pasa del aire al suelo. La fórmula usa tres puntos
+desigualmente espaciados y evalúa la derivada en un extremo, donde no se puede usar una diferencia centrada.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.5. Velocidad a partir de un encoder: el ruido manda (Mecatrónica)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Un eje lineal sigue $x(t)=0.1\sin(2\pi t)$~m. Un encoder de resolución $0.05$~mm lo lee cada
+1~ms, de modo que cada lectura tiene un error de cuantización de hasta $\pm0.025$~mm. Calcule la velocidad con la
+diferencia centrada usando las muestras vecinas ($h=1$~ms) y usando muestras separadas 10~ms ($h=10$~ms).
+
+\textbf{Paso 1. Cota del error de cuantización.} La resta de dos lecturas tiene un error de hasta $0.05$~mm, que se
+divide entre $2h$:
+\[
+h=1~\text{ms}:\ \frac{0.025~\text{mm}}{1~\text{ms}}=25~\text{mm/s};\qquad
+h=10~\text{ms}:\ \frac{0.025~\text{mm}}{10~\text{ms}}=2.5~\text{mm/s}.
+\]
+
+\textbf{Paso 2. Cota del truncamiento con $h=10$~ms.}
+$\frac{h^2}{6}\max|x'''|=\frac{(0.01)^2}{6}(0.1)(2\pi)^3=0.41$~mm/s.
+
+\textbf{Paso 3. Error máximo medido} (salida de \texttt{codigo/encoder\_velocidad.py}, figura~\ref{fig:encoder}):
+$24.4$~mm/s ($3.9\,\%$ de la velocidad máxima, $0.628$~m/s) con $h=1$~ms y $2.7$~mm/s ($0.4\,\%$) con
+$h=10$~ms.
+
+\textbf{Interpretación.} Con datos medidos, el error de la lectura cumple el papel del redondeo: reducir $h$ lo
+amplifica. Con $h=10$~ms el truncamiento sigue siendo pequeño y el ruido se divide entre 10. En un controlador
+real, además, se filtra la señal o se ajusta una curva suave antes de derivar.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{encoder-velocidad.png}
+\caption{Error de la velocidad calculada a partir de las lecturas del encoder con $h=1$~ms y $h=10$~ms. Figura
+generada con \texttt{codigo/encoder\_velocidad.py}.}
+\label{fig:encoder}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/derivadas\_alta\_exactitud.py} define cada fórmula como una función de $f$, $x$ y $h$:
+\codigo[firstline=10,lastline=35]{derivadas_alta_exactitud.py}
+Para tablas de datos, \texttt{codigo/corriente\_condensador.py} aplica la centrada a todos los puntos interiores con
+cortes de NumPy y las fórmulas $O(h^2)$ en los extremos:
+\codigo[firstline=15,lastline=21]{corriente_condensador.py}
+El resultado coincide con el de \texttt{np.gradient} con \texttt{edge\_order=2}.
+
+Por último, \texttt{encoder\_velocidad.py} calcula la centrada con paso $mh$ usando las muestras $k\pm m$:
+\codigo[firstline=20,lastline=24]{encoder_velocidad.py}
+
+\begin{cuidado}[\texttt{numpy.gradient} y \texttt{numpy.diff}]
+\texttt{np.gradient(y, h)} devuelve un arreglo del mismo tamaño que \texttt{y} (centrada en el interior). Sin
+\texttt{edge\_order=2} usa fórmulas $O(h)$ en los extremos. En cambio, \texttt{np.diff(y)/h} devuelve $n$
+valores en lugar de $n+1$: son diferencias hacia adelante, y cada una aproxima mejor la derivada en el
+\emph{punto medio} del segmento que en sus extremos.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Agregar puntos a la fórmula sube el orden: con tres puntos, adelante y atrás pasan de $O(h)$ a $O(h^2)$;
+        la centrada de cinco puntos es $O(h^4)$.
+  \item Una fórmula de orden $p$ es exacta para polinomios de grado $p$; la centrada $O(h^4)$ lo fue para el
+        polinomio de grado 4 del ejemplo 3.1.
+  \item Reducir $h$ no mejora sin límite: por debajo de $h_{\text{ópt}}$ ($\approx10^{-5}$ con la centrada en doble
+        precisión) el redondeo domina.
+  \item Con mediciones, el error de los datos se divide entre $h$: derivar amplifica el ruido. Integrar lo
+        promedia; por eso la integración numérica es mucho más tolerante a los datos ruidosos que la derivación
+        (Chapra y Canale, 2015, sección 23.4.1).
+  \item Para tablas de datos: centrada en el interior y fórmulas $O(h^2)$ hacia adelante y hacia atrás en los
+        extremos (\texttt{np.gradient} con \texttt{edge\_order=2}).
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Para $f(x)=e^x$ en $x=0$ con $h=0.1$, calcule $f'(0)$ con las fórmulas adelante $O(h)$, adelante $O(h^2)$,
+        centrada $O(h^2)$ y centrada $O(h^4)$. \emph{Respuesta:} $1.051709$, $0.996405$, $1.001668$, $0.999997$.
+  \item Deduzca la fórmula hacia atrás $O(h^2)$, $f'(x_i)\cong(3f_i-4f_{i-1}+f_{i-2})/(2h)$, siguiendo los pasos
+        de la fórmula hacia adelante.
+  \item En el ejemplo 3.5, ¿qué paso hace que la cota de cuantización $(0.025~\text{mm})/h$ sea igual a la de
+        truncamiento $\frac{h^2}{6}(0.1)(2\pi)^3$? \emph{Respuesta:} $h\approx0.018$~s.
+\end{enumerate}
