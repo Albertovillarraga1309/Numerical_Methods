@@ -1,0 +1,453 @@
+% ==================================================================
+\section{Ecuaciones diferenciales ordinarias y método de Euler}
+\lectura{Chapra y Canale (2015), parte 7: motivación y antecedentes matemáticos (pp.~545--551); cap.~25,
+introducción (p.~552) y método de Euler, sección 25.1 (pp.~552--561).}
+% ==================================================================
+
+\subsection{Motivación}
+Las leyes de la física casi nunca dicen \emph{cuánto vale} una magnitud; dicen \textbf{cómo cambia}. Al escribirlas
+resulta una ecuación que contiene una función desconocida y sus derivadas: una \textbf{ecuación diferencial}
+(Chapra y Canale, 2015, p.~545 y tabla PT7.1, p.~547).
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica:} en un circuito RC serie conectado a una fuente $V$, la ley de voltajes de Kirchhoff da
+        $RC\,\dfrac{dv_C}{dt}+v_C=V$. En una bobina, $v_L=L\,\dfrac{di}{dt}$ (ley de Faraday).
+  \item \textbf{Mecatrónica:} la segunda ley de Newton, $\dfrac{dv}{dt}=\dfrac Fm$, gobierna desde el paracaidista
+        de la Unidad 1 hasta un motor de corriente continua o el eslabón de un robot.
+  \item \textbf{Sistemas:} el número de usuarios de una aplicación, la carga de un servidor o la propagación de un
+        virus en una red se modelan con tasas de crecimiento, por ejemplo $\dfrac{dN}{dt}=rN\bigl(1-\tfrac NK\bigr)$.
+\end{itemize}
+Muchas de estas ecuaciones no se pueden resolver con las técnicas del cálculo, o su solución analítica es muy
+laboriosa. Los métodos numéricos de esta unidad las resuelven paso a paso con la misma idea que ya se usó en la
+Unidad 1 para el paracaidista (Chapra y Canale, 2015, ejemplo 1.2, p.~13):
+\[
+\text{valor nuevo}=\text{valor anterior}+\text{pendiente}\times\text{tamaño de paso}.
+\]
+
+\subsection{Fundamento matemático}
+\subsubsection*{Definiciones}
+En la ecuación del paracaidista (Chapra y Canale, 2015, ec.~PT7.1, p.~545)
+\[
+\frac{dv}{dt}=g-\frac cm\,v ,
+\]
+$v$ es la \textbf{variable dependiente} y $t$ la \textbf{variable independiente}.
+\begin{itemize}[nosep]
+  \item Si hay una sola variable independiente, la ecuación es una \textbf{ecuación diferencial ordinaria} (EDO);
+        si hay dos o más, es una ecuación diferencial parcial (EDP), tema de la Unidad 7.
+  \item El \textbf{orden} es el de la derivada más alta. La ecuación anterior es de primer orden; la del sistema
+        masa-resorte con amortiguamiento, $m\ddot x+c\dot x+kx=0$ (ec.~PT7.2, p.~545), es de segundo orden.
+  \item Una EDO es \textbf{lineal} si la variable dependiente y sus derivadas aparecen solo a la primera potencia y
+        no se multiplican entre sí. El circuito RC y el paracaidista son lineales; si el arrastre depende de $v^2$, la
+        EDO es no lineal y en general no tiene solución analítica sencilla (p.~546).
+\end{itemize}
+Toda EDO de orden $n$ se puede reescribir como un sistema de $n$ EDO de primer orden (pp.~545--546). Por eso los
+capítulos 1 y 2 tratan una sola EDO de primer orden, y el capítulo 3 extiende los métodos a sistemas.
+
+\subsubsection*{La solución de una EDO y la condición inicial}
+Resolver una EDO es encontrar la función que la satisface. Chapra y Canale (2015, pp.~547--549) lo ilustran al
+revés: parten del polinomio
+\[
+y=-0.5x^4+4x^3-10x^2+8.5x+1 \qquad\text{(ec.~PT7.12)}
+\]
+y lo derivan para obtener la EDO
+\[
+\frac{dy}{dx}=-2x^3+12x^2-20x+8.5 \qquad\text{(ec.~PT7.13)}.
+\]
+Si ahora se integra la EDO para recuperar $y$, aparece una constante arbitraria:
+\[
+y=-0.5x^4+4x^3-10x^2+8.5x+C \qquad\text{(ec.~PT7.14)}.
+\]
+Hay infinitas soluciones, una por cada valor de $C$ (figura PT7.4, p.~549). Para fijar una se necesita una
+\textbf{condición inicial}: con $y(0)=1$ se obtiene $C=1$ y la solución única es la ecuación PT7.16, igual al
+polinomio de partida.
+
+\begin{definicion}{Problema de valor inicial (PVI)}
+\[
+\frac{dy}{dx}=f(x,y),\qquad y(x_0)=y_0 .
+\]
+Se busca $y(x)$ para $x>x_0$. Una EDO de orden $n$ necesita $n$ condiciones; si todas se dan en el mismo valor de
+$x$, es un problema de valor inicial. Si se dan en valores distintos (por ejemplo, en los dos extremos de una viga),
+es un problema de valores en la frontera (Chapra y Canale, 2015, p.~549). Esta unidad trata solo problemas de valor
+inicial.
+\end{definicion}
+En los problemas físicos la condición inicial tiene un significado concreto: el paracaidista parte del reposo
+($v(0)=0$), el condensador parte descargado ($v_C(0)=0$).
+
+\subsection{Método y algoritmo}
+\subsubsection*{Métodos de un paso}
+Un método numérico no entrega una fórmula $y(x)$, sino una tabla de valores $y_0,y_1,y_2,\dots$ en los nodos
+$x_i=x_0+ih$, donde $h$ es el \textbf{tamaño de paso}. Todos los métodos de un paso tienen la forma (Chapra y Canale,
+2015, ec.~25.1, p.~552)
+\[
+y_{i+1}=y_i+\phi\,h ,
+\]
+donde $\phi$ es una estimación de la pendiente promedio en el intervalo $[x_i,x_{i+1}]$. Los métodos de esta
+unidad (Euler, Heun, punto medio y Runge-Kutta) solo difieren en \textbf{cómo estiman esa pendiente}.
+
+\subsubsection*{Método de Euler}
+La forma más simple de estimar la pendiente es usar la propia EDO en el punto inicial del intervalo:
+$\phi=f(x_i,y_i)$.
+\begin{definicion}{Método de Euler (ec.~25.2, p.~552)}
+\[
+y_{i+1}=y_i+f(x_i,y_i)\,h ,\qquad x_{i+1}=x_i+h .
+\]
+\end{definicion}
+Geométricamente, se sigue la recta tangente a la solución que pasa por $(x_i,y_i)$ durante un paso $h$ (figura
+25.2, p.~552). Como la solución se curva, al final del paso queda un error. Visto desde la Unidad 5, Euler
+reemplaza la derivada por una \textbf{diferencia hacia adelante}:
+$\dfrac{y_{i+1}-y_i}{h}\approx y'(x_i)=f(x_i,y_i)$.
+
+\begin{definicion}{Algoritmo de Euler}
+\begin{enumerate}[nosep]
+  \item Datos: la función $f(x,y)$, la condición inicial $(x_0,y_0)$, el valor final $x_f$ y el paso $h$.
+  \item Número de pasos $n=(x_f-x_0)/h$; nodos $x_i=x_0+ih$.
+  \item Para $i=0,1,\dots,n-1$: pendiente $k=f(x_i,y_i)$; $\;y_{i+1}=y_i+k\,h$.
+  \item Resultado: la tabla $(x_i,y_i)$, $i=0,\dots,n$.
+\end{enumerate}
+Es la versión del pseudocódigo de la figura 25.6 de Chapra y Canale (2015, p.~558), con una mejora que el libro
+recomienda: calcular $x_i=x_0+ih$ en lugar de acumular $x\leftarrow x+h$. Con siete cifras, acumular $h=0.01$
+hasta $x=4$ da $3.999997$ en lugar de 4 (p.~558).
+\end{definicion}
+
+\subsubsection*{Análisis del error}
+Al resolver una EDO numéricamente hay dos fuentes de error (Chapra y Canale, 2015, p.~554):
+\begin{itemize}[nosep]
+  \item \textbf{Truncamiento} (o discretización), que se debe al método. Tiene dos partes: el \textbf{error local},
+        que se comete en un solo paso, y el \textbf{error propagado}, que arrastran los pasos anteriores. Su suma es el
+        \textbf{error global}.
+  \item \textbf{Redondeo}, que se debe a las cifras finitas del computador.
+\end{itemize}
+Para cuantificar el error local se escribe la serie de Taylor de la solución alrededor de $x_i$ (ec.~25.4, p.~555)
+y se sustituye $y'=f$, $y''=f'$, \ldots{} (ec.~25.6):
+\[
+y_{i+1}=y_i+f(x_i,y_i)\,h+\frac{f'(x_i,y_i)}{2!}h^2+\frac{f''(x_i,y_i)}{3!}h^3+\cdots
+\]
+Euler conserva solo los dos primeros términos. Lo que se descarta es el error local verdadero (ec.~25.7):
+\[
+E_t=\frac{f'(x_i,y_i)}{2!}h^2+\frac{f''(x_i,y_i)}{3!}h^3+\cdots
+\qquad\Longrightarrow\qquad
+E_a=\frac{f'(x_i,y_i)}{2}h^2=O(h^2)\quad\text{(ecs.~25.8 y 25.9)}.
+\]
+Aquí $f'$ es la derivada \emph{total} de $f(x,y)$ respecto a $x$, que es la segunda derivada de la solución.
+
+\begin{definicion}{Orden de un método de un paso}
+Euler tiene error local $O(h^2)$ y error global $O(h)$: es un método de \textbf{primer orden}. Al dividir $h$ entre
+dos, el error global se divide aproximadamente entre dos. En general, un método de orden $n$ tiene error local
+$O(h^{n+1})$, error global $O(h^n)$ y da resultados exactos si la solución es un polinomio de grado $n$ (Chapra y
+Canale, 2015, pp.~556--557). Euler es exacto solo si la solución es una recta.
+\end{definicion}
+La razón por la que el error global tiene un orden menos que el local es que para recorrer un intervalo fijo
+$[x_0,x_f]$ se dan $n=(x_f-x_0)/h$ pasos: $n$ errores de tamaño $h^2$ suman algo del tamaño de $h$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{euler-tamano-paso.png}
+\caption{Método de Euler con $h=0.5$ y $h=0.25$ para el ejemplo 1.1 (compárese con la figura 25.4a de Chapra y
+Canale, 2015, p.~557). Figura generada con \texttt{codigo/euler\_convergencia.py}.}
+\label{fig:euler-paso}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 1.1. Método de Euler para un polinomio}
+\fuente{Chapra y Canale (2015), ejemplo 25.1 y tabla 25.1, p.~553.}
+\textbf{Enunciado.} Integre $\dfrac{dy}{dx}=-2x^3+12x^2-20x+8.5$ desde $x=0$ hasta $x=4$ con $h=0.5$ y
+$y(0)=1$. La solución verdadera es $y=-0.5x^4+4x^3-10x^2+8.5x+1$. Calcule los errores global y local.
+
+\textbf{Paso 1. Primer paso} ($x_0=0$, $y_0=1$). Pendiente al inicio:
+\[
+f(0,1)=-2(0)^3+12(0)^2-20(0)+8.5=8.5,\qquad y_1=y(0.5)\approx1+8.5(0.5)=5.25 .
+\]
+Valor verdadero: $y(0.5)=-0.5(0.0625)+4(0.125)-10(0.25)+8.5(0.5)+1=3.21875$. Entonces
+\[
+E_t=3.21875-5.25=-2.03125,\qquad \varepsilon_t=\frac{-2.03125}{3.21875}\times100\,\%=-63.1\,\%.
+\]
+
+\textbf{Paso 2. Segundo paso} ($x_1=0.5$, $y_1=5.25$):
+\[
+f(0.5,\,5.25)=-2(0.125)+12(0.25)-20(0.5)+8.5=-0.25+3-10+8.5=1.25,
+\]
+\[
+y_2=y(1)\approx5.25+1.25(0.5)=5.875 .
+\]
+El valor verdadero es $y(1)=3$, así que el error global es $\varepsilon_t=(3-5.875)/3\times100\,\%=-95.8\,\%$.
+
+\textbf{Paso 3. Error local del segundo paso.} El error global de $-95.8\,\%$ mezcla el error de este paso con el
+heredado del primero. Para aislar el error local se da \emph{un solo paso} de Euler partiendo del valor
+verdadero $y(0.5)=3.21875$:
+\[
+3.21875+1.25(0.5)=3.84375,\qquad \varepsilon_t=\frac{3-3.84375}{3}\times100\,\%=-28.1\,\%.
+\]
+(En este ejemplo $f$ no depende de $y$, por eso la pendiente es la misma, $1.25$.)
+
+\textbf{Paso 4. Tabla completa} (salida de \texttt{codigo/euler.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$x$ & $y$ verdadero & $y$ Euler & $\varepsilon_t$ global (\%) & $\varepsilon_t$ local (\%)\\
+\midrule
+0.0 & 1.00000 & 1.00000 &         &       \\
+0.5 & 3.21875 & 5.25000 & $-63.1$ & $-63.1$\\
+1.0 & 3.00000 & 5.87500 & $-95.8$ & $-28.1$\\
+1.5 & 2.21875 & 5.12500 & $-131.0$ & $-1.4$\\
+2.0 & 2.00000 & 4.50000 & $-125.0$ & 20.3\\
+2.5 & 2.71875 & 4.75000 & $-74.7$ & 17.2\\
+3.0 & 4.00000 & 5.87500 & $-46.9$ & 3.9\\
+3.5 & 4.71875 & 7.12500 & $-51.0$ & $-11.3$\\
+4.0 & 3.00000 & 7.00000 & $-133.3$ & $-53.1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Euler sigue la forma general de la solución (figura~\ref{fig:euler-paso}), pero con errores
+grandes: el promedio de $|\varepsilon_t|$ global es $90\,\%$ y el del local, $24.8\,\%$ (p.~556). El error global
+es mayor porque cada paso parte de un valor ya equivocado. Cuando la solución sube y luego baja, la tangente
+tomada al inicio del intervalo siempre ``llega tarde'' al cambio de tendencia.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+En la tabla 25.1 de Chapra y Canale (2015, p.~553), los errores globales en $x=1.5$ y $x=3.0$ aparecen como
+$131.0$ y $46.9$, sin signo menos. Con la definición $E_t=$ verdadero $-$ aproximado los dos son negativos:
+$(2.21875-5.125)/2.21875=-131.0\,\%$ y $(4-5.875)/4=-46.9\,\%$. En todos los nodos Euler da un valor mayor que el
+verdadero, así que todos los errores globales son negativos. Una versión anterior de las diapositivas copiaba el
+$131.0$ del libro.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 1.2. Estimación del error local con la serie de Taylor}
+\fuente{Chapra y Canale (2015), ejemplo 25.2, pp.~555--556.}
+\textbf{Enunciado.} Con la serie de Taylor, calcule el error del primer paso del ejemplo 1.1 y la contribución de
+cada término.
+
+\textbf{Paso 1. Derivadas de $f$.} Como $f$ es un polinomio en $x$,
+\[
+f'(x)=-6x^2+24x-20,\qquad f''(x)=-12x+24,\qquad f'''(x)=-12,
+\]
+y las derivadas de orden 4 y superiores son cero: la serie es finita.
+
+\textbf{Paso 2. Cada término en $x_0=0$ con $h=0.5$:}
+\[
+E_{t,2}=\frac{f'(0)}{2!}h^2=\frac{-20}{2}(0.25)=-2.5,\qquad
+E_{t,3}=\frac{f''(0)}{3!}h^3=\frac{24}{6}(0.125)=0.5,
+\]
+\[
+E_{t,4}=\frac{f'''(0)}{4!}h^4=\frac{-12}{24}(0.0625)=-0.03125 .
+\]
+
+\textbf{Paso 3. Error total del paso.}
+\[
+E_t=-2.5+0.5-0.03125=-2.03125 ,
+\]
+exactamente el error del primer paso del ejemplo 1.1.
+
+\textbf{Interpretación.} $|E_{t,2}|>|E_{t,3}|>|E_{t,4}|$: el término de segundo orden domina, lo que justifica la
+aproximación $E_a=\frac{f'}{2}h^2$. El análisis tiene dos limitaciones (p.~556): solo da el error \emph{local}, no
+el global, y en problemas reales las derivadas de $f(x,y)$ requieren la regla de la cadena y pueden ser muy
+complicadas. Por eso en la práctica el error se estima comparando resultados con varios tamaños de paso.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.3. Efecto del tamaño de paso: Euler es de primer orden}
+\fuente{Chapra y Canale (2015), ejemplo 25.3 y figura 25.5, pp.~557--558.}
+\textbf{Enunciado.} Repita el ejemplo 1.1 con $h=0.25$. Después integre hasta $x=5$ con pasos cada vez menores y
+observe cómo cambia el error global en $x=5$, donde $y=-19$.
+
+\textbf{Paso 1. Con $h=0.25$} se dan 16 pasos. El promedio de $|\varepsilon_t|$ pasa de $90.1\,\%$ a $39.7\,\%$
+(global) y de $24.8\,\%$ a $6.4\,\%$ (local): \textbf{el error local se divide entre cuatro y el global entre
+dos}, como predicen $O(h^2)$ y $O(h)$.
+
+\textbf{Paso 2. Error en $x=5$} (salida de \texttt{codigo/euler\_convergencia.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & pasos & $y$ Euler & $|\varepsilon_t|$ (\%) & cociente con la fila anterior\\
+\midrule
+1 & 5 & 3.5000 & 118.42 & \\
+0.5 & 10 & $-7.1250$ & 62.50 & 1.89\\
+0.1 & 50 & $-16.5250$ & 13.03 & 4.80\\
+0.05 & 100 & $-17.7562$ & 6.55 & 1.99\\
+0.01 & 500 & $-18.7503$ & 1.31 & 4.98\\
+0.005 & 1000 & $-18.8751$ & 0.66 & 2.00\\
+0.001 & 5000 & $-18.9750$ & 0.13 & 5.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.} Cuando $h$ se divide entre 2, el error se divide entre 2; cuando $h$ se divide entre 5, el
+error se divide entre 5: el error global es proporcional a $h$. Aun con $h=0.001$ (5000 pasos) el error supera el
+$0.1\,\%$ (p.~558). Euler es fácil de programar y útil para análisis rápidos, pero requiere muchísimos pasos para
+errores pequeños. Los métodos de los capítulos 2 y 3 logran más exactitud con el mismo trabajo.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.4. Paracaidista con arrastre no lineal (Mecatrónica)}
+\fuente{Chapra y Canale (2015), ejemplo 25.4, pp.~559--560.}
+\textbf{Enunciado.} Con $g=9.81$~m/s$^2$, $m=68.1$~kg, $c=12.5$~kg/s y $v(0)=0$, compare el modelo lineal
+$\dfrac{dv}{dt}=g-\dfrac cm v$ con un modelo de arrastre más realista (ec.~E25.4.2):
+\[
+\frac{dv}{dt}=g-\frac cm\Bigl[v+a\Bigl(\frac{v}{v_{\max}}\Bigr)^{b}\Bigr],\qquad a=8.3,\; b=2.2,\; v_{\max}=46~\text{m/s}.
+\]
+Use Euler con $h=0.1$~s hasta $t=15$~s.
+
+\textbf{Paso 1. Primer paso} (igual en ambos modelos, porque $v_0=0$): $v_1=0+0.1(9.81)=0.981$~m/s.
+
+\textbf{Paso 2. Segundo paso del modelo no lineal.}
+\[
+f(0.1,\,0.981)=9.81-\frac{12.5}{68.1}\Bigl[0.981+8.3\Bigl(\frac{0.981}{46}\Bigr)^{2.2}\Bigr]
+=9.81-0.18355(0.981+0.00175)=9.6296 ,
+\]
+\[
+v_2=0.981+0.1(9.6296)=1.9440~\text{m/s}.
+\]
+A baja velocidad el término no lineal casi no pesa; su efecto crece con $v$.
+
+\textbf{Paso 3. Resultados} (salida de \texttt{codigo/paracaidista\_no\_lineal.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$t$ (s) & lineal, Euler & lineal, exacta & no lineal, Euler\\
+\midrule
+2.5 & 19.8120 & 19.6683 & 19.6354\\
+5.0 & 32.2797 & 32.0985 & 31.2580\\
+10.0 & 45.0631 & 44.9189 & 41.3531\\
+15.0 & 50.1255 & 50.0395 & 44.2669\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 4. Velocidad terminal.} Ocurre cuando $dv/dt=0$. En el modelo lineal, $v_t=gm/c=53.44$~m/s. En el no
+lineal hay que resolver $v+a(v/v_{\max})^b=gm/c$, una ecuación no lineal (Unidad 2); el programa la resuelve por
+punto fijo y obtiene $v_t=45.39$~m/s.
+
+\textbf{Interpretación.} Con $h=0.1$~s, Euler reproduce el modelo lineal con un error menor que $0.4\,\%$ (por
+ejemplo, $45.0631$ frente a $44.9189$ en $t=10$~s). El modelo no lineal no tiene una solución analítica sencilla,
+pero Euler lo resuelve con el mismo programa: solo cambia la función $f$. El arrastre adicional reduce la velocidad
+terminal en unos 8~m/s (figura~\ref{fig:paracaidista-nl}).
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{paracaidista-no-lineal.png}
+\caption{Velocidad del paracaidista con arrastre lineal y no lineal (compárese con la figura 25.8 de Chapra y
+Canale, 2015, p.~560). Figura generada con \texttt{codigo/paracaidista\_no\_lineal.py}.}
+\label{fig:paracaidista-nl}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 1.5. Carga de un condensador y estabilidad de Euler (Electrónica)}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Un circuito RC serie con $V=5$~V, $R=1$~k$\Omega$ y $C=100~\mu$F se conecta en $t=0$ con el
+condensador descargado. Por la ley de voltajes de Kirchhoff, $RC\,\dfrac{dv}{dt}+v=V$, es decir,
+\[
+\frac{dv}{dt}=\frac{V-v}{RC},\qquad v(0)=0,\qquad RC=\tau=0.1~\text{s}.
+\]
+Calcule $v(0.2)$ con Euler para varios $h$ y compárelo con la solución exacta $v=V\bigl(1-e^{-t/\tau}\bigr)$.
+Después, use pasos grandes y observe qué ocurre.
+
+\textbf{Paso 1. Pasos a mano con $h=0.02$~s.}
+\[
+\begin{aligned}
+f(0,0)&=\tfrac{5-0}{0.1}=50~\text{V/s}, & v_1&=0+0.02(50)=1.0000~\text{V},\\
+f(0.02,1)&=\tfrac{5-1}{0.1}=40, & v_2&=1+0.02(40)=1.8000~\text{V},\\
+f(0.04,1.8)&=\tfrac{5-1.8}{0.1}=32, & v_3&=1.8+0.02(32)=2.4400~\text{V}.
+\end{aligned}
+\]
+Cada paso reduce la distancia a $V$ en el mismo factor: $V-v_{i+1}=(1-h/\tau)(V-v_i)=0.8\,(V-v_i)$. Por eso
+$v_i=V\bigl[1-(1-h/\tau)^i\bigr]$, y en $t=0.2$~s ($i=10$): $v_{10}=5(1-0.8^{10})=4.46313$~V.
+
+\textbf{Paso 2. Comparar con la solución exacta} $v(0.2)=5(1-e^{-2})=4.32332$~V (salida de
+\texttt{codigo/circuito\_rc\_euler.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$h$ (s) & $v(0.2)$ Euler (V) & error (V)\\
+\midrule
+0.05 & 4.68750 & $-0.36418$\\
+0.02 & 4.46313 & $-0.13981$\\
+0.01 & 4.39212 & $-0.06879$\\
+0.005 & 4.35744 & $-0.03412$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Al dividir $h$ entre 2, el error se divide casi exactamente entre 2: primer orden.
+
+\textbf{Paso 3. Pasos grandes.} Como el error en cada paso se multiplica por $1-h/\tau$:
+\begin{itemize}[nosep]
+  \item si $0<h<\tau$, el factor está entre 0 y 1: el error decrece sin oscilar;
+  \item si $\tau<h<2\tau$, el factor está entre $-1$ y 0: la solución numérica \textbf{oscila} alrededor de 5~V,
+        aunque termina convergiendo ($h=0.125$~s da factor $-0.25$);
+  \item si $h>2\tau$, $|1-h/\tau|>1$: la oscilación \textbf{crece sin límite} ($h=0.25$~s da factor $-1.5$).
+\end{itemize}
+
+\textbf{Interpretación.} La figura~\ref{fig:rc-euler} muestra los tres casos. El circuito real nunca oscila; las
+oscilaciones son un artefacto del método. Esto es \textbf{inestabilidad numérica}: para EDO con respuestas que
+decaen rápido (constantes de tiempo pequeñas), Euler exige $h<2\tau$ aunque solo interese la respuesta lenta. En
+un circuito con $\tau=1~\mu$s, eso obliga a pasos de menos de $2~\mu$s. Este fenómeno se retoma en la Unidad 7 y,
+con más detalle, en el estudio de EDO rígidas (Chapra y Canale, 2015, sección 26.1).
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{rc-euler.png}
+\caption{Carga del condensador con Euler. Izquierda: pasos menores que $\tau=RC$. Derecha: $h=0.125$~s oscila y se
+amortigua; $h=0.25$~s~$>2\tau$ diverge. Figura generada con \texttt{codigo/circuito\_rc\_euler.py}.}
+\label{fig:rc-euler}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/euler.py} implementa el algoritmo como una función que recibe la EDO como argumento. Así sirve para
+cualquier problema; solo cambia la función \texttt{f}:
+\codigo[firstline=10,lastline=24]{euler.py}
+Detalles a observar:
+\begin{itemize}[nosep]
+  \item La EDO se escribe como una función de Python \texttt{f(x, y)} que devuelve la pendiente, aunque no use uno
+        de los dos argumentos.
+  \item Los nodos se calculan con \texttt{x0 + h * np.arange(n + 1)}, sin acumular sumas.
+  \item Si $(x_f-x_0)/h$ no es entero, la función se detiene con un mensaje en lugar de terminar en un $x$
+        distinto del pedido. (El pseudocódigo de la figura 25.7 del libro, p.~559, resuelve lo mismo acortando el
+        último paso.)
+\end{itemize}
+La salida del programa para el ejemplo 1.1:
+\begin{salida}
+   x   y verdadero   y Euler   e global (%)   e local (%)
+ 0.0     1.00000    1.00000
+ 0.5     3.21875    5.25000         -63.1        -63.1
+ 1.0     3.00000    5.87500         -95.8        -28.1
+ 1.5     2.21875    5.12500        -131.0         -1.4
+ ...
+ 4.0     3.00000    7.00000        -133.3        -53.1
+\end{salida}
+Para resolver el paracaidista no lineal basta con definir la nueva pendiente y llamar a la misma función
+(\texttt{codigo/paracaidista\_no\_lineal.py}):
+\codigo[firstline=17,lastline=27]{paracaidista_no_lineal.py}
+
+\begin{cuidado}[El paso debe ser pequeño frente a la escala de tiempo del sistema]
+Antes de elegir $h$, identifique la escala de tiempo del problema: la constante de tiempo $\tau$ de un circuito, el
+periodo de una oscilación o el tiempo en que la solución cambia apreciablemente. Con Euler, $h$ debe ser una
+fracción pequeña de esa escala; si $h>2\tau$, la solución diverge aunque el programa no muestre ningún error.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Euler toma la pendiente al inicio del intervalo y la supone constante en todo el paso. Su error local es
+        $O(h^2)$ y su error global, $O(h)$: dividir $h$ entre $k$ divide el error entre $k$ y multiplica el trabajo
+        por $k$.
+  \item El error global no es la suma de los errores locales: los errores de un paso se propagan a los siguientes y
+        pueden crecer o compensarse según el signo de los errores locales (Chapra y Canale, 2015, p.~557).
+  \item La serie de Taylor explica el error, pero no sirve para estimarlo en la práctica. Lo práctico es resolver
+        con $h$ y con $h/2$: si los resultados casi no cambian, el error es pequeño.
+  \item Euler puede ser inestable: con pasos grandes frente a la escala de tiempo del sistema produce oscilaciones
+        que no existen en el sistema real.
+  \item Una forma de mejorar Euler es agregar más términos de la serie de Taylor (sección 25.1.3, p.~560), pero
+        exige derivar $f(x,y)$ con la regla de la cadena. Los métodos de Heun, del punto medio y de Runge-Kutta
+        (capítulos 2 y 3) logran el mismo efecto evaluando $f$ en más puntos del intervalo, sin derivarla.
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Resuelva $\dfrac{dy}{dx}=y$, $y(0)=1$, con Euler hasta $x=1$ usando $h=0.5$, $0.25$ y $0.125$. Compare con
+        $e=2.718282$ y verifique que el error se reduce a la mitad al dividir $h$ entre dos.
+        \emph{Respuesta:} $y_n=(1+h)^n$: $2.25$, $2.441406$, $2.565785$; errores $0.468$, $0.277$, $0.152$.
+  \item Para $\dfrac{dy}{dx}=-2y$, $y(0)=1$, ¿para qué valores de $h$ la solución de Euler oscila? ¿Para cuáles
+        diverge? \emph{Respuesta:} $y_{i+1}=(1-2h)y_i$; oscila si $0.5<h<1$ y diverge si $h>1$.
+  \item Un tanque se vacía según $\dfrac{dh}{dt}=-0.06\sqrt h$ ($h$ en m, $t$ en min), con $h(0)=3$~m. Estime con
+        Euler y $\Delta t=1$~min el nivel a los 3 minutos. \emph{Respuesta:} $2.8961$, $2.7940$, $2.6937$~m; exacta
+        $\bigl(\sqrt3-0.03t\bigr)^2=2.6963$~m.
+\end{enumerate}

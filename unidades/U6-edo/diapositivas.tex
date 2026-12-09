@@ -2,453 +2,398 @@
 \newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Ecuaciones Diferenciales Ordinarias}
+\section{Ecuaciones diferenciales ordinarias}
 
-%--------------------------------------------------
-% Diapositiva 1
-%--------------------------------------------------
-%--- Diapositiva: Definici\'on de EDO ---
-\begin{frame}{\small Definici\'on de Ecuaci\'on Diferencial Ordinaria (EDO)}
+%==================================================
+% 1. EDO, PROBLEMAS DE VALOR INICIAL Y MÉTODO DE EULER
+%==================================================
+
+\subsection{EDO, problemas de valor inicial y método de Euler}
+
+\begin{frame}{Motivación: las leyes describen cambios}
+\footnotesize
+Las leyes físicas suelen decir \textbf{cómo cambia} una magnitud, no cuánto vale. Al escribirlas aparece una
+\textbf{ecuación diferencial}:
 \begin{itemize}
-  \item Una \textbf{Ecuaci\'on Diferencial Ordinaria (EDO)} contiene una funci\'on desconocida y sus derivadas respecto a una sola variable independiente.
-  \item Ejemplo (EDO de primer orden):
-  \[
-    \frac{dv}{dt} = \frac{g c}{m} - \frac{c}{m}v
-  \]
-  \item La variable \textbf{dependiente} es $v(t)$ (velocidad), y la \textbf{independiente} es $t$ (tiempo).
-  \item Este tipo de ecuaci\'on se conoce tambi\'en como ecuaci\'on de \emph{raz\'on de cambio}.
+  \item \textbf{Electrónica:} circuito RC, \(RC\,\dfrac{dv_C}{dt}+v_C=V\); bobina, \(v_L=L\,\dfrac{di}{dt}\).
+  \item \textbf{Mecatrónica:} segunda ley de Newton, \(\dfrac{dv}{dt}=\dfrac Fm\): paracaidista, motor DC, eslabón de un robot.
+  \item \textbf{Sistemas:} usuarios de una aplicación o propagación de un virus en una red,
+        \(\dfrac{dN}{dt}=rN\bigl(1-\tfrac NK\bigr)\).
 \end{itemize}
-\end{frame}
-
-%--- Diapositiva: Clasificaci\'on por orden ---
-\begin{frame}{\small Clasificaci\'on seg\'un el orden de la EDO}
-\begin{itemize}
-  \item El \textbf{orden} de una EDO est\'a determinado por la derivada de mayor orden presente.
-  \item Ejemplo de \textbf{primer orden}: \( \frac{dv}{dt} = \cdots \)
-  \item Ejemplo de \textbf{segundo orden}:
-  \[
-    m \frac{d^2x}{dt^2} + c \frac{dx}{dt} + kx = 0
-  \]
-  \item Este tipo de ecuaci\'on representa un sistema masa-resorte con amortiguamiento.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Reducci\'on a sistema de primer orden ---
-\begin{frame}{\small Reducci\'on de EDO de segundo orden a sistema de primer orden}
-\begin{itemize}
-  \item Se define una nueva variable auxiliar:
-  \[
-    y = \frac{dx}{dt}
-  \]
-  \item Derivando:
-  \[
-    \frac{dy}{dt} = \frac{d^2x}{dt^2}
-  \]
-  \item Sustituyendo en la ecuaci\'on original:
-  \[
-    m \frac{dy}{dt} + c y + k x = 0
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Sistema equivalente ---
-\begin{frame}{\small Sistema de ecuaciones equivalentes de primer orden}
-\begin{align*}
-  \frac{dx}{dt} &= y \\
-  \frac{dy}{dt} &= -\frac{c}{m} y - \frac{k}{m} x
-\end{align*}
-\begin{itemize}
-  \item Estas dos ecuaciones forman un sistema de primer orden equivalente a la EDO de segundo orden original.
-  \item Este m\'etodo es muy utilizado para resolver num\'ericamente EDOs de orden superior.
-\end{itemize}
-\end{frame}
-
-
-%--- Diapositiva: Resoluci\'on anal\'itica sin computadora ---
-\begin{frame}{\small Resoluci\'on de EDO sin computadora}
-\begin{itemize}
-  \item Algunas EDO pueden resolverse por \textbf{integraci\'on anal\'itica}:
-  \[
-    dv = \left(\frac{gc}{m} - \frac{c}{m}v\right)dt
-  \]
-  \item Integrando ambos lados (integral indefinida):
-  \[
-    \int dv = \int \left(\frac{gc}{m} - \frac{c}{m}v\right) dt
-  \]
-  \item Esta t\'ecnica solo es posible si la integral puede resolverse exactamente.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Soluci\'on del paracaidista ---
-\begin{frame}{\small Soluci\'on anal\'itica del paracaidista}
-\begin{itemize}
-  \item Para el problema del paracaidista (con $v=0$ en $t=0$):
-  \[
-    v(t) = \frac{gm}{c}(1 - e^{-\frac{c}{m}t})
-  \]
-  \item Esta es una \textbf{soluci\'on exacta} que se obtiene al resolver la integral anal\'itica.
-  \item Sin embargo, no todas las EDO tienen soluciones anal\'iticas.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Linealizaci\'on ---
-\begin{frame}{\small Linealizaci\'on de EDO no lineales}
-\begin{itemize}
-  \item Las EDO lineales tienen la forma:
-  \[
-    a_n(x) y^{(n)} + \dots + a_1(x) y' + a_0(x) y = f(x)
-  \]
-  \item Son m\'as f\'aciles de resolver anal\'iticamente.
-  \item Las EDO no lineales frecuentemente se \textbf{linealizan} para su estudio.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo del p\'endulo ---
-\begin{frame}{\small Ejemplo: Movimiento de un p\'endulo}
-\begin{itemize}
-  \item EDO original (no lineal):
-  \[
-    \frac{d^2\theta}{dt^2} + \frac{g}{l} \sin\theta = 0
-  \]
-  \item Para peque\~nos \( \theta \):
-  \[
-    \sin\theta \approx \theta \quad \Rightarrow \quad \frac{d^2\theta}{dt^2} + \frac{g}{l} \theta = 0
-  \]
-  \item Resultado: EDO lineal que puede resolverse anal\'iticamente.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Limitaciones de la linealizaci\'on ---
-\begin{frame}{\small Limitaciones de la linealizaci\'on}
-\begin{itemize}
-  \item Linealizaci\'on solo es v\'alida para \textbf{peque\~nos desplazamientos} o simplificaciones.
-  \item Para situaciones m\'as realistas (grandes desplazamientos):
-  \begin{itemize}
-    \item No es aplicable.
-    \item Se requieren \textbf{m\'etodos num\'ericos}.
-  \end{itemize}
-  \item Las computadoras modernas permiten resolver EDOs complejas sin recurrir a simplificaciones.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Introducci\'on a los m\'etodos de Runge-Kutta ---
-\begin{frame}{\small M\'etodos de Runge-Kutta}
-\begin{itemize}
-  \item Consideramos EDO de la forma:
-  \[
-    \frac{dy}{dx} = f(x, y)
-  \]
-  \item Todos los m\'etodos de un paso siguen la estructura:
-  \[
-    y_{i+1} = y_i + \phi h
-  \]
-  \item Lo que var\'ia es \textbf{c\'omo se estima la pendiente} $\phi$.
-  \item El m\'etodo m\'as simple es el \textbf{m\'etodo de Euler}.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: M\'etodo de Euler ---
-\begin{frame}{\small M\'etodo de Euler}
-\begin{itemize}
-  \item Se estima la pendiente en $x_i$:
-  \[
-    \phi = f(x_i, y_i)
-  \]
-  \item Se aplica:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i) h
-  \]
-  \item Es un m\'etodo simple pero con errores relativamente altos si $h$ no es peque\~no.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.1 (Paso 1) ---
-\begin{frame}{\small Ejemplo 1 - Paso 1}
-\textbf{EDO:}
+\medskip
+Muchas no tienen solución analítica sencilla. Los métodos numéricos las resuelven paso a paso:
 \[
-  \frac{dy}{dx} = -2x^3 + 12x^2 - 20x + 8.5
+\text{valor nuevo}=\text{valor anterior}+\text{pendiente}\times\text{tamaño de paso}
 \]
-\textbf{Condiciones:}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), parte 7, p.~545, y tabla PT7.1, p.~547.}
+\end{frame}
+
+\begin{frame}{Definiciones}
+\footnotesize
+\[
+\frac{dv}{dt}=g-\frac cm\,v\qquad
+\begin{cases}v:\ \text{variable dependiente}\\ t:\ \text{variable independiente}\end{cases}
+\]
 \begin{itemize}
-  \item $x=0$ a $x=4$ con $h=0.5$
-  \item $y(0)=1$
+  \item \textbf{EDO:} una sola variable independiente. Con dos o más: EDP (Unidad 7).
+  \item \textbf{Orden:} el de la derivada más alta.
+    \begin{itemize}
+      \item Primer orden: el paracaidista, el circuito RC.
+      \item Segundo orden: masa-resorte amortiguado \(m\ddot x+c\dot x+kx=0\); circuito RLC.
+    \end{itemize}
+  \item \textbf{Lineal:} \(y\) y sus derivadas aparecen a la primera potencia y sin productos entre ellas. Con
+        arrastre \(\propto v^2\) la EDO es \textbf{no lineal}.
+  \item Una EDO de orden \(n\) se reescribe como un \textbf{sistema de \(n\) EDO de primer orden} (sección 3 de
+        esta unidad).
 \end{itemize}
-\textbf{Paso 1:}
-\begin{align*}
-  f(0,1) &= -2(0)^3 + 12(0)^2 - 20(0) + 8.5 = 8.5 \\
-  y(0.5) &= 1.0 + 8.5(0.5) = 5.25
-\end{align*}
-\textbf{Valor exacto:} $y(0.5) = 3.21875$ \hfill \textbf{Error:} $-2.03125$
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT7.1 y PT7.2, pp.~545--546.}
 \end{frame}
 
-%--- Diapositiva: Ejemplo 25.1 (Paso 2) ---
-\begin{frame}{\small  - Paso 2}
-\textbf{Paso 2:}
-\begin{align*}
-  f(0.5, 5.25) &= -2(0.5)^3 + 12(0.5)^2 - 20(0.5) + 8.5 \\
-  &= -0.25 + 3 -10 + 8.5 = 1.25 \\
-  y(1) &= 5.25 + 0.5(1.25) = 5.875
-\end{align*}
-\textbf{Valor exacto:} $y(1) = 3.000$ \hfill \textbf{Error:} $-2.875$
+\begin{frame}{Solución de una EDO y condición inicial}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+EDO: \(\dfrac{dy}{dx}=-2x^3+12x^2-20x+8.5\)
+
+\medskip
+Integrando:
+\[
+y=-0.5x^4+4x^3-10x^2+8.5x+C
+\]
+Hay \textbf{infinitas soluciones}, una por cada \(C\).
+
+\medskip
+Con la condición inicial \(y(0)=1\) se obtiene \(C=1\):
+\[
+y=-0.5x^4+4x^3-10x^2+8.5x+1
+\]
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}
+  \begin{axis}[width=6.2cm, height=5cm, domain=0:4, samples=60, xlabel={$x$}, ylabel={$y$},
+               grid=both, legend style={font=\tiny}, legend pos=south east]
+    \foreach \C in {-2,-1,0,2,3}{
+      \addplot[gray, thin] {-0.5*x^4+4*x^3-10*x^2+8.5*x+\C};
+    }
+    \addplot[ColorPrimario, very thick] {-0.5*x^4+4*x^3-10*x^2+8.5*x+1};
+    \addplot[only marks, mark=*, red] coordinates {(0,1)};
+  \end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+\begin{block}{Problema de valor inicial (PVI)}
+\(\dfrac{dy}{dx}=f(x,y),\quad y(x_0)=y_0.\)\quad Orden \(n\Rightarrow n\) condiciones, todas en el mismo \(x_0\).
+(Si se dan en valores distintos de \(x\): problema de valores en la frontera.)
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT7.12 a PT7.16 y figura PT7.4, pp.~547--549.}
 \end{frame}
 
-%--- Diapositiva: Tabla resumen del ejemplo ---
-\begin{frame}{\small Resumen del Ejemplo 1}
+\begin{frame}{Métodos de un paso}
+\small
+Un método numérico entrega una \textbf{tabla} \(y_0,y_1,y_2,\dots\) en los nodos \(x_i=x_0+ih\):
+\[
+\boxed{\,y_{i+1}=y_i+\phi\,h\,}
+\qquad
+\begin{cases}
+h:\ \text{tamaño de paso}\\
+\phi:\ \text{estimación de la pendiente en }[x_i,x_{i+1}]
+\end{cases}
+\]
+\medskip
+Euler, Heun, punto medio y Runge-Kutta \textbf{solo difieren en cómo estiman \(\phi\)}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~25.1, p.~552.}
+\end{frame}
+
+\begin{frame}{Método de Euler}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+Pendiente al \textbf{inicio} del intervalo: \(\phi=f(x_i,y_i)\)
+\begin{block}{Método de Euler}
+\[
+y_{i+1}=y_i+f(x_i,y_i)\,h
+\]
+\end{block}
+\begin{itemize}
+  \item Sigue la \textbf{recta tangente} durante un paso.
+  \item Es una \textbf{diferencia hacia adelante} (Unidad 5):
+        \(\frac{y_{i+1}-y_i}{h}\approx f(x_i,y_i)\).
+\end{itemize}
+\textbf{Algoritmo}
+\begin{enumerate}
+  \item Datos: \(f\), \(x_0\), \(y_0\), \(x_f\), \(h\).
+  \item \(n=(x_f-x_0)/h\); \(x_i=x_0+ih\).
+  \item Para \(i=0,\dots,n-1\): \(y_{i+1}=y_i+f(x_i,y_i)h\).
+\end{enumerate}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}[scale=0.95]
+  \draw[->] (0,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4) node[above] {$y$};
+  \draw[black, very thick, domain=0.6:4.4, samples=50] plot (\x, {0.8+0.15*\x*\x});
+  \node at (2.6,3.7) {\scriptsize solución verdadera};
+  \fill (1,0.95) circle (2pt) node[above left] {\scriptsize $(x_i,y_i)$};
+  \draw[red, thick] (1,0.95) -- (4,1.85);
+  \fill[red] (4,1.85) circle (2pt) node[right] {\scriptsize $y_{i+1}$ predicho};
+  \fill (4,3.2) circle (2pt) node[right] {\scriptsize $y(x_{i+1})$};
+  \draw[<->] (3.85,1.9) -- (3.85,3.15) node[midway, left] {\scriptsize error};
+  \draw[dashed] (1,0) node[below] {\scriptsize $x_i$} -- (1,0.95);
+  \draw[dashed] (4,0) node[below] {\scriptsize $x_{i+1}$} -- (4,1.85);
+  \draw[<->] (1,-0.5) -- (4,-0.5) node[midway, below] {\scriptsize $h$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~25.2 y figura 25.2, p.~552; algoritmo, figura 25.6, p.~558.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: Euler para un polinomio (1/2)}
+\footnotesize
+\(\dfrac{dy}{dx}=-2x^3+12x^2-20x+8.5\), \(y(0)=1\), de \(x=0\) a \(4\) con \(h=0.5\).
+Verdadera: \(y=-0.5x^4+4x^3-10x^2+8.5x+1\).
+
+\textbf{Paso 1.} \(f(0,1)=8.5\Rightarrow y(0.5)\approx1+8.5(0.5)=5.25\).
+Verdadero: \(3.21875\).
+\[
+E_t=3.21875-5.25=-2.03125,\qquad \varepsilon_t=-63.1\,\%
+\]
+\textbf{Paso 2.} \(f(0.5,\,5.25)=-0.25+3-10+8.5=1.25\Rightarrow y(1)\approx5.25+1.25(0.5)=5.875\).
+Verdadero: \(3\).
+\[
+\varepsilon_t\ \text{global}=\frac{3-5.875}{3}\times100\,\%=-95.8\,\%
+\]
+\textbf{Paso 3. Error local.} Un solo paso desde el valor \textbf{verdadero} \(y(0.5)=3.21875\):
+\[
+3.21875+1.25(0.5)=3.84375,\qquad \varepsilon_t\ \text{local}=\frac{3-3.84375}{3}\times100\,\%=-28.1\,\%
+\]
+El error global incluye el error heredado del paso 1.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.1, p.~553.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: Euler para un polinomio (2/2)}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\scriptsize
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$x$ & $y$ verd. & $y$ Euler & glob.\,\% & loc.\,\%\\
+\midrule
+0.0 & 1.00000 & 1.00000 & & \\
+0.5 & 3.21875 & 5.25000 & $-63.1$ & $-63.1$\\
+1.0 & 3.00000 & 5.87500 & $-95.8$ & $-28.1$\\
+1.5 & 2.21875 & 5.12500 & $-131.0$ & $-1.4$\\
+2.0 & 2.00000 & 4.50000 & $-125.0$ & 20.3\\
+2.5 & 2.71875 & 4.75000 & $-74.7$ & 17.2\\
+3.0 & 4.00000 & 5.87500 & $-46.9$ & 3.9\\
+3.5 & 4.71875 & 7.12500 & $-51.0$ & $-11.3$\\
+4.0 & 3.00000 & 7.00000 & $-133.3$ & $-53.1$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Promedio de \(|\varepsilon_t|\): global \(90\,\%\), local \(24.8\,\%\).
+\end{column}
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/euler-tamano-paso.png}
+
+\scriptsize
+Euler capta la tendencia, pero la tangente al inicio del intervalo ``llega tarde'' a cada cambio de pendiente.
+Con \(h=0.25\) el error se reduce.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), tabla 25.1, p.~553. El libro omite el signo menos en
+\(x=1.5\) y \(x=3.0\). Programas: \texttt{codigo/euler.py} y \texttt{euler\_convergencia.py}.}
+\end{frame}
+
+\begin{frame}{Error de truncamiento local y global}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Truncamiento:} \textbf{local} (un paso) \(+\) \textbf{propagado} (pasos anteriores)
+        \(=\) \textbf{global}. Además hay \textbf{redondeo}.
+\end{itemize}
+Serie de Taylor de la solución, con \(y'=f\), \(y''=f'\), \ldots:
+\[
+y_{i+1}=\underbrace{y_i+f(x_i,y_i)\,h}_{\text{Euler}}+\underbrace{\frac{f'(x_i,y_i)}{2!}h^2+\frac{f''(x_i,y_i)}{3!}h^3+\cdots}_{E_t\ \text{(error local)}}
+\]
+\[
+E_a=\frac{f'(x_i,y_i)}{2}\,h^2=O(h^2)
+\]
+\begin{block}{Orden de un método}
+Euler: error local \(O(h^2)\), error global \(O(h)\) \(\Rightarrow\) \textbf{primer orden}.\\
+Para cubrir \([x_0,x_f]\) se dan \(n=(x_f-x_0)/h\) pasos: \(n\cdot h^2\sim h\).\\
+Un método de orden \(n\) es exacto si la solución es un polinomio de grado \(n\). Euler: solo rectas.
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 25.1.1, ecs.~25.4 a 25.9, pp.~554--557.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.2: error local con la serie de Taylor}
+\footnotesize
+Primer paso del ejemplo 1.1 (\(x_0=0\), \(h=0.5\)). Derivadas de \(f\):
+\[
+f'(x)=-6x^2+24x-20,\qquad f''(x)=-12x+24,\qquad f'''(x)=-12,\qquad f^{(4)}=0
+\]
+\begin{align*}
+E_{t,2}&=\frac{f'(0)}{2!}h^2=\frac{-20}{2}(0.25)=-2.5\\
+E_{t,3}&=\frac{f''(0)}{3!}h^3=\frac{24}{6}(0.125)=0.5\\
+E_{t,4}&=\frac{f'''(0)}{4!}h^4=\frac{-12}{24}(0.0625)=-0.03125
+\end{align*}
+\[
+E_t=-2.5+0.5-0.03125=-2.03125\quad\text{(el error exacto del paso 1)}
+\]
+\begin{itemize}
+  \item Domina el término de \(h^2\): justifica \(E_a=\frac{f'}{2}h^2\).
+  \item Limitaciones: solo da el error \textbf{local}; con \(f(x,y)\) las derivadas exigen la regla de la cadena.
+        En la práctica se compara \(h\) con \(h/2\).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.2, pp.~555--556. Programa: \texttt{codigo/euler\_error\_taylor.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.3: efecto del tamaño de paso}
+\footnotesize
+\textbf{Con \(h=0.25\)} (ejemplo 1.1): promedio de \(|\varepsilon_t|\) global \(90.1\%\to39.7\%\) (\(\div2\)),
+local \(24.8\%\to6.4\%\) (\(\div4\)).
+
+\medskip
+\textbf{Error global en \(x=5\)} (verdadero \(y=-19\)):
 \begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-$x$ & $y_{\text{exacto}}$ & $y_{\text{Euler}}$ & Error \% \\
-\hline
-0.0 & 1.00000 & 1.00000 & 0.0 \\
-0.5 & 3.21875 & 5.25000 & -63.1 \\
-1.0 & 3.00000 & 5.87500 & -95.8 \\
-1.5 & 2.21875 & 5.12500 & 131.0 \\
-2.0 & 2.00000 & 4.50000 & -125.0 \\
-2.5 & 2.71875 & 4.75000 & -74.7 \\
-3.0 & 4.00000 & 5.87500 & 46.9 \\
-3.5 & 4.71875 & 7.12500 & -51.0 \\
-4.0 & 3.00000 & 7.00000 & -133.3 \\
-\hline
+\scriptsize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & pasos & $y$ Euler & $|\varepsilon_t|$ (\%) & cociente\\
+\midrule
+1 & 5 & 3.5000 & 118.42 & \\
+0.5 & 10 & $-7.1250$ & 62.50 & 1.89\\
+0.1 & 50 & $-16.5250$ & 13.03 & 4.80\\
+0.05 & 100 & $-17.7562$ & 6.55 & 1.99\\
+0.01 & 500 & $-18.7503$ & 1.31 & 4.98\\
+0.005 & 1000 & $-18.8751$ & 0.66 & 2.00\\
+0.001 & 5000 & $-18.9750$ & 0.13 & 5.00\\
+\bottomrule
 \end{tabular}
 \end{center}
+\(h\div2\Rightarrow\) error \(\div2\); \(h\div5\Rightarrow\) error \(\div5\): \textbf{error global \(\propto h\)}.
+Con 5000 pasos el error aún supera \(0.1\,\%\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.3 y figura 25.5, pp.~557--558. Programa: \texttt{codigo/euler\_convergencia.py}.}
 \end{frame}
 
-%--- Diapositiva: An\'alisis del error del m\'etodo de Euler ---
-\begin{frame}{\small An\'alisis del Error del M\'etodo de Euler}
+\begin{frame}{Ejemplo 1.4: paracaidista con arrastre no lineal (Mecatrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\[
+\frac{dv}{dt}=g-\frac cm\Bigl[v+a\Bigl(\frac v{v_{\max}}\Bigr)^b\Bigr]
+\]
+\(g=9.81\), \(m=68.1\), \(c=12.5\), \(a=8.3\), \(b=2.2\), \(v_{\max}=46\); \(v(0)=0\); \(h=0.1\)~s.
+
+\medskip
+\textbf{Paso 1.} \(v_1=0+0.1(9.81)=0.981\)
+
+\textbf{Paso 2.}
+\(f=9.81-0.18355(0.981+0.00175)=9.6296\)
+
+\(v_2=0.981+0.1(9.6296)=1.9440\)
+
+\smallskip
+{\scriptsize\begin{tabular}{@{}rcc@{}}
+\toprule
+$t$ & lineal & no lineal\\
+\midrule
+5 & 32.28 & 31.26\\
+10 & 45.06 & 41.35\\
+15 & 50.13 & 44.27\\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\(v_t\): \(53.44\) (lineal) y \(45.39\)~m/s (no lineal).
+\end{column}
+\begin{column}{0.51\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/paracaidista-no-lineal.png}
+
+\scriptsize
+Mismo programa, solo cambia \(f\). Con \(h=0.1\)~s el modelo lineal tiene error \(<0.4\,\%\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.4, pp.~559--560. Programa: \texttt{codigo/paracaidista\_no\_lineal.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.5: carga de un condensador (Electrónica)}
+\footnotesize
+\(V=5\)~V, \(R=1\)~k\(\Omega\), \(C=100~\mu\)F, \(v(0)=0\):\quad
+\(\dfrac{dv}{dt}=\dfrac{V-v}{RC}\), \(\tau=RC=0.1\)~s.\quad Exacta: \(v=V(1-e^{-t/\tau})\).
+
+\medskip
+\textbf{Pasos con \(h=0.02\)~s:}
+\[
+v_1=0+0.02\,\tfrac{5-0}{0.1}=1.00,\quad v_2=1+0.02\,\tfrac{5-1}{0.1}=1.80,\quad v_3=1.8+0.02\,\tfrac{5-1.8}{0.1}=2.44
+\]
+\(V-v_{i+1}=(1-h/\tau)(V-v_i)\ \Rightarrow\ v_i=V\bigl[1-(1-h/\tau)^i\bigr]\);\ \(v_{10}=5(1-0.8^{10})=4.46313\)~V.
+
+\medskip
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\scriptsize
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$h$ (s) & $v(0.2)$ & error (V)\\
+\midrule
+0.05 & 4.68750 & $-0.36418$\\
+0.02 & 4.46313 & $-0.13981$\\
+0.01 & 4.39212 & $-0.06879$\\
+0.005 & 4.35744 & $-0.03412$\\
+\bottomrule
+\end{tabular}
+
+Exacta: \(4.32332\)~V. Primer orden.
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{Estabilidad:} el error se multiplica por \(1-h/\tau\) en cada paso.
 \begin{itemize}
-  \item Existen dos tipos de errores en la soluci\'on num\'erica de EDO:
-  \begin{itemize}
-    \item \textbf{Errores de truncamiento (discretizaci\'on)}.
-    \item \textbf{Errores de redondeo (precisi\'on finita)}.
-  \end{itemize}
-  \item El \textbf{error de truncamiento local} es el error cometido en un solo paso.
-  \item El \textbf{error global} es la suma del error local y los errores propagados de pasos anteriores.
+  \item \(h<\tau\): converge sin oscilar.
+  \item \(\tau<h<2\tau\): oscila y se amortigua.
+  \item \(h>2\tau\): \textbf{diverge}.
+\end{itemize}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/circuito\_rc\_euler.py}.}
+\end{frame}
+
+\begin{frame}{Inestabilidad numérica de Euler}
+\begin{center}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/rc-euler.png}
+\end{center}
+\small
+El circuito real \textbf{nunca} oscila: las oscilaciones son un artefacto del método. Con Euler, \(h\) debe ser una
+fracción pequeña de la escala de tiempo del sistema (\(\tau\), periodo, \ldots). Si \(\tau=1~\mu\)s, hace falta
+\(h<2~\mu\)s.
+\par\vfill{\scriptsize Programa: \texttt{codigo/circuito\_rc\_euler.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Euler en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.8}{7.9}\selectfont,firstline=10,lastline=24]{unidades/U6-edo/codigo/euler.py}
+\footnotesize
+La EDO se pasa como una función \texttt{f(x, y)}; para otro problema solo cambia \texttt{f}. Los nodos se calculan
+como \(x_0+ih\), sin acumular \(x\leftarrow x+h\) (acumular \(h=0.01\) hasta 4 en simple precisión da 3.999997).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 25.1.2, pp.~558--559.}
+\end{frame}
+
+\begin{frame}{Resumen: método de Euler}
+\small
+\begin{itemize}
+  \item PVI: \(y'=f(x,y)\), \(y(x_0)=y_0\). Métodos de un paso: \(y_{i+1}=y_i+\phi h\).
+  \item Euler: \(\phi=f(x_i,y_i)\), la pendiente al \textbf{inicio} del intervalo.
+  \item Error local \(O(h^2)\), global \(O(h)\): \textbf{primer orden}. Exacto solo para rectas.
+  \item El error global incluye el propagado; en la práctica se estima comparando \(h\) y \(h/2\).
+  \item Inestable si \(h\) es grande frente a la escala de tiempo del sistema.
+  \item Mejora: estimar mejor la pendiente evaluando \(f\) en más puntos del intervalo \(\Rightarrow\)
+        \textbf{Heun} y \textbf{punto medio}.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: Desarrollo con Serie de Taylor ---
-\begin{frame}{\small Desarrollo con Serie de Taylor}
-\begin{itemize}
-  \item Sea \( y' = f(x, y) \)
-  \item Expansi\'on de Taylor:
-  \[
-    y_{i+1} = y_i + y'_i h + \frac{y''_i}{2!}h^2 + \dots + \frac{y^{(n)}_i}{n!}h^n + R_n
-  \]
-  \item Sustituyendo derivadas sucesivas de $f$:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h + \frac{f'(x_i, y_i)}{2!}h^2 + \dots + O(h^{n+1})
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Error de truncamiento local ---
-\begin{frame}{\small Error de Truncamiento Local}
-\begin{itemize}
-  \item El m\'etodo de Euler utiliza:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h
-  \]
-  \item Comparado con la serie de Taylor:
-  \[
-    E_t = \frac{f'(x_i, y_i)}{2!}h^2 + O(h^3)
-  \]
-  \item Entonces, el error local es:
-  \[
-    E_a = O(h^2)
-  \]
-  \item \textbf{Conclusi\'on:} Reducir el paso $h$ reduce r\'apidamente el error local.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.2 - Estimaci\'on del Error ---
-\begin{frame}{\small Ejemplo 25.2 - Estimaci\'on del Error de Euler}
-\begin{itemize}
-  \item EDO: \( \frac{dy}{dx} = -2x^3 + 12x^2 - 20x + 8.5 \)
-  \item Derivadas necesarias:
-  \begin{align*}
-    f'(x) &= -6x^2 + 24x - 20 \\
-    f''(x) &= -12x + 24 \\
-    f^{(3)}(x) &= -12
-  \end{align*}
-  \item Evaluamos en $x=0$ con $h=0.5$:
-  \begin{align*}
-    E_{t,2} &= \frac{f'(0)}{2!} h^2 = \frac{-20}{2} (0.5)^2 = -2.5 \\
-    E_{t,3} &= \frac{f''(0)}{3!} h^3 = \frac{24}{6} (0.5)^3 = 0.5 \\
-    E_{t,4} &= \frac{f^{(3)}(0)}{4!} h^4 = \frac{-12}{24} (0.5)^4 = -0.03125
-  \end{align*}
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Resultado del Error Total ---
-\begin{frame}{\small Resultado del Error Total en el Paso 1}
-\begin{itemize}
-  \item Suma de errores de truncamiento:
-  \[
-    E_t = -2.5 + 0.5 - 0.03125 = -2.03125
-  \]
-  \item Coincide exactamente con el error obtenido en el Ejemplo 25.1 para $x=0.5$.
-  \item \textbf{Conclusi\'on:} El error de orden 2 es dominante: $|E_{t,2}| > |E_{t,3}| > |E_{t,4}|$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Limitaciones del An\'alisis de Error con Taylor ---
-\begin{frame}{\small Limitaciones del An\'alisis de Error con Taylor}
-\begin{itemize}
-  \item La serie de Taylor solo estima el \textbf{error de truncamiento local}.
-  \item No proporciona el \textbf{error global} (acumulado por varios pasos).
-  \item En problemas reales:
-  \begin{itemize}
-    \item Las soluciones exactas no se conocen.
-    \item Las derivadas requeridas pueden ser complicadas o no anal\'iticas.
-  \end{itemize}
-  \item Aun con estas limitaciones, Taylor ayuda a entender el comportamiento de los m\'etodos.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Conclusiones sobre el Error del M\'etodo de Euler ---
-\begin{frame}{\small Conclusiones sobre el Error del M\'etodo de Euler}
-\begin{itemize}
-  \item El \textbf{error local} es proporcional a $h^2$, el \textbf{error global} es proporcional a $h$.
-  \item Disminuir el tama\~no de paso $h$ reduce ambos errores.
-  \item El m\'etodo de Euler es exacto si la soluci\'on es una funci\'on \textbf{lineal}.
-  \item En general, el m\'etodo de Euler es un \textbf{m\'etodo de primer orden}.
-  \item Los m\'etodos de orden $n$ son exactos para polinomios de grado $n$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: An\'alisis del error del m\'etodo de Euler ---
-\begin{frame}{\small An\'alisis del Error del M\'etodo de Euler}
-\begin{itemize}
-  \item Existen dos tipos de errores en la soluci\'on num\'erica de EDO:
-  \begin{itemize}
-    \item \textbf{Errores de truncamiento (discretizaci\'on)}.
-    \item \textbf{Errores de redondeo (precisi\'on finita)}.
-  \end{itemize}
-  \item El \textbf{error de truncamiento local} es el error cometido en un solo paso.
-  \item El \textbf{error global} es la suma del error local y los errores propagados de pasos anteriores.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Desarrollo con Serie de Taylor ---
-\begin{frame}{\small Desarrollo con Serie de Taylor}
-\begin{itemize}
-  \item Sea \( y' = f(x, y) \)
-  \item Expansi\'on de Taylor:
-  \[
-    y_{i+1} = y_i + y'_i h + \frac{y''_i}{2!}h^2 + \dots + \frac{y^{(n)}_i}{n!}h^n + R_n
-  \]
-  \item Sustituyendo derivadas sucesivas de $f$:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h + \frac{f'(x_i, y_i)}{2!}h^2 + \dots + O(h^{n+1})
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Error de truncamiento local ---
-\begin{frame}{\small Error de Truncamiento Local}
-\begin{itemize}
-  \item El m\'etodo de Euler utiliza:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i)h
-  \]
-  \item Comparado con la serie de Taylor:
-  \[
-    E_t = \frac{f'(x_i, y_i)}{2!}h^2 + O(h^3)
-  \]
-  \item Entonces, el error local es:
-  \[
-    E_a = O(h^2)
-  \]
-  \item \textbf{Conclusi\'on:} Reducir el paso $h$ reduce r\'apidamente el error local.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.2 - Estimaci\'on del Error ---
-\begin{frame}{\small Ejemplo 25.2 - Estimaci\'on del Error de Euler}
-\begin{itemize}
-  \item EDO: \( \frac{dy}{dx} = -2x^3 + 12x^2 - 20x + 8.5 \)
-  \item Derivadas necesarias:
-  \begin{align*}
-    f'(x) &= -6x^2 + 24x - 20 \\
-    f''(x) &= -12x + 24 \\
-    f^{(3)}(x) &= -12
-  \end{align*}
-  \item Evaluamos en $x=0$ con $h=0.5$:
-  \begin{align*}
-    E_{t,2} &= \frac{f'(0)}{2!} h^2 = \frac{-20}{2} (0.5)^2 = -2.5 \\
-    E_{t,3} &= \frac{f''(0)}{3!} h^3 = \frac{24}{6} (0.5)^3 = 0.5 \\
-    E_{t,4} &= \frac{f^{(3)}(0)}{4!} h^4 = \frac{-12}{24} (0.5)^4 = -0.03125
-  \end{align*}
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Resultado del Error Total ---
-\begin{frame}{\small Resultado del Error Total en el Paso 1}
-\begin{itemize}
-  \item Suma de errores de truncamiento:
-  \[
-    E_t = -2.5 + 0.5 - 0.03125 = -2.03125
-  \]
-  \item Coincide exactamente con el error obtenido en el Ejemplo 25.1 para $x=0.5$.
-  \item \textbf{Conclusi\'on:} El error de orden 2 es dominante: $|E_{t,2}| > |E_{t,3}| > |E_{t,4}|$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Limitaciones del An\'alisis de Error con Taylor ---
-\begin{frame}{\small Limitaciones del An\'alisis de Error con Taylor}
-\begin{itemize}
-  \item La serie de Taylor solo estima el \textbf{error de truncamiento local}.
-  \item No proporciona el \textbf{error global} (acumulado por varios pasos).
-  \item En problemas reales:
-  \begin{itemize}
-    \item Las soluciones exactas no se conocen.
-    \item Las derivadas requeridas pueden ser complicadas o no anal\'iticas.
-  \end{itemize}
-  \item Aun con estas limitaciones, Taylor ayuda a entender el comportamiento de los m\'etodos.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Conclusiones sobre el Error del M\'etodo de Euler ---
-\begin{frame}{\small Conclusiones sobre el Error del M\'etodo de Euler}
-\begin{itemize}
-  \item El \textbf{error local} es proporcional a $h^2$, el \textbf{error global} es proporcional a $h$.
-  \item Disminuir el tama\~no de paso $h$ reduce ambos errores.
-  \item El m\'etodo de Euler es exacto si la soluci\'on es una funci\'on \textbf{lineal}.
-  \item En general, el m\'etodo de Euler es un \textbf{m\'etodo de primer orden}.
-  \item Los m\'etodos de orden $n$ son exactos para polinomios de grado $n$.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Serie de Taylor de orden superior ---
-\begin{frame}{\small Serie de Taylor de Orden Superior}
-\begin{itemize}
-  \item Se puede mejorar Euler incluyendo t\'erminos de mayor orden:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i) h + \frac{f'(x_i, y_i)}{2!} h^2
-  \]
-  \item El error de truncamiento aproximado ser\'ia:
-  \[
-    E_a = \frac{f''(x_i, y_i)}{3!} h^3
-  \]
-  \item \textbf{Ventaja:} mejora la precisi\'on.
-  \item \textbf{Desventaja:} requiere derivadas m\'as complejas.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Complejidad en derivadas de orden superior ---
-\begin{frame}{\small Complejidad en Derivadas Superiores}
-\begin{itemize}
-  \item Para EDO dependientes de $x$ e $y$, se requiere la regla de la cadena:
-  \[
-    f' = \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} \cdot \frac{dy}{dx}
-  \]
-  \item La segunda derivada se vuelve m\'as compleja:
-  \[
-    f'' = \frac{\partial^2 f}{\partial x^2} + 2 \frac{\partial^2 f}{\partial x \partial y} \cdot \frac{dy}{dx} + \frac{\partial^2 f}{\partial y^2} \cdot \left( \frac{dy}{dx} \right)^2 + \frac{\partial f}{\partial y} \cdot \frac{d^2y}{dx^2}
-  \]
-  \item Esta complejidad limita la aplicaci\'on de Taylor de orden superior.
-\end{itemize}
-\end{frame}
+%==================================================
+% PENDIENTE DE REVISIÓN: diapositivas anteriores de Heun y Runge-Kutta
+% (se reemplazan en los capítulos 2 y 3)
+%==================================================
 
 %--- Diapositiva: Mejoras del m\'etodo de Euler ---
 \begin{frame}{\small Mejoras del M\'etodo de Euler}
