@@ -952,4 +952,213 @@ Mismas ecuaciones: temperatura en una placa (Mecatrónica, Unidad 7).
 \end{itemize}
 \end{frame}
 
+\subsection{Normas y condicionamiento}
+
+\begin{frame}{Motivación: ¿cuánto cambia \(\{x\}\) si cambian los datos?}
+\footnotesize
+\begin{itemize}
+  \item Los coeficientes vienen de mediciones (tolerancia de resistencias, calibración de sensores) y el computador
+        guarda unas 16 cifras.
+  \item \textbf{Bien condicionado}: cambios pequeños en los datos \(\Rightarrow\) cambios pequeños en \(\{x\}\).
+        \textbf{Mal condicionado}: cambios grandes.
+\end{itemize}
+\[
+\begin{aligned}
+x_1+2x_2&=10\\
+1.1x_1+2x_2&=10.4
+\end{aligned}
+\;\Rightarrow\;\{x\}=\{4,\,3\};
+\qquad a_{21}=1.05\;\Rightarrow\;\{x\}=\{8,\,1\}
+\]
+\begin{itemize}
+  \item Un cambio del 4.5\,\% en un coeficiente duplica \(x_1\).
+  \item Con \(\{8,1\}\) el residuo es \(\{0,\,-0.4\}\): parece ``casi'' solución.
+  \item Electrónica: puentes balanceados. Mecatrónica: calibración. Sistemas: ajuste de polinomios de grado alto.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 9.6, p.~203.}
+\end{frame}
+
+\begin{frame}{Ejemplo 17: el determinante depende de la escala}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Sistema & \(D\) & \(D\) escalado\\
+\midrule
+\(3x_1+2x_2=18,\ -x_1+2x_2=2\) (bien cond.) & \(8\) & \(1.333\)\\
+\(x_1+2x_2=10,\ 1.1x_1+2x_2=10.4\) (mal cond.) & \(-0.2\) & \(-0.05\)\\
+El anterior \(\times10\) & \(-20\) & \(-0.05\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Multiplicar una ecuación por 10 no cambia la solución ni las rectas, pero sí \(D\).
+  \item Escalar cada fila para que su mayor coeficiente sea 1 elimina ese efecto.
+  \item Aun así, \(D\) es costoso para \(n\) grande y no dice qué tan cerca de 0 es ``cerca''.
+  \item El residuo tampoco basta: \(\{x\}-\{\tilde x\}=[A]^{-1}\{R\}\) (cuadro 10.1, p.~231).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplos 9.7 y 9.8, pp.~204--205.}
+\end{frame}
+
+\begin{frame}{Normas vectoriales y matriciales}
+\small
+\textbf{Vectores}
+\[
+\|x\|_1=\sum_i|x_i|,\qquad \|x\|_2=\Bigl(\sum_i x_i^2\Bigr)^{1/2},\qquad \|x\|_\infty=\max_i|x_i|
+\]
+\textbf{Matrices}
+\begin{itemize}
+  \item Frobenius: \(\|A\|_e=\bigl(\sum_i\sum_j a_{ij}^2\bigr)^{1/2}\).
+  \item Columna-suma: \(\|A\|_1=\max_j\sum_i|a_{ij}|\).
+  \item Renglón-suma: \(\|A\|_\infty=\max_i\sum_j|a_{ij}|\) (la más fácil a mano).
+  \item Espectral: \(\|A\|_2=\sqrt{\mu_{\max}}\), \(\mu_{\max}\) = mayor valor propio de \([A]^T[A]\).
+\end{itemize}
+Cumplen \(\|Ax\|\le\|A\|\,\|x\|\) (normas 1, 2, \(\infty\)).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~10.24--10.25 y cuadro 10.2, pp.~231--232.}
+\end{frame}
+
+\begin{frame}{Ejemplo 18: normas}
+\small
+\(\{x\}=\{3,\,-2.5,\,7\}\) y la matriz del ejemplo 13:
+\(
+[A]=\begin{bmatrix}3&-0.1&-0.2\\0.1&7&-0.3\\0.3&-0.2&10\end{bmatrix}
+\)
+\begin{itemize}
+  \item \(\|x\|_1=12.5\), \(\|x\|_2=\sqrt{64.25}=8.0156\), \(\|x\|_\infty=7\).
+  \item Sumas por columna \(3.4,\ 7.3,\ 10.5\Rightarrow\|A\|_1=10.5\).
+  \item Sumas por fila \(3.3,\ 7.4,\ 10.5\Rightarrow\|A\|_\infty=10.5\).
+  \item \(\|A\|_e=\sqrt{158.28}=12.581\); \(\|A\|_2=10.026\) (la menor).
+  \item \(\|A^{-1}\|_\infty=0.3442\Rightarrow\operatorname{Cond}_\infty[A]=10.5(0.3442)=3.61\):
+        muy bien condicionada (diagonal dominante).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Ejemplo propio con el sistema del ejemplo 11.3 de Chapra y Canale (2015), p.~241.}
+\end{frame}
+
+\begin{frame}{Número de condición}
+\[
+\operatorname{Cond}[A]=\|A\|\cdot\|A^{-1}\|\ \ge1,
+\qquad
+\frac{\|\Delta x\|}{\|x+\Delta x\|}\le\operatorname{Cond}[A]\,\frac{\|\Delta A\|}{\|A\|}
+\]
+\begin{itemize}
+  \item El error relativo de \(\{x\}\) puede ser el de \([A]\) multiplicado por \(\operatorname{Cond}[A]\).
+  \item \textbf{Regla de las cifras}: datos con \(t\) cifras y \(\operatorname{Cond}[A]=10^c\)
+        \(\Rightarrow\) unas \(t-c\) cifras confiables (cota pesimista).
+  \item Doble precisión (Python): \(t=-\log_{10}(2.22\times10^{-16})\approx15.7\).
+  \item Es una propiedad del \textbf{problema}: ningún método la mejora.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~10.26, pp.~232--234.}
+\end{frame}
+
+\begin{frame}{Ejemplo 19: matriz de Hilbert de \(3\times3\)}
+\small
+\[
+[A]=\begin{bmatrix}1&\frac12&\frac13\\[2pt]\frac12&\frac13&\frac14\\[2pt]\frac13&\frac14&\frac15\end{bmatrix}
+\xrightarrow{\text{escalar filas}}
+\begin{bmatrix}1&\frac12&\frac13\\[2pt]1&\frac23&\frac12\\[2pt]1&\frac34&\frac35\end{bmatrix},
+\qquad
+[A]^{-1}=\begin{bmatrix}9&-18&10\\-36&96&-60\\30&-90&60\end{bmatrix}
+\]
+\begin{enumerate}
+  \item Sumas por fila \(1.833,\ 2.1667,\ 2.35\Rightarrow\|A\|_\infty=2.35\).
+  \item \(\|A^{-1}\|_\infty=|-36|+|96|+|-60|=192\).
+  \item \(\operatorname{Cond}[A]=2.35(192)=451.2\), \(c=\log_{10}451.2=2.65\).
+  \item El libro (precisión simple, \(t=7.2\)): errores hasta \(10^{2.65-7.2}\approx3\times10^{-5}\).
+        En doble precisión: \(\approx10^{-13}\).
+\end{enumerate}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 10.4, pp.~233--234.}
+\end{frame}
+
+\begin{frame}{Ejemplo 20: la cota se cumple}
+\small
+Datos del ejemplo 9.6 con la norma \(\infty\), sin escalar:
+\[
+[A]=\begin{bmatrix}1&2\\1.1&2\end{bmatrix},\quad
+[A]^{-1}=\begin{bmatrix}-10&10\\5.5&-5\end{bmatrix},\quad
+\operatorname{Cond}[A]=3.1(20)=62
+\]
+\begin{itemize}
+  \item \(a_{21}\): \(1.1\to1.05\). \(\|\Delta A\|/\|A\|=0.05/3.1=0.0161\) (1.6\,\%).
+  \item Cota: \(62(0.0161)=1.00\): \(\{x\}\) puede cambiar hasta un 100\,\%.
+  \item Cambio real: \(\{\Delta x\}=\{4,\,-2\}\), \(\{x+\Delta x\}=\{8,\,1\}\):
+        \(\|\Delta x\|/\|x+\Delta x\|=4/8=0.5\le1.00\). \checkmark
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Ejemplo propio con los datos del ejemplo 9.6 de Chapra y Canale (2015), p.~203.}
+\end{frame}
+
+\begin{frame}[fragile]{Python: normas y número de condición}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,linerange={10-13,20-27}]{unidades/U3-sistemas-lineales/codigo/normas_condicion.py}
+\small Salida: \texttt{Cond[A] = 451.2}. NumPy: \texttt{np.linalg.norm(A, p)} y \texttt{np.linalg.cond(A, p)},
+\texttt{p = 1, 2, np.inf, 'fro'}. Sin \texttt{p} usa la norma 2: \texttt{cond(H) = 524.1}.
+\end{frame}
+
+\begin{frame}{Ejemplo 21: cifras perdidas con Hilbert de \(n\times n\)}
+\footnotesize
+\([H_n]\{x\}=[H_n]\{1,\dots,1\}^T\): la solución exacta es un vector de unos. \texttt{np.linalg.solve}.
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+\(n\) & \(\operatorname{Cond}_\infty\) & Error rel. & Cifras\\
+\midrule
+3 & \(7.5\times10^{2}\) & \(1.0\times10^{-14}\) & 14.0\\
+5 & \(9.4\times10^{5}\) & \(2.1\times10^{-12}\) & 11.7\\
+7 & \(9.9\times10^{8}\) & \(3.2\times10^{-9}\) & 8.5\\
+9 & \(1.1\times10^{12}\) & \(5.9\times10^{-6}\) & 5.2\\
+11 & \(1.2\times10^{15}\) & \(2.4\times10^{-3}\) & 2.6\\
+12 & \(4.0\times10^{16}\) & \(2.8\times10^{-1}\) & 0.6\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Residuo relativo \(\sim10^{-16}\) en \textbf{todos} los casos.
+\end{column}
+\begin{column}{0.54\textwidth}
+\includegraphics[width=\textwidth]{unidades/U3-sistemas-lineales/img/hilbert-condicion.png}
+\end{column}
+\end{columns}
+\smallskip
+Se pierde algo más de una cifra por cada \(n\); con \(n=12\) no queda ninguna.
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/hilbert\_condicion.py}.}
+\end{frame}
+
+\begin{frame}{Refinamiento iterativo}
+\small
+Si \(\{x\}=\{\tilde x\}+\{\Delta x\}\) y \([A]\{\tilde x\}=\{\tilde b\}\):
+\[
+[A]\{\Delta x\}=\{b\}-\{\tilde b\}=\{E\},\qquad \{\tilde x\}\leftarrow\{\tilde x\}+\{\Delta x\}
+\]
+\begin{itemize}
+  \item Se reutiliza la LU: cada corrección cuesta \(\approx2n^2\).
+  \item \(\{E\}\) debe calcularse con \textbf{más precisión} que la factorización.
+\end{itemize}
+\textbf{Ejemplo 22} (propio): \([H_5]\), \(\operatorname{Cond}_\infty=9.44\times10^5\); LU en \texttt{float32}
+(\(\approx7\) cifras), residuo en \texttt{float64}.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Paso & 0 & 1 & 2 & 3 & 5\\
+\midrule
+Error máx. & \(3.6\times10^{-3}\) & \(1.0\times10^{-5}\) & \(2.8\times10^{-8}\) & \(8.3\times10^{-11}\) & \(4.4\times10^{-12}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 10.3.3, pp.~234--235.}
+\end{frame}
+
+\begin{frame}[fragile]{Python: refinamiento iterativo}
+\codigo[basicstyle=\ttfamily\fontsize{6.2}{7.4}\selectfont,firstline=12,lastline=22]{unidades/U3-sistemas-lineales/codigo/refinamiento_iterativo.py}
+\small Factorizar en baja precisión y refinar en alta se usa hoy para acelerar sistemas grandes.
+\end{frame}
+
+\begin{frame}{Conclusiones: normas y condicionamiento}
+\small
+\begin{itemize}
+  \item \(\operatorname{Cond}[A]=\|A\|\,\|A^{-1}\|\) mide cuánto amplifica el sistema los errores en los datos.
+  \item Regla: se pierden unas \(\log_{10}\operatorname{Cond}[A]\) cifras.
+  \item Ni el determinante ni el residuo miden la condición.
+  \item El pivoteo y el refinamiento corrigen el redondeo del algoritmo, no el mal condicionamiento.
+  \item Ante un sistema mal condicionado: revisar el modelo, escalar las variables o cambiar de formulación.
+\end{itemize}
+\end{frame}
+
 \end{document}

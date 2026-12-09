@@ -1,0 +1,328 @@
+% ==================================================================
+\section{Normas y condicionamiento}
+\lectura{Chapra y Canale (2015): sistemas mal condicionados y efecto del escalamiento, sección 9.3.3
+(pp.~202--205); análisis del error y condición del sistema, sección 10.3 (pp.~230--235): cuadro 10.1 (p.~231),
+normas (pp.~231--232), número de condición (pp.~232--234) y refinamiento iterativo (pp.~234--235).
+Complemento: Burden y Faires (2010), secciones 7.1 y 7.5.}
+% ==================================================================
+
+\subsection{Motivación}
+Los coeficientes de un sistema de ingeniería casi nunca son exactos: las resistencias tienen tolerancia, los
+sensores tienen error de calibración y los datos de un ajuste vienen de mediciones. Además, el computador
+guarda cada número con unas 16 cifras. La pregunta de este capítulo es: \textbf{¿cuánto cambia la solución
+$\{x\}$ cuando los datos cambian un poco?}
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica.} Un circuito con dos ramas casi iguales (dos resistencias de valores parecidos en
+        paralelo, un puente balanceado) da ecuaciones casi proporcionales: un 1\,\% de tolerancia puede cambiar
+        mucho las corrientes calculadas.
+  \item \textbf{Mecatrónica.} En la calibración de un sensor o de un robot con mediciones casi redundantes, los
+        parámetros estimados resultan muy sensibles al ruido.
+  \item \textbf{Sistemas.} Al ajustar un polinomio de grado alto por mínimos cuadrados, las ecuaciones normales
+        se parecen a la matriz de Hilbert de este capítulo: con $x\in[0,1]$, los coeficientes son
+        aproximadamente proporcionales a $\int_0^1x^{i+j}\,dx=\frac{1}{i+j+1}$.
+\end{itemize}
+Un sistema \textbf{bien condicionado} responde con cambios pequeños; uno \textbf{mal condicionado}, con cambios
+grandes (Chapra y Canale, 2015, p.~203). El capítulo 1 lo mostró con el método gráfico: rectas casi paralelas.
+Aquí se mide con un número.
+
+\subsection{Fundamento matemático}
+
+\subsubsection*{El determinante no sirve como medida}
+En un sistema de $2\times2$, las rectas son casi paralelas cuando $a_{11}/a_{12}\approx a_{21}/a_{22}$, es decir,
+cuando $D=a_{11}a_{22}-a_{12}a_{21}\approx0$ (Chapra y Canale, 2015, ec.~9.26, p.~204). Pero $D$ cambia si una
+ecuación se multiplica por una constante, sin que cambien la solución ni las rectas. El ejemplo 5.1 lo muestra.
+Escalar cada fila para que su mayor coeficiente sea 1 elimina ese efecto, pero calcular $D$ para $n$ grande es
+costoso y no dice qué tan cerca de cero es ``cerca''.
+
+\subsubsection*{El residuo no basta}
+Si $\{\tilde x\}$ es la solución calculada, el residuo es $\{R\}=\{b\}-[A]\{\tilde x\}$. Como $[A]\{x\}=\{b\}$,
+\[
+\{x\}-\{\tilde x\}=[A]^{-1}\{R\}
+\]
+(Chapra y Canale, 2015, cuadro 10.1, p.~231). Si $[A]^{-1}$ tiene elementos grandes, un residuo pequeño puede
+corresponder a un error grande. Hace falta medir el ``tamaño'' de $[A]$ y de $[A]^{-1}$: para eso están las normas.
+
+\begin{definicion}{Normas vectoriales}
+Una norma $\|\{x\}\|$ mide el tamaño de un vector (Chapra y Canale, 2015, pp.~231--232 y cuadro 10.2):
+\[
+\|x\|_1=\sum_{i=1}^n|x_i|,\qquad
+\|x\|_2=\|x\|_e=\Bigl(\sum_{i=1}^n x_i^2\Bigr)^{1/2},\qquad
+\|x\|_\infty=\max_{1\le i\le n}|x_i| .
+\]
+La norma 2 es la longitud euclidiana; la norma $\infty$ (vector uniforme) es el mayor valor absoluto.
+\end{definicion}
+
+\begin{definicion}{Normas matriciales}
+Para una matriz $[A]$ de $n\times n$ (Chapra y Canale, 2015, ecs.~10.24 y 10.25, pp.~231--232, y cuadro 10.2):
+\begin{itemize}[nosep]
+  \item Frobenius: $\|A\|_e=\bigl(\sum_i\sum_j a_{ij}^2\bigr)^{1/2}$.
+  \item Columna-suma: $\|A\|_1=\max_j\sum_i|a_{ij}|$.
+  \item Renglón-suma o uniforme: $\|A\|_\infty=\max_i\sum_j|a_{ij}|$.
+  \item Espectral: $\|A\|_2=\sqrt{\mu_{\max}}$, con $\mu_{\max}$ el mayor valor propio de $[A]^T[A]$.
+\end{itemize}
+Las normas 1, 2 e $\infty$ cumplen $\|Ax\|\le\|A\|\,\|x\|$ con la norma vectorial del mismo nombre. La
+renglón-suma es la más usada en cálculos a mano porque es la más fácil de obtener.
+\end{definicion}
+
+\begin{definicion}{Número de condición}
+\[
+\operatorname{Cond}[A]=\|A\|\cdot\|A^{-1}\|\ \ge 1
+\]
+(Chapra y Canale, 2015, ec.~10.26, p.~232). Si $[A]$ cambia a $[A]+[\Delta A]$ y la solución a
+$\{x\}+\{\Delta x\}$, entonces
+\[
+\frac{\|\Delta x\|}{\|x+\Delta x\|}\le\operatorname{Cond}[A]\,\frac{\|\Delta A\|}{\|A\|}.
+\]
+El libro (p.~233) la escribe con $\|x\|$ en el denominador, que es la forma aproximada para cambios pequeños.
+Se demuestra en una línea: de $([A]+[\Delta A])(\{x\}+\{\Delta x\})=\{b\}$ y $[A]\{x\}=\{b\}$ sale
+$\{\Delta x\}=-[A]^{-1}[\Delta A](\{x\}+\{\Delta x\})$, y se toman normas.
+\end{definicion}
+
+\begin{nota}[Regla de las cifras]
+Si los coeficientes tienen $t$ cifras correctas (error relativo $\approx10^{-t}$) y $\operatorname{Cond}[A]=10^{c}$,
+la solución puede tener solo unas $t-c$ cifras correctas (Chapra y Canale, 2015, p.~233). En Python, con doble
+precisión, $t=-\log_{10}(2.22\times10^{-16})\approx15.7$. La regla es una cota: casi siempre el error real es
+menor (p.~234).
+\end{nota}
+
+\subsection{Método y algoritmo}
+Chapra y Canale (2015, p.~230) dan tres pruebas basadas en la inversa: (1) escalar $[A]$ por filas, invertirla y
+ver si $[A]^{-1}$ tiene elementos de varios órdenes de magnitud mayores que 1; (2) comprobar si
+$[A][A]^{-1}$ está cerca de $[I]$; (3) comprobar si $([A]^{-1})^{-1}$ está cerca de $[A]$. El número de condición
+resume la prueba (1) en un solo valor:
+\begin{enumerate}[nosep]
+  \item Escalar cada fila de $[A]$ dividiéndola entre su coeficiente de mayor valor absoluto.
+  \item Calcular $\|A\|_\infty$: sumar los valores absolutos de cada fila y tomar la mayor suma.
+  \item Calcular $[A]^{-1}$ (por LU, capítulo 3) y su norma $\|A^{-1}\|_\infty$.
+  \item $\operatorname{Cond}[A]=\|A\|_\infty\|A^{-1}\|_\infty$ y $c=\log_{10}\operatorname{Cond}[A]$.
+  \item Comparar $c$ con las cifras $t$ de la aritmética: quedan unas $t-c$ cifras confiables.
+\end{enumerate}
+Calcular $[A]^{-1}$ cuesta más que resolver el sistema (p.~234). En la práctica se usa
+\texttt{np.linalg.cond}, que la calcula con métodos más precisos, o estimadores que no forman la inversa.
+
+\subsubsection*{Refinamiento iterativo}
+Si $\{\tilde x\}$ es una solución aproximada y $\{x\}=\{\tilde x\}+\{\Delta x\}$, al restar
+$[A]\{\tilde x\}=\{\tilde b\}$ de $[A]\{x\}=\{b\}$ se obtiene (Chapra y Canale, 2015, ecs.~10.29--10.31,
+p.~234)
+\[
+[A]\{\Delta x\}=\{b\}-\{\tilde b\}=\{E\}.
+\]
+Se resuelve para $\{\Delta x\}$ con la \textbf{misma} factorización LU (costo $\approx2n^2$) y se corrige
+$\{\tilde x\}\leftarrow\{\tilde x\}+\{\Delta x\}$; se puede repetir. Para que funcione, el residuo $\{E\}$ debe
+calcularse con más precisión que la factorización (p.~235).
+
+\subsection{Ejemplos resueltos}
+
+\begin{ejemplo}{Ejemplo 5.1. Mal condicionamiento y escalamiento}
+\fuente{Chapra y Canale (2015), ejemplos 9.6, 9.7 y 9.8, pp.~203--205.}
+\textbf{Enunciado.} Resuelva $x_1+2x_2=10$, $1.1x_1+2x_2=10.4$; repita con $a_{21}=1.05$. Compare los determinantes con los del sistema
+bien condicionado $3x_1+2x_2=18$, $-x_1+2x_2=2$ (ejemplo 1.2), antes y después de escalar.
+
+\textbf{Paso 1. Solución original.} Por Cramer,
+$x_1=\dfrac{2(10)-2(10.4)}{1(2)-2(1.1)}=\dfrac{-0.8}{-0.2}=4$ y
+$x_2=\dfrac{1(10.4)-1.1(10)}{-0.2}=3$.
+
+\textbf{Paso 2. Coeficiente perturbado.} Con $a_{21}=1.05$ el denominador es $2-2.1=-0.1$:
+$x_1=\dfrac{-0.8}{-0.1}=8$ y $x_2=\dfrac{10.4-10.5}{-0.1}=1$. Un cambio del 4.5\,\% en un coeficiente duplica $x_1$.
+
+\textbf{Paso 3. El residuo engaña.} Con $x_1=8$, $x_2=1$ en el sistema original: $8+2=10$ y $1.1(8)+2=10.8$
+frente a $10.4$. El residuo es $\{0,\,-0.4\}$, del orden del 4\,\% de $\{b\}$, aunque $x_1$ tiene un error del
+100\,\%.
+
+\textbf{Paso 4. Determinantes.} Bien condicionado: $D=3(2)-2(-1)=8$. Mal condicionado: $D=1(2)-2(1.1)=-0.2$.
+Pero si el mal condicionado se multiplica por 10 ($10x_1+20x_2=100$, $11x_1+20x_2=104$), $D=200-220=-20$: más de
+dos veces el del sistema bien condicionado, con la misma solución.
+
+\textbf{Paso 5. Escalar.} Dividiendo cada fila entre su mayor coeficiente:
+bien condicionado, $x_1+0.667x_2=6$, $-0.5x_1+x_2=1$, $D=1-0.667(-0.5)=1.333$; mal condicionado (con o sin el
+factor 10), $0.5x_1+x_2=5$, $0.55x_1+x_2=5.2$, $D=0.5-0.55=-0.05$. Ahora el determinante sí separa los dos casos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.2. Normas de un vector y de una matriz}
+\fuente{Ejemplo propio con el sistema del ejemplo 11.3 de Chapra y Canale (2015), p.~241.}
+\textbf{Enunciado.} Calcule las normas de $\{x\}=\{3,\,-2.5,\,7\}$ y de la matriz de los ejemplos 4.1 y 4.2,
+cuya solución es ese vector:
+\[
+[A]=\begin{bmatrix}3&-0.1&-0.2\\0.1&7&-0.3\\0.3&-0.2&10\end{bmatrix}.
+\]
+\textbf{Paso 1. Vector.} $\|x\|_1=3+2.5+7=12.5$; $\|x\|_2=\sqrt{9+6.25+49}=\sqrt{64.25}=8.0156$;
+$\|x\|_\infty=7$. Siempre $\|x\|_\infty\le\|x\|_2\le\|x\|_1$.
+
+\textbf{Paso 2. Columna-suma.} Sumas de $|a_{ij}|$ por columna: $3.4$, $7.3$ y $10.5$; $\|A\|_1=10.5$.
+
+\textbf{Paso 3. Renglón-suma.} Por fila: $3.3$, $7.4$ y $10.5$; $\|A\|_\infty=10.5$.
+
+\textbf{Paso 4. Frobenius y espectral.} Sumando los cuadrados de los nueve coeficientes,
+\[
+\|A\|_e=\sqrt{9+0.01+0.04+0.01+49+0.09+0.09+0.04+100}=\sqrt{158.28}=12.581 .
+\] La espectral, calculada con \texttt{np.linalg.norm(A, 2)}, es $10.026$: la menor de las cuatro.
+
+\textbf{Paso 5. Condición.} La inversa (calculada con LU) tiene filas con sumas $0.3442$, $0.1523$ y $0.1127$, así
+que $\|A^{-1}\|_\infty=0.3442$ y $\operatorname{Cond}_\infty[A]=10.5(0.3442)=3.61$. La matriz es diagonalmente
+dominante y está muy bien condicionada: se pierde menos de una cifra.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.3. Condición de la matriz de Hilbert}
+\fuente{Chapra y Canale (2015), ejemplo 10.4, pp.~233--234.}
+\textbf{Enunciado.} Use la norma renglón-suma para estimar el número de condición de la matriz de Hilbert de $3\times3$,
+$h_{ij}=1/(i+j-1)$:
+\[
+[A]=\begin{bmatrix}1&1/2&1/3\\1/2&1/3&1/4\\1/3&1/4&1/5\end{bmatrix}.
+\]
+\textbf{Paso 1. Escalar.} Se divide cada fila entre su primer elemento, que es el mayor:
+\[
+[A]=\begin{bmatrix}1&1/2&1/3\\1&2/3&1/2\\1&3/4&3/5\end{bmatrix}.
+\]
+\textbf{Paso 2. Norma.} Sumas por fila: $1.833$, $2.1667$ y $2.35$; $\|A\|_\infty=1+\frac34+\frac35=2.35$.
+
+\textbf{Paso 3. Inversa de la matriz escalada} (por LU o Gauss-Jordan; la verificamos con
+\texttt{codigo/normas\_condicion.py}):
+\[
+[A]^{-1}=\begin{bmatrix}9&-18&10\\-36&96&-60\\30&-90&60\end{bmatrix}.
+\]
+Sus elementos son mucho mayores que los de $[A]$: primera señal de mal condicionamiento. Sumas por fila: $37$,
+$192$ y $180$; $\|A^{-1}\|_\infty=|-36|+|96|+|-60|=192$.
+
+\textbf{Paso 4. Número de condición.} $\operatorname{Cond}[A]=2.35(192)=451.2$ y $c=\log_{10}451.2=2.65$.
+
+\textbf{Paso 5. Cifras.} Se pierden unas $2.65$ cifras. El libro usa la precisión simple de IEEE,
+$t=-\log_{10}2^{-24}=7.2$ cifras, y estima errores de hasta $10^{2.65-7.2}\approx3\times10^{-5}$. En Python, con
+doble precisión ($t\approx15.7$), el error estimado es $10^{2.65-15.7}\approx10^{-13}$.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.4. La cota del número de condición}
+\fuente{Ejemplo propio con los datos del ejemplo 9.6 de Chapra y Canale (2015), p.~203.}
+\textbf{Enunciado.} Compruebe la desigualdad de la condición con el cambio de $a_{21}$ del ejemplo 5.1, usando la norma $\infty$ sin
+escalar.
+
+\textbf{Paso 1. Normas de $[A]$ y $[A]^{-1}$.} $[A]=\begin{bmatrix}1&2\\1.1&2\end{bmatrix}$, $\|A\|_\infty=3.1$.
+Con $D=-0.2$,
+\[
+[A]^{-1}=\frac{1}{-0.2}\begin{bmatrix}2&-2\\-1.1&1\end{bmatrix}=\begin{bmatrix}-10&10\\5.5&-5\end{bmatrix},
+\qquad \|A^{-1}\|_\infty=20 .
+\] $\operatorname{Cond}[A]=3.1(20)=62$.
+
+\textbf{Paso 2. Cambio relativo en $[A]$.} $[\Delta A]$ solo tiene $-0.05$ en la posición $(2,1)$:
+$\|\Delta A\|_\infty/\|A\|_\infty=0.05/3.1=0.0161$ (1.6\,\%).
+
+\textbf{Paso 3. Cota.} $62(0.0161)=1.00$: la solución puede cambiar hasta un 100\,\%.
+
+\textbf{Paso 4. Cambio real.} $\{\Delta x\}=\{8-4,\;1-3\}=\{4,\,-2\}$ y $\{x+\Delta x\}=\{8,\,1\}$:
+$\|\Delta x\|_\infty/\|x+\Delta x\|_\infty=4/8=0.5\le1.00$. La cota se cumple y en este caso no está lejos del
+cambio real.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.5. Cifras perdidas con la matriz de Hilbert}
+\fuente{Ejemplo propio.}
+\textbf{Enunciado.} Para $n=2,\dots,12$, resuelva $[H_n]\{x\}=\{b\}$ con $\{b\}=[H_n]\{1,1,\dots,1\}^T$, de modo que la solución exacta
+es un vector de unos, y compare el error con $\operatorname{Cond}_\infty[H_n]$.
+
+\textbf{Paso 1.} \texttt{codigo/hilbert\_condicion.py} construye $[H_n]$ con \texttt{scipy.linalg.hilbert}, resuelve
+con \texttt{np.linalg.solve} (LU con pivoteo parcial) y calcula el error relativo en norma $\infty$:
+\begin{salida}
+Doble precisión: eps = 2.22e-16, t = 15.65 cifras
+ n    Cond_inf     error rel.   residuo rel.  cifras correctas  t - log10(Cond)
+ 2   2.700e+01     6.66e-16     0.00e+00         15.2          14.2
+ 3   7.480e+02     1.03e-14     0.00e+00         14.0          12.8
+ 4   2.837e+04     5.37e-14     0.00e+00         13.3          11.2
+ 5   9.437e+05     2.09e-12     9.72e-17         11.7           9.7
+ 6   2.907e+07     6.65e-11     1.81e-16         10.2           8.2
+ 7   9.852e+08     3.21e-09     8.56e-17          8.5           6.7
+ 8   3.387e+10     1.31e-07     1.63e-16          6.9           5.1
+ 9   1.100e+12     5.89e-06     7.85e-17          5.2           3.6
+10   3.535e+13     2.43e-05     1.52e-16          4.6           2.1
+11   1.231e+15     2.37e-03     7.35e-17          2.6           0.6
+12   3.988e+16     2.76e-01     1.43e-16          0.6          -0.9
+\end{salida}
+\textbf{Paso 2. Lectura.} La condición crece unas 30 veces por cada fila adicional y se pierde algo más de una
+cifra por cada $n$. Con $n=12$ la solución calculada no tiene ninguna cifra confiable: el error es del 28\,\%.
+
+\textbf{Paso 3. El residuo.} En todos los casos el residuo relativo es del orden de $10^{-16}$: la solución
+calculada satisface las ecuaciones casi perfectamente aunque esté equivocada. Es el cuadro 10.1 en acción.
+
+\textbf{Paso 4. La regla $t-c$} siempre da menos cifras que las reales (una o dos menos): es una cota pesimista,
+como advierte el libro. Para $n\ge13$ ni siquiera el número de condición calculado es confiable, porque la inversa
+que lo produce ya está dominada por el redondeo; por eso la tabla termina en 12.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{hilbert-condicion.png}
+\caption{Condición de la matriz de Hilbert y error relativo de la solución en doble precisión. El producto
+$\operatorname{Cond}\times\varepsilon$ acota el error. Figura generada con \texttt{codigo/hilbert\_condicion.py}.}
+\label{fig:hilbert}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 5.6. Refinamiento iterativo en precisión mixta}
+\fuente{Ejemplo propio; el método es el de Chapra y Canale (2015), sección 10.3.3, pp.~234--235.}
+\textbf{Enunciado.} Resuelva $[H_5]\{x\}=\{b\}$, con solución exacta de unos, factorizando en \textbf{precisión simple}
+(\texttt{float32}, unas 7 cifras) y refinando con residuos en doble precisión.
+
+\textbf{Paso 1. Predicción.} $\operatorname{Cond}_\infty[H_5]=9.44\times10^5$, $c=5.97$. Con $t\approx7.2$ cifras
+la regla garantiza apenas $t-c\approx1$ cifra, es decir, un error de hasta $10^{-1.2}\approx6\times10^{-2}$.
+
+\textbf{Paso 2. Primera solución.} La LU en \texttt{float32} da un error máximo de $3.6\times10^{-3}$, menor que la cota, como es habitual.
+
+\textbf{Paso 3. Corrección.} Se calcula $\{E\}=\{b\}-[A]\{\tilde x\}$ en \texttt{float64}, se resuelve
+$[A]\{\Delta x\}=\{E\}$ con la misma LU y se suma. Salida de \texttt{codigo/refinamiento\_iterativo.py}:
+\begin{salida}
+Hilbert 5x5: Cond_inf = 9.44e+05
+paso 0: x1 = 0.9999653101, x5 = 0.9982727170, error máx. = 3.60e-03
+paso 1: x1 = 0.9999999210, x5 = 0.9999949905, error máx. = 1.02e-05
+paso 2: x1 = 0.9999999998, x5 = 0.9999999861, error máx. = 2.82e-08
+paso 3: x1 = 1.0000000000, x5 = 1.0000000000, error máx. = 8.26e-11
+paso 4: x1 = 1.0000000000, x5 = 1.0000000000, error máx. = 1.78e-11
+paso 5: x1 = 1.0000000000, x5 = 1.0000000000, error máx. = 4.39e-12
+\end{salida}
+\textbf{Paso 4. Interpretación.} Cada corrección gana unas 2.5 cifras, hasta llegar a la exactitud que
+permite la doble precisión con esta condición ($\approx10^{-12}$, como $n=5$ en la tabla del ejemplo 5.5). Cada
+paso cuesta $\approx2n^2$ operaciones, frente a $\frac23n^3$ de la factorización. Esta idea (factorizar en baja
+precisión y refinar en alta) se usa hoy en GPU para resolver sistemas grandes más rápido.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\texttt{codigo/normas\_condicion.py} programa la norma renglón-suma, el escalamiento y el número de condición:
+\codigo[firstline=10,lastline=27]{normas_condicion.py}
+\begin{salida}
+Inversa de la escalada:
+ [[  9. -18.  10.]
+ [-36.  96. -60.]
+ [ 30. -90.  60.]]
+||A||inf = 2.3500, ||A^-1||inf = 192.0000
+Cond[A] = 451.2
+Con NumPy: cond(Hs, inf) = 451.2, cond(H, 2) = 524.1
+
+Ej. 9.6: x = [4. 3.], con a21 = 1.05: x = [8. 1.]
+Cond = 62.0; cambio relativo en [A] = 0.0161, en {x} = 0.5000
+Cota Cond*dA = 1.0000 >= 0.5000
+Residuo de x = [8, 1] en el sistema original: [ 0.  -0.4]
+\end{salida}
+NumPy ya trae estas funciones: \texttt{np.linalg.norm(x, p)} y \texttt{np.linalg.norm(A, p)} con
+\texttt{p = 1, 2, np.inf} o \texttt{'fro'}, y \texttt{np.linalg.cond(A, p)}. Sin \texttt{p}, \texttt{cond} usa la
+norma 2: para la Hilbert de $3\times3$ sin escalar da 524.1, distinto de 451.2, porque cambian la norma y el
+escalamiento. Los números de condición solo se comparan con la misma norma.
+
+\texttt{codigo/hilbert\_condicion.py} hace el experimento del ejemplo 5.5:
+\codigo[firstline=12,lastline=21]{hilbert_condicion.py}
+\texttt{codigo/refinamiento\_iterativo.py} usa \texttt{lu\_factor} y \texttt{lu\_solve} de SciPy (capítulo 3):
+\codigo[firstline=12,lastline=22]{refinamiento_iterativo.py}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item El número de condición es una propiedad del \textbf{problema}, no del método: ningún algoritmo recupera
+        cifras que el mal condicionamiento ya destruyó. El pivoteo (capítulo 2) evita que el algoritmo empeore
+        las cosas, y el refinamiento iterativo corrige el redondeo del algoritmo, pero ninguno de los dos mejora
+        la condición.
+  \item Un residuo pequeño no garantiza una solución exacta. Un número de condición pequeño, sí: con
+        $\operatorname{Cond}\approx1$ un residuo pequeño implica un error pequeño.
+  \item La regla $t-c$ da una cota útil para decidir: si $\operatorname{Cond}\approx10^{12}$ y los datos medidos
+        tienen 3 cifras, la solución no tiene ninguna, aunque el computador use 16.
+  \item El determinante no mide la condición: depende de la escala. Si se usa, primero se escalan las filas.
+  \item Cuando un sistema está mal condicionado conviene revisar el modelo: ecuaciones casi redundantes, unidades
+        muy distintas entre incógnitas (escalar las variables) o, en ajustes, usar otra base de funciones u otro
+        método de ajuste.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios E11 y E12 del capítulo 6 corresponden a este capítulo.
+\end{nota}
