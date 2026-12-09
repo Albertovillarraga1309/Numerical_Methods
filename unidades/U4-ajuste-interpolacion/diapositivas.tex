@@ -1015,4 +1015,202 @@ Remedios: nodos de Chebyshev \(x_k=\cos\frac{(2k+1)\pi}{2n+2}\) (si se pueden el
 \par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/runge.py}.}
 \end{frame}
 
+%==================================================
+% 5. TRAZADORES (SPLINES)
+%==================================================
+
+\subsection{Trazadores (splines)}
+
+\begin{frame}{Trazadores: polinomios de grado bajo por tramos}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+  \item En lugar de un polinomio de grado alto por todos los puntos, un polinomio de \textbf{grado bajo en cada
+        intervalo}, empalmados con suavidad.
+  \item Un trazador de grado \(m\) tiene derivadas continuas hasta el orden \(m-1\).
+  \item Nombre: la cinta flexible (\emph{spline}) del dibujante, que se vuelve recta en los extremos.
+  \item Usos: trayectorias de robots y CNC (Mecatrónica), tablas de calibración y reconstrucción de señales
+        (Electrónica), gráficos y tipografías (Sistemas).
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/splines-runge.png}
+
+{\scriptsize Función de Runge con 11 puntos: el trazador cúbico no oscila.}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.6 y figuras 18.14 y 18.15, pp.~398--399.
+Programa: \texttt{splines\_runge\_bilineal.py}.}
+\end{frame}
+
+\begin{frame}{Trazadores lineales y cuadráticos (ejemplos 18.8 y 18.9)}
+\footnotesize
+Datos (tabla 18.1): \(x=3,\ 4.5,\ 7,\ 9\);\quad \(f(x)=2.5,\ 1,\ 2.5,\ 0.5\). Estimar \(f(5)\).
+
+\medskip
+\textbf{Lineal:} recta en cada tramo, \(m_i=\dfrac{f(x_{i+1})-f(x_i)}{x_{i+1}-x_i}\) (18.27).
+En \([4.5,7]\): \(m=\frac{2.5-1}{7-4.5}=0.6\), \(f(5)=1+0.6(0.5)=\mathbf{1.3}\). La pendiente salta en los nodos.
+
+\medskip
+\textbf{Cuadrático:} \(f_i(x)=a_ix^2+b_ix+c_i\); \(3n=9\) incógnitas y 9 condiciones:
+\begin{itemize}
+  \item pasar por los puntos: \(2n-2\) en nodos interiores \(+\,2\) en los extremos (18.29--18.32);
+  \item primera derivada continua en nodos interiores: \(n-1\) (18.33);
+  \item una condición elegida: \(a_1=0\) (18.34).
+\end{itemize}
+\[
+f_1=-x+5.5,\quad f_2=0.64x^2-6.76x+18.46,\quad f_3=-1.6x^2+24.6x-91.3
+\]
+\(f_2(5)=\mathbf{0.66}\). Defectos: el primer tramo es recta y el último sube hasta \(\approx3.26\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), secciones 18.6.1--18.6.2, pp.~399--403.
+Programa: \texttt{splines\_lineal\_cuadratico.py}.}
+\end{frame}
+
+\begin{frame}{Trazador cúbico natural}
+\footnotesize
+\(4n\) incógnitas. Además: segunda derivada continua en nodos interiores y \(f''(x_0)=f''(x_n)=0\)
+(\textbf{natural}). En cada intervalo \(f''\) es una recta; integrando dos veces (cuadro 18.3):
+\[
+\begin{aligned}
+f_i(x)={}&\tfrac{f''(x_{i-1})}{6h}(x_i-x)^3+\tfrac{f''(x_i)}{6h}(x-x_{i-1})^3\\
+&+\Bigl[\tfrac{f(x_{i-1})}{h}-\tfrac{f''(x_{i-1})h}{6}\Bigr](x_i-x)
++\Bigl[\tfrac{f(x_i)}{h}-\tfrac{f''(x_i)h}{6}\Bigr](x-x_{i-1})
+\end{aligned}
+\]
+con \(h=x_i-x_{i-1}\) (18.36). Primera derivada continua en cada nodo interior \(\Rightarrow\)
+\[
+\begin{aligned}
+&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\
+&\qquad=\tfrac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\tfrac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]
+\end{aligned}
+\]
+(18.37), para \(i=1,\dots,n-1\).
+\begin{itemize}
+  \item Solo \(n-1\) incógnitas: las segundas derivadas interiores.
+  \item Sistema \textbf{tridiagonal} y diagonalmente dominante: algoritmo de Thomas (Unidad 3), sin pivoteo.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.6.3 y cuadro 18.3, pp.~403--404.}
+\end{frame}
+
+\begin{frame}{Ejemplo 18.10: trazador cúbico natural}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{Paso 1.} Ec.~(18.37) en \(x_1=4.5\) y \(x_2=7\), con \(f''(3)=f''(9)=0\):
+\[
+\begin{aligned}
+8f''(4.5)+2.5f''(7)&=9.6\\
+2.5f''(4.5)+9f''(7)&=-9.6
+\end{aligned}
+\]
+\textbf{Paso 2.} \(f''(4.5)=1.67909\), \(f''(7)=-1.53308\).
+
+\textbf{Paso 3.} Ec.~(18.36) en \([4.5,7]\):
+\[
+\begin{aligned}
+f_2(x)={}&0.111939(7-x)^3-0.102205(x-4.5)^3\\
+&-0.299621(7-x)+1.638783(x-4.5)
+\end{aligned}
+\]
+\textbf{Paso 4.} \(f_2(5)=\mathbf{1.102886}\) (1.102890 sin redondear los coeficientes).
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Método & \(f(5)\)\\
+\midrule
+Lineal & 1.3\\
+Cuadrático & 0.66\\
+Cúbico natural & 1.102890\\
+Cúbico \texttt{not-a-knot} & 1.151852\\
+Polinomio cúbico & 1.151852\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize Con 4 puntos, \texttt{not-a-knot} da el polinomio de interpolación.}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.10, pp.~404--405. Programa: \texttt{spline\_cubico.py}.}
+\end{frame}
+
+\begin{frame}{Comparación de los tres trazadores}
+\centering
+\includegraphics[width=0.9\textwidth]{unidades/U4-ajuste-interpolacion/img/splines-comparacion.png}
+
+\footnotesize
+\begin{itemize}
+  \item Lineal: sin oscilaciones, pero con picos (derivada discontinua).
+  \item Cuadrático: derivada continua, pero recta al inicio y oscilación al final.
+  \item Cúbico: primera y segunda derivadas continuas; el más usado.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), figura 18.16, p.~401. Programa: \texttt{spline\_cubico.py}.}
+\end{frame}
+
+\begin{frame}{Trazador cúbico en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,firstline=10,lastline=23]{unidades/U4-ajuste-interpolacion/codigo/spline_cubico.py}
+\scriptsize
+\texttt{evaluar\_spline(x, y, d2, xx)} aplica (18.36) en el intervalo que contiene \texttt{xx}.
+En la práctica: \texttt{CubicSpline(x, y, bc\_type=...)} de \texttt{scipy.interpolate}. Condiciones en los extremos:
+\texttt{"natural"} (\(f''=0\), la del libro), \texttt{"clamped"} (\(f'=0\)), \texttt{"not-a-knot"}
+(\textbf{la de defecto}) y \texttt{"periodic"}.\\ \texttt{np.interp} es el trazador lineal.
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 18.18, p.~406. Programa: \texttt{spline\_cubico.py}.}
+\end{frame}
+
+\begin{frame}{Aplicación: trayectoria de un robot (Mecatrónica)}
+\footnotesize
+Puntos de paso de una articulación (datos simulados): \(t=0,1,2,3,4\)~s; \(\theta=0,30,75,90,60\)~grados.
+Arranca y se detiene en reposo \(\Rightarrow\) trazador \textbf{sujeto}: \(\theta'(0)=\theta'(4)=0\).
+\begin{center}
+\includegraphics[width=0.88\textwidth]{unidades/U4-ajuste-interpolacion/img/trayectoria-spline.png}
+\end{center}
+\begin{itemize}
+  \item Lineal: la velocidad salta (30, 45, 15, \(-30\) grados/s) \(\Rightarrow\) golpes y vibración.
+  \item Cúbico: \(\omega_{\max}=47.32\) grados/s, \(\alpha_{\max}=138.21\) grados/s\(^2\), todo continuo.
+  \item Pero se pasa del dato: llega a 92.41 grados en \(t=2.76\)~s. ¡Revisar topes mecánicos!
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{trayectoria\_spline.py}.}
+\end{frame}
+
+\begin{frame}{Estudio de caso: la termoclina de un lago}
+\footnotesize
+Temperatura del lago Platte (tabla 20.2):
+\begin{center}
+\begin{tabular}{c|cccccccc}
+\(z\) (m) & 0 & 2.3 & 4.9 & 9.1 & 13.7 & 18.3 & 22.9 & 27.2\\ \hline
+\(T\) (°C) & 22.8 & 22.8 & 22.8 & 20.6 & 13.9 & 11.7 & 11.1 & 11.1
+\end{tabular}
+\end{center}
+La termoclina es el punto de inflexión (\(T''=0\)), donde \(|T'|\) es máximo.
+\begin{enumerate}
+  \item Trazador cúbico natural \(T(z)\).
+  \item \(T''\) es lineal por tramos: \(T''(9.1)=-0.4007\), \(T''(13.7)=0.4199\) \(\Rightarrow\) raíz en \([9.1,13.7]\).
+  \item Raíz de \(T''(z)=0\) (Unidad 2): \(z=\mathbf{11.35}\)~m, \(T'=\mathbf{-1.61}\)~°C/m. Igual al libro.
+\end{enumerate}
+Los trazadores dan derivadas continuas que sirven para \textbf{analizar} los datos: inflexión de la curva de un
+sensor, pendiente máxima de una respuesta medida.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), estudio de caso 20.2, pp.~441--442. Programa: \texttt{termoclina.py}.}
+\end{frame}
+
+\begin{frame}{Interpolación bilineal (ejemplo 18.11)}
+\footnotesize
+Para \(f(x,y)\) conocida en las esquinas de un rectángulo: interpolar en \(x\) con \(y\) fija y luego en \(y\)
+(ecs.~18.38--18.40).
+
+\medskip
+\textbf{Placa calentada:} \(T(2,1)=60\), \(T(9,1)=57.5\), \(T(2,6)=55\), \(T(9,6)=70\). Estimar \(T(5.25,\,4.8)\).
+\[
+T(5.25,1)=\tfrac{5.25-9}{2-9}(60)+\tfrac{5.25-2}{9-2}(57.5)=58.8393,\qquad
+T(5.25,6)=\tfrac{5.25-9}{2-9}(55)+\tfrac{5.25-2}{9-2}(70)=61.9643
+\]
+\[
+T(5.25,4.8)=\tfrac{4.8-6}{1-6}(58.8393)+\tfrac{4.8-1}{6-1}(61.9643)=0.24(58.8393)+0.76(61.9643)=\mathbf{61.2143}
+\]
+Usos: tablas de dos entradas (eficiencia de un motor según velocidad y par; corrección de un sensor según
+temperatura y humedad).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.7.1 y ejemplo 18.11, pp.~406--408 (el libro escribe
+\(f(5.5,4)\) en la solución; es \((5.25,4.8)\)). Programa: \texttt{splines\_runge\_bilineal.py}.}
+\end{frame}
+
 \end{document}

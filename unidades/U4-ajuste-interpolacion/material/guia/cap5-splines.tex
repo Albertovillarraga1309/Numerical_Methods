@@ -1,0 +1,480 @@
+% ==================================================================
+\section{Interpolación segmentaria: trazadores (splines)}
+\lectura{Chapra y Canale (2015), cap.~18: sección 18.6, interpolación mediante trazadores (pp.~398--406): lineales
+(pp.~399--400), cuadráticos (pp.~400--403), cúbicos (pp.~403--405) y algoritmo (p.~406); sección 18.7, interpolación
+multidimensional (pp.~406--408); estudio de caso 20.2, trazadores y transferencia de calor (pp.~441--442).}
+% ==================================================================
+
+\subsection{Motivación}
+El capítulo 4 mostró que subir el grado del polinomio de interpolación no siempre mejora el resultado: con muchos
+puntos equiespaciados el polinomio oscila cerca de los extremos (fenómeno de Runge). Los \textbf{trazadores} o
+\textbf{splines} resuelven el problema de otra manera: en lugar de un solo polinomio de grado alto que pase por todos
+los puntos, usan un polinomio de grado bajo en cada intervalo entre dos datos y los empalman de forma suave. La
+figura 18.14 del libro (p.~399) muestra el caso típico: una función con un cambio brusco, donde los polinomios de
+grado alto oscilan y el trazador no.
+
+El nombre viene del dibujo técnico: la \emph{spline} era una cinta delgada y flexible que el dibujante hacía pasar por
+alfileres clavados en los puntos para trazar una curva suave (Chapra y Canale, 2015, figura 18.15, p.~399).
+Hoy los splines están en todas partes:
+\begin{itemize}[nosep]
+  \item \textbf{Mecatrónica:} trayectorias de robots y máquinas CNC que pasan por puntos de paso con velocidad y
+        aceleración continuas.
+  \item \textbf{Electrónica:} tablas de calibración de sensores con muchos puntos, curvas de componentes y
+        reconstrucción de señales muestreadas.
+  \item \textbf{Sistemas:} gráficos por computador, tipografías, animación y suavizado de curvas.
+\end{itemize}
+
+\subsection{Fundamento matemático y método}
+\subsubsection*{Idea general}
+Sean $n+1$ puntos $(x_0,f(x_0)),\dots,(x_n,f(x_n))$ ordenados, con $x_0<x_1<\dots<x_n$. Hay $n$ intervalos.
+\begin{definicion}{Trazador (spline) de grado $m$}
+Una función que en cada intervalo $[x_{i-1},x_i]$ es un polinomio de grado $m$, que pasa por todos los puntos y cuyas
+derivadas hasta el orden $m-1$ son continuas en los nodos interiores. Para que la derivada de orden $k$ sea continua
+se necesita un trazador de grado al menos $k+1$ (Chapra y Canale, 2015, p.~400).
+\end{definicion}
+
+\subsubsection*{Trazadores lineales}
+En cada intervalo se usa la recta que une los dos puntos (Chapra y Canale, 2015, p.~400):
+\[
+f(x)=f(x_i)+m_i\,(x-x_i),\qquad x_i\le x\le x_{i+1},\qquad m_i=\frac{f(x_{i+1})-f(x_i)}{x_{i+1}-x_i}\quad(18.27).
+\]
+Es la interpolación lineal del capítulo 3 aplicada tramo por tramo. Su defecto: la pendiente cambia de golpe en cada
+nodo, es decir, la primera derivada es discontinua.
+
+\subsubsection*{Trazadores cuadráticos}
+En cada intervalo $f_i(x)=a_ix^2+b_ix+c_i$ (ec.~18.28), con $i=1,\dots,n$. Hay $3n$ incógnitas y se plantean $3n$
+condiciones (Chapra y Canale, 2015, pp.~401--402):
+\begin{enumerate}[nosep]
+  \item Los polinomios vecinos valen lo mismo en los nodos interiores (ecs.~18.29 y 18.30): $2n-2$ condiciones.
+  \item El primero y el último pasan por los puntos extremos (ecs.~18.31 y 18.32): 2 condiciones.
+  \item Las primeras derivadas son iguales en los nodos interiores,
+        $2a_{i-1}x_{i-1}+b_{i-1}=2a_ix_{i-1}+b_i$ (ec.~18.33): $n-1$ condiciones.
+  \item Falta una condición, que se elige: segunda derivada nula en el primer punto, $a_1=0$ (ec.~18.34). Esto hace
+        que los dos primeros puntos se unan con una recta.
+\end{enumerate}
+
+\subsubsection*{Trazadores cúbicos}
+En cada intervalo hay un polinomio de grado 3 (ec.~18.35), así que hay $4n$ incógnitas. Las condiciones son las de los
+cuadráticos más la continuidad de la segunda derivada en los nodos interiores ($n-1$ condiciones) y dos condiciones
+en los extremos. Si se pide segunda derivada nula en $x_0$ y en $x_n$, el trazador se llama \textbf{natural}: es la
+forma que toma la cinta del dibujante, que se vuelve recta en los extremos (Chapra y Canale, 2015, p.~403).
+
+Armar y resolver un sistema de $4n$ ecuaciones sería costoso. El cuadro 18.3 del libro (p.~404) usa una idea mejor:
+\begin{enumerate}[nosep]
+  \item En cada intervalo la segunda derivada de una cúbica es una recta. Se escribe con Lagrange de grado 1 entre
+        $f''(x_{i-1})$ y $f''(x_i)$.
+  \item Se integra dos veces y las dos constantes se fijan con $f(x_{i-1})$ y $f(x_i)$. Resulta la cúbica del
+        intervalo $i$ en función de solo dos incógnitas, las segundas derivadas en sus extremos:
+\end{enumerate}
+\begin{definicion}{Trazador cúbico en el intervalo $[x_{i-1},x_i]$ (ec.~18.36)}
+\[
+\begin{aligned}
+f_i(x)={}&\frac{f''(x_{i-1})}{6(x_i-x_{i-1})}(x_i-x)^3+\frac{f''(x_i)}{6(x_i-x_{i-1})}(x-x_{i-1})^3\\
+&+\left[\frac{f(x_{i-1})}{x_i-x_{i-1}}-\frac{f''(x_{i-1})(x_i-x_{i-1})}{6}\right](x_i-x)\\
+&+\left[\frac{f(x_i)}{x_i-x_{i-1}}-\frac{f''(x_i)(x_i-x_{i-1})}{6}\right](x-x_{i-1}).
+\end{aligned}
+\]
+\end{definicion}
+\begin{enumerate}[nosep]
+  \setcounter{enumi}{2}
+  \item Se exige que la primera derivada sea continua en cada nodo interior $x_i$. Así se obtiene, para
+        $i=1,\dots,n-1$:
+\end{enumerate}
+\begin{definicion}{Ecuación de las segundas derivadas (ec.~18.37)}
+\[
+\begin{aligned}
+&(x_i-x_{i-1})f''(x_{i-1})+2(x_{i+1}-x_{i-1})f''(x_i)+(x_{i+1}-x_i)f''(x_{i+1})\\
+&\qquad=\frac{6}{x_{i+1}-x_i}\bigl[f(x_{i+1})-f(x_i)\bigr]+\frac{6}{x_i-x_{i-1}}\bigl[f(x_{i-1})-f(x_i)\bigr].
+\end{aligned}
+\]
+\end{definicion}
+En el trazador natural $f''(x_0)=f''(x_n)=0$, de modo que quedan $n-1$ ecuaciones con $n-1$ incógnitas. Cada ecuación
+involucra solo tres segundas derivadas vecinas: el sistema es \textbf{tridiagonal} y se resuelve con el algoritmo de
+Thomas de la Unidad 3. Con $h_i=x_{i+1}-x_i$, el elemento de la diagonal, $2(h_{i-1}+h_i)$, es mayor que la suma de
+los otros dos, $h_{i-1}+h_i$: la matriz es diagonalmente dominante y Thomas funciona sin pivoteo.
+
+\subsubsection*{Otras condiciones en los extremos}
+El trazador natural no es la única opción. Las más usadas se listan con los nombres que les da la función
+\texttt{CubicSpline} de \texttt{scipy.interpolate} en su parámetro \texttt{bc\_type}:
+\begin{itemize}[nosep]
+  \item \texttt{"natural"}: $f''(x_0)=f''(x_n)=0$ (la del libro).
+  \item \texttt{"clamped"} (sujeto): primera derivada dada en los extremos; \texttt{"clamped"} la fija en cero. Es la
+        natural en trayectorias que arrancan y terminan en reposo.
+  \item \texttt{"not-a-knot"}: los dos primeros tramos son el mismo polinomio, y también los dos últimos. Es la opción
+        \textbf{por defecto} de SciPy.
+  \item \texttt{"periodic"}: para datos periódicos, con $f(x_0)=f(x_n)$.
+\end{itemize}
+
+\subsection{Algoritmo}
+Para el trazador cúbico natural (Chapra y Canale, 2015, figura 18.18, p.~406):
+\begin{enumerate}[nosep]
+  \item Calcular $h_i=x_{i+1}-x_i$.
+  \item Armar el sistema tridiagonal (18.37) para los nodos interiores $i=1,\dots,n-1$.
+  \item Resolverlo con Thomas: se obtienen $f''(x_1),\dots,f''(x_{n-1})$; además $f''(x_0)=f''(x_n)=0$.
+  \item Para evaluar en un $x$: localizar el intervalo $[x_{i-1},x_i]$ que lo contiene y aplicar (18.36).
+\end{enumerate}
+Los pasos 1 a 3 se hacen una sola vez; el paso 4 se repite para cada valor que se quiera interpolar.
+
+\subsection{Ejemplos resueltos}
+Los tres primeros ejemplos usan los mismos datos (Chapra y Canale, 2015, tabla 18.1, p.~400), para comparar los tres
+tipos de trazador:
+\begin{center}
+\begin{tabular}{c|cccc}
+$x$ & 3.0 & 4.5 & 7.0 & 9.0\\ \hline
+$f(x)$ & 2.5 & 1.0 & 2.5 & 0.5
+\end{tabular}
+\end{center}
+
+\begin{ejemplo}{Ejemplo 5.1. Trazadores lineales}
+\fuente{Chapra y Canale (2015), ejemplo 18.8, p.~400.}
+\textbf{Enunciado.} Ajuste trazadores de primer grado a los datos y evalúe en $x=5$.
+
+\textbf{Paso 1. Pendientes} con la ec.~(18.27):
+\[
+m_0=\frac{1-2.5}{4.5-3}=-1,\qquad m_1=\frac{2.5-1}{7-4.5}=0.6,\qquad m_2=\frac{0.5-2.5}{9-7}=-1.
+\]
+\textbf{Paso 2. Ubicar el intervalo.} $x=5$ está en $[4.5,\,7]$, así que se usa la segunda recta:
+\[
+f(5)=f(4.5)+m_1(5-4.5)=1+0.6(0.5)=1.3 .
+\]
+\textbf{Interpretación.} Coincide con el libro. La curva (figura~\ref{fig:splines-comp}a) tiene picos en los nodos: la
+pendiente salta de $-1$ a $0.6$ en $x=4.5$ y de $0.6$ a $-1$ en $x=7$.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.2. Trazadores cuadráticos}
+\fuente{Chapra y Canale (2015), ejemplo 18.9, pp.~402--403.}
+\textbf{Enunciado.} Ajuste trazadores cuadráticos a los mismos datos y estime $f(5)$.
+
+\textbf{Paso 1. Contar.} Hay 4 puntos, $n=3$ intervalos y $3n=9$ incógnitas: $a_1,b_1,c_1,a_2,\dots,c_3$.
+
+\textbf{Paso 2. Plantear las condiciones.}
+\begin{itemize}[nosep]
+  \item Valores en los nodos interiores (ecs.~18.29 y 18.30), 4 ecuaciones:
+\[
+20.25a_1+4.5b_1+c_1=1,\qquad 20.25a_2+4.5b_2+c_2=1,
+\]
+\[
+49a_2+7b_2+c_2=2.5,\qquad 49a_3+7b_3+c_3=2.5 .
+\]
+  \item Puntos extremos (ecs.~18.31 y 18.32): $9a_1+3b_1+c_1=2.5$ y $81a_3+9b_3+c_3=0.5$.
+  \item Derivadas iguales en $x=4.5$ y $x=7$ (ec.~18.33): $9a_1+b_1=9a_2+b_2$ y $14a_2+b_2=14a_3+b_3$.
+  \item Condición adicional (ec.~18.34): $a_1=0$.
+\end{itemize}
+\textbf{Paso 3. Resolver.} Con $a_1=0$ quedan 8 ecuaciones con 8 incógnitas (la matriz está en la p.~402 del libro).
+Su solución es
+\[
+\begin{aligned}
+f_1(x)&=-x+5.5, && 3.0\le x\le4.5,\\
+f_2(x)&=0.64x^2-6.76x+18.46, && 4.5\le x\le7.0,\\
+f_3(x)&=-1.6x^2+24.6x-91.3, && 7.0\le x\le9.0.
+\end{aligned}
+\]
+\textbf{Paso 4. Evaluar.} $x=5$ está en el segundo tramo:
+$f_2(5)=0.64(25)-6.76(5)+18.46=0.66$.
+
+\textbf{Verificación rápida.} En $x=4.5$: $f_1(4.5)=1$ y $f_2(4.5)=12.96-30.42+18.46=1$. Derivadas:
+$f_1'(4.5)=-1$ y $f_2'(4.5)=2(0.64)(4.5)-6.76=-1$. Los dos tramos empalman con la misma pendiente.
+
+\textbf{Interpretación.} El resultado coincide con el libro, pero el ajuste tiene dos defectos visibles
+(figura~\ref{fig:splines-comp}b): el primer tramo es una recta, por la condición $a_1=0$, y el último sube hasta
+$f_3(7.69)\approx3.26$, muy por encima de los datos, antes de bajar a 0.5. Los trazadores cúbicos corrigen ambos
+defectos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 5.3. Trazador cúbico natural}
+\fuente{Chapra y Canale (2015), ejemplo 18.10, pp.~404--405.}
+\textbf{Enunciado.} Ajuste un trazador cúbico natural a los mismos datos y estime $f(5)$.
+
+\textbf{Paso 1. Ecuación (18.37) en el primer nodo interior} ($x_0=3$, $x_1=4.5$, $x_2=7$):
+\[
+(4.5-3)f''(3)+2(7-3)f''(4.5)+(7-4.5)f''(7)=\frac{6}{7-4.5}(2.5-1)+\frac{6}{4.5-3}(2.5-1).
+\]
+Como el trazador es natural, $f''(3)=0$:
+\[
+8f''(4.5)+2.5f''(7)=3.6+6=9.6 .
+\]
+\textbf{Paso 2. Segundo nodo interior} ($x_1=4.5$, $x_2=7$, $x_3=9$, con $f''(9)=0$):
+\[
+2.5f''(4.5)+2(9-4.5)f''(7)=\frac{6}{2}(0.5-2.5)+\frac{6}{2.5}(1-2.5)
+\quad\Rightarrow\quad 2.5f''(4.5)+9f''(7)=-9.6 .
+\]
+\textbf{Paso 3. Resolver el sistema tridiagonal} $2\times2$ (determinante $8\cdot9-2.5\cdot2.5=65.75$):
+\[
+f''(4.5)=\frac{9.6(9)-2.5(-9.6)}{65.75}=\frac{110.4}{65.75}=1.67909,
+\]
+\[
+f''(7)=\frac{8(-9.6)-2.5(9.6)}{65.75}=\frac{-100.8}{65.75}=-1.53308 .
+\]
+\textbf{Paso 4. Cúbica del segundo intervalo.} En (18.36), con $x_{i-1}=4.5$, $x_i=7$ y $x_i-x_{i-1}=2.5$:
+\[
+\frac{1.67909}{6(2.5)}=0.111939,\qquad \frac{-1.53308}{6(2.5)}=-0.102205,
+\]
+\[
+\frac{1}{2.5}-\frac{1.67909(2.5)}{6}=-0.299621,\qquad \frac{2.5}{2.5}-\frac{(-1.53308)(2.5)}{6}=1.638783,
+\]
+\[
+f_2(x)=0.111939(7-x)^3-0.102205(x-4.5)^3-0.299621(7-x)+1.638783(x-4.5).
+\]
+\textbf{Paso 5. Evaluar en $x=5$:}
+\[
+f_2(5)=0.111939(8)-0.102205(0.125)-0.299621(2)+1.638783(0.5)=1.102886 .
+\]
+Las otras dos cúbicas se obtienen igual (Chapra y Canale, 2015, p.~405):
+\[
+\begin{aligned}
+f_1(x)&=0.186566(x-3)^3+1.666667(4.5-x)+0.246894(x-3),\\
+f_3(x)&=-0.127757(9-x)^3+1.761027(9-x)+0.25(x-7).
+\end{aligned}
+\]
+\textbf{Interpretación.} La curva (figura~\ref{fig:splines-comp}c) pasa por los cuatro puntos sin picos ni la
+oscilación del trazador cuadrático. La línea discontinua es el polinomio de interpolación cúbico que pasa por los
+mismos cuatro puntos: es otra curva, porque no está obligado a tener segunda derivada nula en los extremos.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+Con los coeficientes redondeados a seis decimales, $f_2(5)=1.102886$, que es el valor del libro. Sin redondear, el
+programa \texttt{spline\_cubico.py} da $f_2(5)=1.102890$. La diferencia está en la sexta cifra y se debe solo al
+redondeo de los coeficientes.
+\end{nota}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{\rutaU/img/splines-comparacion.png}
+\caption{Ejemplos 5.1 a 5.3: trazadores a) lineal, b) cuadrático y c) cúbico natural, junto con el polinomio de
+interpolación cúbico (como en la figura 18.16 de Chapra y Canale, 2015, p.~401).}
+\label{fig:splines-comp}
+\end{figure}
+
+El cuadro resume las estimaciones de $f(5)$ con los mismos datos:
+\begin{center}
+\small
+\begin{tabular}{lc}
+\toprule
+Método & $f(5)$\\
+\midrule
+Trazador lineal & 1.3\\
+Trazador cuadrático ($a_1=0$) & 0.66\\
+Trazador cúbico natural & 1.102890\\
+Trazador cúbico \texttt{not-a-knot} (SciPy por defecto) & 1.151852\\
+Polinomio de interpolación cúbico (Lagrange) & 1.151852\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con solo cuatro puntos, la condición \texttt{not-a-knot} obliga a que los tres tramos sean la misma cúbica, que es el
+polinomio de interpolación. Los datos no dicen cuál es la estimación ``correcta'': la elección del método y de la
+condición en los extremos es parte del modelo.
+
+\begin{ejemplo}{Ejemplo 5.4. Trayectoria de una articulación de robot (Mecatrónica)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Una articulación de un brazo robótico debe pasar por estas posiciones:
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+$t$ (s) & 0 & 1 & 2 & 3 & 4\\ \hline
+$\theta$ (grados) & 0 & 30 & 75 & 90 & 60
+\end{tabular}
+\end{center}
+Debe arrancar y detenerse en reposo. Genere una trayectoria suave y compárela con unir los puntos con rectas.
+
+\textbf{Paso 1. Elegir la condición en los extremos.} ``Arrancar y detenerse en reposo'' significa velocidad cero en
+$t=0$ y $t=4$~s: $\theta'(0)=\theta'(4)=0$. Es un trazador cúbico \textbf{sujeto} (\texttt{bc\_type="clamped"}), no
+natural.
+
+\textbf{Paso 2. Trazador lineal.} Las velocidades por tramo son las pendientes:
+$30,\ 45,\ 15$ y $-30$ grados/s. La velocidad salta en cada punto de paso, lo que exige aceleraciones infinitas: el
+motor recibe golpes y la mecánica vibra.
+
+\textbf{Paso 3. Trazador cúbico sujeto.} Con el programa \texttt{trayectoria\_spline.py}: la velocidad máxima es
+47.32~grados/s y la aceleración máxima, 138.21~grados/s$^2$ (en $t=4$~s, al frenar). La posición, la velocidad y la
+aceleración son continuas (figura~\ref{fig:trayectoria}).
+
+\textbf{Interpretación.} El trazador cúbico da una trayectoria suave, pero entre $t=2$ y $t=4$~s sube hasta
+92.41~grados (en $t=2.76$~s), por encima del punto de paso de 90~grados. Si la articulación tuviera un tope mecánico en
+90~grados, la trayectoria no serviría tal como está: habría que agregar puntos de paso o usar otro tipo de
+interpolación que no se pase de los datos. Además, el diseñador debe comprobar que la velocidad y la aceleración
+máximas no superen las del motor.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{\rutaU/img/trayectoria-spline.png}
+\caption{Ejemplo 5.4: a) posición, b) velocidad y c) aceleración con el trazador cúbico sujeto (línea continua) y
+con el trazador lineal (línea discontinua). La velocidad del trazador lineal es escalonada.}
+\label{fig:trayectoria}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 5.5. Profundidad de la termoclina de un lago}
+\fuente{Chapra y Canale (2015), estudio de caso 20.2, tablas 20.2 y 20.3, pp.~441--442.}
+\textbf{Enunciado.} En verano, un lago se divide en una capa tibia superior y una fría inferior. El plano que las
+separa, la \emph{termoclina}, está en el punto de inflexión de la curva temperatura--profundidad
+($d^2T/dz^2=0$), donde el gradiente es máximo en valor absoluto. Con los datos del lago Platte
+\begin{center}
+\small
+\begin{tabular}{c|cccccccc}
+$z$ (m) & 0 & 2.3 & 4.9 & 9.1 & 13.7 & 18.3 & 22.9 & 27.2\\ \hline
+$T$ ($^\circ$C) & 22.8 & 22.8 & 22.8 & 20.6 & 13.9 & 11.7 & 11.1 & 11.1
+\end{tabular}
+\end{center}
+halle la profundidad de la termoclina y el gradiente en ella.
+
+\textbf{Paso 1. Trazador cúbico natural} $T(z)$ con los ocho puntos.
+
+\textbf{Paso 2. Ubicar el cambio de signo de $T''$.} En un trazador cúbico la segunda derivada es lineal en cada
+tramo. El programa \texttt{termoclina.py} da $T''(9.1)=-0.4007$ y $T''(13.7)=0.4199$: la inflexión está en
+$[9.1,\,13.7]$.
+
+\textbf{Paso 3. Resolver $T''(z)=0$} en ese intervalo con un método de raíces de la Unidad 2 (\texttt{brentq}):
+$z=11.35$~m, y el gradiente allí es $T'(11.35)=-1.61$~$^\circ$C/m.
+
+\textbf{Interpretación.} Coincide con el libro: profundidad 11.35~m y gradiente $-1.61$~$^\circ$C/m. Los valores de
+$T$, $T'$ y $T''$ que da el programa en $z=0,1,2,15,16$ y $20$~m también coinciden con la tabla 20.3. El ejemplo
+muestra una ventaja de los trazadores: dan derivadas continuas que se pueden usar para analizar los datos, no solo
+para interpolarlos. El mismo procedimiento sirve para hallar el punto de inflexión de la curva de un sensor o la
+máxima pendiente de una respuesta medida.
+\end{ejemplo}
+
+\subsection{Splines y el fenómeno de Runge}
+Se repite el ejemplo 4.5 con la función $f(x)=1/(1+25x^2)$ en $[-1,1]$ y puntos equiespaciados, ahora con
+trazadores. El programa \texttt{splines\_runge\_bilineal.py} calcula el error máximo en 1001 puntos:
+\begin{center}
+\small
+\begin{tabular}{rccc}
+\toprule
+Puntos & Polinomio (cap.~4) & Trazador lineal & Trazador cúbico natural\\
+\midrule
+5 & 0.4384 & 0.1802 & 0.2793\\
+9 & 1.0452 & 0.0639 & 0.0561\\
+13 & 3.6630 & 0.0650 & 0.0069\\
+17 & 14.3863 & 0.0535 & 0.0037\\
+21 & 59.7683 & 0.0418 & 0.0032\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con el polinomio el error crece sin control; con los trazadores disminuye al agregar puntos, y el cúbico lo hace mucho
+más rápido que el lineal. Con muy pocos puntos (5) el lineal es mejor: el trazador cúbico no tiene información
+suficiente para seguir el pico. La figura~\ref{fig:splines-runge} compara el polinomio de grado 10 y el trazador
+cúbico con los mismos 11 puntos.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{\rutaU/img/splines-runge.png}
+\caption{Función de Runge con 11 puntos equiespaciados: polinomio de interpolación de grado 10 y trazador cúbico
+natural.}
+\label{fig:splines-runge}
+\end{figure}
+
+\subsection{Interpolación en dos dimensiones: bilineal}
+Cuando la cantidad depende de dos variables, $z=f(x,y)$, y se conocen sus valores en las cuatro esquinas de un
+rectángulo, se interpola primero en $x$ con $y$ fija y luego en $y$ (Chapra y Canale, 2015, sección 18.7.1,
+pp.~406--407):
+\[
+f(x_i,y_1)=\frac{x_i-x_2}{x_1-x_2}f(x_1,y_1)+\frac{x_i-x_1}{x_2-x_1}f(x_2,y_1)\quad(18.38),
+\]
+\[
+f(x_i,y_2)=\frac{x_i-x_2}{x_1-x_2}f(x_1,y_2)+\frac{x_i-x_1}{x_2-x_1}f(x_2,y_2)\quad(18.39),
+\]
+\[
+f(x_i,y_i)=\frac{y_i-y_2}{y_1-y_2}f(x_i,y_1)+\frac{y_i-y_1}{y_2-y_1}f(x_i,y_2)\quad(18.40).
+\]
+Así se usan, por ejemplo, las tablas de dos entradas de un fabricante (eficiencia de un motor según velocidad y par) o
+las tablas de corrección de un sensor según temperatura y humedad.
+
+\begin{ejemplo}{Ejemplo 5.6. Temperatura en una placa calentada}
+\fuente{Chapra y Canale (2015), ejemplo 18.11, pp.~407--408.}
+\textbf{Enunciado.} Se midió $T(2,1)=60$, $T(9,1)=57.5$, $T(2,6)=55$ y $T(9,6)=70$. Estime $T(5.25,\,4.8)$.
+
+\textbf{Paso 1. Interpolar en $x$ sobre $y=1$} (ec.~18.38):
+\[
+T(5.25,1)=\frac{5.25-9}{2-9}(60)+\frac{5.25-2}{9-2}(57.5)=0.535714(60)+0.464286(57.5)=58.8393 .
+\]
+\textbf{Paso 2. Interpolar en $x$ sobre $y=6$} (ec.~18.39):
+\[
+T(5.25,6)=0.535714(55)+0.464286(70)=61.9643 .
+\]
+\textbf{Paso 3. Interpolar en $y$} (ec.~18.40):
+\[
+T(5.25,4.8)=\frac{4.8-6}{1-6}(58.8393)+\frac{4.8-1}{6-1}(61.9643)=0.24(58.8393)+0.76(61.9643)=61.2143 .
+\]
+\textbf{Interpretación.} Coincide con el libro (61.2143). El punto está más cerca de $y=6$, por eso el peso de la fila
+$y=6$ es mayor (0.76).
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+En la solución del ejemplo 18.11 (p.~408) el libro escribe $f(5.5,\,4)$ en el lado izquierdo, aunque el enunciado y los
+números que sustituye corresponden a $(5.25,\,4.8)$. Es solo un error de escritura: el resultado 61.2143 es el de
+$(5.25,\,4.8)$.
+\end{nota}
+
+\subsection{Implementación en Python}
+\texttt{codigo/spline\_cubico.py} sigue el algoritmo de la sección 5.3. La función \texttt{spline\_natural} arma el
+sistema (18.37) y lo resuelve con Thomas; \texttt{evaluar\_spline} aplica (18.36):
+\codigo[firstline=10,lastline=32]{spline_cubico.py}
+\begin{salida}
+f''(4.5) = 1.67909   f''(7) = -1.53308
+f2(5) = 1.102890
+SciPy natural: s(5) = 1.102890   por defecto (not-a-knot): 1.151852
+\end{salida}
+
+\texttt{codigo/splines\_lineal\_cuadratico.py} resuelve los ejemplos 5.1 y 5.2. Para el cuadrático arma las $3n$
+ecuaciones tal como se plantearon, incluida $a_1=0$:
+\codigo[firstline=18,lastline=28]{splines_lineal_cuadratico.py}
+\begin{salida}
+Ejemplo 18.8: spline lineal, f(5) = 1.3
+Ejemplo 18.9: coeficientes (a, b, c) por tramo
+  tramo 1: a =   0.00  b =  -1.00  c =    5.50
+  tramo 2: a =   0.64  b =  -6.76  c =   18.46
+  tramo 3: a =  -1.60  b =  24.60  c =  -91.30
+f2(5) = 0.66
+\end{salida}
+
+En la práctica se usa \texttt{scipy.interpolate.CubicSpline}, que además da las derivadas. Así se resuelve el
+ejemplo 5.4 (\texttt{trayectoria\_spline.py}):
+\codigo[firstline=10,lastline=25]{trayectoria_spline.py}
+\begin{salida}
+ángulo máximo = 92.41 grados en t = 2.76 s
+velocidad máxima     = 47.32 grados/s
+aceleración máxima   = 138.21 grados/s^2
+spline lineal: velocidades por tramo = [ 30.  45.  15. -30.] grados/s
+\end{salida}
+
+y el ejemplo 5.5 (\texttt{termoclina.py}):
+\codigo[firstline=11,lastline=20]{termoclina.py}
+\begin{salida}
+d2T/dz2 en 9.1 y 13.7 m: -0.4007 0.4199
+profundidad de la termoclina = 11.35 m,  gradiente = -1.61 °C/m
+\end{salida}
+
+\texttt{codigo/splines\_runge\_bilineal.py} genera la tabla de la sección 5.5 y resuelve el ejemplo 5.6 con la función
+\texttt{bilineal}, que sigue las ecuaciones (18.38) a (18.40).
+
+\begin{cuidado}[Bibliotecas de Python]
+\begin{itemize}[nosep]
+  \item \texttt{CubicSpline(x, y)} usa por defecto la condición \texttt{not-a-knot}, no la natural del libro. Para
+        reproducir el libro escriba \texttt{bc\_type="natural"}. Con los datos de la tabla 18.1 la diferencia en
+        $f(5)$ es 1.151852 frente a 1.102890.
+  \item \texttt{np.interp(xx, x, y)} es el trazador lineal. Los valores de \texttt{x} deben estar en orden creciente.
+  \item Ninguna de estas funciones avisa si se evalúa fuera de $[x_0,x_n]$: \texttt{CubicSpline} extrapola con el
+        primer o el último polinomio, y \texttt{np.interp} devuelve el valor del extremo. Extrapolar con trazadores es
+        tan poco confiable como con polinomios.
+\end{itemize}
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item El trazador lineal es simple y no oscila, pero su derivada es discontinua. El cuadrático tiene derivada
+        continua, pero puede oscilar. El cúbico tiene primera y segunda derivadas continuas y es el más usado.
+  \item El trazador cúbico natural se reduce a un sistema tridiagonal de $n-1$ ecuaciones, diagonalmente dominante,
+        que Thomas resuelve con un costo proporcional a $n$. Por eso sirve aun con miles de puntos.
+  \item La condición en los extremos (natural, sujeta, \texttt{not-a-knot}) cambia la curva, sobre todo cerca de los
+        extremos. Hay que elegirla según el problema: en una trayectoria que parte del reposo, la sujeta.
+  \item Al agregar puntos el error del trazador disminuye, mientras que el del polinomio de grado alto con puntos
+        equiespaciados puede crecer (sección 5.5).
+  \item Un trazador cúbico puede pasarse de los datos entre dos nodos (ejemplo 5.4). Si eso importa, hay que
+        revisarlo con una gráfica o evaluarlo en muchos puntos.
+  \item Los trazadores interpolan: pasan por todos los puntos. Con datos que tienen error de medición se sigue
+        prefiriendo la regresión (capítulos 1 y 2).
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios del capítulo 6 marcados con ``capítulo 5'' corresponden a este capítulo.
+\end{nota}
