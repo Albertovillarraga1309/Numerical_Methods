@@ -692,221 +692,303 @@ aproximaciones. Para comparar métodos basta cambiar el nombre de la función.
 
 
 %==================================================
-% PENDIENTE DE REVISIÓN: diapositivas anteriores de Runge-Kutta (se reemplazan en el capítulo 3)
+% 3. MÉTODOS DE RUNGE-KUTTA Y SISTEMAS DE EDO
 %==================================================
 
-%--- Diapositiva: Métodos de Runge-Kutta ---
-\begin{frame}{\small Métodos de Runge-Kutta}
+\subsection{Métodos de Runge-Kutta y sistemas de EDO}
+
+\begin{frame}{Forma general de Runge-Kutta}
+\footnotesize
+\[
+y_{i+1}=y_i+\phi\,h,\qquad \phi=a_1k_1+a_2k_2+\cdots+a_nk_n\quad\text{(función incremento)}
+\]
+\[
+k_1=f(x_i,y_i),\quad k_2=f(x_i+p_1h,\;y_i+q_{11}k_1h),\quad k_3=f(x_i+p_2h,\;y_i+q_{21}k_1h+q_{22}k_2h),\ \dots
+\]
 \begin{itemize}
-  \item Logran exactitud tipo Taylor sin derivadas de orden superior.
-  \item Todos tienen la forma general:
-  \[
-    y_{i+1} = y_i + f(x_i, y_i, h) \cdot h
-  \]
-  \item Donde la \textbf{función incremento} es una combinación ponderada:
-  \[
-    f = a_1 k_1 + a_2 k_2 + \dots + a_n k_n
-  \]
+  \item Las \(k\) son pendientes calculadas \textbf{en cadena}.
+  \item \(a,p,q\) se eligen para coincidir con la serie de Taylor hasta \(h^n\), \textbf{sin derivar \(f\)}.
+  \item \(n=1\): Euler. Para órdenes bajos, \(n=\) orden: local \(O(h^{n+1})\), global \(O(h^n)\).
 \end{itemize}
+\begin{block}{RK de segundo orden: \(y_{i+1}=y_i+(a_1k_1+a_2k_2)h\)}
+Igualando con Taylor: \(a_1+a_2=1,\ a_2p_1=\tfrac12,\ a_2q_{11}=\tfrac12\)
+\(\Rightarrow\ a_1=1-a_2,\ p_1=q_{11}=\frac1{2a_2}\).\quad Infinitos métodos RK2.
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.28 a 25.35 y cuadro 25.1, pp.~566--568.}
 \end{frame}
 
-%--- Diapositiva: Cálculo de los coeficientes k ---
-\begin{frame}{\small Cálculo de los coeficientes \( k \) en Runge-Kutta}
-\begin{itemize}
-  \item Cada \( k \) representa una evaluación funcional:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f(x_i + p_1 h, y_i + q_{11} k_1 h) \\
-    k_3 &= f(x_i + p_2 h, y_i + q_{21} k_1 h + q_{22} k_2 h) \\
-    \vdots \\
-    k_n &= f(x_i + p_{n-1} h, y_i + \sum q_{n-1,j} k_j h)
-  \end{align*}
-  \item Los valores \( a, p, q \) se eligen para coincidir con la serie de Taylor.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Orden y precisión ---
-\begin{frame}{\small Orden y Precisión de los Métodos RK}
-\begin{itemize}
-  \item RK de orden 1: equivalente al método de Euler.
-  \item RK de orden 2: como el método del punto medio o Heun.
-  \item RK de orden 3 y 4: mayor precisión sin derivadas de orden superior.
-  \item Errores:
-  \begin{itemize}
-    \item Local: \( O(h^{n+1}) \)
-    \item Global: \( O(h^n) \)
-  \end{itemize}
-\end{itemize}
-\end{frame}
-%--- Diapositiva: RK de segundo orden ---
-\begin{frame}{\small Runge-Kutta de Segundo Orden}
-\begin{itemize}
-  \item Fórmula general:
-  \[
-    y_{i+1} = y_i + (a_1 k_1 + a_2 k_2) h
-  \]
-  \item Donde:
-  \[
-    k_1 = f(x_i, y_i), \quad k_2 = f(x_i + p_1 h, y_i + q_{11} k_1 h)
-  \]
-  \item Se elige un valor para una constante (por ejemplo, \( a_2 \)) y se despejan las otras para hacer coincidir con la expansión de Taylor.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Versiones comunes de RK2 ---
-\begin{frame}{\small Versiones comunes de RK de Segundo Orden}
-\begin{itemize}
-  \item \textbf{Heun (}\( a_2 = 1/2 \)): \( a_1 = 1/2,\; p_1 = q_{11} = 1 \)
-  \[
-    y_{i+1} = y_i + \frac{1}{2}(k_1 + k_2) h
-  \]
-  \item \textbf{Punto medio (}\( a_2 = 1 \)): \( a_1 = 0,\; p_1 = q_{11} = 1/2 \)
-  \[
-    y_{i+1} = y_i + k_2 h
-  \]
-  \item \textbf{Ralston (}\( a_2 = 2/3 \)): \( a_1 = 1/3,\; p_1 = q_{11} = 3/4 \)
-  \[
-    y_{i+1} = y_i + \left(\frac{1}{3}k_1 + \frac{2}{3}k_2\right) h
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.6 Punto Medio y Ralston ---
-\begin{frame}{\small Ejemplo 25.6: Comparación de Métodos RK2}
-\textbf{EDO:} \( f(x) = -2x^3 + 12x^2 - 20x + 8.5 \)
-\\
-\textbf{Condición inicial:} \( y(0) = 1 \), \( h = 0.5 \), integrar hasta \( x = 4 \)
-\begin{itemize}
-  \item Punto medio:
-  \[ k_1 = f(0) = 8.5 \quad \Rightarrow \quad k_2 = f(0.25) = 4.21875 \]
-  \[ y_1 = 1 + 4.21875 \cdot 0.5 = 3.109375 \]
-  \item Ralston:
-  \[ k_1 = 8.5 \quad \Rightarrow \quad k_2 = f(0.375) = 2.58203125 \]
-  \[ y_1 = 1 + \left(\frac{1}{3}\cdot 8.5 + \frac{2}{3}\cdot 2.58203125\right) \cdot 0.5 \approx 3.2773 \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Resultados Comparativos ---
-\begin{frame}{\small Comparación de Resultados: Tabla 25.3}
+\begin{frame}{Tres métodos RK2}
 \scriptsize
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$x$ & $y_{\text{verdadero}}$ & Heun & $\%\varepsilon_t$ & Punto medio & $\%\varepsilon_t$ & Ralston & $\%\varepsilon_t$ \\
-\hline
-0.0 & 1.0000 & 1.0000 & 0 & 1.0000 & 0 & 1.0000 & 0 \\
-0.5 & 3.2188 & 3.4375 & 6.8 & 3.1094 & 3.4 & 3.2773 & 1.8 \\
-1.0 & 3.0000 & 3.3750 & 12.5 & 2.8125 & 6.3 & 3.1016 & 3.4 \\
-1.5 & 2.2188 & 2.6875 & 21.1 & 1.9844 & 10.6 & 2.3477 & 5.8 \\
-2.0 & 2.0000 & 2.5000 & 25.0 & 1.7500 & 12.5 & 2.1406 & 7.0 \\
-2.5 & 2.7188 & 3.1875 & 17.2 & 2.4844 & 8.6 & 2.8555 & 5.0 \\
-3.0 & 4.0000 & 4.3750 & 9.4 & 3.8125 & 4.7 & 4.1172 & 2.9 \\
-3.5 & 4.7188 & 4.9375 & 4.6 & 4.6094 & 2.3 & 4.8008 & 1.7 \\
-4.0 & 3.0000 & 3.0000 & 0 & 3.0000 & 0 & 3.0313 & 1.0 \\
-\hline
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Método & \(a_2\) & \(a_1\) & \(p_1=q_{11}\) & Fórmula\\
+\midrule
+Heun & \(1/2\) & \(1/2\) & 1 & \(y_{i+1}=y_i+\frac{k_1+k_2}{2}h\), \(k_2=f(x_i+h,\,y_i+k_1h)\)\\[3pt]
+Punto medio & 1 & 0 & \(1/2\) & \(y_{i+1}=y_i+k_2h\), \(k_2=f(x_i+\frac h2,\,y_i+\frac12k_1h)\)\\[3pt]
+Ralston & \(2/3\) & \(1/3\) & \(3/4\) & \(y_{i+1}=y_i+\bigl(\frac13k_1+\frac23k_2\bigr)h\), \(k_2=f(x_i+\frac34h,\,y_i+\frac34k_1h)\)\\
+\bottomrule
 \end{tabular}
+\end{center}
+\textbf{Ejemplo 3.1} (\(y'=-2x^3+12x^2-20x+8.5\), \(h=0.5\)), primer paso:
+\begin{itemize}
+  \item Punto medio: \(k_2=f(0.25)=4.21875\Rightarrow y(0.5)=3.109375\)
+  \item Ralston: \(k_2=f(0.375)=2.58203125\), \(\phi=\frac13(8.5)+\frac23(2.58203)=4.5546875\Rightarrow y(0.5)=3.277344\)
+\end{itemize}
+\begin{center}
+\tiny
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & verdadero & Heun (\(|\varepsilon_t|\)) & P.\,medio (\(|\varepsilon_t|\)) & Ralston (\(|\varepsilon_t|\))\\
+\midrule
+0.5 & 3.21875 & 3.43750 (6.8) & 3.109375 (3.4) & 3.277344 (1.8)\\
+2.0 & 2.00000 & 2.50000 (25.0) & 1.750000 (12.5) & 2.140625 (7.0)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.36 a 25.38, ejemplo 25.6 y tabla 25.3, pp.~567--570. Programa: \texttt{codigo/runge\_kutta.py}.}
 \end{frame}
 
-%--- Diapositiva: RK de tercer orden ---
-\begin{frame}{\small Runge-Kutta de Tercer Orden}
+\begin{frame}{Runge-Kutta clásico de cuarto orden (RK4)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{block}{RK4}
+\vspace{-1ex}
+\[
+y_{i+1}=y_i+\tfrac16(k_1+2k_2+2k_3+k_4)\,h
+\]
+\vspace{-3ex}
+\begin{align*}
+k_1&=f(x_i,\,y_i)\\
+k_2&=f\bigl(x_i+\tfrac h2,\;y_i+\tfrac12k_1h\bigr)\\
+k_3&=f\bigl(x_i+\tfrac h2,\;y_i+\tfrac12k_2h\bigr)\\
+k_4&=f\bigl(x_i+h,\;y_i+k_3h\bigr)
+\end{align*}
+\end{block}
+\end{column}
+\begin{column}{0.43\textwidth}
 \begin{itemize}
-  \item Forma común:
-  \[
-    y_{i+1} = y_i + \frac{1}{6}(k_1 + 4k_2 + k_3) h
-  \]
-  \item Donde:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{1}{2}h, y_i + \frac{1}{2}k_1 h\right) \\
-    k_3 &= f(x_i + h, y_i - k_1 h + 2 k_2 h)
-  \end{align*}
-  \item Exacto para ecuaciones cúbicas cuando la solución es polinómica de orden ≤ 3.
-  \item Si \( f = f(x) \), equivale a la regla de Simpson 1/3.
+  \item Promedio ponderado de 4 pendientes: inicio, dos en el centro, final.
+  \item Si \(f=f(x)\): \(k_2=k_3\) y RK4 \(=\) \textbf{Simpson 1/3}.
+  \item Local \(O(h^5)\), global \(O(h^4)\): \(h\div2\Rightarrow\) error \(\div16\).
+  \item Exacto si la solución es de grado \(\le4\).
+\end{itemize}
+\end{column}
+\end{columns}
+\medskip
+RK3 y RK5 (Butcher) existen, pero más allá del cuarto orden el trabajo crece más que la exactitud:
+\textbf{RK4 es el estándar}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~25.40 y figura 25.15, pp.~571--572.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.2: RK4 paso a paso}
+\footnotesize
+\textbf{(a)} \(y'=-2x^3+12x^2-20x+8.5\), \(h=0.5\): \(k_1=8.5\), \(k_2=k_3=4.21875\), \(k_4=1.25\)
+\[
+y(0.5)=1+\tfrac16[8.5+2(4.21875)+2(4.21875)+1.25](0.5)=3.21875\quad\textbf{exacto}
+\]
+\textbf{(b)} \(y'=4e^{0.8x}-0.5y\), \(y(0)=2\), \(h=0.5\). Verdadero: \(y(0.5)=3.751521\).
+\begin{align*}
+k_1&=f(0,2)=3\\
+k_2&=f(0.25,\;2+3(0.25)=2.75)=4.885611-1.375=3.510611\\
+k_3&=f(0.25,\;2+3.510611(0.25)=2.877653)=3.446785\\
+k_4&=f(0.5,\;2+3.446785(0.5)=3.723392)=5.967299-1.861696=4.105603
+\end{align*}
+\[
+\phi=\tfrac16[3+2(3.510611)+2(3.446785)+4.105603]=3.503399,\qquad y(0.5)=3.751699\ (|\varepsilon_t|=0.005\%)
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.7, pp.~571--572. El libro escribe \(3.071785\) en lugar de
+\(k_3=3.446785\) y da \(3.751669\) en lugar de \(3.751699\).}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.3: error contra trabajo computacional}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\(y'=4e^{0.8x}-0.5y\), error en \(x=4\).
+
+Trabajo \(=n_f\,\frac{b-a}{h}\) (evaluaciones de \(f\)).
+
+\medskip
+\scriptsize
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$h$ & Euler & Heun & Ralston & RK4\\
+\midrule
+0.5 & 12.3 & 2.52 & 1.37 & 8.5e-3\\
+0.25 & 6.14 & 0.610 & 0.341 & 5.3e-4\\
+0.125 & 3.06 & 0.150 & 0.085 & 3.3e-5\\
+\midrule
+\(\div\) & 2.0 & 4.1 & 4.0 & 16.1\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+Con 64 evaluaciones: Euler \(1.5\%\), Heun \(0.15\%\), RK4 \(0.00053\%\).
+\end{column}
+\begin{column}{0.53\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/error-trabajo.png}
+
+\scriptsize Mayor orden \(\Rightarrow\) más exactitud con el mismo trabajo.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.8 y figura 25.16, p.~573. Programa: \texttt{codigo/error\_vs\_trabajo.py}.}
+\end{frame}
+
+\begin{frame}{Sistemas de EDO y reducción de orden}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Sistema} (\(n\) condiciones iniciales en \(x_0\)):
+\[
+\mathbf y'=\mathbf f(x,\mathbf y),\quad
+\mathbf y=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix},\
+\mathbf f=\begin{pmatrix}f_1\\ \vdots\\ f_n\end{pmatrix}
+\]
+Mismas fórmulas, con vectores. En RK4: \textbf{todas} las \(k_1\), luego todas las \(k_2\), \ldots
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{EDO de orden \(n\) \(\to\) \(n\) EDO de orden 1:}
+\begin{enumerate}
+  \item Despejar \(y^{(n)}=g(x,y,\dots,y^{(n-1)})\).
+  \item \(z_1=y,\ z_2=y',\dots,z_n=y^{(n-1)}\).
+  \item \(z_1'=z_2,\ \dots,\ z_n'=g(x,z_1,\dots,z_n)\).
+\end{enumerate}
+\end{column}
+\end{columns}
+\medskip
+\begin{block}{Masa-resorte: \(m\ddot x+c\dot x+kx=0\)}
+\[
+v=\frac{dx}{dt}\ \Rightarrow\ \frac{dx}{dt}=v,\qquad \frac{dv}{dt}=-\frac{c\,v+k\,x}{m},\qquad x(0)=x_0,\ v(0)=v_0
+\]
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT7.2 a PT7.6, pp.~545--546, y sección 25.4, pp.~574--577.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.4: sistema con Euler y RK4}
+\scriptsize
+\(y_1'=-0.5y_1\),\ \ \(y_2'=4-0.3y_2-0.1y_1\),\ \ \(y_1(0)=4\), \(y_2(0)=6\), \(h=0.5\).
+
+\textbf{Euler:} \(y_1=4+(-2)(0.5)=3\);\ \(y_2=6+(4-1.8-0.4)(0.5)=6.9\) (con \(y_1=4\), no con 3).
+
+\textbf{RK4} (\(k_{j,m}\): pendiente \(j\), variable \(m\)):
+\begin{align*}
+k_{1,1}&=-2, & k_{1,2}&=1.8 &&\to\ (y_1,y_2)=(3.5,\ 6.45)\\
+k_{2,1}&=-1.75, & k_{2,2}&=1.715 &&\to\ (3.5625,\ 6.42875)\\
+k_{3,1}&=-1.78125, & k_{3,2}&=1.715125 &&\to\ (3.109375,\ 6.857563)\\
+k_{4,1}&=-1.554688, & k_{4,2}&=1.631794
+\end{align*}
+\(y_1(0.5)=4+\frac16[-2+2(-1.75-1.78125)-1.554688](0.5)=3.115234\);\quad \(y_2(0.5)=6.857670\)
+
+\begin{center}
+\vspace{-1ex}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & $y_1$ Euler & $y_2$ Euler & $y_1$ RK4 & $y_2$ RK4\\
+\midrule
+1.0 & 2.250000 & 7.715000 & 2.426171 & 7.632106\\
+2.0 & 1.265625 & 9.094088 & 1.471577 & 8.946865\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exacto: \(y_1(2)=4e^{-1}=1.471518\). Error: Euler \(14\%\), RK4 \(0.004\%\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplos 25.9 y 25.10, pp.~574--576. Programa: \texttt{codigo/sistemas\_edo.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.5: masa-resorte amortiguado (Mecatrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\(m=2\)~kg, \(c=1.2\)~N·s/m, \(k=50\)~N/m, \(x_0=0.1\)~m, \(v_0=0\); \(h=0.05\)~s.
+
+\(\omega_n=5\)~rad/s, \(\zeta=0.06\), \(T=1.259\)~s.
+
+\medskip
+\textbf{Primer paso RK4}, \(\mathbf y=(x,v)\):
+
+\(\mathbf k_1=(0,\,-2.5)\), \(\mathbf k_2=(-0.0625,\,-2.4625)\),
+
+\(\mathbf k_3=(-0.06156,\,-2.4240)\), \(\mathbf k_4=(-0.1212,\,-2.3503)\)
+
+\(x(0.05)=0.096922\)~m (exacto igual).
+
+\medskip
+\scriptsize
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$t$ & exacta & Euler & RK4\\
+\midrule
+2 & $-0.04832$ & $-0.17181$ & $-0.04833$\\
+10 & 0.00456 & 1.87699 & 0.00456\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/masa-resorte.png}
+
+\scriptsize Energía: \(0.25\)~J al inicio; en \(t=10\)~s, RK4 \(0.0006\)~J y Euler \(141.7\)~J.
+\textbf{Euler crea energía}: predice vibraciones que no existen.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/masa\_resorte.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.6: circuito RLC serie (Electrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\(R=10~\Omega\), \(L=0.1\)~H, \(C=100~\mu\)F, \(V=10\)~V, descargado.
+\[
+\frac{dv_C}{dt}=\frac iC,\qquad \frac{di}{dt}=\frac{V-Ri-v_C}{L}
+\]
+\(\alpha=50\)~s\(^{-1}\) \(<\omega_0=316.2\)~rad/s: subamortiguado.
+
+\medskip
+\textbf{Primer paso RK4} (\(h=0.5\)~ms):
+
+\(\mathbf k_1=(0,\,100)\), \(\mathbf k_2=(250,\,97.5)\),
+
+\(\mathbf k_3=(243.75,\,96.94)\), \(\mathbf k_4=(484.69,\,93.93)\)
+
+\(v_C=0.122682\)~V (exacto \(0.122687\)).
+
+\medskip
+Pico: \(16.05\)~V (\(60\%\) de sobrepaso). Error máx.: \(1.2\times10^{-4}\)~V; con \(h=1\)~ms, \(2.0\times10^{-3}\) (\(\div16\)).
+\end{column}
+\begin{column}{0.51\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/circuito-rlc.png}
+
+\scriptsize Regla práctica: \(h\) pequeño frente al periodo (\(20\)~ms) y a \(1/\alpha\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/circuito\_rlc.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{RK4 en Python (una EDO o un sistema)}
+\codigo[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont,firstline=24,lastline=35]{unidades/U6-edo/codigo/runge_kutta.py}
+\footnotesize
+Si \texttt{y0} es un vector, cada \(k\) es un vector. Para el RLC:
+\texttt{f = lambda t, y: np.array([y[1]/C, (V - R*y[1] - y[0])/L])}.
+
+\medskip
+\textbf{SciPy:} \texttt{solve\_ivp(f, (0, 0.1), [0, 0], method="RK45", rtol=1e-8, atol=1e-10)}: RK de orden 5(4)
+con paso adaptativo. Ojo: \texttt{f(t, y)} en ese orden; \texttt{sol.y[0]} es la primera variable (filas).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), figuras 25.17 y 25.18, pp.~573 y 577.}
+\end{frame}
+
+\begin{frame}{Resumen: Runge-Kutta y sistemas}
+\small
+\begin{itemize}
+  \item RK: \(y_{i+1}=y_i+\phi h\), \(\phi=\) promedio ponderado de pendientes calculadas en cadena.
+  \item RK2 (Heun, punto medio, Ralston): orden 2. RK4 clásico: orden 4, 4 evaluaciones por paso.
+  \item Con el mismo trabajo, mayor orden \(\Rightarrow\) mucho menor error. RK4 es el estándar.
+  \item \(f=f(x)\): Heun \(=\) trapecio, RK4 \(=\) Simpson 1/3.
+  \item Orden \(n\) \(\to\) \(n\) EDO de primer orden; mismas fórmulas con vectores.
+  \item Euler puede crear energía en sistemas oscilatorios; RK4 con 20--40 pasos por periodo es confiable.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: RK de cuarto orden ---
-\begin{frame}{\small Runge-Kutta de Cuarto Orden (Clásico)}
-\begin{itemize}
-  \item Fórmula:
-  \[
-    y_{i+1} = y_i + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4) h
-  \]
-  \item Donde:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_1\right) \\
-    k_3 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_2\right) \\
-    k_4 &= f(x_i + h, y_i + h k_3)
-  \end{align*}
-  \item Promedio ponderado de pendientes.
-  \item Similitud con Heun, pero con mayor precisión: \( O(h^5) \) local, \( O(h^4) \) global.
-\end{itemize}
-\end{frame}
-%--- Diapositiva: Ejemplo RK4 clásico ---
-\begin{frame}{\small Ejemplo RK4 clásico: Caso (a)}
-\textbf{EDO:} \( f(x, y) = -2x^3 + 12x^2 - 20x + 8.5 \),\quad \( h = 0.5,\; y(0) = 1 \)
-\begin{itemize}
-  \item \( k_1 = f(0,1) = 8.5 \)
-  \item \( k_2 = f(0.25, 2.125) = 4.21875 \)
-  \item \( k_3 = f(0.25, 2.0546875) = 4.21875 \)
-  \item \( k_4 = f(0.5, 3.0546875) = 1.25 \)
-  \item Resultado:
-  \[
-    y(0.5) = 1 + \frac{1}{6}(8.5 + 2\cdot4.21875 + 2\cdot4.21875 + 1.25)(0.5) = 3.21875
-  \]
-\end{itemize}
-\end{frame}
 
-%--- Diapositiva: Ejemplo RK4 clásico: Caso (b) ---
-\begin{frame}{\small Ejemplo RK4 clásico: Caso (b)}
-\textbf{EDO:} \( f(x, y) = 4e^{0.8x} - 0.5y \),\quad \( h = 0.5,\; y(0) = 2 \)
-\begin{itemize}
-  \item \( k_1 = 4e^{0} - 0.5(2) = 3 \)
-  \item \( k_2 = 4e^{0.2} - 0.5(2.75) = 3.510611 \)
-  \item \( k_3 = 4e^{0.2} - 0.5(2.877653) = 3.446785 \)
-  \item \( k_4 = 4e^{0.5} - 0.5(3.723392) = 4.105603 \)
-  \item Resultado:
-  \[
-    y(0.5) = 2 + \frac{1}{6}(3 + 2\cdot3.510611 + 2\cdot3.446785 + 4.105603)(0.5) = 3.751669
-  \]
-\end{itemize}
-\end{frame}
-%--- Diapositiva: RK de cuarto orden ---
-\begin{frame}{\small Runge-Kutta de Cuarto Orden (Clásico)}
-\begin{itemize}
-  \item Fórmula:
-  \[
-    y_{i+1} = y_i + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4) h
-  \]
-  \item Donde:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_1\right) \\
-    k_3 &= f\left(x_i + \frac{h}{2}, y_i + \frac{h}{2}k_2\right) \\
-    k_4 &= f(x_i + h, y_i + h k_3)
-  \end{align*}
-  \item Promedio ponderado de pendientes.
-  \item Similitud con Heun, pero con mayor precisión: \( O(h^5) \) local, \( O(h^4) \) global.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: RK de quinto orden de Butcher ---
-\begin{frame}{\small Runge-Kutta de Quinto Orden (Butcher)}
-\begin{itemize}
-  \item Fórmula:
-  \[
-    y_{i+1} = y_i + \frac{1}{90}(7k_1 + 32k_3 + 12k_4 + 32k_5 + 7k_6) h
-  \]
-  \item Coeficientes:
-  \begin{align*}
-    k_1 &= f(x_i, y_i) \\
-    k_2 &= f\left(x_i + \frac{1}{4}h, y_i + \frac{1}{4}k_1 h\right) \\
-    k_3 &= f\left(x_i + \frac{1}{4}h, y_i + \frac{1}{8}k_1 h + \frac{1}{8}k_2 h\right) \\
-    k_4 &= f\left(x_i + \frac{1}{2}h, y_i - \frac{1}{2}k_2 h + k_3 h\right) \\
-    k_5 &= f\left(x_i + \frac{3}{4}h, y_i + \frac{3}{16}k_1 h + \frac{9}{16}k_4 h\right) \\
-    k_6 &= f\left(x_i + h, y_i - \frac{3}{7}k_1 h + \frac{2}{7}k_2 h + \frac{12}{7}k_3 h - \frac{12}{7}k_4 h + \frac{8}{7}k_5 h\right)
-  \end{align*}
-  \item Mayor precisión pero con más evaluaciones de la función.
-\end{itemize}
-\end{frame}
 \end{document}
