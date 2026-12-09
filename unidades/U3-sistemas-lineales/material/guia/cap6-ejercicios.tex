@@ -1,0 +1,148 @@
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora (los primeros pasos) y luego con Python, usando los
+programas de la unidad. Use 6 decimales salvo que se indique otra cosa. Las respuestas están al final del capítulo
+y se obtuvieron con \texttt{codigo/ejercicios\_respuestas.py}. Los ejercicios son propios de esta guía y están
+ordenados por capítulo; los marcados con un programa son aplicaciones de ese campo, pero todos pueden
+resolverlos.
+
+\subsection*{Capítulo 1: matrices y sistemas pequeños}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Método gráfico y Cramer.}
+        (a) Resuelva gráficamente $2x_1-x_2=1$, $x_1+3x_2=11$; dé las pendientes de las dos rectas y el
+        determinante. (b) Resuelva con la regla de Cramer
+        \[
+        4x_1-x_2+x_3=5,\qquad 2x_1+5x_2-2x_3=6,\qquad x_1-2x_2+6x_3=15,
+        \]
+        calculando $D$, $D_1$, $D_2$ y $D_3$ por cofactores. Compruebe con \texttt{np.linalg.solve}.
+  \item \textbf{Circuito de tres mallas (Electrónica).} Una fuente $V_1=12$~V y $R_1=2~\Omega$ están en la
+        malla 1; $R_2=4~\Omega$ es compartida por las mallas 1 y 2; $R_3=6~\Omega$ está solo en la malla 2;
+        $R_4=3~\Omega$ es compartida por las mallas 2 y 3; la malla 3 tiene $R_5=5~\Omega$ y una fuente $V_2=6$~V
+        que se opone a la corriente de malla $i_3$ (todas en sentido horario). Plantee las ecuaciones de Kirchhoff
+        en forma matricial, resuélvalas y calcule la corriente en $R_2$ y en $R_4$ y la potencia que entrega $V_1$.
+        ¿Qué significa el signo de $i_3$?
+\end{enumerate}
+
+\subsection*{Capítulo 2: eliminación de Gauss}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=3]
+  \item \textbf{Gauss simple a mano.} Resuelva
+        \[
+        2x_1+4x_2-2x_3=-6,\qquad 4x_1+9x_2-3x_3=-11,\qquad -2x_1-3x_2+7x_3=15 .
+        \]
+        Muestre los factores, la matriz triangular, la sustitución hacia atrás y el determinante como producto
+        de los pivotes.
+  \item \textbf{Pivoteo con pocas cifras.} Para $0.0004x_1+2x_2=1.3336$, $x_1+x_2=1$: (a) calcule la solución
+        exacta; (b) elimine sin pivoteo, guarde $x_2$ con $k=3,\dots,7$ cifras significativas y despeje $x_1$ de la
+        primera ecuación; (c) repita intercambiando las ecuaciones. Haga una tabla de errores como la del ejemplo
+        2.3 y explique la diferencia.
+  \item \textbf{Trayectoria de una articulación (Mecatrónica).} Un motor debe mover una articulación de
+        $0^\circ$ a $90^\circ$ en 2~s, partiendo y llegando en reposo, y pasar por $30^\circ$ en $t=1$~s. Con
+        $\theta(t)=a_0+a_1t+a_2t^2+a_3t^3+a_4t^4$, plantee las cinco condiciones como un sistema lineal en
+        $a_0,\dots,a_4$ y resuélvalo con \texttt{gauss\_pivoteo.py}. Calcule $\theta(0.5)$, $\theta(1.5)$ y la
+        velocidad angular máxima.
+\end{enumerate}
+
+\subsection*{Capítulo 3: LU, inversa y sistemas especiales}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=6]
+  \item \textbf{LU con dos lados derechos.} Factorice la matriz de E3 como $[L][U]$ (Doolittle) y resuelva el sistema
+        con $\{b\}=\{-6,-11,15\}$ y con $\{b\}=\{2,8,10\}$, mostrando $\{d\}$ en cada caso. Compare $[L]$ con los
+        factores de E3.
+  \item \textbf{Modelo insumo-producto (Sistemas).} Tres áreas de una empresa de tecnología (desarrollo,
+        infraestructura y soporte) se prestan servicios entre sí. Para producir una unidad, cada área consume
+        de las otras las fracciones de la columna correspondiente de
+        \[
+        [C]=\begin{bmatrix}0.1&0.2&0.1\\0.3&0.1&0.2\\0.2&0.3&0.1\end{bmatrix},
+        \]
+        y la demanda externa es $\{d\}=\{100,80,60\}$. La producción total cumple $([I]-[C])\{x\}=\{d\}$. Calcule
+        $([I]-[C])^{-1}$ con LU, la producción $\{x\}$ y cuánto cambia cada área si la demanda de soporte aumenta
+        en 10 unidades. Interprete la columna 3 de la inversa.
+  \item \textbf{Thomas y Cholesky.} (a) Una varilla con extremos a $20^\circ$C y $100^\circ$C y cinco nodos
+        internos da $-T_{i-1}+2.1T_i-T_{i+1}=2.5$, $i=1,\dots,5$, con $T_0=20$ y $T_6=100$. Resuelva con el
+        algoritmo de Thomas. (b) Factorice a mano con Cholesky
+        \[
+        [A]=\begin{bmatrix}4&2&-2\\2&5&1\\-2&1&11\end{bmatrix}
+        \]
+        y resuelva $[A]\{x\}=\{8,4,2\}$ con $[L]\{y\}=\{b\}$ y $[L]^T\{x\}=\{y\}$.
+\end{enumerate}
+
+\subsection*{Capítulo 4: métodos iterativos}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=9]
+  \item \textbf{Jacobi y Gauss-Seidel a mano.} Para
+        \[
+        8x_1-x_2+2x_3=4,\qquad x_1-6x_2+2x_3=-13,\qquad -x_1+2x_2+5x_3=-2,
+        \]
+        verifique la dominancia diagonal, haga 3 iteraciones de cada método desde $\{0,0,0\}$ y cuente las
+        iteraciones para $\varepsilon_s=10^{-4}\,\%$. Calcule los radios espectrales y relaciónelos con el número de
+        iteraciones.
+  \item \textbf{Red en escalera (Electrónica).} Una fuente de 10~V alimenta una red en escalera de 20 nodos: entre
+        nodos consecutivos (y entre la fuente y el nodo 1) hay $R=1$~k$\Omega$, y de cada nodo a tierra
+        $R_s=10$~k$\Omega$. Con $a=R/R_s$, la ley de corrientes da $(2+a)V_i-V_{i-1}-V_{i+1}=0$ ($V_0=10$~V) y, en el
+        último nodo, $(1+a)V_{20}-V_{19}=0$. Resuelva con Jacobi, Gauss-Seidel y SOR con $\omega=1.5$
+        ($\varepsilon_s=10^{-5}\,\%$, desde cero), busque el mejor $\omega$ y compárelo con
+        $\omega_{\text{opt}}=2/(1+\sqrt{1-\rho_J^2})$. Calcule la corriente que entrega la fuente.
+\end{enumerate}
+
+\subsection*{Capítulo 5: normas y condicionamiento}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=11]
+  \item \textbf{Condición de un sistema de $2\times2$.} Para $x_1+x_2=2$, $x_1+1.001x_2=2.001$: resuelva, cambie
+        $a_{22}$ a $1.002$ y resuelva de nuevo. Calcule $[A]^{-1}$, $\operatorname{Cond}_\infty[A]$, la cota de la
+        sección 5.2 y el cambio relativo real. ¿Cuántas cifras se pierden?
+  \item \textbf{Ajuste por años (Sistemas).} Los usuarios de una aplicación (miles) en 2015--2020 fueron
+        $12$, $15$, $21$, $30$, $44$ y $63$. Se busca el polinomio de grado 5 que pasa por los seis puntos,
+        resolviendo el sistema de Vandermonde $\sum_j c_jt_i^{\,j}=y_i$. Hágalo con tres variables:
+        $t=\text{año}$, $t=\text{año}-2015$ y $t=(\text{año}-2017.5)/2.5$. Para cada una, calcule
+        $\operatorname{Cond}_\infty$, el residuo máximo y el valor del polinomio en 2021. Explique los resultados.
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Ej. & Respuesta\\
+\midrule
+E1 & (a) Pendientes $2$ y $-1/3$; $D=7$; $x_1=2$, $x_2=3$. (b) $D=109$, $D_1=109$, $D_2=218$, $D_3=327$;
+     $\{x\}=\{1,2,3\}$.\\
+E2 & $\left[\begin{smallmatrix}6&-4&0\\-4&13&-3\\0&-3&8\end{smallmatrix}\right]\{i\}=\{12,0,-6\}$; $i_1=2.416290$, $i_2=0.624434$,
+     $i_3=-0.515837$~A. Corriente en $R_2$: $1.791855$~A; en $R_4$: $1.140271$~A. $V_1$ entrega $28.995$~W.
+     $i_3<0$: la corriente de la malla 3 circula en sentido antihorario.\\
+E3 & Factores $f_{21}=2$, $f_{31}=-1$, $f_{32}=1$.
+     $[U]=\left[\begin{smallmatrix}2&4&-2\\0&1&1\\0&0&4\end{smallmatrix}\right]$, lado derecho $\{-6,1,8\}$;
+     $\{x\}=\{1,-1,2\}$; $D=2(1)(4)=8$.\\
+E4 & Exacta: $x_1=0.3332/0.9998=0.333267$, $x_2=0.666733$. Sin pivoteo, error en $x_1$: $400\,\%$ ($k=3$),
+     $50\,\%$, $5.0\,\%$, $0.52\,\%$, $0.07\,\%$ ($k=7$). Con pivoteo: $0.08\,\%$, $0.01\,\%$, $0.001\,\%$,
+     $10^{-4}\,\%$, $1.4\times10^{-5}\,\%$. Sin pivoteo, el error de $x_2$ se multiplica por $2/0.0004=5000$.\\
+E5 & $a_0=a_1=0$, $a_2=7.5$, $a_3=37.5$, $a_4=-15$, es decir, $\theta=7.5t^2+37.5t^3-15t^4$ (grados).
+     $\theta(0.5)=5.625^\circ$, $\theta(1.5)=67.5^\circ$. Velocidad máxima $77.83^\circ$/s en $t=1.314$~s.\\
+E6 & $[L]=\left[\begin{smallmatrix}1&0&0\\2&1&0\\-1&1&1\end{smallmatrix}\right]$ (los factores de E3). Primer $\{b\}$: $\{d\}=\{-6,1,8\}$,
+     $\{x\}=\{1,-1,2\}$. Segundo: $\{d\}=\{2,4,8\}$, $\{x\}=\{-1,2,2\}$.\\
+E7 & $([I]-[C])^{-1}=\left[\begin{smallmatrix}1.279863&0.358362&0.221843\\0.529010&1.348123&0.358362\\
+     0.460751&0.529010&1.279863\end{smallmatrix}\right]$; $\{x\}=\{169.966,\ 182.253,\ 165.188\}$. Con $+10$ en soporte,
+     $\{x\}$ aumenta $\{2.218,\ 3.584,\ 12.799\}$. La columna 3 es la producción de cada área por unidad de
+     demanda externa de soporte.\\
+E8 & (a) $T=\{28.853567,\ 38.092490,\ 48.640662,\ 61.552900,\ 78.120429\}$~$^\circ$C.
+     (b) $[L]=\left[\begin{smallmatrix}2&0&0\\1&2&0\\-1&1&3\end{smallmatrix}\right]$; $\{y\}=\{4,0,2\}$;
+     $\{x\}=\{2.5,\ -1/3,\ 2/3\}$.\\
+E9 & Diagonal dominante ($8>3$, $6>3$, $5>3$). Solución $\{1,2,-1\}$. Jacobi: $\{0.5,\ 2.166667,\ -0.4\}$,
+     $\{0.870833,\ 2.116667,\ -1.166667\}$, $\{1.05625,\ 1.922917,\ -1.0725\}$. Gauss-Seidel: $\{0.5,\ 2.25,\ -1.2\}$,
+     $\{1.08125,\ 1.946875,\ -0.9625\}$, $\{0.983984,\ 2.009831,\ -1.007135\}$. Con $\varepsilon_s=10^{-4}\,\%$:
+     Jacobi 18 iteraciones, Gauss-Seidel 10. $\rho_J=0.426$, $\rho_{GS}=0.190$.\\
+E10 & $V_1=7.298454$~V, $V_{20}=0.031813$~V; la fuente entrega $(10-V_1)/R=2.7015$~mA. Jacobi 315 iteraciones,
+     Gauss-Seidel 149, SOR $\omega=1.5$: 31. Mejor $\omega\approx1.52$ (26 iteraciones). $\rho_J=0.9476$ y
+     $\omega_{\text{opt}}=1.516$.\\
+E11 & $\{x\}=\{1,1\}$; con $1.002$, $\{x\}=\{1.5,\ 0.5\}$. $[A]^{-1}=\left[\begin{smallmatrix}1001&-1000\\-1000&1000\end{smallmatrix}\right]$,
+     $\|A\|_\infty=2.001$, $\|A^{-1}\|_\infty=2001$, $\operatorname{Cond}_\infty=4004$. Cota: $4004(0.001/2.001)=2.00$;
+     real: $0.5/1.5=0.333$. Se pierden unas $\log_{10}4004=3.6$ cifras.\\
+E12 & $t=\text{año}$: $\operatorname{Cond}_\infty\approx4.5\times10^{32}$ (ese valor ya no es confiable), residuo
+     $2.0$ y $p(2021)=79.5$: el resultado no sirve. $t=\text{año}-2015$: $\operatorname{Cond}=1.04\times10^5$,
+     residuo $3\times10^{-14}$, $p(2021)=81.0$. $t$ centrado y escalado: $\operatorname{Cond}=188$, residuo
+     $7\times10^{-15}$, $p(2021)=81.0$. Cambiar de variable no cambia el polinomio, pero sí la condición del sistema.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{nota}[Sobre la extrapolación]
+En E12 el valor 81 para 2021 es una extrapolación con un polinomio de grado 5: sirve para comparar las tres
+formulaciones, no como pronóstico. La Unidad 4 trata el ajuste y la interpolación.
+\end{nota}

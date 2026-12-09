@@ -1161,4 +1161,64 @@ Error máx. & \(3.6\times10^{-3}\) & \(1.0\times10^{-5}\) & \(2.8\times10^{-8}\)
 \end{itemize}
 \end{frame}
 
+\subsection{Cierre de la unidad}
+
+\begin{frame}{Resumen de la unidad}
+\small
+\begin{itemize}
+  \item Un sistema \([A]\{x\}=\{b\}\) tiene solución única si \(D\neq0\). Cramer y el método gráfico solo sirven
+        para sistemas pequeños.
+  \item \textbf{Gauss}: eliminación hacia adelante \(\bigl(\approx\frac23n^3\bigr)\) y sustitución hacia atrás
+        \((\approx n^2)\). Siempre con \textbf{pivoteo parcial}; el determinante es el producto de los pivotes.
+  \item \textbf{LU}: se factoriza una vez y se resuelve cada \(\{b\}\) con \(\approx2n^2\). Inversa por columnas.
+        Casos especiales: Thomas (tridiagonal, \(O(n)\)) y Cholesky (simétrica definida positiva).
+  \item \textbf{Iterativos} (Jacobi, Gauss-Seidel, SOR): para sistemas grandes y dispersos; convergen con dominancia
+        diagonal o \(\rho([T])<1\).
+  \item \textbf{Condición}: \(\operatorname{Cond}[A]=\|A\|\,\|A^{-1}\|\); se pierden unas
+        \(\log_{10}\operatorname{Cond}[A]\) cifras. Ni el residuo ni el determinante la miden.
+  \item En Python: \texttt{np.linalg.solve}, \texttt{scipy.linalg.lu\_factor}/\texttt{lu\_solve},
+        \texttt{np.linalg.cond} y \texttt{scipy.sparse.linalg} para matrices dispersas.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Gauss simple a mano para \(2x_1+4x_2-2x_3=-6\), \(4x_1+9x_2-3x_3=-11\), \(-2x_1-3x_2+7x_3=15\);
+        luego LU con un segundo lado derecho \(\{2,8,10\}\).
+  \item Pivoteo con pocas cifras: \(0.0004x_1+2x_2=1.3336\), \(x_1+x_2=1\).
+  \item Jacobi y Gauss-Seidel: \(8x_1-x_2+2x_3=4\), \(x_1-6x_2+2x_3=-13\), \(-x_1+2x_2+5x_3=-2\).
+  \item Condición de \(x_1+x_2=2\), \(x_1+1.001x_2=2.001\) al cambiar \(a_{22}\) a \(1.002\).
+\end{enumerate}
+\medskip
+Son los ejercicios E3, E6, E4, E9 y E11 de la \textbf{guía paso a paso de la Unidad 3}, que trae las respuestas y
+ejercicios por programa: circuito de tres mallas y red en escalera (Electrónica), trayectoria de una articulación
+(Mecatrónica), modelo insumo-producto y ajuste por años (Sistemas).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U3-sistemas-lineales/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U3.tex}): seis capítulos con teoría, ejemplos resueltos (del libro y
+        propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código y 12 ejercicios con respuestas.
+\end{itemize}
+Los programas de la guía están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py}.
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 3, ecuaciones algebraicas lineales: introducción (p.~181),
+        caps.~9 (eliminación de Gauss, p.~191), 10 (LU e inversión, p.~219), 11 (matrices especiales y
+        Gauss-Seidel, p.~237) y 12 (estudio de casos, p.~253). Base de la mayoría de los ejemplos de la unidad.
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulos 6 y 7.
+  \item Kong, Q., Siauw, T. y Bayen, A. (2020). \textit{Python Programming and Numerical Methods}. Elsevier.
+        Capítulo 14.
+        \url{https://pythonnumericalmethods.studentorg.berkeley.edu}
+\end{itemize}
+\end{frame}
+
 \end{document}
