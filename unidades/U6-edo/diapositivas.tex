@@ -391,141 +391,310 @@ como \(x_0+ih\), sin acumular \(x\leftarrow x+h\) (acumular \(h=0.01\) hasta 4 e
 \end{frame}
 
 %==================================================
-% PENDIENTE DE REVISIÓN: diapositivas anteriores de Heun y Runge-Kutta
-% (se reemplazan en los capítulos 2 y 3)
+% 2. MEJORAS DEL MÉTODO DE EULER: HEUN Y PUNTO MEDIO
 %==================================================
 
-%--- Diapositiva: Mejoras del m\'etodo de Euler ---
-\begin{frame}{\small Mejoras del M\'etodo de Euler}
+\subsection{Mejoras de Euler: Heun y punto medio}
+
+\begin{frame}{Idea: estimar mejor la pendiente promedio}
+\footnotesize
+Integrando \(y'=f(x,y)\) en un paso (relación exacta):
+\[
+y_{i+1}=y_i+\int_{x_i}^{x_{i+1}}f\bigl(x,y(x)\bigr)\,dx
+\qquad\Bigl(\tfrac1h\textstyle\int=\text{pendiente promedio}\Bigr)
+\]
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Método & Aproximación de la integral & Unidad 5\\
+\midrule
+Euler & \(h\,f(x_i,y_i)\) & rectángulo izquierdo\\
+Heun & \(\frac h2\bigl[f(x_i,y_i)+f(x_{i+1},y_{i+1})\bigr]\) & trapecio\\
+Punto medio & \(h\,f(x_{i+1/2},y_{i+1/2})\) & punto medio\\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+Problema: \(y_{i+1}\) y \(y_{i+1/2}\) no se conocen \(\Rightarrow\) se \textbf{predicen con un paso de Euler}.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 25.2 y ecs.~25.19 a 25.21, pp.~561--565.}
+\end{frame}
+
+\begin{frame}{Método de Heun (Euler mejorado)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{block}{Predictor-corrector}
+\vspace{-1ex}
+\begin{align*}
+y^0_{i+1}&=y_i+f(x_i,y_i)\,h\qquad\text{(predictor)}\\
+y_{i+1}&=y_i+\frac{f(x_i,y_i)+f(x_{i+1},y^0_{i+1})}{2}\,h\quad\text{(corrector)}
+\end{align*}
+\end{block}
+\textbf{Algoritmo:} \(k_1=f(x_i,y_i)\); \(y^0=y_i+k_1h\); \(k_2=f(x_{i+1},y^0)\);
+\(y_{i+1}=y_i+\frac{k_1+k_2}{2}h\).
+
+\medskip
+\textbf{Heun iterativo:} repetir el corrector con el último \(y_{i+1}\) hasta
+\(|\varepsilon_a|=\bigl|\frac{y^j-y^{j-1}}{y^j}\bigr|100\%\le\varepsilon_s\). Converge a la solución del
+\textbf{trapecio}, no a la verdadera.
+
+\medskip
+Si \(f=f(x)\): Heun \(=\) trapecio, \(E_t=-\frac{f''(\xi)}{12}h^3\) \(\Rightarrow\) local \(O(h^3)\),
+global \(O(h^2)\): \textbf{segundo orden}.
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[->] (0,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.2) node[above] {$y$};
+  \draw[black, very thick, domain=0.6:4.4, samples=50] plot (\x, {0.8+0.15*\x*\x});
+  \fill (1,0.95) circle (2pt) node[above left] {\scriptsize $y_i$};
+  \draw[gray, dashed] (1,0.95) -- (4,1.85);
+  \fill[gray] (4,1.85) circle (1.5pt) node[right] {\scriptsize $y^0_{i+1}$};
+  \draw[orange, thick] (3.3,1.85-0.45) -- (4.7,1.85+0.45);
+  \node[orange] at (4.6,1.0) {\scriptsize pend.\ final};
+  \draw[red, thick] (1,0.95) -- (4,2.36);
+  \fill[red] (4,2.36) circle (2pt) node[right] {\scriptsize $y_{i+1}$};
+  \fill (4,3.2) circle (2pt);
+  \draw[dashed] (1,0) node[below] {\scriptsize $x_i$} -- (1,0.95);
+  \draw[dashed] (4,0) node[below] {\scriptsize $x_{i+1}$} -- (4,1.85);
+\end{tikzpicture}
+
+\scriptsize Rojo: promedio de la pendiente inicial y la pendiente en el punto predicho.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.15 a 25.18 y 25.24, figuras 25.9 y 25.13, pp.~561--566.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.1: método de Heun}
+\scriptsize
+\(y'=4e^{0.8x}-0.5y\), \(y(0)=2\), \(h=1\), hasta \(x=4\).
+Exacta: \(y=\frac{4}{1.3}(e^{0.8x}-e^{-0.5x})+2e^{-0.5x}\), \(y(1)=6.194631\).
+
+\medskip
+\textbf{Paso 1.} \(k_1=f(0,2)=4-1=3\).\quad
+\textbf{Paso 2.} Predictor: \(y^0_1=2+3(1)=5\) (Euler, error \(19.3\%\)).
+\quad\textbf{Paso 3.} \(k_2=f(1,5)=4e^{0.8}-2.5=6.402164\).
+
+\textbf{Paso 4.} Corrector: \(y_1=2+\frac{3+6.402164}{2}(1)=6.701082\), \(\varepsilon_t=-8.18\%\)
+(pendiente promedio verdadera: \(4.1946\)).
+
+\textbf{Paso 5.} Iterar: \(6.275811\) (\(1.31\%\)) \(\to\) \(6.382129\) (\(3.03\%\)) \(\to\cdots\to\) \(6.360865\) (\(2.68\%\), 15 it.)
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ccrcrc@{}}
+\toprule
+$x$ & $y$ verdadero & Heun 1 it. & $|\varepsilon_t|$ & Heun 15 it. & $|\varepsilon_t|$\\
+\midrule
+1 & 6.1946314 & 6.7010819 & 8.18 & 6.3608655 & 2.68\\
+2 & 14.8439219 & 16.3197819 & 9.94 & 15.3022367 & 3.09\\
+3 & 33.6771718 & 37.1992489 & 10.46 & 34.7432761 & 3.17\\
+4 & 75.3389626 & 83.3377673 & 10.62 & 77.7350962 & 3.18\\
+\bottomrule
+\end{tabular}
+\end{center}
+El error no siempre baja al iterar: el corrector converge al trapecio, que tiene su propio error.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 25.5 y tabla 25.2, pp.~562--563. Programa: \texttt{codigo/heun\_punto\_medio.py}.}
+\end{frame}
+
+\begin{frame}{Método del punto medio}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{block}{Punto medio (polígono mejorado)}
+\vspace{-1ex}
+\begin{align*}
+y_{i+1/2}&=y_i+f(x_i,y_i)\,\frac h2\\
+y_{i+1}&=y_i+f\bigl(x_{i+1/2},y_{i+1/2}\bigr)\,h
+\end{align*}
+\end{block}
+\textbf{Algoritmo:} \(k_1=f(x_i,y_i)\); \(y_m=y_i+k_1\frac h2\); \(k_2=f(x_i+\frac h2,y_m)\);
+\(y_{i+1}=y_i+k_2h\).
 \begin{itemize}
-  \item El error clave en el m\'etodo de Euler proviene de asumir que la pendiente inicial se mantiene constante.
-  \item Se pueden mejorar los resultados usando m\'etodos que consideren la pendiente al final del intervalo.
-  \item Uno de ellos es el \textbf{m\'etodo de Heun}, tambi\'en conocido como \textbf{Euler mejorado}.
-  \item Estos m\'etodos pertenecen a la clase de \textbf{m\'etodos de Runge-Kutta}.
+  \item La pendiente en el centro es una \textbf{diferencia centrada}: \(O(h^2)\) frente a \(O(h)\) de Euler.
+  \item Local \(O(h^3)\), global \(O(h^2)\): \textbf{segundo orden}.
+  \item No se puede iterar (\(y_{i+1}\) no está a la derecha).
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[->] (0,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.2) node[above] {$y$};
+  \draw[black, very thick, domain=0.6:4.4, samples=50] plot (\x, {0.8+0.15*\x*\x});
+  \fill (1,0.95) circle (2pt) node[above left] {\scriptsize $y_i$};
+  \draw[gray, dashed] (1,0.95) -- (2.5,1.4);
+  \fill[gray] (2.5,1.4) circle (1.5pt) node[below right] {\scriptsize $y_{i+1/2}$};
+  \draw[orange, thick] (1.9,1.4-0.39) -- (3.1,1.4+0.39);
+  \draw[red, thick] (1,0.95) -- (4,2.9);
+  \fill[red] (4,2.9) circle (2pt) node[right] {\scriptsize $y_{i+1}$};
+  \fill (4,3.2) circle (2pt) node[left] {\scriptsize verdadero};
+  \draw[dashed] (1,0) node[below] {\scriptsize $x_i$} -- (1,0.95);
+  \draw[dashed] (2.5,0) node[below] {\scriptsize $x_{i+1/2}$} -- (2.5,1.4);
+  \draw[dashed] (4,0) node[below] {\scriptsize $x_{i+1}$} -- (4,2.9);
+\end{tikzpicture}
+
+\scriptsize Rojo: paso completo con la pendiente del punto medio (naranja).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~25.25 a 25.27 y figura 25.12, pp.~564--565.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.2: punto medio con la EDO del ejemplo 2.1}
+\footnotesize
+\textbf{Paso 1.} \(k_1=3\); \(y_{1/2}=2+3(0.5)=3.5\).
+
+\textbf{Paso 2.} \(k_2=f(0.5,\,3.5)=4e^{0.4}-1.75=4.217299\) (verdadera: \(4.1946\); Heun: \(4.701082\)).
+
+\textbf{Paso 3.} \(y_1=2+4.217299(1)=6.217299\),\quad \(|\varepsilon_t|=0.37\%\).
+
+\medskip
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$x$ & 1 & 2 & 3 & 4\\
+\midrule
+Punto medio & 6.2172988 & 14.9407385 & 33.9411535 & 75.9686317\\
+\(|\varepsilon_t|\) (\%) & 0.37 & 0.65 & 0.78 & 0.84\\
+Heun, \(|\varepsilon_t|\) (\%) & 8.18 & 9.94 & 10.46 & 10.62\\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+Mismo trabajo (2 evaluaciones de \(f\) por paso). Aquí gana el punto medio porque la pendiente crece rápido y
+la pendiente final sobrestima; \textbf{no es una regla general}.
+\par\vfill{\scriptsize Fuente: Ejemplo propio con la EDO del ejemplo 25.5 de Chapra y Canale (2015). Programa: \texttt{codigo/heun\_punto\_medio.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.3: orden 1 frente a orden 2}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+EDO del ejemplo 1.1. Primer paso, \(h=0.5\) (\(f=f(x)\)):
+
+Heun: \(1+\frac{8.5+1.25}{2}(0.5)=3.43750\)
+
+P.\,medio: \(1+f(0.25)(0.5)=3.10938\)
+
+Verdadero: \(3.21875\); Euler: \(5.25\).
+
+\medskip
+Error en \(x=3\) (\(y=4\)):
+
+\scriptsize
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$h$ & Euler & Heun & P.\,medio\\
+\midrule
+0.5 & 1.87500 & 0.37500 & 0.18750\\
+0.25 & 0.84375 & 0.09375 & 0.04688\\
+0.125 & 0.39844 & 0.02344 & 0.01172\\
+0.0625 & 0.19336 & 0.00586 & 0.00293\\
+\midrule
+\(\div\) & \(\approx2\) & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/euler-heun-punto-medio.png}
+
+\scriptsize Con 24 evaluaciones de \(f\): Euler (\(h=0.125\)) \(0.398\); Heun (\(h=0.25\)) \(0.094\).
+En \(x=4\) Heun y PM aciertan porque \(f'(4)=f'(0)\) y los errores se compensan.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: ejemplo 25.1 y figura 25.11 de Chapra y Canale (2015), pp.~553 y 564, con el punto medio añadido. Programa: \texttt{codigo/comparacion\_orden.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.4: calentamiento de un transistor (Electrónica)}
+\footnotesize
+\(C_{th}\dfrac{dT}{dt}=P-\dfrac{T-T_a}{R_{th}}\), \(P=10\)~W, \(R_{th}=2.5\)~°C/W, \(C_{th}=20\)~J/°C,
+\(T(0)=T_a=25\)~°C; \(\tau=50\)~s. Exacta: \(T(100)=46.6166\)~°C.
+
+\medskip
+\textbf{Primer paso, \(h=10\)~s:}
+\begin{align*}
+\text{Euler: }& k_1=\tfrac{10-0}{20}=0.5, && T_1=30.0000\\
+\text{Heun: }& k_2=f(10,30)=\tfrac{10-2}{20}=0.4, && T_1=25+\tfrac{0.5+0.4}{2}(10)=29.5000\\
+\text{P. medio: }& k_2=f(5,27.5)=\tfrac{10-1}{20}=0.45, && T_1=25+0.45(10)=29.5000
+\end{align*}
+Exacta: \(T(10)=29.5317\)~°C.
+
+\medskip
+\textbf{Mismo trabajo (20 evaluaciones de \(f\))}, \(T(100)\):
+Euler \(h=5\)~s: \(46.9606\) (error \(-0.344\)); Heun y P.\,medio \(h=10\)~s: \(46.5638\) (error \(0.053\)).
+
+\medskip
+EDO lineal y autónoma \(\Rightarrow\) Heun y punto medio coinciden.
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/temperatura\_transistor.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.5: usuarios de una aplicación (Sistemas)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\(\dfrac{dN}{dt}=rN\Bigl(1-\dfrac NK\Bigr)\), \(r=0.5\)/día, \(K=10\,000\), \(N_0=100\), \(h=2\) días.
+
+\medskip
+\(k_1=f(0,100)=49.5\);\ Euler: \(N_1=199.00\)
+
+\(k_2=f(2,199)=97.5199\);\ Heun: \(N_1=247.02\)
+
+\(k_m=f(1,149.5)=73.6325\);\ PM: \(N_1=247.26\)
+
+Exacta: \(N(2)=267.24\)
+
+\medskip
+\scriptsize
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$t$ & exacta & Euler & Heun & PM\\
+\midrule
+4 & 694.5 & 394.0 & 599.5 & 601.6\\
+8 & 3554.6 & 1485.4 & 2956.6 & 3015.1\\
+12 & 8029.6 & 4744.0 & 7368.8 & 7649.7\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U6-edo/img/usuarios-logistico.png}
+
+\scriptsize \(h=2\) días es grande frente a \(1/r=2\) días: todos se atrasan. Euler predice la mitad de usuarios
+en el día 8 (servidores subdimensionados).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/usuarios\_logistico.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Heun en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6}{6.9}\selectfont,firstline=18,lastline=37]{unidades/U6-edo/codigo/heun_punto_medio.py}
+\footnotesize
+\texttt{iteraciones=1} es el Heun estándar; con \texttt{es} se detiene cuando \(|\varepsilon_a|\le\varepsilon_s\).
+\end{frame}
+
+\begin{frame}[fragile]{Punto medio en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.8}{7.9}\selectfont,firstline=40,lastline=50]{unidades/U6-edo/codigo/heun_punto_medio.py}
+\footnotesize
+Misma forma de llamado que \texttt{euler}: \texttt{metodo(f, x0, y0, xf, h)} devuelve los nodos y las
+aproximaciones. Para comparar métodos basta cambiar el nombre de la función.
+\end{frame}
+
+\begin{frame}{Resumen: Heun y punto medio}
+\small
+\begin{itemize}
+  \item Ambos estiman la pendiente promedio con \textbf{dos evaluaciones de \(f\)}: al inicio y al final
+        (Heun), o en el centro (punto medio), usando un paso de Euler como predictor.
+  \item \textbf{Segundo orden}: error local \(O(h^3)\), global \(O(h^2)\); \(h\div2\Rightarrow\) error \(\div4\).
+  \item Si \(f=f(x)\): Heun \(=\) trapecio y punto medio \(=\) regla del punto medio (Unidad 5).
+  \item Iterar el corrector de Heun converge al trapecio, no a la solución verdadera.
+  \item Comparar métodos con el \textbf{mismo número de evaluaciones de \(f\)}: aun así ganan a Euler.
+  \item Siguiente: ambos son casos de \textbf{Runge-Kutta de segundo orden}; RK4 usa cuatro pendientes.
 \end{itemize}
 \end{frame}
 
-%--- Diapositiva: M\'etodo de Heun (predictor) ---
-\begin{frame}{\small M\'etodo de Heun: Paso Predictor}
-\begin{itemize}
-  \item Calcular la pendiente inicial:
-  \[
-    f(x_i, y_i)
-  \]
-  \item Predecir un valor intermedio:
-  \[
-    y^0_{i+1} = y_i + h f(x_i, y_i)
-  \]
-  \item Este paso es equivalente al m\'etodo de Euler y se conoce como \textbf{predictor}.
-\end{itemize}
-\end{frame}
 
-%--- Diapositiva: M\'etodo de Heun (corrector) ---
-\begin{frame}{\small M\'etodo de Heun: Paso Corrector}
-\begin{itemize}
-  \item Calcular la pendiente final con la predicci\'on:
-  \[
-    f(x_{i+1}, y^0_{i+1})
-  \]
-  \item Promediar las pendientes:
-  \[
-    f_{\text{prom}} = \frac{f(x_i, y_i) + f(x_{i+1}, y^0_{i+1})}{2}
-  \]
-  \item Calcular el valor corregido:
-  \[
-    y_{i+1} = y_i + h \cdot f_{\text{prom}}
-  \]
-\end{itemize}
-\end{frame}
+%==================================================
+% PENDIENTE DE REVISIÓN: diapositivas anteriores de Runge-Kutta (se reemplazan en el capítulo 3)
+%==================================================
 
-%--- Diapositiva: M\'etodo de Heun: Interpretaci\'on ---
-\begin{frame}{\small M\'etodo de Heun: Interpretaci\'on}
-\begin{itemize}
-  \item El m\'etodo de Heun es un \textbf{m\'etodo predictor-corrector de un solo paso}.
-  \item Se puede repetir la correcci\'on iterativamente:
-  \[
-    \varepsilon_a = \frac{y^{(j)}_{i+1} - y^{(j-1)}_{i+1}}{y^{(j)}_{i+1}} \cdot 100\%
-  \]
-  \item Iterar hasta que el error relativo aproximado \( \varepsilon_a \) sea menor a una tolerancia predefinida.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.5 - Paso 1 ---
-\begin{frame}{\small Ejemplo 25.5 - Heun, Paso 1}
-\begin{itemize}
-  \item EDO: \( \frac{dy}{dx} = 4e^{0.8x} - 0.5y \), con \( y(0) = 2 \), paso $h=1$.
-  \item Calcular la pendiente inicial: \( f(0, 2) = 4 - 1 = 3 \)
-  \item Paso predictor:
-  \[
-    y^0_1 = 2 + 1 \cdot 3 = 5
-  \]
-  \item Calcular \( f(1, 5) = 4e^{0.8} - 2.5 = 6.402164 \)
-  \item Pendiente promedio:
-  \[
-    f_{prom} = \frac{3 + 6.402164}{2} = 4.701082
-  \]
-  \item Paso corrector:
-  \[
-    y_1 = 2 + 1 \cdot 4.701082 = 6.701082
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 25.5 - Iteraciones del corrector ---
-\begin{frame}{\small Ejemplo 25.5 - Iteraciones del Corrector}
-\begin{itemize}
-  \item Segunda iteraci\'on:
-  \[
-    f(1, 6.701082) = 3.275811 \Rightarrow y_1^{(2)} = 2 + 1 \cdot \frac{3 + 3.275811}{2} = 6.275811
-  \]
-  \item Tercera iteraci\'on:
-  \[
-    f(1, 6.275811) = 3.382129 \Rightarrow y_1^{(3)} = 2 + \frac{3 + 3.382129}{2} = 6.382129
-  \]
-  \item Iterar hasta que:
-  \[
-    \varepsilon_a = \left| \frac{y_1^{(j)} - y_1^{(j-1)}}{y_1^{(j)}} \right| \cdot 100\% < \text{tolerancia}
-  \]
-  \item Con 15 iteraciones: \( y_1 \approx 6.360865 \) con error \( \approx 2.68\% \).
-\end{itemize}
-\end{frame}
-%--- Diapositiva: Método de Heun para f(x) ---
-\begin{frame}{\small Método de Heun cuando \( f = f(x) \)}
-\begin{itemize}
-  \item Si la EDO es \( \frac{dy}{dx} = f(x) \), no depende de \( y \).
-  \item No se requiere predictor iterativo.
-  \item Se aplica directamente:
-  \[
-    y_{i+1} = y_i + \frac{f(x_i) + f(x_{i+1})}{2} h
-  \]
-  \item Esta es la \textbf{regla del trapecio} aplicada a la integral de la EDO:
-  \[
-    y(x_{i+1}) = y(x_i) + \int_{x_i}^{x_{i+1}} f(x)dx
-  \]
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Relación con la regla del trapecio ---
-\begin{frame}{\small Relación con la Regla del Trapecio}
-\begin{itemize}
-  \item Partimos de:
-  \[
-    \frac{dy}{dx} = f(x) \Rightarrow y_{i+1} = y_i + \int_{x_i}^{x_{i+1}} f(x) dx
-  \]
-  \item Aplicando la regla del trapecio:
-  \[
-    \int_{x_i}^{x_{i+1}} f(x) dx \approx \frac{f(x_i) + f(x_{i+1})}{2} h
-  \]
-  \item Resulta en:
-  \[
-    y_{i+1} = y_i + \frac{f(x_i) + f(x_{i+1})}{2} h
-  \]
-  \item El error de truncamiento local:
-  \[
-    E_t = -\frac{f''(\xi)}{12} h^3, \quad \xi \in (x_i, x_{i+1})
-  \]
-\end{itemize}
-\end{frame}
 %--- Diapositiva: Métodos de Runge-Kutta ---
 \begin{frame}{\small Métodos de Runge-Kutta}
 \begin{itemize}
