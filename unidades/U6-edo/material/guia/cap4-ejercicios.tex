@@ -1,0 +1,166 @@
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora (al menos el primer paso) y luego con Python, usando los
+programas de la unidad. Use 6 decimales salvo que se indique otra cosa. Las respuestas están al final del capítulo
+y se obtuvieron con \texttt{codigo/ejercicios\_respuestas.py}. Los ejercicios son propios de esta guía, sus datos son
+simulados y están ordenados por capítulo. Los que llevan el nombre de un programa son aplicaciones de ese campo,
+pero todos los estudiantes pueden resolverlos.
+
+\subsection*{Capítulo 1: método de Euler}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Orden observado.} Resuelva $y'=x-y$, $y(0)=1$, hasta $x=1$ con Euler y $h=0.2$, $0.1$ y $0.05$. La
+        solución exacta es $y=x-1+2e^{-x}$. Calcule el error en $x=1$ y el cociente de errores al dividir $h$ entre
+        dos. ¿Qué orden indica?
+  \item \textbf{Corriente en un circuito RL (Electrónica).} Un circuito RL serie con $L=0.5$~H y $R=10~\Omega$ se
+        conecta en $t=0$ a una fuente de $V=12$~V: $L\frac{di}{dt}+Ri=V$, $i(0)=0$. (a) Calcule $i(0.1)$ con Euler
+        para $h=0.01$ y $h=0.005$~s y compare con $i=\frac VR\bigl(1-e^{-Rt/L}\bigr)$. (b) ¿Para qué valores de $h$ es
+        estable Euler? (c) Calcule los primeros cuatro pasos con $h=0.125$~s y explique el resultado.
+  \item \textbf{Cola de tareas de un servidor (Sistemas).} El número $Q$ de tareas en cola de un servidor que recibe
+        $\lambda=8$ tareas/s y atiende con una tasa que se satura,
+        \[
+        \frac{dQ}{dt}=\lambda-\mu\frac{Q}{Q+K},\qquad \mu=10~\text{tareas/s},\quad K=5,\quad Q(0)=40 ,
+        \]
+        no tiene una solución analítica sencilla. Estime $Q(2)$ y $Q(10)$ con Euler, $h=1$ y $h=0.5$~s, y compare con
+        una referencia calculada con RK4 y $h=0.01$~s. ¿Hacia qué valor tiende $Q$?
+\end{enumerate}
+
+\subsection*{Capítulo 2: Heun y punto medio}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=4]
+  \item \textbf{Heun con y sin iteración.} Resuelva $y'=-2xy^2$, $y(0)=1$, hasta $x=1$ con $h=0.25$ usando Heun
+        con una iteración, Heun iterado hasta $|\varepsilon_a|\le0.01\,\%$ y punto medio. La solución exacta es
+        $y=1/(1+x^2)$. ¿Mejora el resultado al iterar el corrector?
+  \item \textbf{Arranque de un ventilador (Mecatrónica).} Un ventilador con momento de inercia $J=0.02$~kg·m$^2$
+        recibe un par constante $\tau=0.8$~N·m y el aire le opone un par $k\omega^2$, con $k=2\times10^{-5}$~N·m·s$^2$:
+        \[
+        J\frac{d\omega}{dt}=\tau-k\omega^2,\qquad \omega(0)=0 .
+        \]
+        Calcule $\omega(5)$ y $\omega(10)$ con Euler, Heun y punto medio, $h=1$~s. La solución exacta es
+        $\omega=\sqrt{\tau/k}\,\tanh\bigl(\sqrt{\tau k}\,t/J\bigr)$. ¿Cuál es la velocidad final?
+  \item \textbf{Heun es el trapecio.} Resuelva $y'=e^{-x^2}$, $y(0)=0$, hasta $x=2$ con Heun, punto medio y RK4 para
+        $h=0.5$ y $0.25$. Compare con $\int_0^2e^{-x^2}dx=0.882081$ y con el ejercicio E1 de la Unidad 5 (trapecio con
+        $n=4$ y $n=8$). ¿Qué observa?
+\end{enumerate}
+
+\subsection*{Capítulo 3: Runge-Kutta y sistemas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=7]
+  \item \textbf{RK4 a mano y orden.} Para $y'=y-x^2$, $y(0)=1$, calcule a mano las cuatro pendientes y $y(0.1)$ con
+        RK4. La solución exacta es $y=x^2+2x+2-e^x$. Después, con Python, calcule el error en $x=1$ para $h=0.5$,
+        $0.25$ y $0.125$ y los cocientes de error.
+  \item \textbf{Mismo trabajo, distintos métodos.} Resuelva $y'=-2xy^2$, $y(0)=1$, hasta $x=2$ con 16 evaluaciones de
+        $f$ en total: Euler con $h=0.125$, Heun y Ralston con $h=0.25$ y RK4 con $h=0.5$. Ordene los métodos por su
+        error ($y(2)=0.2$).
+  \item \textbf{Resonancia de un sistema masa-resorte (Mecatrónica).} Una masa $m=1$~kg con $k=16$~N/m y
+        $c=0.4$~N·s/m recibe una fuerza $F(t)=2\cos(4t)$~N, justo a su frecuencia natural $\omega_n=4$~rad/s:
+        \[
+        m\ddot x+c\dot x+kx=F_0\cos\omega t,\qquad x(0)=0,\quad \dot x(0)=0 .
+        \]
+        Redúzcala a un sistema y simúlela con RK4 y $h=0.05$~s hasta 40~s. Calcule $x$ en $t=5$, 10, 20 y 40~s y la
+        amplitud en $[30,40]$~s. Compárela con la amplitud teórica en resonancia, $F_0/(c\,\omega)$. Verifique el
+        resultado repitiendo con $h=0.1$~s.
+  \item \textbf{Circuito RLC sobreamortiguado (Electrónica).} Repita el ejemplo 3.6 con $R=100~\Omega$ (los demás
+        datos iguales). (a) Verifique que el circuito es sobreamortiguado ($\alpha>\omega_0$). (b) Calcule $v_C$ en
+        $t=5$, 10 y 50~ms con RK4 y $h=0.5$~ms y compare con la solución exacta
+        $v_C=V\Bigl[1-\dfrac{s_2e^{s_1t}-s_1e^{s_2t}}{s_2-s_1}\Bigr]$, donde $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$.
+        (c) ¿Cuánto tarda $v_C$ en llegar a 9~V? ¿Hay sobrepaso?
+  \item \textbf{Propagación de malware en una red (Sistemas).} En una red de $N=1000$ equipos, el modelo SIR divide
+        los equipos en susceptibles $S$, infectados $I$ y recuperados (limpiados) $R$:
+        \[
+        \frac{dS}{dt}=-\beta\frac{SI}{N},\qquad \frac{dI}{dt}=\beta\frac{SI}{N}-\gamma I,\qquad \frac{dR}{dt}=\gamma I,
+        \]
+        con $\beta=0.4$~h$^{-1}$, $\gamma=0.1$~h$^{-1}$, $S(0)=990$, $I(0)=10$ y $R(0)=0$. Con RK4 y $h=0.5$~h hasta
+        100~h, calcule el máximo de equipos infectados al mismo tiempo, cuándo ocurre y cuántos equipos nunca se
+        infectaron. Verifique que $S+I+R=N$ en todo momento.
+  \item \textbf{Una EDO de tercer orden.} Reduzca $y'''+2y''-y'-2y=0$, con $y(0)=1$, $y'(0)=0$ y $y''(0)=0$, a un
+        sistema de tres EDO de primer orden y resuélvalo con RK4 hasta $x=1$ con $h=0.1$ y $0.05$. La solución
+        exacta es $y=\frac13e^x+e^{-x}-\frac13e^{-2x}$.
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item $y(1)$: $0.655360$, $0.697357$, $0.716972$; exacta $0.735759$. Errores: $0.080399$, $0.038402$, $0.018787$;
+        cocientes $2.09$ y $2.04$: primer orden.
+  \item (a) $h=0.01$: $i(0.1)=1.071151$~A (error $-0.033553$); $h=0.005$: $1.054108$~A (error $-0.016510$);
+        exacta $1.037598$~A. (b) $\tau=L/R=0.05$~s: estable si $h<2\tau=0.1$~s (sin oscilar si $h<0.05$~s). (c) $0$,
+        $3$, $-1.5$, $5.25$, $-4.875$~A: el factor $1-hR/L=-1.5$ hace que la solución oscile y crezca. El circuito
+        real no puede tener corriente negativa ni mayor que $V/R=1.2$~A.
+  \item Euler $h=1$: $Q(2)=38.2446$, $Q(10)=32.1513$; $h=0.5$: $38.2556$ y $32.2018$; referencia: $38.2665$ y
+        $32.2517$. $Q$ tiende al equilibrio $\lambda=\mu Q/(Q+K)$, es decir, $Q=\lambda K/(\mu-\lambda)=20$ tareas,
+        pero lo hace lentamente: la cola baja menos de 8 tareas en 10~s.
+  \item En $x=0.25,\,0.5,\,0.75,\,1$:
+        Heun 1 iteración: $0.937500$, $0.796946$, $0.641195$, $0.504811$;
+        Heun iterado: $0.944271$, $0.807105$, $0.647142$, $0.504886$;
+        punto medio: $0.937500$, $0.791451$, $0.632518$, $0.496539$;
+        exacta: $0.941176$, $0.8$, $0.64$, $0.5$. Iterar mejora el primer paso, pero en $x=1$ el error crece un poco
+        ($-0.004811$ a $-0.004886$): el corrector converge a la solución del trapecio, no a la verdadera.
+  \item $\omega(5)$ y $\omega(10)$ (rad/s): Euler $160.150$ y $196.370$; Heun $151.142$ y $192.161$; punto medio
+        $151.951$ y $192.355$; exacta $152.319$ y $192.806$. Velocidad final $\sqrt{\tau/k}=200$~rad/s. Euler
+        sobrestima la velocidad en $5\,\%$ en $t=5$~s; los métodos de segundo orden, en menos del $1\,\%$.
+  \item $h=0.5$: Heun $0.880619$, punto medio $0.882789$, RK4 $0.882066$. $h=0.25$: $0.881704$, $0.882269$,
+        $0.882080$. Heun da exactamente los valores del trapecio con $n=4$ y $n=8$ de la Unidad 5; RK4 coincide con
+        Simpson 1/3 y es el más exacto.
+  \item $k_1=1$, $k_2=1.0475$, $k_3=1.049875$, $k_4=1.094988$; $y(0.1)=1.104829$ (igual a la exacta con seis
+        decimales). Errores en $x=1$: $7.89\times10^{-4}$, $5.12\times10^{-5}$, $3.22\times10^{-6}$; cocientes $15.4$ y
+        $15.9$: cuarto orden.
+  \item $y(2)$ y $|E|$: Euler $0.191547$ ($8.45\times10^{-3}$); Heun $0.204833$ ($4.83\times10^{-3}$); Ralston
+        $0.203820$ ($3.82\times10^{-3}$); RK4 $0.200406$ ($4.06\times10^{-4}$). Con el mismo trabajo, RK4 tiene un
+        error 20 veces menor que Euler.
+  \item Sistema: $x'=v$, $v'=\bigl[2\cos(4t)-0.4v-16x\bigr]/1$. $x(5)=0.7256$, $x(10)=0.7998$, $x(20)=-1.2199$,
+        $x(40)=0.2744$~m. Amplitud en $[30,40]$~s: $1.2489$~m, frente a $1.25$~m teórica. Con $h=0.1$, $x(40)=0.2789$:
+        cambia en la tercera cifra decimal, así que $h=0.05$ es adecuado. La amplitud crece hasta que el
+        amortiguador disipa tanta energía como entrega la fuerza.
+  \item (a) $\alpha=500$~s$^{-1}>\omega_0=316.23$~rad/s; $s_1=-112.70$, $s_2=-887.30$. (b) $v_C(5\,\text{ms})=3.4970$,
+        $v_C(10\,\text{ms})=6.2888$, $v_C(50\,\text{ms})=9.9591$~V; RK4 coincide con la exacta en cuatro decimales.
+        (c) Llega a 9~V a los $22.0$~ms; el máximo es $9.9999$~V: no hay sobrepaso.
+  \item Pico de $405.9$ equipos infectados en $t=19.5$~h. En $t=100$~h: $S=19.6$, $I=0.4$, $R=979.9$; unos 20
+        equipos nunca se infectaron. La suma vale $1000.0$ en todo momento, porque las tres derivadas suman cero.
+        Con $h=0.25$ el pico es el mismo ($405.9$).
+  \item Sistema: $z_1'=z_2$, $z_2'=z_3$, $z_3'=-2z_3+z_2+2z_1$, con $\mathbf z(0)=(1,0,0)$. $y(1)=1.228860$
+        ($h=0.1$, error $1.8\times10^{-6}$) y $1.228862$ ($h=0.05$, error $1.1\times10^{-7}$); exacta $1.228862$.
+\end{enumerate}
+
+% ==================================================================
+\section{Cierre de la unidad}
+% ==================================================================
+\subsection*{Resumen}
+\begin{itemize}
+  \item \textbf{Problema de valor inicial:} $y'=f(x,y)$, $y(x_0)=y_0$. Los métodos de un paso avanzan con
+        $y_{i+1}=y_i+\phi h$, donde $\phi$ estima la pendiente promedio del intervalo.
+  \item \textbf{Euler} usa la pendiente al inicio: primer orden. \textbf{Heun} promedia inicio y final y el
+        \textbf{punto medio} usa el centro: segundo orden. \textbf{RK4} combina cuatro pendientes: cuarto orden.
+  \item \textbf{Error:} local $O(h^{n+1})$ y global $O(h^n)$ para un método de orden $n$. En la práctica se estima
+        repitiendo el cálculo con $h/2$.
+  \item \textbf{Relación con la Unidad 5:} si $f$ solo depende de $x$, Euler es el rectángulo, Heun el trapecio,
+        el punto medio la regla del punto medio y RK4 la regla de Simpson 1/3.
+  \item \textbf{Sistemas:} toda EDO de orden $n$ se reduce a $n$ EDO de primer orden; los métodos se aplican sin
+        cambios, con vectores.
+  \item \textbf{Estabilidad:} con pasos grandes frente a la escala de tiempo del sistema, los métodos oscilan o
+        divergen; Euler incluso ``crea'' energía en sistemas oscilatorios.
+  \item \textbf{En Python:} las funciones de esta unidad (\texttt{euler}, \texttt{heun}, \texttt{punto\_medio},
+        \texttt{rk2}, \texttt{rk4}) y, para trabajo profesional, la función \texttt{solve\_ivp} del módulo
+        \texttt{scipy.integrate}.
+\end{itemize}
+
+\subsection*{¿Qué método usar?}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.3cm}cp{2.2cm}cp{4.6cm}@{}}
+\toprule
+Método & Orden & Evaluaciones de $f$ por paso & Error global & Uso recomendado\\
+\midrule
+Euler & 1 & 1 & $O(h)$ & Entender la idea; estimaciones rápidas\\
+Heun, punto medio, Ralston & 2 & 2 & $O(h^2)$ & Cálculos a mano; problemas sencillos\\
+RK4 clásico & 4 & 4 & $O(h^4)$ & Referencia para problemas no rígidos\\
+\texttt{solve\_ivp} (RK45) & 5(4) & 6, paso adaptativo & según tolerancia & Trabajo profesional\\
+\bottomrule
+\end{tabular}
+\end{center}
+Antes de confiar en un resultado: identifique la escala de tiempo del sistema, elija $h$ como una fracción pequeña
+de ella y verifique repitiendo con $h/2$. Compruebe que el resultado tenga sentido físico (energía que no crece,
+cantidades que no se vuelven negativas, conservación de la suma en modelos como el SIR).
+
+\subsection*{Conexión con la Unidad 7}
+Las ecuaciones diferenciales parciales (calor en una barra, vibración de una cuerda) dependen de dos variables. Una
+estrategia común es discretizar el espacio con las diferencias finitas de la Unidad 5, lo que convierte la EDP en
+un \textbf{sistema de muchas EDO} en el tiempo, que se resuelve con los métodos de esta unidad. Allí reaparece la
+condición de estabilidad: el paso de tiempo queda limitado por el tamaño de la malla.
