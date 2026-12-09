@@ -375,9 +375,8 @@ y=0.5\,x^{1.75}
 \end{column}
 \end{columns}
 \centering
-\includegraphics[width=0.52\textwidth]{unidades/U4-ajuste-interpolacion/img/linealizacion-potencias.png}
-\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.4 y tabla 17.3, pp.~367--368.
-Programa: \texttt{codigo/linealizacion.py}.}
+\includegraphics[width=0.33\textwidth]{unidades/U4-ajuste-interpolacion/img/linealizacion-potencias.png}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ej.~17.4 y tabla 17.3, pp.~367--368. Programa: \texttt{linealizacion.py}.}
 \end{frame}
 
 \begin{frame}{Aplicaciones de la linealización (datos simulados)}
@@ -600,7 +599,7 @@ Programa: \texttt{codigo/intervalos\_confianza.py}.}
 \subsection{Interpolación de Newton}
 
 \begin{frame}{Interpolación polinomial}
-\small
+\footnotesize
 Datos \textbf{precisos} (tablas de un fabricante, valores calculados): se busca una curva que pase
 \textbf{exactamente} por todos los puntos para estimar valores intermedios.
 \begin{block}{Unicidad}
@@ -641,8 +640,7 @@ Intervalo menor \(\Rightarrow\) mejor estimación.
 \begin{column}{0.46\textwidth}
 \includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/newton-ln2.png}
 
-{\footnotesize Las curvas lineal, cuadrática y cúbica de los ejemplos 18.1 a 18.3, con los puntos
-\(x=1,4,6,5\).}
+{\scriptsize Curvas lineal, cuadrática y cúbica de los ejemplos 18.1 a 18.3.}
 \end{column}
 \end{columns}
 \par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.1.1 y ejemplo 18.1, pp.~384--385.}
@@ -823,6 +821,198 @@ Grado & \(R(37)\) (k\(\Omega\)) & Error estimado & Error verdadero\\
 Valor del modelo: 5.9894 k\(\Omega\). La interpolación lineal se equivoca en un 2.2\,\% porque la curva \(R(T)\) es
 muy curva; con grado 3 el error baja a 0.14\,\%.
 \par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/termistor\_newton.py}.}
+\end{frame}
+
+%==================================================
+% 4. LAGRANGE, COEFICIENTES Y FENÓMENO DE RUNGE
+%==================================================
+
+\subsection{Interpolación de Lagrange}
+
+\begin{frame}{Polinomio de Lagrange}
+\footnotesize
+Es el mismo polinomio único, escrito sin diferencias divididas:
+\[
+f_n(x)=\sum_{i=0}^{n}L_i(x)\,f(x_i),\qquad
+L_i(x)=\prod_{\substack{j=0\\ j\neq i}}^{n}\frac{x-x_j}{x_i-x_j}\quad(18.20\text{--}18.21)
+\]
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{Idea:} \(L_i(x_i)=1\) y \(L_i(x_j)=0\) para \(j\neq i\). Cada término pasa por un punto y se anula en los
+demás; la suma pasa por todos.
+
+\medskip
+Lineal y cuadrático (18.22--18.23):
+\[
+f_1(x)=\frac{x-x_1}{x_0-x_1}f(x_0)+\frac{x-x_0}{x_1-x_0}f(x_1)
+\]
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{block}{Newton o Lagrange}
+\begin{itemize}
+  \item Grado desconocido, exploración, estimación del error: \textbf{Newton}.
+  \item Grado conocido, una sola evaluación: \textbf{Lagrange} (más fácil de programar).
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\[
+f_2(x)=\frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}f(x_0)+\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}f(x_1)
++\frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}f(x_2)
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.2 y figura 18.10, pp.~392--394.}
+\end{frame}
+
+\begin{frame}{Ejemplo 18.6: \(\ln 2\) con Lagrange}
+\small
+Puntos: \(x_0=1\), \(f(x_0)=0\); \(x_1=4\), \(f(x_1)=1.386294\); \(x_2=6\), \(f(x_2)=1.791760\).
+
+\textbf{Grado 1} (puntos 1 y 4):
+\[
+f_1(2)=\frac{2-4}{1-4}(0)+\frac{2-1}{4-1}(1.386294)=0.462098
+\]
+\textbf{Grado 2} (puntos 1, 4 y 6):
+\[
+f_2(2)=\underbrace{\frac{(2-4)(2-6)}{(1-4)(1-6)}}_{L_0=8/15}(0)
++\underbrace{\frac{(2-1)(2-6)}{(4-1)(4-6)}}_{L_1=2/3}(1.386294)
++\underbrace{\frac{(2-1)(2-4)}{(6-1)(6-4)}}_{L_2=-1/5}(1.791760)=0.565844
+\]
+\begin{itemize}
+  \item Coinciden con Newton (ejemplos 18.1 y 18.2): es el mismo polinomio.
+  \item Verificación útil: \(\sum L_i(x)=1\) para todo \(x\) (aquí \(8/15+2/3-1/5=1\)).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.6, p.~393.}
+\end{frame}
+
+\begin{frame}{Algoritmo de Lagrange en Python}
+\codigo[basicstyle=\ttfamily\scriptsize,firstline=10,lastline=20]{unidades/U4-ajuste-interpolacion/codigo/lagrange.py}
+\small
+\begin{itemize}
+  \item Dos ciclos: para cada \(i\), el producto \(L_i(x)\,f(x_i)\); luego la suma.
+  \item Costo: unas \(n^2\) multiplicaciones por cada valor de \(x\).
+  \item Con los datos del ejemplo 18.6 da \(f_1(2)=0.462098\) y \(f_2(2)=0.565844\).
+\end{itemize}
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 18.11, p.~394. Programa: \texttt{codigo/lagrange.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 18.7: un dato faltante del paracaidista}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\scriptsize
+Un instrumento midió la velocidad del paracaidista:
+\begin{center}
+\begin{tabular}{@{}c|ccccc@{}}
+\(t\) (s) & 1 & 3 & 5 & 7 & 13\\ \hline
+\(v\) (cm/s) & 800 & 2310 & 3090 & 3940 & 4755
+\end{tabular}
+\end{center}
+Falta \(v(10)\). Se comparan polinomios de grado 4 a 1.
+
+\smallskip
+\begin{tabular}{@{}lr@{}}
+\toprule
+Puntos usados & \(v(10)\)\\
+\midrule
+grado 4: todos & 5430.2\\
+grado 3: 3, 5, 7, 13 & 4874.8\\
+grado 2: 5, 7, 13 & 4672.8\\
+grado 1: 7, 13 & 4347.5\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.54\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/lagrange-paracaidista.png}
+
+\small
+Los grados altos se salen de la tendencia de los datos. Como son mediciones con error, la regresión es más
+adecuada (capítulos 1 y 2).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 18.7 y figura 18.12, p.~395. La elección de
+puntos para cada grado es propia.}
+\end{frame}
+
+\begin{frame}{Coeficientes del polinomio: matriz de Vandermonde}
+\footnotesize
+Si se necesita la forma \(f(x)=a_0+a_1x+\dots+a_nx^n\) (18.24), cada punto da una ecuación (18.26):
+\[
+\begin{bmatrix}1&x_0&x_0^2&\cdots&x_0^n\\ 1&x_1&x_1^2&\cdots&x_1^n\\ \vdots&&&&\vdots\\ 1&x_n&x_n^2&\cdots&x_n^n\end{bmatrix}
+\begin{Bmatrix}a_0\\a_1\\ \vdots\\a_n\end{Bmatrix}=
+\begin{Bmatrix}f(x_0)\\f(x_1)\\ \vdots\\f(x_n)\end{Bmatrix}
+\]
+Esta matriz (de Vandermonde) está \textbf{muy mal condicionada}. Con puntos equiespaciados en \([0,1]\):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Grado & 3 & 5 & 10 & 15 & 20\\
+\midrule
+\(\operatorname{Cond}[V]\) & \(9.9\times10^{1}\) & \(4.9\times10^{3}\) & \(1.2\times10^{8}\) & \(3.1\times10^{12}\) & \(8.9\times10^{16}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con grado 20 se pierden casi todas las cifras (Unidad 3). Para valores intermedios use Newton o Lagrange; si
+necesita los \(a_i\), limítese a grados bajos.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.3, pp.~395--396. Números de condición:
+\texttt{codigo/vandermonde\_inversa.py}.}
+\end{frame}
+
+\begin{frame}{Interpolación inversa}
+\small
+Dado \(f(x)\), hallar \(x\). Intercambiar los ejes suele dar abscisas mal espaciadas y oscilaciones. Mejor:
+interpolar \(f\) contra \(x\) y \textbf{resolver una ecuación} (Unidad 2).
+
+\medskip
+\textbf{Ejemplo (sección 18.4).} Tabla de \(f(x)=1/x\); ¿qué \(x\) da \(f(x)=0.3\)? Parábola por \(x=2,3,4\):
+\[
+f_2(x)=1.08333-0.375x+0.041667x^2=0.3
+\]
+\[
+x=\frac{0.375\pm\sqrt{(-0.375)^2-4(0.041667)(0.78333)}}{2(0.041667)}=
+\begin{cases}5.704\\ 3.296\end{cases}
+\]
+La raíz dentro del intervalo de los datos, 3.296, aproxima el valor verdadero \(1/0.3=3.333\).
+
+\medskip
+\textbf{Mecatrónica (datos simulados).} Sensor infrarrojo de distancia: \(V=1.65,\ 1.30,\ 0.92\)~V en
+\(d=15,\ 20,\ 30\)~cm. Parábola \(V(d)=3.34-0.144667d+0.0021333d^2\); para \(V=1.10\)~V:
+\(d=23.9\)~cm (la otra raíz, 43.9~cm, está fuera del intervalo).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 18.4, pp.~396--397; sensor: ejemplo propio.
+Programa: \texttt{codigo/vandermonde\_inversa.py}.}
+\end{frame}
+
+\begin{frame}{Extrapolación y fenómeno de Runge}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Extrapolar} (evaluar fuera de \([x_0,x_n]\)) es un ``paso a lo desconocido'': la curva real puede
+        separarse mucho del polinomio (Chapra y Canale, 2015, sección 18.5, p.~397).
+  \item \textbf{Más grado no es mejor}: con puntos equiespaciados, el polinomio de grado alto oscila cerca de los
+        extremos. Ejemplo clásico: \(f(x)=\dfrac{1}{1+25x^2}\) en \([-1,1]\).
+\end{itemize}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\textwidth]{unidades/U4-ajuste-interpolacion/img/runge.png}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Grado & Equiesp. & Chebyshev\\
+\midrule
+4 & 0.438 & 0.402\\
+8 & 1.045 & 0.171\\
+12 & 3.663 & 0.069\\
+16 & 14.386 & 0.033\\
+20 & 59.768 & 0.015\\
+\bottomrule
+\end{tabular}
+
+{\scriptsize Error máximo \(|f-f_n|\) en \([-1,1]\).}
+\end{column}
+\end{columns}
+\smallskip
+Remedios: nodos de Chebyshev \(x_k=\cos\frac{(2k+1)\pi}{2n+2}\) (si se pueden elegir los puntos) o, con datos dados,
+\textbf{polinomios de grado bajo por tramos: splines} (capítulo 5).
+\par\vfill{\scriptsize Fuente: ejemplo propio. Programa: \texttt{codigo/runge.py}.}
 \end{frame}
 
 \end{document}
