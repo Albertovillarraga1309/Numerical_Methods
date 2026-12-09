@@ -33,7 +33,7 @@ el \textbf{valor medio} de una función continua en $[a,b]$ (ec.~PT6.4, p.~464):
 que generaliza el promedio de $n$ datos, $\bar y=\sum y_i/n$.
 
 \subsubsection*{La función de prueba del capítulo}
-A lo largo de los capítulos 1 a 3 se usa el polinomio de Chapra y Canale (2015, p.~467)
+En los capítulos 1 y 2 se usa el polinomio de Chapra y Canale (2015, p.~467)
 \[
 f(x)=0.2+25x-200x^2+675x^3-900x^4+400x^5,\qquad 0\le x\le 0.8 .
 \]
@@ -286,7 +286,7 @@ $n$ & $h$ (s) & $d$ doble (m) & $\varepsilon_t$ (\%) & $d$ simple (m) & $\vareps
 y cambia de signo de forma irregular: el \textbf{error de redondeo} de miles de sumas ya es mayor que el de
 truncamiento. Es el compromiso entre truncamiento y redondeo de la Unidad 1. Dos conclusiones del libro
 (p.~479): para funciones suaves, el trapecio compuesto basta para la exactitud que pide la ingeniería; si se
-requiere más, conviene un método de orden superior (capítulos 2 y 3) en lugar de miles de segmentos.
+requiere más, conviene un método de orden superior (capítulo 2) en lugar de miles de segmentos.
 \end{ejemplo}
 
 \begin{nota}[Una diferencia con el libro]
@@ -382,10 +382,9 @@ obsoleto. Observe el orden de los argumentos: primero los valores $y$ y después
   \item El signo del error se puede anticipar: el trapecio sobrestima si $f''>0$ en todo el intervalo y subestima
         si $f''<0$. Si $f''$ cambia de signo, los errores de los segmentos se compensan en parte.
   \item $E_a$ con el promedio de $f''$ es solo una estimación. Requiere conocer $f'$, que con datos medidos no se
-        tiene; el capítulo 3 muestra cómo estimar el error comparando dos valores de $n$.
+        tiene. Una alternativa práctica es comparar los resultados con $n$ y $2n$: si cambian poco, el error es pequeño.
   \item Aumentar $n$ sin límite no sirve: llega un punto en que domina el redondeo, sobre todo en simple
-        precisión. Para más exactitud con menos evaluaciones se usan las reglas de Simpson (capítulo 2) y la
-        extrapolación de Romberg (capítulo 3).
+        precisión. Para más exactitud con menos evaluaciones se usan las reglas de Simpson (capítulo 2).
 \end{itemize}
 
 \subsection{Ejercicios}

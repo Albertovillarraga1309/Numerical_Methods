@@ -310,340 +310,276 @@ Con NumPy: \texttt{np.trapezoid(y, x)} (desde NumPy 2.0; \texttt{np.trapz} está
   \item Compuesto: \(I\cong\frac h2\bigl[f_0+2\sum f_i+f_n\bigr]\), error \(O(h^2)\).
   \item El signo de \(f''\) dice si sobrestima o subestima.
   \item Funciona con datos tabulados, aun con espaciamiento desigual.
-  \item Muchos segmentos \(\Rightarrow\) redondeo. Mejor un método de orden superior: \textbf{Simpson} y
-        \textbf{Romberg}.
+  \item Muchos segmentos \(\Rightarrow\) redondeo. Mejor un método de orden superior: \textbf{Simpson}.
 \end{itemize}
 \end{frame}
 
 %==================================================
-% CONTENIDO ANTERIOR: PENDIENTE DE REVISIÓN (capítulos 2 a 4) 
+% 2. REGLAS DE SIMPSON
+%==================================================
+
+\subsection{Reglas de Simpson}
+
+\begin{frame}{Regla de Simpson 1/3: idea}
+\footnotesize
+El trapecio une los puntos con rectas y converge despacio. Si se unen \textbf{tres} puntos con una
+\textbf{parábola}, el error baja mucho más rápido con las mismas evaluaciones.
+
+\medskip
+\textbf{Deducción.} Nodos \(-h,\ 0,\ h\) con valores \(y_0,y_1,y_2\); parábola \(p(x)=A+Bx+Cx^2\):
+\[
+p(0)=A=y_1,\qquad p(h)+p(-h)=2A+2Ch^2=y_0+y_2\ \Rightarrow\ C=\frac{y_0-2y_1+y_2}{2h^2}
+\]
+El término \(Bx\) es impar: su integral entre \(-h\) y \(h\) es cero.
+\[
+\int_{-h}^{h}p(x)\,dx=2Ah+\frac{2Ch^3}{3}=2hy_1+\frac h3(y_0-2y_1+y_2)=\frac h3\bigl(y_0+4y_1+y_2\bigr)
+\]
+\begin{block}{Simpson 1/3, \(h=(b-a)/2\)}
+\[
+I\cong\frac h3\bigl[f(x_0)+4f(x_1)+f(x_2)\bigr]=(b-a)\,\frac{f(x_0)+4f(x_1)+f(x_2)}{6}
+\]
+\end{block}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~21.14 y 21.15, p.~480 (el libro integra el polinomio de
+Lagrange; aquí se usa la simetría).}
+\end{frame}
+
+\begin{frame}{Error de Simpson 1/3: exacta para cúbicas}
+\small
+Al integrar el polinomio de Newton-Gregory hasta cuarto grado, el coeficiente de la tercera diferencia
+\textbf{se anula} (un término \(x^3\) es impar):
+\begin{block}{Error de una aplicación}
+\[
+E_t=-\frac{1}{90}h^5f^{(4)}(\xi)=-\frac{(b-a)^5}{2880}f^{(4)}(\xi),\qquad a<\xi<b
+\]
+\end{block}
+\begin{itemize}
+  \item Se construye con una parábola, pero es \textbf{exacta para polinomios de grado 3}.
+  \item El error depende de \(f^{(4)}\), no de \(f'''\).
+  \item En la práctica: \(E_a=-\frac{(b-a)^5}{2880}\,\bar f^{(4)}\).
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), cuadro 21.3 y ec.~21.16, p.~481.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.1: Simpson 1/3 simple}
+\small
+Función de prueba en \([0,\,0.8]\); exacto \(1.640533\).
+
+\textbf{Paso 1.} \(h=0.4\): \(f(0)=0.2\), \(f(0.4)=2.456\), \(f(0.8)=0.232\).
+
+\textbf{Paso 2.}
+\[
+I\cong0.8\,\frac{0.2+4(2.456)+0.232}{6}=0.8\,\frac{10.256}{6}=1.367467
+\]
+\textbf{Paso 3.} \(E_t=0.273067\), \(\varepsilon_t=16.6\,\%\) (trapecio con los mismos 3 puntos: \(34.9\,\%\)).
+
+\textbf{Paso 4.} \(f^{(4)}(x)=-21\,600+48\,000x\) es lineal \(\Rightarrow\) \(\bar f^{(4)}=f^{(4)}(0.4)=-2400\):
+\[
+E_a=-\frac{(0.8)^5}{2880}(-2400)=0.273067
+\]
+\(E_a=E_t\) porque \(f\) es de grado 5 y \(f^{(4)}\) es lineal.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 21.4, pp.~481--482 (el enunciado del libro escribe
+\(-900x^3\); es \(-900x^4\)).}
+\end{frame}
+
+\begin{frame}{Simpson 1/3 de aplicación múltiple}
+\footnotesize
+\(n\) \textbf{par}, \(h=(b-a)/n\); una parábola por cada par de segmentos. Impares: punto medio (peso 4); pares
+interiores: compartidos por dos parábolas (peso 2).
+\begin{block}{Simpson 1/3 compuesto}
+\[
+I\cong\frac h3\Bigl[f(x_0)+4\!\!\sum_{i=1,3,5}^{n-1}\!\!f(x_i)+2\!\!\sum_{j=2,4,6}^{n-2}\!\!f(x_j)+f(x_n)\Bigr]
+\]
+\end{block}
+\begin{block}{Error}
+\[
+E_a=-\frac{(b-a)^5}{180\,n^4}\,\bar f^{(4)}
+\]
+\end{block}
+Error \(O(h^4)\): \textbf{duplicar \(n\) divide el error entre 16} (trapecio: entre 4).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~21.17 a 21.19, pp.~482--483.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.2: Simpson 1/3 con \(n=4\)}
+\small
+\(h=0.2\):
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\(x\) & 0 & 0.2 & 0.4 & 0.6 & 0.8\\
+\(f(x)\) & 0.2 & 1.288 & 2.456 & 3.464 & 0.232\\
+Peso & 1 & 4 & 2 & 4 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+I\cong\frac{0.2}{3}\bigl[0.2+4(1.288+3.464)+2(2.456)+0.232\bigr]=\frac{0.2}{3}(24.352)=1.623467
+\]
+\(E_t=0.017067\), \(\varepsilon_t=1.04\,\%\);\quad \(E_a=-\dfrac{0.8^5}{180(4^4)}(-2400)=0.017067\).
+
+\medskip
+Con 5 evaluaciones: Simpson \(1.04\,\%\), trapecio \(9.5\,\%\). De \(n=2\) a \(n=4\): \(16.6/1.04\approx16\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 21.5, p.~483.}
+\end{frame}
+
+\begin{frame}{Regla de Simpson 3/8}
+\footnotesize
+Cúbica por cuatro puntos igualmente espaciados, \(h=(b-a)/3\):
+\begin{block}{Simpson 3/8}
+\[
+I\cong\frac{3h}{8}\bigl[f(x_0)+3f(x_1)+3f(x_2)+f(x_3)\bigr]=(b-a)\,\frac{f(x_0)+3f(x_1)+3f(x_2)+f(x_3)}{8}
+\]
+\[
+E_t=-\frac{3}{80}h^5f^{(4)}(\xi)=-\frac{(b-a)^5}{6480}f^{(4)}(\xi)
+\]
+\end{block}
+\begin{itemize}
+  \item En la forma ``ancho \(\times\) altura promedio'' el factor es \((b-a)/8\), \textbf{no} \(3(b-a)/8\): los
+        pesos \(1+3+3+1\) suman 8.
+  \item Mismo orden que la 1/3, pero usa un punto más: se prefiere la 1/3.
+  \item Uso típico: \(n\) \textbf{impar} \(\Rightarrow\) 1/3 en los primeros \(n-3\) segmentos y 3/8 en los tres
+        últimos.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~21.20 y 21.21, p.~484.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.3: Simpson 3/8 y combinación con 1/3}
+\footnotesize
+\textbf{a) Una aplicación de 3/8} (\(h=0.2667\)): \(f(0)=0.2\), \(f(0.2667)=1.432724\), \(f(0.5333)=3.487177\),
+\(f(0.8)=0.232\):
+\[
+I\cong0.8\,\frac{0.2+3(1.432724+3.487177)+0.232}{8}=1.519170,\qquad \varepsilon_t=7.4\,\%
+\]
+\textbf{b) Cinco segmentos} (\(h=0.16\)): \(f(0)=0.2\), \(f(0.16)=1.296919\), \(f(0.32)=1.743393\),
+\(f(0.48)=3.186015\), \(f(0.64)=3.181929\), \(f(0.8)=0.232\).
+\[
+I_1=0.32\,\frac{0.2+4(1.296919)+1.743393}{6}=0.380324\quad(\text{1/3 en }[0,0.32])
+\]
+\[
+I_2=0.48\,\frac{1.743393+3(3.186015+3.181929)+0.232}{8}=1.264753\quad(\text{3/8 en }[0.32,0.8])
+\]
+\[
+I=I_1+I_2=1.645077,\qquad \varepsilon_t=-0.28\,\%\quad(\text{trapecio con }n=5\text{: }6.1\,\%)
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 21.6, pp.~484--485.}
+\end{frame}
+
+\begin{frame}{Simpson 1/3 y 3/8 sobre la función de prueba}
+\begin{center}
+\includegraphics[width=\textwidth]{unidades/U5-derivacion-integracion/img/simpson.png}
+\end{center}
+\small
+Las curvas discontinuas son los polinomios que se integran: una parábola por cada dos segmentos (1/3) o una
+cúbica por tres segmentos (3/8).
+\par\vfill{\scriptsize Programa: \texttt{codigo/figura\_simpson.py}.}
+\end{frame}
+
+\begin{frame}{Resumen de las fórmulas de Newton-Cotes}
+\small
+\begin{center}
+\begin{tabular}{@{}cclc@{}}
+\toprule
+\(n\) & Nombre & Fórmula & Error\\
+\midrule
+1 & Trapecio & \((b-a)\frac{f_0+f_1}{2}\) & \(-\frac1{12}h^3f''(\xi)\)\\[4pt]
+2 & Simpson 1/3 & \((b-a)\frac{f_0+4f_1+f_2}{6}\) & \(-\frac1{90}h^5f^{(4)}(\xi)\)\\[4pt]
+3 & Simpson 3/8 & \((b-a)\frac{f_0+3f_1+3f_2+f_3}{8}\) & \(-\frac3{80}h^5f^{(4)}(\xi)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\(h=(b-a)/n\). Existen fórmulas de más puntos (Boole), pero casi no se usan: basta Simpson de aplicación múltiple.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), tabla 21.2, p.~486.}
+\end{frame}
+
+\begin{frame}{Datos con espaciamiento desigual}
+\footnotesize
+Un trapecio por segmento con su propio ancho: \(I\cong\sum_i h_i\frac{f(x_{i-1})+f(x_i)}{2}\). Mejor: Simpson 1/3 en pares de segmentos iguales, 3/8 en grupos de tres y trapecio en los sueltos.
+
+\textbf{Ejemplo 2.4} (tabla 21.3, función de prueba):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}l*{11}{c}@{}}
+\toprule
+\(x\) & 0 & .12 & .22 & .32 & .36 & .40 & .44 & .54 & .64 & .70 & .80\\
+\(f\) & 0.2000 & 1.3097 & 1.3052 & 1.7434 & 2.0749 & 2.4560 & 2.8430 & 3.5073 & 3.1819 & 2.3630 & 0.2320\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Intervalo & Regla & \(I\)\\
+\midrule
+\([0,.12]\) & trapecio & 0.090584\\
+\([.12,.32]\) & 1/3 & 0.275803\\
+\([.32,.44]\) & 3/8 & 0.272686\\
+\([.44,.64]\) & 1/3 & 0.668470\\
+\([.64,.70]\) & trapecio & 0.166348\\
+\([.70,.80]\) & trapecio & 0.129750\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.5\textwidth}
+Solo trapecios: \(I=1.594801\) (\(\varepsilon_t=2.8\,\%\)).
+
+Combinado: \(I=1.603641\) (\(\varepsilon_t=2.2\,\%\)).
+
+Si se puede elegir, conviene medir con espaciamiento igual y \(n\) par.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplos 21.7 y 21.8, pp.~487--488.
+Programa: \texttt{codigo/datos\_irregulares.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.5: energía diaria de un panel solar (Electrónica)}
+\small
+Potencia medida cada hora (datos simulados):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}l*{13}{c}@{}}
+\toprule
+\(t\) (h) & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18\\
+\(P\) (W) & 0 & 78 & 150 & 212 & 260 & 290 & 300 & 290 & 260 & 212 & 150 & 78 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Paso 1.} \(n=12\) (par), \(h=1\)~h. Impares: \(1160\); pares interiores: \(1120\).
+
+\textbf{Paso 2. Trapecio.} \(E\cong\frac12[0+2(1160+1120)+0]=2280\)~Wh.
+
+\textbf{Paso 3. Simpson 1/3.} \(E\cong\frac13[0+4(1160)+2(1120)+0]=2293.3\)~Wh.
+
+\medskip
+Modelo de la simulación: \(7200/\pi=2291.8\)~Wh. Trapecio \(-0.52\,\%\) (curva cóncava hacia abajo); Simpson
+\(+0.07\,\%\), sobre todo por el redondeo de las lecturas.
+\par\vfill{\scriptsize Fuente: Ejemplo propio. Programa: \texttt{codigo/energia\_panel.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Simpson en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont,firstline=21,lastline=37]{unidades/U5-derivacion-integracion/codigo/simpson.py}
+\footnotesize
+\texttt{simpson13} y \texttt{simpson38} (una aplicación) están en las líneas 11--18 del archivo. \texttt{y[1:-1:2]}: índices impares; \texttt{y[2:-1:2]}: pares interiores. En SciPy:
+\texttt{scipy.integrate.simpson(y, x=x)}.
+\end{frame}
+
+\begin{frame}{Resumen: reglas de Simpson}
+\small
+\begin{itemize}
+  \item Simpson 1/3: parábola por 3 puntos, \(I\cong\frac h3[f_0+4f_1+f_2]\); exacta para cúbicas.
+  \item Compuesta: \(n\) par, pesos \(1,4,2,4,\dots,2,4,1\); error \(O(h^4)\).
+  \item Simpson 3/8: cúbica por 4 puntos; se usa para completar \(n\) impar.
+  \item Con 5 evaluaciones en la función de prueba: Simpson \(1.04\,\%\) frente a trapecio \(9.5\,\%\).
+  \item Datos desiguales: trapecio siempre; Simpson en los tramos de igual ancho.
+\end{itemize}
+\end{frame}
+
+
+%==================================================
+% CONTENIDO ANTERIOR: PENDIENTE DE REVISIÓN (derivación)
 %==================================================
 
 \subsection{Contenido anterior (pendiente de revisión)}
-%==================================================
-
-% Diapositiva 1: Introducción general
-\begin{frame}{Regla de Simpson 1/3}
-\textbf{Motivación:} Se desea mejorar la aproximación de integrales usando polinomios de mayor grado.
-
-\begin{itemize}
-  \item Se reemplaza el integrando por un polinomio de segundo grado (parábola).
-  \item Requiere tres puntos igualmente espaciados: $x_0 = a$, $x_1 = \frac{a + b}{2}$, $x_2 = b$.
-  \item El método se denomina \textbf{Simpson 1/3} porque el paso $h$ se divide entre 3.
-\end{itemize}
-\end{frame}
-
-% Diapositiva 2: Deducción con Lagrange
-\begin{frame}{Interpolación de segundo grado con Lagrange}
-\textbf{Paso 1:} Se construye el polinomio de Lagrange de segundo grado para $f(x)$:
-\begin{align*}
-  f_2(x) &= \ell_0(x) f(x_0) + \ell_1(x) f(x_1) + \ell_2(x) f(x_2) \\
-  \ell_0(x) &= \frac{(x - x_1)(x - x_2)}{(x_0 - x_1)(x_0 - x_2)} \\
-  \ell_1(x) &= \frac{(x - x_0)(x - x_2)}{(x_1 - x_0)(x_1 - x_2)} \\
-  \ell_2(x) &= \frac{(x - x_0)(x - x_1)}{(x_2 - x_0)(x_2 - x_1)}
-\end{align*}
-\end{frame}
-
-% Diapositiva 3: Sustitución en la integral
-\begin{frame}{Sustitución en la integral}
-\textbf{Paso 2:} Se sustituye el polinomio interpolante en la integral:
-\begin{align*}
-  I &= \int_{x_0}^{x_2} f_2(x) dx \\
-    &= \int_{x_0}^{x_2} \left[ \ell_0(x) f(x_0) + \ell_1(x) f(x_1) + \ell_2(x) f(x_2) \right] dx
-\end{align*}
-\textbf{Paso 3:} Separar la integral término a término:
-\begin{align*}
-  I &= f(x_0) \int_{x_0}^{x_2} \ell_0(x) dx + f(x_1) \int_{x_0}^{x_2} \ell_1(x) dx + f(x_2) \int_{x_0}^{x_2} \ell_2(x) dx
-\end{align*}
-\end{frame}
-
-% Diapositiva 4: Evaluación de integrales
-\begin{frame}{Evaluación de las integrales de Lagrange}
-\textbf{Paso 4:} Suponiendo nodos equiespaciados con $h = (b - a)/2$:
-\begin{align*}
-  \int_{x_0}^{x_2} \ell_0(x) dx &= \frac{h}{3} \\
-  \int_{x_0}^{x_2} \ell_1(x) dx &= \frac{4h}{3} \\
-  \int_{x_0}^{x_2} \ell_2(x) dx &= \frac{h}{3}
-\end{align*}
-\textbf{Paso 5:} Sustituir los resultados en la integral:
-\begin{block}{Fórmula de Simpson 1/3}
-\[ I = \frac{h}{3} \left[ f(x_0) + 4f(x_1) + f(x_2) \right] \]
-\end{block}
-\end{frame}
-
-% Diapositiva 5: Alternativa de presentación y error
-\begin{frame}{Forma alternativa y error de truncamiento}
-\textbf{Forma alternativa:}
-\[ I = \frac{b - a}{6} [f(a) + 4f((a + b)/2) + f(b)] \]
-
-\textbf{Error de truncamiento:}
-\[ E = -\frac{(b - a)^5}{2880} f^{(4)}(\xi) \quad \text{con } \xi \in (a, b) \]
-
-\textbf{Observaciones:}
-\begin{itemize}
-  \item Más precisa que la regla del trapecio.
-  \item Exacta para polinomios de hasta grado 3.
-  \item Utiliza tres puntos equiespaciados.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 21.4 - Parte 1 ---
-\begin{frame}{Ejemplo 21.4: Aplicación de la regla de Simpson 1/3 - Parte 1}
-\textbf{Problema:} Calcular
-\[
-\int_0^{0.8} f(x)\,dx, \quad \text{con} \quad f(x) = 0.2 + 25x - 200x^2 + 675x^3 - 900x^4 + 400x^5
-\]
-utilizando la \textbf{regla de Simpson 1/3}. El valor exacto de la integral es \(1.640533\).
-\textbf{Paso 1:} Definición del intervalo y nodos
-\begin{itemize}
-  \item Intervalo: \(a = 0\), \(b = 0.8\)
-  \item Nodos: \(x_0 = 0\), \(x_1 = 0.4\), \(x_2 = 0.8\)
-  \item Longitud de subintervalo: \(h = (b - a)/2 = 0.4\)
-\end{itemize}
-
-\textbf{Paso 2:} Evaluación de la función en los nodos:
-\begin{align*}
-  f(0) &= 0.2 \\
-  f(0.4) &= 2.456 \\
-  f(0.8) &= 0.232
-\end{align*}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 21.4 - Parte 2 ---
-\begin{frame}{Ejemplo 21.4: Aplicación de la regla de Simpson 1/3 - Parte 2}
-\textbf{Paso 3:} Aplicar la fórmula de Simpson 1/3:
-\[
-I \approx \frac{0.8}{6} [f(0) + 4f(0.4) + f(0.8)] = \frac{0.8}{6} [0.2 + 4(2.456) + 0.232] = 1.367467
-\]
-
-\textbf{Paso 4:} Error verdadero:
-\begin{align*}
-  E_t &= 1.640533 - 1.367467 = 0.2730667 \\
-  \epsilon_t &= \frac{0.2730667}{1.640533} \times 100 \approx 16.6\%
-\end{align*}
-
-\textbf{Paso 5:} Estimación del error:
-\begin{align*}
-  f^{(4)}_{\text{prom}} &= -2400 \\
-  E_a &= -\frac{(0.8)^5}{2880} (-2400) = 0.2730667
-\end{align*}
-\textbf{Conclusión:} El resultado por Simpson es mucho más preciso que la regla del trapecio simple.
-\end{frame}
-
-%--- Diapositiva: Simpson 1/3 de aplicación múltiple - Parte 1 ---
-\begin{frame}{Simpson 1/3 de aplicación múltiple - Parte 1}
-\textbf{Motivación:} Mejorar la precisión dividiendo el intervalo \([a, b]\) en un número par de segmentos \(n\).
-
-\textbf{Paso 1:} División del intervalo:
-\begin{itemize}
-  \item Intervalo \([a, b]\) dividido en \(n\) subintervalos \(\Rightarrow\) \(n+1\) puntos: \(x_0, x_1, \ldots, x_n\)
-  \item Longitud del subintervalo: \(h = \frac{b - a}{n}\)
-\end{itemize}
-
-\textbf{Paso 2:} Aplicación de Simpson 1/3 a cada par de subintervalos:
-\[
-I_i = \frac{h}{3} [f(x_{2i}) + 4f(x_{2i+1}) + f(x_{2i+2})]
-\]
-
-\textbf{Paso 3:} Suma total:
-\[
-I \approx \frac{h}{3} \left[f(x_0) + 4\sum_{i=1, \text{impar}}^{n-1} f(x_i) + 2\sum_{i=2, \text{par}}^{n-2} f(x_i) + f(x_n)\right]
-\]
-\end{frame}
-
-%--- Diapositiva: Simpson 1/3 de aplicación múltiple - Parte 2 ---
-\begin{frame}{Simpson 1/3 de aplicación múltiple - Parte 2}
-\textbf{Fórmula general:}
-\[
-I \approx \frac{b - a}{3n} \left[f(x_0) + 4\sum_{i=1,3,5}^{n-1} f(x_i) + 2\sum_{i=2,4,6}^{n-2} f(x_i) + f(x_n)\right]
-\]
-
-\textbf{Condiciones:}
-\begin{itemize}
-  \item El número de subintervalos \(n\) debe ser par.
-  \item Los nodos deben estar igualmente espaciados.
-\end{itemize}
-
-\textbf{Estimación del error:}
-\[
-E = -\frac{(b - a)^5}{180 n^4} f^{(4)}(\xi), \quad \xi \in [a, b]
-\]
-
-\textbf{Conclusión:} Esta técnica mejora sustancialmente la precisión con respecto a la regla de Simpson simple, conservando eficiencia computacional.
-\end{frame}
-
-%--- Diapositiva: Ejemplo 21.5 - Parte 1 ---
-\begin{frame}{Ejemplo 21.5: Simpson 1/3 de aplicación múltiple - Parte 1}
-\textbf{Problema:} Estimar
-\[ \int_0^{0.8} f(x)\,dx \quad \text{con} \quad f(x) = 0.2 + 25x - 200x^2 + 675x^3 - 900x^4 + 400x^5 \]
-utilizando la fórmula de Simpson 1/3 compuesta con \(n = 4\). Valor exacto: \(1.640533\).
-
-\textbf{Paso 1:} Definición de parámetros
-\begin{itemize}
-  \item Intervalo: \(a = 0\), \(b = 0.8\), \(n = 4\)
-  \item Longitud del subintervalo: \(h = (b - a)/n = 0.2\)
-  \item Nodos: \(x_0 = 0\), \(x_1 = 0.2\), \(x_2 = 0.4\), \(x_3 = 0.6\), \(x_4 = 0.8\)
-\end{itemize}
-
-\textbf{Paso 2:} Evaluación de la función:
-\begin{align*}
-  f(0) &= 0.2 & f(0.2) &= 1.288 \\
-  f(0.4) &= 2.456 & f(0.6) &= 3.464 \\
-  f(0.8) &= 0.232
-\end{align*}
-\end{frame}
-
-%--- Diapositiva: Ejemplo 21.5 - Parte 2 ---
-\begin{frame}{Ejemplo 21.5: Simpson 1/3 de aplicación múltiple - Parte 2}
-\textbf{Paso 3:} Aplicación de la fórmula:
-\[
-I \approx \frac{0.8}{12} [f(0) + 4f(0.2) + 2f(0.4) + 4f(0.6) + f(0.8)]
-\]
-\[
-= \frac{0.8}{12} [0.2 + 4(1.288) + 2(2.456) + 4(3.464) + 0.232] = 1.623467
-\]
-
-\textbf{Paso 4:} Error exacto:
-\begin{align*}
-  E_t &= 1.640533 - 1.623467 = 0.017067 \\
-  \epsilon_t &= \frac{0.017067}{1.640533} \times 100 \approx 1.04\%
-\end{align*}
-
-\textbf{Paso 5:} Estimación del error:
-\begin{align*}
-  f^{(4)}_{\text{prom}} &= -2400 \\
-  E_a &= -\frac{(0.8)^5}{180 \cdot 4^4} (-2400) \approx 0.017067
-\end{align*}
-\end{frame}
-%--- Diapositiva: Regla de Simpson 3/8 ---
-\begin{frame}{Regla de Simpson 3/8}
-\textbf{Fundamento:} Ajustar un polinomio de Lagrange de tercer grado a cuatro puntos e integrarlo:
-\[
-I = \int_a^b f(x)dx \approx \frac{3h}{8}[f(x_0) + 3f(x_1) + 3f(x_2) + f(x_3)]
-\]
-\begin{itemize}
-  \item \(h = \frac{b - a}{3}\)
-  \item Cada subintervalo es igual y se requieren 4 puntos.
-\end{itemize}
-\textbf{Versión general:}
-\[
-I = \frac{3(b - a)}{8} [f(x_0) + 3f(x_1) + 3f(x_2) + f(x_3)]
-\]
-\textbf{Estimación del error:}
-\[
-E = -\frac{(b - a)^5}{6480} f^{(4)}(\xi), \quad \xi \in [a, b]
-\]
-\end{frame}
-
-%--- Diapositiva: Observaciones sobre Simpson 3/8 ---
-\begin{frame}{Observaciones sobre Simpson 3/8}
-\textbf{Comparación:}
-\begin{itemize}
-  \item La regla 3/8 es más precisa que la regla 1/3 (denominador mayor en error).
-  \item Requiere 4 puntos (3 subintervalos), mientras que la 1/3 sólo 3 puntos (2 subintervalos).
-  \item Preferible usar Simpson 1/3 por simplicidad, salvo cuando el número de segmentos es impar.
-\end{itemize}
-
-\textbf{Ejemplo de combinación:}
-\begin{itemize}
-  \item Para 5 segmentos: usar Simpson 1/3 para los primeros 2 y 3/8 para los últimos 3.
-  \item Así se mantiene precisión de tercer orden en todo el intervalo.
-\end{itemize}
-
-\textbf{Conclusión:} La regla 3/8 es útil en casos especiales donde Simpson 1/3 no es directamente aplicable.
-\end{frame}
-%--- Diapositiva: Ejemplo Regla de Simpson 3/8 ---
-\begin{frame}{Ejemplo: Regla de Simpson 3/8 - Parte a}
-\textbf{Problema:} Integrar \( f(x) = 0.2 + 25x - 200x^2 + 675x^3 - 900x^4 + 400x^5 \) en [0, 0.8] usando la regla de Simpson 3/8.
-
-\textbf{Valores de la función:}
-\begin{itemize}
-  \item \( f(0) = 0.2 \)
-  \item \( f(0.2667) = 1.432724 \)
-  \item \( f(0.5333) = 3.487177 \)
-  \item \( f(0.8) = 0.232 \)
-\end{itemize}
-
-\textbf{Resultado:}
-\[
-I \approx \frac{0.8}{8} [0.2 + 3(1.432724 + 3.487177) + 0.232] = 1.519170
-\]
-\textbf{Error verdadero:} \( Et = 1.640533 - 1.519170 = 0.121363 \Rightarrow et = 7.4\% \)
-\end{frame}
-
-%--- Diapositiva: Ejemplo combinado (Simpson 1/3 y 3/8) ---
-\begin{frame}{Ejemplo: Simpson 1/3 + 3/8 - Parte b}
-\textbf{Datos:} 5 segmentos con \( h = 0.16 \)
-\begin{itemize}
-  \item \( f(0) = 0.2 \), \( f(0.16) = 1.296919 \), \( f(0.32) = 1.743393 \)
-  \item \( f(0.48) = 3.186015 \), \( f(0.64) = 3.181929 \), \( f(0.80) = 0.232 \)
-\end{itemize}
-
-\textbf{Paso 1: Regla de Simpson 1/3 en [0, 0.32]}
-\[
-I_1 \approx \frac{0.32}{6}[0.2 + 4(1.296919) + 1.743393] = 0.3803237
-\]
-
-\textbf{Paso 2: Regla de Simpson 3/8 en [0.32, 0.80]}
-\[
-I_2 \approx \frac{0.48}{8}[1.743393 + 3(3.186015 + 3.181929) + 0.232] = 1.264754
-\]
-
-\textbf{Integral total:} \( I = I_1 + I_2 = 1.645077 \)
-\textbf{Error:} \( Et = 1.640533 - 1.645077 = -0.00454383 \Rightarrow et = -0.28\% \)
-\end{frame}
-\begin{frame}{Grafica}
-\begin{center}
-\begin{tikzpicture}
-  \begin{axis}[
-    width=10cm,
-    height=6cm,
-    axis lines=middle,
-    xlabel={$x$}, ylabel={$f(x)$},
-    domain=0:1,
-    samples=100,
-    grid=both,
-    enlargelimits=true,
-    clip=false,
-    legend style={at={(0.5,-0.15)}, anchor=north}]
-    \addplot [blue, thick] {0.2 + 25*x - 200*x^2 + 675*x^3 - 900*x^4 + 400*x^5};
-    \addlegendentry{$f(x)$}
-    \addplot[only marks, red, mark=*] coordinates {(0,0.2) (0.16,1.296919) (0.2667,1.432724) (0.32,1.743393) (0.48,3.186015) (0.5333,3.487177) (0.64,3.181929) (0.8,0.232)};
-  \end{axis}
-\end{tikzpicture}
-\end{center}
-\end{frame}
-
-
-%--- Diapositiva: Algoritmos computacionales para reglas de Simpson ---
-\begin{frame}{Algoritmos computacionales para las reglas de Simpson}
-\textbf{Observaciones clave:}
-\begin{itemize}
-  \item Los algoritmos están diseñados para datos tabulados.
-  \item Se requiere que los puntos estén igualmente espaciados.
-  \item Deben evaluarse funciones conocidas o conocidas tabularmente.
-\end{itemize}
-\end{frame}
-
-%--- Diapositiva: Tabla de Newton-Cotes ---
-\begin{frame}{Tabla de reglas de Newton-Cotes}
-\textbf{Fórmulas en formato general:}
-\begin{center}
-\scriptsize
-\begin{tabular}{|c|c|c|c|}
-\hline
-Segmentos & Nombre & Fórmula & Error de truncamiento \\
-\hline
-1 & Trapecio & $\frac{b-a}{2}[f(x_0) + f(x_1)]$ & $-\frac{1}{12}h^3f''(\xi)$ \\
-2 & Simpson 1/3 & $\frac{b-a}{6}[f(x_0) + 4f(x_1) + f(x_2)]$ & $-\frac{1}{90}h^5f^{(4)}(\xi)$ \\
-3 & Simpson 3/8 & $\frac{b-a}{8}[f(x_0) + 3f(x_1) + 3f(x_2) + f(x_3)]$ & $-\frac{3}{80}h^5f^{(4)}(\xi)$ \\
-\hline
-\end{tabular}
-\end{center}
-\textbf{Donde:} $h = \frac{b - a}{n}$
-\end{frame}
-
-
 
 % Diapositiva 1: Introducción
 \begin{frame}{Diferenciación numérica}
