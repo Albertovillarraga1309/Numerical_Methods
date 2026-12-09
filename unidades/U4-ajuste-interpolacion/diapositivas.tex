@@ -1,338 +1,315 @@
 \documentclass[../../curso.tex]{subfiles}
-\newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Ajuste de curvas}
+\section{Ajuste de curvas e interpolación}
 
-%--------------------------------------------------
-% Diapositiva 1
-%--------------------------------------------------
-\subsection{Introducción}
-% Introducción al problema
-\begin{frame}{Estimaciones con datos discretos}
-\begin{itemize}
-  \item Los datos a menudo se presentan como valores \textbf{discretos} a lo largo de un continuo.
-  \item Es necesario estimar valores en puntos intermedios \textbf{(interpolación)} o ajustar una función \textbf{simplificada} \textbf{(regresión)}.
-  \item Estas estrategias se conocen como \textbf{ajuste de curvas}.
-\end{itemize}
-\end{frame}
+%==================================================
+% 1. ESTADÍSTICA Y REGRESIÓN LINEAL
+%==================================================
 
-% Métodos generales de ajuste
-\begin{frame}{Métodos generales de ajuste de curvas}
-\begin{block}{1. Regresión por mínimos cuadrados}
+\subsection{Estadística y regresión lineal}
+
+\begin{frame}{Motivación}
+\footnotesize
+Los datos de ingeniería suelen ser \textbf{valores discretos}: una tabla, una medición cada segundo, un ensayo por
+carga. Con frecuencia se necesita un valor que no está en la tabla o una función sencilla que resuma los datos.
 \begin{itemize}
-  \item Se usa cuando los datos tienen \textbf{error o ruido}.
-  \item La curva \textbf{no pasa por todos los puntos}, sino que representa la tendencia general.
-  \item Método común: \textbf{mínimos cuadrados}.
+  \item \textbf{Electrónica:} curva de calibración de un sensor, característica de un diodo o un termistor.
+  \item \textbf{Mecatrónica:} constante de un resorte, curva par-velocidad de un motor, trayectoria suave que pasa
+        por puntos de paso.
+  \item \textbf{Sistemas:} tiempo de ejecución contra tamaño de la entrada, tendencia de una serie de datos.
 \end{itemize}
+\medskip
+Dos estrategias (Chapra y Canale, 2015, PT5.1, p.~347):
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Regresión}
+Datos con \textbf{error o ruido}. La curva sigue la tendencia general y \textbf{no} pasa por todos los puntos.
 \end{block}
-
-\begin{block}{2. Interpolación}
-\begin{itemize}
-  \item Se usa con \textbf{datos precisos}, típicos de tablas.
-  \item La curva \textbf{pasa exactamente por todos los puntos}.
-  \item Ejemplos: tablas de densidad del agua, calor específico.
-\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Interpolación}
+Datos \textbf{precisos} (tablas). La curva pasa \textbf{exactamente} por todos los puntos.
 \end{block}
+\end{column}
+\end{columns}
 \end{frame}
 
-
-% Antecedentes matemáticos
-\begin{frame}{Antecedentes matemáticos}
-\begin{itemize}
-  \item Interpolación: basada en \textbf{series de Taylor} y \textbf{diferencias finitas divididas}.
-  \item Regresión: requiere fundamentos de \textbf{estadística descriptiva}.
-  \item Si conoce: media, desviación estándar, residuales, normalidad e intervalos, puede avanzar a la sección siguiente.
-\end{itemize}
-\end{frame}
-
-% Estadística descriptiva
 \begin{frame}{Estadística simple}
+\footnotesize
+Para \(n\) mediciones \(y_1,\dots,y_n\) de una misma cantidad:
+\begin{align*}
+\bar y&=\frac{\sum y_i}{n}&&\text{media (PT5.1)}\\
+S_t&=\sum (y_i-\bar y)^2&&\text{suma total de cuadrados (PT5.3)}\\
+s_y&=\sqrt{\frac{S_t}{n-1}}&&\text{desviación estándar (PT5.2)}\\
+s_y^2&=\frac{\sum (y_i-\bar y)^2}{n-1}=\frac{\sum y_i^2-\left(\sum y_i\right)^2/n}{n-1}&&\text{varianza (PT5.4)}\\
+\text{c.v.}&=\frac{s_y}{\bar y}\,100\,\%&&\text{coeficiente de variación (PT5.5)}
+\end{align*}
 \begin{itemize}
-  \item Se utilizan \textbf{estadísticos} para describir el centro y la dispersión de un conjunto de datos.
-  \item \textbf{Media aritmética:} $\bar{y} = \frac{\sum y_i}{n}$
-  \item \textbf{Desviación estándar:} $s_y = \sqrt{\frac{\sum (y_i - \bar{y})^2}{n-1}}   = \sqrt{\frac{S_t}{n-1}}  \Rightarrow s_t=\sum(y_i-\bar{y})^2$
-  \item \textbf{Varianza:} $s_y^2  = \frac{\sum (y_i - \bar{y})^2}{n-1} \Rightarrow  s_y^2  = \frac{(\sum y_i^2 - (\sum{y_i})^2)/n}{n-1} $ 
-  \item \textbf{Coeficiente de variación:} $\text{c.v.} = \frac{s_y}{\bar{y}} \times 100\%$
+  \item Se divide entre \(n-1\) (\textbf{grados de libertad}): las desviaciones \(y_i-\bar y\) suman cero, así que solo
+        \(n-1\) son libres.
+  \item Si los datos tienen distribución normal, \(\bar y\pm s_y\) contiene cerca del 68\,\% de los datos y
+        \(\bar y\pm2s_y\) cerca del 95\,\%.
 \end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección PT5.2, pp.~348--351.}
 \end{frame}
 
-
-% Cierre o resumen
-\begin{frame}{Resumen}
+\begin{frame}{Ejemplo: estadística de una muestra}
+\small
+24 lecturas del coeficiente de expansión térmica del acero \([\times10^{-6}\,\text{in}/(\text{in}\cdot{}^\circ\text{F})]\),
+entre 6.395 y 6.775.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{align*}
+\bar y&=\frac{158.4}{24}=6.6\\
+S_t&=0.217000\\
+s_y&=\sqrt{\frac{0.217000}{24-1}}=0.097133\\
+s_y^2&=0.009435\\
+\text{c.v.}&=\frac{0.097133}{6.6}\,100\,\%=1.47\,\%
+\end{align*}
+\end{column}
+\begin{column}{0.48\textwidth}
 \begin{itemize}
-  \item El ajuste de curvas permite obtener valores intermedios o simplificar funciones complejas.
-  \item Se escoge \textbf{regresión} si los datos son ruidosos, o \textbf{interpolación} si los datos son exactos.
-  \item Estadísticos como la media y la desviación estándar ayudan a analizar la confiabilidad de los datos.
+  \item Cerca del 95\,\% de las lecturas debe estar entre
+        \(\bar y-2s_y=6.405734\) y \(\bar y+2s_y=6.794266\).
+  \item Una lectura de 7.35 sería sospechosa de error.
+  \item En NumPy: \texttt{np.std(y, ddof=1)} (con \texttt{ddof=1} divide entre \(n-1\)).
 \end{itemize}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo PT5.1 y tabla PT5.1, pp.~349--351.
+Programa: \texttt{codigo/estadistica\_descriptiva.py}.}
 \end{frame}
 
-\subsection{Regresión por mínimos cuadrados}
+\begin{frame}{Regresión lineal: el modelo y el residuo}
+\small
+Se busca la recta que mejor representa \(n\) puntos \((x_i,y_i)\):
+\[
+y=a_0+a_1x+e,\qquad e_i=y_i-a_0-a_1x_i\ \text{(residuo)}.
+\]
+\textbf{¿Qué significa ``mejor''?} (Chapra y Canale, 2015, sección 17.1.1, pp.~358--359)
+\begin{enumerate}
+  \item Minimizar \(\sum e_i\): \textbf{no sirve}, los errores positivos y negativos se cancelan (cualquier recta por el
+        punto medio de dos datos da cero).
+  \item Minimizar \(\sum |e_i|\): \textbf{no da una recta única}.
+  \item Minimax (minimizar el mayor \(|e_i|\)): da demasiado peso a un \textbf{dato atípico}.
+  \item \textbf{Mínimos cuadrados}: minimizar la suma de los cuadrados de los residuos
+  \[
+  S_r=\sum_{i=1}^{n}e_i^2=\sum_{i=1}^{n}\bigl(y_{i,\text{medida}}-y_{i,\text{modelo}}\bigr)^2=\sum_{i=1}^{n}(y_i-a_0-a_1x_i)^2 .
+  \]
+  Da una recta \textbf{única}.
+\end{enumerate}
+\end{frame}
 
-% Regresión con datos ruidosos
-\begin{frame}{Ajuste con datos ruidosos: limitaciones de la interpolación}
+\begin{frame}{Ecuaciones normales}
+\small
+\(S_r\) es mínimo donde sus derivadas parciales valen cero:
+\[
+\frac{\partial S_r}{\partial a_0}=-2\sum (y_i-a_0-a_1x_i)=0,\qquad
+\frac{\partial S_r}{\partial a_1}=-2\sum (y_i-a_0-a_1x_i)\,x_i=0 .
+\]
+Como \(\sum a_0=na_0\), queda un sistema lineal de \(2\times2\) (ecuaciones normales 17.4 y 17.5):
+\[
+\begin{bmatrix} n & \sum x_i\\[2pt] \sum x_i & \sum x_i^2\end{bmatrix}
+\begin{Bmatrix} a_0\\ a_1\end{Bmatrix}=
+\begin{Bmatrix} \sum y_i\\[2pt] \sum x_iy_i\end{Bmatrix}
+\]
+Su solución (Cramer, Unidad 3):
+\[
+a_1=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{n\sum x_i^2-\left(\sum x_i\right)^2}\quad(17.6),
+\qquad
+a_0=\bar y-a_1\bar x\quad(17.7).
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.1.2, pp.~359--360.}
+\end{frame}
+
+\begin{frame}{Ejemplo 17.1: ajuste de una recta}
+\small
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(x_i\) & \(y_i\) & \(x_i^2\) & \(x_iy_i\)\\
+\midrule
+1 & 0.5 & 1 & 0.5\\
+2 & 2.5 & 4 & 5.0\\
+3 & 2.0 & 9 & 6.0\\
+4 & 4.0 & 16 & 16.0\\
+5 & 3.5 & 25 & 17.5\\
+6 & 6.0 & 36 & 36.0\\
+7 & 5.5 & 49 & 38.5\\
+\midrule
+28 & 24.0 & 140 & 119.5\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.62\textwidth}
+\textbf{Paso 1.} Sumas y medias: \(n=7\), \(\bar x=28/7=4\), \(\bar y=24/7=3.428571\).
+
+\smallskip
+\textbf{Paso 2.} Pendiente (17.6):
+\[
+a_1=\frac{7(119.5)-28(24)}{7(140)-28^2}=\frac{164.5}{196}=0.8392857
+\]
+\textbf{Paso 3.} Intersección (17.7):
+\[
+a_0=3.428571-0.8392857(4)=0.07142857
+\]
+\textbf{Resultado:}
+\[
+y=0.07142857+0.8392857\,x
+\]
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.1, p.~360.}
+\end{frame}
+
+\begin{frame}{Ejemplo 17.1: gráfica y residuos}
+\centering
+\includegraphics[width=0.72\textwidth]{unidades/U4-ajuste-interpolacion/img/regresion-lineal.png}
+
+\small
+Los segmentos punteados son los residuos \(e_i\): la distancia \textbf{vertical} entre cada dato y la recta.
+Cualquier otra recta da un \(S_r\) mayor.
+\par\vfill{\scriptsize Programa: \texttt{codigo/regresion\_lineal.py}.}
+\end{frame}
+
+\begin{frame}{Cuantificación del error}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Antes de la regresión} (dispersión alrededor de la media)
+\[
+S_t=\sum(y_i-\bar y)^2,\qquad s_y=\sqrt{\frac{S_t}{n-1}}
+\]
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Después de la regresión} (alrededor de la recta)
+\[
+S_r=\sum e_i^2,\qquad s_{y/x}=\sqrt{\frac{S_r}{n-2}}\ (17.9)
+\]
+\end{column}
+\end{columns}
 \begin{itemize}
-  \item Cuando hay \textbf{errores sustanciales}, la interpolación polinomial puede producir \textbf{oscilaciones indeseadas}.
-  \item Un polinomio de alto grado puede pasar por todos los puntos, pero \textbf{exagerar la variabilidad}.
-  \item Una mejor estrategia: \textbf{aproximar la tendencia general} sin forzar el paso por cada punto.
-  \item Esto se logra mediante \textbf{regresión por mínimos cuadrados}, minimizando la discrepancia entre datos y curva.
+  \item \(s_{y/x}\), \textbf{error estándar del estimado}: se divide entre \(n-2\) porque se estimaron \(a_0\) y \(a_1\).
+  \item Si \(s_{y/x}<s_y\), la recta describe los datos mejor que la media.
+  \item \textbf{Coeficiente de determinación} \(r^2\) y de correlación \(r\):
+  \[
+  r^2=\frac{S_t-S_r}{S_t}\ (17.10),\qquad
+  r=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{\sqrt{n\sum x_i^2-\left(\sum x_i\right)^2}\sqrt{n\sum y_i^2-\left(\sum y_i\right)^2}}\ (17.11)
+  \]
+  \item \(r^2=1\): ajuste perfecto (\(S_r=0\)). \(r^2=0\): la recta no mejora a la media (\(S_r=S_t\)).
 \end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 17.1.3, pp.~361--362.}
 \end{frame}
 
-% --- Definición inicial ---
-\begin{frame}{Introducción a la Regresión Lineal}
-  \begin{itemize}
-    \item Objetivo: Ajustar una línea recta a un conjunto de puntos \((x_i, y_i)\).
-    \item Modelo matemático: \( y = a_0 + a_1x + e \)
-    \item Donde:
-    \begin{itemize}
-      \item \(a_0\): Intersección con el eje y.
-      \item \(a_1\): Pendiente.
-      \item \(e\): Error o residuo \(e = y - a_0 - a_1x\)
-    \end{itemize}
-  \end{itemize}
+\begin{frame}{Ejemplo 17.2: error del ajuste anterior}
+\small
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(x_i\) & \(y_i\) & \((y_i-\bar y)^2\) & \(e_i^2\)\\
+\midrule
+1 & 0.5 & 8.5765 & 0.1687\\
+2 & 2.5 & 0.8622 & 0.5625\\
+3 & 2.0 & 2.0408 & 0.3473\\
+4 & 4.0 & 0.3265 & 0.3265\\
+5 & 3.5 & 0.0051 & 0.5896\\
+6 & 6.0 & 6.6122 & 0.7972\\
+7 & 5.5 & 4.2908 & 0.1993\\
+\midrule
+ & & 22.7143 & 2.9911\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{align*}
+s_y&=\sqrt{\tfrac{22.7143}{7-1}}=1.9457\\
+s_{y/x}&=\sqrt{\tfrac{2.9911}{7-2}}=0.7734\\
+r^2&=\tfrac{22.7143-2.9911}{22.7143}=0.868\\
+r&=\sqrt{0.868}=0.932
+\end{align*}
+Como \(s_{y/x}<s_y\), la recta es adecuada: explica el \textbf{86.8\,\%} de la variabilidad original.
+\end{column}
+\end{columns}
+\medskip
+{\footnotesize El libro da \(s_{y/x}=0.7735\); con \(S_r\) sin redondear (2.991071) resulta 0.7734.}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.2 y tabla 17.1, pp.~360--362.}
 \end{frame}
 
-% --- Criterios para mejor ajuste ---
-\begin{frame}{Criterios para un Mejor Ajuste}
+\begin{frame}{Cuidado con \(r\)}
+\small
+\begin{itemize}
+  \item Un \(r\) cercano a 1 \textbf{no garantiza} un buen ajuste: puede ser alto aunque la relación no sea lineal.
+  \item \textbf{Siempre} grafique los datos junto con la curva ajustada y mire los residuos: deben verse aleatorios,
+        sin tendencia.
+  \item La regresión por mínimos cuadrados da la mejor estimación de \(a_0\) y \(a_1\) (máxima verosimilitud) si:
   \begin{enumerate}
-    \item Minimizar \( \sum e_i = \sum (y_i - a_0 - a_1x_i) \)
-    \item Minimizar \[\sum_{i=1}^{n}  |e_i| = \sum_{i=1}^{n} |y_i - a_0 - a_1x_i| \]
-    \item Criterio Minimax: Minimizar el error máximo.
-    \item \textbf{Mejor criterio}: Minimizar la suma de los cuadrados de los residuos:
-    \[
-      S_r =\sum_{i=1}^{n}  |e_i| =\sum_{i=1}^n (y_{i,medida}-y_{i,modelo})^2 =\sum_{i=1}^n (y_i - a_0 - a_1x_i)^2
-    \]
+    \item la dispersión alrededor de la recta es parecida en todo el rango de los datos, y
+    \item los residuos tienen distribución normal.
   \end{enumerate}
+  \item Usar la recta \textbf{fuera} del rango de los datos (extrapolar) es arriesgado.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), pp.~361 y 363.}
 \end{frame}
 
-% --- Derivación de mínimos cuadrados ---
-\begin{frame}{Derivación del Método de Mínimos Cuadrados}
-  \begin{itemize}
-    \item Derivar \(S_r\) respecto a \(a_0\) y \(a_1\):
-    \begin{align*}
-      \frac{\partial S_r}{\partial a_0} &= -2 \sum (y_i - a_0 - a_1x_i) \\
-      \frac{\partial S_r}{\partial a_1} &= -2 \sum x_i(y_i - a_0 - a_1x_i)
-    \end{align*}
-    \item Igualar a cero para minimizar:
-    \begin{align*}
-      \sum y_i &= na_0 + a_1 \sum x_i \\
-      \sum x_iy_i &= a_0 \sum x_i + a_1 \sum x_i^2
-    \end{align*}
-  \end{itemize}
+\begin{frame}{Implementación en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.5}{7.6}\selectfont,firstline=10,lastline=22]{unidades/U4-ajuste-interpolacion/codigo/regresion_lineal.py}
+\small
+Con los datos del ejemplo 17.1 imprime \texttt{a1 = 0.8392857}, \texttt{a0 = 0.07142857}, \texttt{s\_y/x = 0.7734},
+\texttt{r² = 0.8683}. La misma recta se obtiene con \texttt{np.polyfit(x, y, 1)}, que devuelve \([a_1,\ a_0]\).
+\par\vfill{\scriptsize Algoritmo: Chapra y Canale (2015), figura 17.6, p.~363.}
 \end{frame}
 
-% --- Ecuaciones normales ---
-\begin{frame}{Sistema de Ecuaciones Normales}
-  \begin{block}{Ecuaciones simultáneas}
-    \begin{align*}
-      na_0 + a_1 \sum x_i &= \sum y_i \\
-      a_0 \sum x_i + a_1 \sum x_i^2 &= \sum x_iy_i
-    \end{align*}
-  \end{block}
-  \begin{itemize}
-    \item Se resuelven para obtener \(a_0\) y \(a_1\)
-  \end{itemize}
+\begin{frame}{Ejemplo 17.3: ¿qué modelo del paracaidista es mejor?}
+\footnotesize
+Velocidades medidas \(v_{\text{medida}}\) en \(t=1,\dots,15\)~s, comparadas con dos modelos (\(g=9.8\), \(m=68.1\),
+\(c=12.5\)):
+\[
+v=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)\ \text{(teórico, Unidad 1)},\qquad
+v=\frac{gm}{c}\,\frac{t}{3.75+t}\ \text{(empírico)}.
+\]
+Se ajusta \(v_{\text{modelo}}=a_0+a_1v_{\text{medida}}\). Un modelo perfecto daría \(a_0=0\), \(a_1=1\), \(r=1\).
+\codigo[basicstyle=\ttfamily\fontsize{6.2}{7.4}\selectfont,firstline=17,lastline=22]{unidades/U4-ajuste-interpolacion/codigo/paracaidista_modelos.py}
+\vspace{-4pt}
+{\scriptsize\ttfamily
+Modelo teórico (1.10)\ \ \ \ \ : v\_modelo = -0.859 + 1.032 v\_medida\ \ \ r = 0.9979\\
+Modelo empírico (E17.3.1) : v\_modelo = \ 5.776 + 0.752 v\_medida\ \ \ r = 0.9950}
+
+\smallskip
+Ambos tienen \(r>0.99\), pero el teórico está mucho más cerca de \(a_0=0\), \(a_1=1\): \(r\) solo no decide.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 17.3 y tabla 17.2, pp.~363--365.}
 \end{frame}
 
-% --- Solución explícita ---
-\begin{frame}{Solución Explícita de los Coeficientes}
-  \begin{itemize}
-    \item Pendiente \(a_1\):
-    \[
-      a_1 = \frac{n \sum x_iy_i - \sum x_i \sum y_i}{n \sum x_i^2 - (\sum x_i)^2}
-    \]
-    \item Intersección \(a_0\):
-    \[
-      a_0 = \bar{y} - a_1 \bar{x}
-    \]
-    \item Donde \(\bar{x}\) y \(\bar{y}\) son las medias de los datos.
-  \end{itemize}
+\begin{frame}{Aplicaciones por programa (datos simulados)}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Caso & Modelo & \(a_0\) & \(a_1\) & \(r^2\)\\
+\midrule
+Electrónica: sensor de temperatura & \(V\,[\text{mV}]=a_0+a_1T\,[^\circ\text{C}]\) & 0.7143 & 10.01429 & 0.99974\\
+Mecatrónica: resorte & \(F\,[\text{N}]=a_0+a_1x\,[\text{mm}]\) & \(-0.0027\) & 0.24089 & 0.99938\\
+Sistemas: tiempo de un algoritmo & \(t\,[\text{ms}]=a_0+a_1n\,[\text{miles}]\) & 1.8071 & 1.02762 & 0.99865\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{itemize}
+  \item Sensor: una lectura de 450 mV corresponde a \(T=(450-a_0)/a_1=44.86\,^\circ\)C (se invierte la recta de
+        calibración).
+  \item Resorte: la pendiente es la constante \(k\approx0.2409\) N/mm \(=240.9\) N/m (ley de Hooke).
+  \item Algoritmo: para 200 mil registros, \(t\approx207.3\) ms. Es una \textbf{extrapolación}: los datos llegan
+        solo a 80 mil.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: ejemplos propios con datos simulados. Programa:
+\texttt{codigo/aplicaciones\_regresion\_lineal.py}.}
 \end{frame}
 
-% --- Ejemplo 17.1 ---
-\begin{frame}{Ejemplo 1: Planteamiento del Problema}
-  \begin{itemize}
-    \item Ajustar una recta a los datos de la tabla:
-  \end{itemize}
-  \begin{center}
-  \begin{tabular}{|c|c|}
-    \hline
-    $x_i$ & $y_i$ \\
-    \hline
-    1 & 0.5 \\
-    2 & 2.5 \\
-    3 & 2.0 \\
-    4 & 4.0 \\
-    5 & 3.5 \\
-    6 & 6.0 \\
-    7 & 5.5 \\
-    \hline
-  \end{tabular}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Cálculos y Resultados}
-  \begin{itemize}
-    \item Sumas:
-    \begin{align*}
-      n &= 7, & \sum x_i &= 28, & \sum y_i &= 24 \\
-      \sum x_i^2 &= 140, & \sum x_iy_i &= 119.5 \\
-      \bar{x} &= 4, & \bar{y} &= 3.428571
-    \end{align*}
-    \item Cálculo de los coeficientes:
-    \begin{align*}
-      a_1 &= \frac{7(119.5) - 28(24)}{7(140) - (28)^2} = 0.8392857 \\
-      a_0 &= 3.428571 - 0.8392857(4) = 0.07142857
-    \end{align*}
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Ecuación de la Recta Ajustada}
-  \begin{block}{Resultado final}
-    \[
-      y = 0.07142857 + 0.8392857x
-    \]
-  \end{block}
-  \begin{itemize}
-    \item Esta es la línea de mejor ajuste por mínimos cuadrados.
-    \item Puede graficarse junto con los puntos originales.
-  \end{itemize}
-\end{frame}
-\begin{frame}{Gráfica del Ajuste}
-  \begin{center}
-    \begin{tikzpicture}
-      \begin{axis}[
-        axis lines = left,
-        xlabel = $x$,
-        ylabel = $y$,
-        xmin=0, xmax=8,
-        ymin=0, ymax=7,
-        grid=both,
-        width=10cm, height=6cm
-      ]
-      \addplot[only marks, mark=*] coordinates {
-        (1,0.5) (2,2.5) (3,2.0) (4,4.0) (5,3.5) (6,6.0) (7,5.5)
-      };
-      \addplot[domain=0:8, samples=100, thick, red] {0.07142857 + 0.8392857*x};
-      \end{axis}
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Error en la Regresión Lineal}
-  \begin{itemize}
-    \item La línea obtenida por mínimos cuadrados es única.
-    \item Minimiza la suma de los cuadrados de los residuos:
-    \[
-      S_r =\sum_{i=1}^n (e_i)^2 = \sum_{i=1}^n (y_i - a_0 - a_1x_i)^2
-    \]
-    \item Cualquier otra línea genera mayor error.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Analogía con la Media}
-  \begin{itemize}
-    \item El ajuste lineal minimiza la distancia vertical entre los puntos y la línea.
-    \item Similar a cómo la media minimiza la suma de las desviaciones cuadradas respecto a \(\bar{y}\).
-    \item La línea se interpreta como una tendencia central generalizada.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Principio de Máxima Verosimilitud}
-  \begin{itemize}
-    \item Si se cumplen dos condiciones:
-    \begin{enumerate}
-      \item Varianza constante en todo el rango de datos.
-      \item Distribución normal de los errores.
-    \end{enumerate}
-    \item Entonces, el modelo lineal es óptimo según el criterio de máxima verosimilitud.
-    \item Fuente: Draper y Smith (1981).
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Error Estándar de la Estimación}
-  \begin{itemize}
-    \item Mide la dispersión de los datos respecto a la línea:
-    \[
-      s_{y/x} = \sqrt{\frac{S_r}{n - 2}}
-    \]
-    \item Se divide entre \(n - 2\) porque se estimaron dos parámetros: \(a_0\) y \(a_1\).
-    \item Similar al cálculo de la desviación estándar con pérdida de grados de libertad.
-  \end{itemize}
-  \begin{itemize}
-    \item \(s_y\): dispersión de los datos respecto a la media.
-    \item \(s_{y/x}\): dispersión de los datos respecto a la línea de regresión.
-    \item Permite evaluar la precisión del modelo lineal.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Coeficiente de Determinación \(r^2\)}
-  \begin{itemize}
-    \item Mide la proporción de la variabilidad explicada por el modelo.
-    \item Definido como:
-    \[
-      r^2 = \frac{S_t - S_r}{S_t}
-    \]
-    \item Donde:
-    \begin{itemize}
-      \item \(S_t\): suma total de cuadrados respecto a \(\bar{y}\).
-      \item \(S_r\): suma de los residuos cuadráticos.
-    \end{itemize}
-    \item Valores:
-    \begin{itemize}
-      \item \(r^2 = 1\): ajuste perfecto.
-      \item \(r^2 = 0\): la recta no mejora respecto a la media.
-    \end{itemize}
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Fórmula alternativa de \(r\)}
-  \begin{itemize}
-    \item El coeficiente de correlación también puede calcularse como:
-    \[
-    r = \frac{n\sum x_i y_i - \sum x_i \sum y_i}
-             {\sqrt{n \sum x_i^2 - (\sum x_i)^2} \sqrt{n \sum y_i^2 - (\sum y_i)^2}}
-    \]
-    \item Esta expresión es más adecuada para programación computacional.
-    \item \(r^2\) se obtiene simplemente elevando \(r\) al cuadrado.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Ejemplo 2 – Estimación de Errores}
-  \textbf{Datos base:} ejemplo 1 con \( n = 7 \)
-  \begin{itemize}
-    \item \(\sum (y_i - \bar{y})^2 = S_t = 22.7143\)
-    \item \(\sum (y_i - a_0 - a_1x_i)^2 = S_r = 2.9911\)
-  \end{itemize}
-  \textbf{Cálculos:}
-  \begin{itemize}
-    \item Desviación estándar total:
-    \[
-      s_y = \sqrt{\frac{22.7143}{6}} = 1.9457
-    \]
-    \item Error estándar del estimado:
-    \[
-      s_{y/x} = \sqrt{\frac{2.9911}{5}} = 0.7735
-    \]
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Interpretación del Ajuste}
-  \begin{itemize}
-    \item Como \( s_{y/x} < s_y \), el ajuste es adecuado.
-    \item Coeficiente de determinación:
-    \[
-      r^2 = \frac{22.7143 - 2.9911}{22.7143} = 0.868
-    \]
-    \item Coeficiente de correlación:
-    \[
-      r = \sqrt{0.868} = 0.932
-    \]
-    \item El modelo explicó el 86.8\% de la variabilidad.
-  \end{itemize}
-\end{frame}
-
+%==================================================
+% (Contenido anterior, pendiente de revisión en los capítulos 2 a 5)
+%==================================================
 \subsection{Linealización de Relaciones No Lineales}
 \begin{frame}{Linealización de Relaciones No Lineales}
   \begin{itemize}

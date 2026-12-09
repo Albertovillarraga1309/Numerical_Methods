@@ -1,0 +1,485 @@
+% ==================================================================
+\section{Estadística y regresión lineal por mínimos cuadrados}
+\lectura{Chapra y Canale (2015), introducción a la parte 5: motivación y antecedentes matemáticos, secciones PT5.1 y
+PT5.2 (pp.~347--351); cap.~17, sección 17.1, regresión lineal (pp.~358--365).}
+% ==================================================================
+
+\subsection{Motivación}
+En ingeniería los datos casi nunca llegan como una función: llegan como una tabla de valores discretos. Un sensor
+entrega una lectura por segundo, un ensayo de laboratorio da un valor por cada carga aplicada y un catálogo trae
+propiedades tabuladas cada cierto número de grados. Con esos datos se necesitan dos cosas: estimar valores que no
+están en la tabla y obtener una función sencilla que resuma el comportamiento. Ambas tareas se llaman
+\textbf{ajuste de curvas} (Chapra y Canale, 2015, sección PT5.1, p.~347).
+
+Hay dos estrategias, según la calidad de los datos:
+\begin{itemize}[nosep]
+  \item \textbf{Regresión por mínimos cuadrados.} Los datos tienen error o ruido apreciable (mediciones). La curva
+        representa la tendencia general y \emph{no} pasa por cada punto. Capítulos 1 y 2.
+  \item \textbf{Interpolación.} Los datos son precisos (tablas de propiedades, valores calculados). La curva pasa
+        \emph{exactamente} por todos los puntos. Capítulos 3 a 5.
+\end{itemize}
+
+Algunas situaciones típicas de los tres programas:
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica.} La curva de calibración de un sensor convierte el voltaje medido en la magnitud
+        física. Los datos de calibración tienen ruido, así que la curva se obtiene por regresión.
+  \item \textbf{Mecatrónica.} La constante de un resorte, la curva par-velocidad de un motor o el coeficiente de
+        fricción de un mecanismo se estiman a partir de ensayos con error experimental.
+  \item \textbf{Sistemas.} El tiempo de ejecución de un algoritmo contra el tamaño de la entrada, o la tendencia de
+        una serie de datos, se resume con una recta o una curva ajustada.
+\end{itemize}
+
+Chapra y Canale (2015, p.~348) distinguen dos usos del ajuste de datos experimentales: el \textbf{análisis de
+tendencia}, que usa el comportamiento de los datos para predecir, y la \textbf{prueba de hipótesis}, que compara un
+modelo matemático con las mediciones para decidir si es adecuado. El ejemplo 1.4 es una prueba de hipótesis.
+
+\subsection{Fundamento matemático: estadística simple}
+Suponga que se hicieron $n$ mediciones $y_1,y_2,\dots,y_n$ de una misma cantidad. Dos tipos de estadísticos las
+describen: uno de \textbf{posición} (dónde está el centro de los datos) y otro de \textbf{dispersión} (qué tan
+separados están). Todas las sumatorias van de $i=1$ a $n$ (Chapra y Canale, 2015, sección PT5.2.1,
+pp.~348--349).
+
+\begin{definicion}{Estadísticos de una muestra}
+\begin{align*}
+\bar y&=\frac{\sum y_i}{n} &&\text{media aritmética (ec.~PT5.1)}\\
+S_t&=\sum (y_i-\bar y)^2 &&\text{suma total de los cuadrados (ec.~PT5.3)}\\
+s_y&=\sqrt{\frac{S_t}{n-1}} &&\text{desviación estándar (ec.~PT5.2)}\\
+s_y^2&=\frac{\sum (y_i-\bar y)^2}{n-1} &&\text{varianza (ec.~PT5.4)}\\
+\text{c.v.}&=\frac{s_y}{\bar y}\,100\,\% &&\text{coeficiente de variación (ec.~PT5.5)}
+\end{align*}
+\end{definicion}
+
+\begin{itemize}
+  \item El denominador $n-1$ se llama \textbf{grados de libertad}. Las desviaciones $y_i-\bar y$ suman cero, así
+        que si se conocen $\bar y$ y $n-1$ de ellas, la última queda determinada. Además, con un solo dato no tiene
+        sentido hablar de dispersión: con $n=1$ la fórmula da una división entre cero.
+  \item La varianza también se puede calcular sin obtener antes la media:
+        \[
+        s_y^2=\frac{\sum y_i^2-\left(\sum y_i\right)^2/n}{n-1}.
+        \]
+        Es cómoda a mano, pero en el computador puede perder cifras por cancelación (Unidad 1) cuando la media es
+        grande comparada con la dispersión. La forma con $(y_i-\bar y)^2$ es más segura.
+  \item El coeficiente de variación es parecido al error relativo porcentual de la Unidad 1: compara una medida
+        de error ($s_y$) con una estimación del valor verdadero ($\bar y$).
+\end{itemize}
+
+\subsubsection*{La distribución normal}
+Si se tienen muchos datos, el histograma tiende a una curva en forma de campana: la \textbf{distribución normal}.
+Cuando los datos se distribuyen normalmente, el intervalo $\bar y\pm s_y$ contiene cerca del 68\,\% de las
+mediciones y el intervalo $\bar y\pm2s_y$ cerca del 95\,\% (Chapra y Canale, 2015, sección PT5.2.2, p.~351). Una
+medición fuera de $\bar y\pm2s_y$ es sospechosa.
+
+\begin{ejemplo}{Ejemplo 1.1. Estadística simple de una muestra}
+\fuente{Chapra y Canale (2015), ejemplo PT5.1, tablas PT5.1 y PT5.2, pp.~349--351.}
+\textbf{Enunciado.} Se midió 24 veces el coeficiente de expansión térmica del acero, en
+$10^{-6}$~in/(in$\cdot{}^\circ$F):
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+6.495 & 6.595 & 6.615 & 6.635 & 6.485 & 6.555\\
+6.665 & 6.505 & 6.435 & 6.625 & 6.715 & 6.655\\
+6.755 & 6.625 & 6.715 & 6.575 & 6.655 & 6.605\\
+6.565 & 6.515 & 6.555 & 6.395 & 6.775 & 6.685
+\end{tabular}
+\end{center}
+Calcule la media, la varianza, la desviación estándar y el coeficiente de variación.
+
+\textbf{Paso 1. Media.} La suma de los 24 datos es $158.4$, así que $\bar y=158.4/24=6.6$.
+
+\textbf{Paso 2. Suma total de cuadrados.} Se resta la media a cada dato y se eleva al cuadrado; por ejemplo, para
+el menor valor, $(6.395-6.6)^2=0.042025$. La suma de los 24 cuadrados es $S_t=0.217000$.
+
+\textbf{Paso 3. Desviación estándar y varianza.}
+\[
+s_y=\sqrt{\frac{0.217000}{24-1}}=0.097133,\qquad s_y^2=0.009435 .
+\]
+
+\textbf{Paso 4. Coeficiente de variación.}
+\[
+\text{c.v.}=\frac{0.097133}{6.6}\,100\,\%=1.47\,\% .
+\]
+
+\textbf{Interpretación.} La dispersión es pequeña frente a la media (1.47\,\%). Si los datos son normales, cerca del
+95\,\% de las lecturas debe estar entre $6.6-2(0.097133)=6.405734$ y $6.6+2(0.097133)=6.794266$. Una lectura de 7.35
+haría sospechar un error de medición.
+\end{ejemplo}
+
+\subsection{Regresión lineal: el método}
+\subsubsection*{El modelo y el criterio de ajuste}
+Se tienen $n$ puntos $(x_1,y_1),\dots,(x_n,y_n)$ y se quiere la recta que mejor los representa:
+\[
+y=a_0+a_1x+e ,
+\]
+donde $a_0$ es la intersección con el eje $y$, $a_1$ la pendiente y $e$ el \textbf{residuo}: la diferencia entre el
+dato y la recta, $e_i=y_i-a_0-a_1x_i$ (Chapra y Canale, 2015, ec.~17.1, p.~358). El residuo es una distancia
+\emph{vertical}: se supone que el error está en $y$ y que $x$ se conoce con exactitud.
+
+¿Qué recta es la ``mejor''? Chapra y Canale (2015, sección 17.1.1, pp.~358--359) analizan cuatro criterios:
+\begin{enumerate}[nosep]
+  \item \textbf{Minimizar $\sum e_i$.} No sirve: los residuos positivos y negativos se cancelan. Con dos puntos,
+        cualquier recta que pase por el punto medio entre ellos (salvo una vertical) da $\sum e_i=0$.
+  \item \textbf{Minimizar $\sum|e_i|$.} Tampoco sirve: puede haber infinitas rectas con el mismo valor mínimo.
+  \item \textbf{Minimax}: minimizar el mayor $|e_i|$. Da demasiado peso a un solo dato atípico.
+  \item \textbf{Mínimos cuadrados}: minimizar la suma de los cuadrados de los residuos,
+        \[
+        S_r=\sum_{i=1}^{n}e_i^2=\sum_{i=1}^{n}\left(y_{i,\text{medida}}-y_{i,\text{modelo}}\right)^2
+           =\sum_{i=1}^{n}\left(y_i-a_0-a_1x_i\right)^2
+        \qquad\text{(ec.~17.3).}
+        \]
+        Este criterio da una recta \textbf{única} para cada conjunto de datos.
+\end{enumerate}
+
+\subsubsection*{Ecuaciones normales}
+$S_r$ es una función de dos variables, $a_0$ y $a_1$. Su mínimo está donde las dos derivadas parciales valen cero
+(Chapra y Canale, 2015, sección 17.1.2, pp.~359--360):
+\[
+\frac{\partial S_r}{\partial a_0}=-2\sum\left(y_i-a_0-a_1x_i\right)=0,
+\qquad
+\frac{\partial S_r}{\partial a_1}=-2\sum\left[\left(y_i-a_0-a_1x_i\right)x_i\right]=0 .
+\]
+Al distribuir las sumas y usar $\sum a_0=na_0$, resulta un sistema lineal de $2\times2$, las \textbf{ecuaciones
+normales} (ecs.~17.4 y 17.5):
+\[
+\begin{aligned}
+n\,a_0+\left(\textstyle\sum x_i\right)a_1&=\textstyle\sum y_i\\
+\left(\textstyle\sum x_i\right)a_0+\left(\textstyle\sum x_i^2\right)a_1&=\textstyle\sum x_iy_i
+\end{aligned}
+\qquad\Longleftrightarrow\qquad
+\begin{bmatrix} n & \sum x_i\\ \sum x_i & \sum x_i^2\end{bmatrix}
+\begin{Bmatrix} a_0\\ a_1\end{Bmatrix}=
+\begin{Bmatrix} \sum y_i\\ \sum x_iy_i\end{Bmatrix}.
+\]
+La matriz es simétrica, como todas las de mínimos cuadrados (capítulo 2). Con la regla de Cramer de la Unidad 3:
+
+\begin{definicion}{Recta de mínimos cuadrados}
+\[
+a_1=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{n\sum x_i^2-\left(\sum x_i\right)^2}\quad\text{(ec.~17.6)},
+\qquad
+a_0=\bar y-a_1\bar x\quad\text{(ec.~17.7)}.
+\]
+La ecuación 17.7 dice que la recta siempre pasa por el punto $(\bar x,\bar y)$.
+\end{definicion}
+
+\subsubsection*{Algoritmo}
+\begin{enumerate}[nosep]
+  \item Calcular $n$, $\sum x_i$, $\sum y_i$, $\sum x_i^2$ y $\sum x_iy_i$.
+  \item Calcular $a_1$ con la ecuación 17.6 y $a_0$ con la 17.7.
+  \item Calcular los residuos $e_i=y_i-a_0-a_1x_i$, $S_r=\sum e_i^2$ y $S_t=\sum(y_i-\bar y)^2$.
+  \item Calcular $s_{y/x}$ y $r^2$ (siguiente sección).
+  \item Graficar los datos con la recta y revisar los residuos.
+\end{enumerate}
+Es el algoritmo de la figura 17.6 de Chapra y Canale (2015, p.~363).
+
+\subsubsection*{Cuantificación del error}
+La analogía con la estadística simple es directa (Chapra y Canale, 2015, sección 17.1.3, pp.~361--362): $S_t$ mide la
+dispersión de los datos alrededor de la media; $S_r$ mide la dispersión alrededor de la recta. Si la dispersión
+alrededor de la recta es parecida en todo el rango y los residuos tienen distribución normal, la regresión por
+mínimos cuadrados da la mejor estimación de $a_0$ y $a_1$ (principio de máxima verosimilitud), y su desviación
+estándar es el \textbf{error estándar del estimado}:
+\[
+s_{y/x}=\sqrt{\frac{S_r}{n-2}}\qquad\text{(ec.~17.9).}
+\]
+Se divide entre $n-2$ porque para calcular $S_r$ se estimaron dos parámetros. Con $n=2$ la recta pasa por los dos
+puntos y no hay dispersión que medir.
+
+La diferencia $S_t-S_r$ es la reducción del error que se logra al describir los datos con la recta y no con la media.
+Normalizada:
+\[
+r^2=\frac{S_t-S_r}{S_t}\quad\text{(ec.~17.10)},
+\qquad
+r=\frac{n\sum x_iy_i-\sum x_i\sum y_i}
+{\sqrt{n\sum x_i^2-\left(\sum x_i\right)^2}\,\sqrt{n\sum y_i^2-\left(\sum y_i\right)^2}}\quad\text{(ec.~17.11)},
+\]
+$r^2$ es el \textbf{coeficiente de determinación} y $r$ el \textbf{coeficiente de correlación}. Si $r^2=1$, $S_r=0$ y la
+recta explica el 100\,\% de la variabilidad; si $r^2=0$, $S_r=S_t$ y la recta no mejora a la media.
+
+\begin{cuidado}[Un $r$ alto no basta]
+Un valor de $r$ cercano a 1 no significa que el ajuste sea bueno: puede ser alto aunque la relación entre $x$ y $y$
+no sea lineal. Siempre se debe graficar los datos junto con la curva ajustada (Chapra y Canale, 2015, p.~363). Los
+residuos deben verse aleatorios alrededor de cero; si forman una curva, el modelo lineal no es el adecuado.
+\end{cuidado}
+
+\begin{ejemplo}{Ejemplo 1.2. Ajuste de una recta}
+\fuente{Chapra y Canale (2015), ejemplo 17.1 y tabla 17.1, p.~360.}
+\textbf{Enunciado.} Ajuste una recta por mínimos cuadrados a los datos
+\begin{center}
+\small
+\begin{tabular}{c|ccccccc}
+$x_i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline
+$y_i$ & 0.5 & 2.5 & 2.0 & 4.0 & 3.5 & 6.0 & 5.5
+\end{tabular}
+\end{center}
+
+\textbf{Paso 1. Tabla de sumas.}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$x_i$ & $y_i$ & $x_i^2$ & $x_iy_i$\\
+\midrule
+1 & 0.5 & 1 & 0.5\\
+2 & 2.5 & 4 & 5.0\\
+3 & 2.0 & 9 & 6.0\\
+4 & 4.0 & 16 & 16.0\\
+5 & 3.5 & 25 & 17.5\\
+6 & 6.0 & 36 & 36.0\\
+7 & 5.5 & 49 & 38.5\\
+\midrule
+$\sum$: 28 & 24.0 & 140 & 119.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con $n=7$: $\bar x=28/7=4$ y $\bar y=24/7=3.428571$.
+
+\textbf{Paso 2. Pendiente} (ec.~17.6):
+\[
+a_1=\frac{7(119.5)-28(24)}{7(140)-(28)^2}=\frac{836.5-672}{980-784}=\frac{164.5}{196}=0.8392857 .
+\]
+
+\textbf{Paso 3. Intersección} (ec.~17.7):
+\[
+a_0=3.428571-0.8392857(4)=0.07142857 .
+\]
+
+\textbf{Resultado.}
+\[
+y=0.07142857+0.8392857\,x .
+\]
+La figura~\ref{fig:regresion-lineal} muestra los datos, la recta y los residuos.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{\rutaU/img/regresion-lineal.png}
+\caption{Recta de mínimos cuadrados del ejemplo 1.2. Los segmentos punteados son los residuos $e_i$.}
+\label{fig:regresion-lineal}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 1.3. Error del ajuste lineal}
+\fuente{Chapra y Canale (2015), ejemplo 17.2 y tabla 17.1, pp.~360--362.}
+\textbf{Enunciado.} Para los datos del ejemplo 1.2, calcule la desviación estándar $s_y$, el error estándar del
+estimado $s_{y/x}$ y los coeficientes de determinación y de correlación.
+
+\textbf{Paso 1. Residuos.} Con $a_0=0.07142857$ y $a_1=0.8392857$:
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$x_i$ & $y_i$ & $(y_i-\bar y)^2$ & $a_0+a_1x_i$ & $e_i^2=(y_i-a_0-a_1x_i)^2$\\
+\midrule
+1 & 0.5 & 8.5765 & 0.9107 & 0.1687\\
+2 & 2.5 & 0.8622 & 1.7500 & 0.5625\\
+3 & 2.0 & 2.0408 & 2.5893 & 0.3473\\
+4 & 4.0 & 0.3265 & 3.4286 & 0.3265\\
+5 & 3.5 & 0.0051 & 4.2679 & 0.5896\\
+6 & 6.0 & 6.6122 & 5.1071 & 0.7972\\
+7 & 5.5 & 4.2908 & 5.9464 & 0.1993\\
+\midrule
+ & & $S_t=22.7143$ & & $S_r=2.9911$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Paso 2. Desviación estándar y error estándar del estimado.}
+\[
+s_y=\sqrt{\frac{22.7143}{7-1}}=1.9457,\qquad s_{y/x}=\sqrt{\frac{2.9911}{7-2}}=0.7734 .
+\]
+Como $s_{y/x}<s_y$, la recta describe los datos mejor que la media.
+
+\textbf{Paso 3. Coeficientes.}
+\[
+r^2=\frac{22.7143-2.9911}{22.7143}=0.868,\qquad r=\sqrt{0.868}=0.932 .
+\]
+
+\textbf{Interpretación.} El modelo lineal explica el 86.8\,\% de la variabilidad original de los datos.
+
+\begin{nota}[Una diferencia con el libro]
+Chapra y Canale (2015, p.~362) dan $s_{y/x}=0.7735$. Con el valor sin redondear, $S_r=2.991071$, se obtiene
+$\sqrt{2.991071/5}=0.773443\approx0.7734$. La diferencia está en la cuarta cifra decimal y no cambia la conclusión.
+\end{nota}
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.4. Prueba de dos modelos del paracaidista}
+\fuente{Chapra y Canale (2015), ejemplo 17.3 y tabla 17.2, pp.~363--365.}
+\textbf{Enunciado.} En la Unidad 1 se obtuvo el modelo teórico de la velocidad de un paracaidista,
+$v(t)=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)$, con $g=9.8$~m/s$^2$, $m=68.1$~kg y $c=12.5$~kg/s. Un modelo empírico
+alternativo es $v(t)=\frac{gm}{c}\,\frac{t}{3.75+t}$. Con las velocidades medidas de la tabla, decida cuál modelo
+es mejor.
+\begin{center}
+\small
+\begin{tabular}{c|cccccccc}
+$t$ (s) & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+$v$ (m/s) & 10.00 & 16.30 & 23.00 & 27.50 & 31.00 & 35.60 & 39.00 & 41.50\\ \hline
+$t$ (s) & 9 & 10 & 11 & 12 & 13 & 14 & 15 &\\
+$v$ (m/s) & 42.90 & 45.00 & 46.00 & 45.50 & 46.00 & 49.00 & 50.00 &
+\end{tabular}
+\end{center}
+
+\textbf{Paso 1. Idea.} Para cada modelo se calcula la velocidad en los mismos tiempos y se ajusta la recta
+$v_{\text{modelo}}=a_0+a_1v_{\text{medida}}$. Si el modelo coincidiera exactamente con las mediciones, la recta
+tendría $a_0=0$, $a_1=1$ y $r^2=1$.
+
+\textbf{Paso 2. Velocidades de cada modelo.} Por ejemplo, en $t=1$~s el modelo teórico da $8.953$~m/s y el
+empírico $11.240$~m/s (tabla 17.2 del libro; el programa las calcula todas).
+
+\textbf{Paso 3. Regresiones.} Con el programa \texttt{paracaidista\_modelos.py} (sección 1.4):
+\[
+\text{teórico: } v_{\text{modelo}}=-0.859+1.032\,v_{\text{medida}},\qquad
+\text{empírico: } v_{\text{modelo}}=5.776+0.752\,v_{\text{medida}} .
+\]
+
+\textbf{Interpretación.} Los dos modelos tienen $r>0.99$, así que $r$ por sí solo no permite decidir. El modelo
+teórico está mucho más cerca de la recta ideal ($a_0=0$, $a_1=1$): es el mejor. Este tipo de prueba de hipótesis es
+común en todas las ramas de la ingeniería. Una decisión rigurosa usa intervalos de confianza para $a_0$ y $a_1$
+(Chapra y Canale, 2015, p.~365), que no se estudian en este curso.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.5. Calibración de un sensor de temperatura (Electrónica)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} Un sensor analógico de temperatura se calibra en un baño térmico. Se registran estos voltajes de
+salida:
+\begin{center}
+\small
+\begin{tabular}{c|ccccccc}
+$T$ ($^\circ$C) & 20 & 30 & 40 & 50 & 60 & 70 & 80\\ \hline
+$V$ (mV) & 205 & 297 & 403 & 499 & 602 & 698 & 806
+\end{tabular}
+\end{center}
+Obtenga la recta de calibración $V=a_0+a_1T$, evalúe el ajuste y calcule la temperatura que corresponde a una lectura
+de 450~mV.
+
+\textbf{Paso 1. Sumas.} $n=7$, $\sum T_i=350$, $\sum V_i=3510$, $\sum T_i^2=20\,300$, $\sum T_iV_i=203\,540$.
+Medias: $\bar T=50$ y $\bar V=501.428571$.
+
+\textbf{Paso 2. Coeficientes.}
+\[
+a_1=\frac{7(203\,540)-350(3510)}{7(20\,300)-350^2}=\frac{196\,280}{19\,600}=10.014286~\text{mV}/^\circ\text{C},
+\]
+\[
+a_0=501.428571-10.014286(50)=0.714286~\text{mV}.
+\]
+
+\textbf{Paso 3. Error.} Los residuos son $4.00$, $-4.14$, $1.71$, $-2.43$, $0.43$, $-3.71$ y $4.14$~mV, sin una
+tendencia clara. $S_r=73.1429$, $S_t=280\,873.71$, de modo que
+\[
+s_{y/x}=\sqrt{\frac{73.1429}{5}}=3.82~\text{mV},\qquad r^2=\frac{280\,873.71-73.1429}{280\,873.71}=0.99974 .
+\]
+
+\textbf{Paso 4. Uso de la curva.} Para medir se invierte la recta:
+\[
+T=\frac{V-a_0}{a_1}=\frac{450-0.714286}{10.014286}=44.86~^\circ\text{C}.
+\]
+
+\textbf{Interpretación.} La sensibilidad del sensor es de unos 10~mV/$^\circ$C. Como $s_{y/x}\approx3.8$~mV, una
+lectura individual tiene una incertidumbre del orden de $3.8/10\approx0.4~^\circ$C. Fuera del rango calibrado
+(20--80~$^\circ$C) la recta no está respaldada por datos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.6. Constante de un resorte y tiempo de un algoritmo (Mecatrónica y Sistemas)}
+\fuente{Ejemplo propio con datos simulados.}
+\textbf{Enunciado.} (a) Un resorte se carga con pesas y se mide su elongación. (b) Un algoritmo se ejecuta con
+entradas de distinto tamaño y se mide su tiempo. Ajuste una recta a cada conjunto e interprete la pendiente.
+\begin{center}
+\small
+\begin{tabular}{l|cccccccc}
+(a) $x$ (mm) & 4.1 & 8.3 & 12.0 & 16.4 & 20.1 & 24.6 & &\\
+\phantom{(a)} $F$ (N) & 0.98 & 1.96 & 2.94 & 3.92 & 4.90 & 5.88 & &\\ \hline
+(b) $n$ (miles) & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80\\
+\phantom{(b)} $t$ (ms) & 12.1 & 21.8 & 33.5 & 41.9 & 54.2 & 62.8 & 75.0 & 83.1
+\end{tabular}
+\end{center}
+
+\textbf{Solución.} Con el mismo procedimiento (o con el programa \texttt{aplicaciones\_regresion\_lineal.py}):
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Caso & $a_0$ & $a_1$ & $s_{y/x}$ & $r^2$\\
+\midrule
+(a) $F=a_0+a_1x$ & $-0.0027$ N & $0.24089$ N/mm & 0.0510 N & 0.99938\\
+(b) $t=a_0+a_1n$ & $1.8071$ ms & $1.02762$ ms/mil & 0.9980 ms & 0.99865\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretación.}
+\begin{itemize}[nosep]
+  \item (a) Por la ley de Hooke, $F=kx$: la pendiente es la constante del resorte,
+        $k\approx0.2409$~N/mm $=240.9$~N/m. La intersección es casi cero, como exige el modelo físico.
+  \item (b) El tiempo crece de forma lineal con el tamaño de la entrada: el algoritmo es $O(n)$. La intersección
+        ($\approx1.8$~ms) es un costo fijo. Para 200 mil registros la recta predice $t\approx207.3$~ms, pero esto es
+        una \textbf{extrapolación}: los datos llegan solo a 80 mil, y otros efectos (memoria caché, disco) pueden
+        cambiar el comportamiento.
+\end{itemize}
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+El programa \texttt{codigo/estadistica\_descriptiva.py} calcula los estadísticos del ejemplo 1.1:
+\codigo[firstline=11,lastline=21]{estadistica_descriptiva.py}
+\begin{salida}
+n = 24   Σy = 158.4000
+media      = 6.600000
+S_t        = 0.217000
+varianza   = 0.009435  (fórmula alterna: 0.009435)
+s_y        = 0.097133
+c.v.       = 1.4717 %
+np.std(y, ddof=1) = 0.097133
+media ± 2 s_y = [6.405734, 6.794266]
+\end{salida}
+
+\begin{cuidado}[\texttt{ddof} en NumPy]
+\texttt{np.std(y)} divide entre $n$, no entre $n-1$. Para la desviación estándar de una muestra, como en este
+capítulo, use \texttt{np.std(y, ddof=1)}. Con los datos del ejemplo 1.1 la diferencia es pequeña, pero con pocos datos
+no lo es.
+\end{cuidado}
+
+La función \texttt{regresion\_lineal} de \texttt{codigo/regresion\_lineal.py} sigue el algoritmo de la sección 1.3
+y devuelve también $S_r$, $S_t$, $s_{y/x}$ y $r^2$:
+\codigo[firstline=10,lastline=22]{regresion_lineal.py}
+Con los datos del ejemplo 1.2 imprime:
+\begin{salida}
+Σx = 28, Σy = 24, Σx² = 140, Σxy = 119.5
+a1 = 0.8392857   a0 = 0.07142857
+S_t = 22.7143   S_r = 2.9911
+s_y = 1.9457   s_y/x = 0.7734
+r² = 0.8683   r = 0.9318
+np.polyfit(x, y, 1) = [0.83928571 0.07142857]  (orden: a1, a0)
+\end{salida}
+\texttt{np.polyfit(x, y, 1)} ajusta un polinomio de grado 1 por mínimos cuadrados y devuelve los coeficientes
+\emph{de mayor a menor grado}: primero $a_1$ y después $a_0$. El mismo programa genera la
+figura~\ref{fig:regresion-lineal}.
+
+El ejemplo 1.4 está en \texttt{codigo/paracaidista\_modelos.py}, que reutiliza la función anterior:
+\codigo[firstline=10,lastline=22]{paracaidista_modelos.py}
+\begin{salida}
+Modelo teórico (1.10)     : v_modelo = -0.859 + 1.032 v_medida   r = 0.9979
+Modelo empírico (E17.3.1) : v_modelo =  5.776 + 0.752 v_medida   r = 0.9950
+\end{salida}
+Los ejemplos 1.5 y 1.6 están en \texttt{codigo/aplicaciones\_regresion\_lineal.py}:
+\begin{salida}
+Sensor (mV vs °C)        a0 =    0.7143  a1 = 10.01429  s_y/x =  3.8247  r² = 0.99974
+Resorte (N vs mm)        a0 =   -0.0027  a1 =  0.24089  s_y/x =  0.0510  r² = 0.99938
+Algoritmo (ms vs miles)  a0 =    1.8071  a1 =  1.02762  s_y/x =  0.9980  r² = 0.99865
+Sensor: lectura de 450 mV  ->  T = 44.86 °C
+Resorte: k ≈ 240.9 N/m  (pendiente en N/mm × 1000)
+Algoritmo: 200 mil registros  ->  t ≈ 207.3 ms (extrapolación)
+\end{salida}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item La recta de mínimos cuadrados es \textbf{única} y pasa por $(\bar x,\bar y)$. Cualquier otra recta da un
+        $S_r$ mayor.
+  \item $s_{y/x}$ tiene las unidades de $y$ y se interpreta como la incertidumbre típica de una predicción; $r^2$ no
+        tiene unidades y dice qué fracción de la variabilidad explica el modelo. Los dos se complementan.
+  \item El ejemplo 1.4 muestra que $r$ alto no basta para elegir un modelo, y la sección~1.3 que tampoco garantiza
+        que la relación sea lineal. La gráfica de datos y residuos es obligatoria.
+  \item El sistema de las ecuaciones normales puede estar mal condicionado si los valores de $x$ son grandes y
+        cercanos entre sí (por ejemplo, años: 2015, 2016, \dots): $n\sum x_i^2$ y $(\sum x_i)^2$ son casi iguales y su
+        resta pierde cifras (Unidades 1 y 3). Restar una referencia a $x$ antes de ajustar (por ejemplo, $x-2015$)
+        resuelve el problema.
+  \item Usar la recta fuera del rango de los datos es una extrapolación y debe evitarse o justificarse.
+\end{itemize}
+
+\begin{nota}[Para practicar]
+Los ejercicios del capítulo 6 marcados con ``capítulo 1'' corresponden a este capítulo.
+\end{nota}
