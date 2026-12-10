@@ -965,4 +965,212 @@ Crank-Nicolson & \(O(\Delta t^2)\) & \(O(\Delta x^2)\) & Siempre & Sistema tridi
 \par\vfill{\scriptsize Fuente: Chapra y Canale (2015), secciones 30.2.3, 30.3 y 30.4, pp.~681--686.}
 \end{frame}
 
+%==================================================
+% 4. COMPARACIÓN DE LOS MÉTODOS DEL CURSO Y CIERRE
+%==================================================
+
+\subsection{Comparación de los métodos del curso y cierre}
+
+\begin{frame}{¿Cómo elegir un método?}
+\footnotesize
+Para cada problema del curso hay varios métodos. Se comparan con \textbf{cuatro criterios}:
+\begin{enumerate}
+  \item \textbf{Exactitud (orden \(p\)):} error \(O(h^p)\); al dividir \(h\) entre 2 el error se divide entre \(2^p\).
+  \item \textbf{Convergencia:} ¿llega a la solución? ¿con qué rapidez? (iterativos: \(E_{i+1}\approx C\,E_i^{\,p}\)).
+  \item \textbf{Estabilidad:} ¿los errores se mantienen acotados o crecen paso a paso?
+  \item \textbf{Costo:} evaluaciones de \(f\), operaciones o iteraciones \textbf{para el mismo error}.
+\end{enumerate}
+\medskip
+Además: qué necesita el método (valores iniciales, derivadas, datos o función) y qué tan fácil es programarlo.
+\medskip
+
+Orden observado: \(\;p\approx\log_2\dfrac{E(h)}{E(h/2)}\), \quad o, sin solución exacta, con las diferencias
+entre \(h\), \(h/2\) y \(h/4\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), tablas comparativas de los epílogos: PT2.3 (p.~177), PT3.2 (p.~269), PT5.4 (p.~454), PT6.4 (p.~542), PT7.3 (p.~653) y sección PT8.3 (p.~722).}
+\end{frame}
+
+\begin{frame}{Convergencia: raíces de \(e^{-x}-x\) (Unidad 2)}
+\footnotesize
+Error verdadero \(|E_t|\) en cada iteración:
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Iteración & 1 & 2 & 3 & 4 & 5 & 6 & Orden\\
+\midrule
+Bisección \([0,1]\) & 6.7e-2 & 1.8e-1 & 5.8e-2 & 4.6e-3 & 2.7e-2 & 1.1e-2 & 1 (cota)\\
+Newton, \(x_0=0\) & 6.7e-2 & 8.3e-4 & 1.3e-7 & 2.8e-15 & & & 2.00\\
+Secante, \(0\) y \(1\) & 4.6e-2 & 3.3e-3 & 2.7e-5 & 1.6e-8 & 7.9e-14 & & \(\approx1.6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Newton duplica las cifras correctas en cada iteración, pero necesita \(f'\) y puede diverger.
+  \item La secante es casi tan rápida (orden teórico \(1.618\)) y no necesita la derivada.
+  \item La bisección es lenta (una cifra cada 3.3 iteraciones) pero \textbf{siempre} converge.
+  \item En la práctica: acotar con bisección y terminar con un método abierto (estrategia híbrida).
+\end{itemize}
+\par\vfill{\scriptsize Programa: \texttt{codigo/comparacion\_metodos.py}.}
+\end{frame}
+
+\begin{frame}{Exactitud y costo: integración (U5) y EDO (U6)}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{unidades/U7-edp/img/comparacion-orden.png}
+\end{center}
+\footnotesize
+\begin{itemize}
+  \item Cocientes al dividir \(h\) entre 2: trapecio 4.0, Simpson 16.0; Euler 2.0, Heun 4.1, RK4 16.2.
+  \item Con 64 evaluaciones de \(f\): Euler \(2.3\times10^{-2}\), Heun \(1.8\times10^{-3}\), RK4 \(2.6\times10^{-6}\).
+  \item En log-log cada método es una recta de pendiente \(-p\): la más inclinada gana.
+\end{itemize}
+\par\vfill{\scriptsize \(\int_0^1e^x\,dx\) y \(y'=y\cos x\), \(y(0)=1\), error en \(x=2\). Programa: \texttt{codigo/comparacion\_metodos.py}.}
+\end{frame}
+
+\begin{frame}{Estabilidad: lo que el orden no dice}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Problema mal condicionado} (U3): número de condición grande \(\Rightarrow\) cualquier método pierde
+        cifras. No es culpa del método.
+  \item \textbf{Método divergente} (U2, U3): Newton o secante con mal valor inicial; Gauss-Seidel sin dominancia
+        diagonal.
+  \item \textbf{Oscilaciones} (U4): polinomio de grado alto con puntos equidistantes (Runge) \(\Rightarrow\)
+        trazadores.
+  \item \textbf{Inestabilidad del paso} (U6, U7): Euler en un circuito RL con \(h>2L/R\); explícito para el calor con
+        \(\lambda>1/2\). Los implícitos son estables con cualquier paso, a cambio de resolver un sistema.
+\end{itemize}
+\begin{alertblock}{Estable y convergente no es lo mismo que exacto}
+Un método estable con un paso grande da números razonables con un error grande. Siempre se verifica con un paso menor.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Costo computacional}
+\scriptsize
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problema & Método & Costo aproximado\\
+\midrule
+Raíz de \(f(x)=0\) & Bisección / Newton / secante & 1 / 2 / 1 evaluaciones por iteración\\
+Sistema \(n\times n\) denso & Gauss, LU & \(\tfrac23n^3\) flops (+ \(n^2\) sustitución)\\
+Sistema tridiagonal & Thomas & \(\approx8n\) flops\\
+Sistema grande y disperso & Gauss-Seidel, Liebmann & pocos flops por iteración, muchas iteraciones\\
+Integral, \(n\) segmentos & Trapecio, Simpson & \(n+1\) evaluaciones de \(f\)\\
+EDO, \(N\) pasos & Euler / Heun / RK4 & \(N\) / \(2N\) / \(4N\) evaluaciones\\
+Calor 1D, \(m\) nodos & Explícito / implícitos & \(O(m)\) por paso; explícito: \(\Delta t\le\Delta x^2/(2k)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item El costo \textbf{por paso} engaña: en la barra del ej.~3.1 con \(\Delta x=0.5\) cm, el explícito necesita
+        120 pasos (error 0.13); Crank-Nicolson, 6 pasos (error 0.08) o 24 (error 0.009).
+  \item Liebmann en una malla de \(39\times39\): 1525 iteraciones con \(\lambda=1\) y 116 con \(\lambda\) óptimo.
+\end{itemize}
+\par\vfill{\scriptsize Ejercicios E7 y E12 de la guía. Programa: \texttt{codigo/ejercicios\_respuestas.py}.}
+\end{frame}
+
+\begin{frame}{¿Qué método usar?}
+\scriptsize
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{4.3cm}p{4.3cm}@{}}
+\toprule
+Problema & Recomendado & Por qué\\
+\midrule
+Raíces & Bisección para acotar, luego Newton o secante & Seguridad + rapidez\\
+Sistemas lineales & LU con pivoteo; Gauss-Seidel/SOR si es grande y disperso & Exactitud limitada por la condición\\
+Datos con ruido & Regresión por mínimos cuadrados & No pasa por cada punto\\
+Datos exactos & Trazadores cúbicos & Sin oscilaciones de Runge\\
+Integrales & Simpson 1/3 (y 3/8 si \(n\) impar) & Orden 4 al costo del trapecio\\
+Derivadas & Diferencias centradas & Orden 2; cuidado con el ruido\\
+EDO & RK4, verificando con \(h/2\) & Orden 4, fácil de programar\\
+EDP elípticas & Liebmann con \(\lambda\) óptimo o directo disperso & Matriz grande y dispersa\\
+EDP parabólicas & Crank-Nicolson & Estable y de orden 2 en el tiempo\\
+\bottomrule
+\end{tabular}
+\end{center}
+Son recomendaciones de la experiencia general: un problema concreto puede pedir otra elección.
+\end{frame}
+
+\begin{frame}{Resumen de la Unidad 7}
+\small
+\begin{itemize}
+  \item \textbf{Clasificación} por \(B^2-4AC\): elípticas (equilibrio), parabólicas (difusión), hiperbólicas (ondas).
+  \item \textbf{Malla:} derivadas \(\to\) diferencias centradas; cada nodo, una ecuación. Laplaciano de 5 puntos,
+        orden 2.
+  \item \textbf{Elípticas:} sistema grande y disperso; Liebmann (Gauss-Seidel + sobrerrelajación) o directo disperso.
+        Bordes con derivada: nodo imaginario.
+  \item \textbf{Parabólicas:} explícito (simple, \(\lambda\le1/2\)); implícito y Crank-Nicolson (siempre estables,
+        Thomas en cada paso). Crank-Nicolson: orden 2 en el tiempo.
+  \item \textbf{Verificación:} refinar la malla, comparar con soluciones analíticas, revisar el sentido físico.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{El curso en una tabla}
+\footnotesize
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Unidad & Problema & Idea clave\\
+\midrule
+1. Errores y Taylor & Medir el error & Taylor mide la diferencia con el problema exacto\\
+2. Raíces & \(f(x)=0\) & Acotar (seguro) o extrapolar con la pendiente (rápido)\\
+3. Sistemas lineales & \([A]\{x\}=\{b\}\) & Eliminación \(O(n^3)\) o iteración; la condición\\
+4. Ajuste e interpolación & Curva desde datos & Regresión (ruido) o interpolación por tramos\\
+5. Derivación e integración & \(f'\), \(\int f\) & Derivar o integrar un polinomio; error \(O(h^p)\)\\
+6. EDO & \(y'=f(x,y)\) & Avanzar con una pendiente promedio\\
+7. EDP & Calor, potencial & Malla: sistema lineal o pasos en el tiempo\\
+\bottomrule
+\end{tabular}
+\end{center}
+La Unidad 7 usa todo lo anterior: Taylor (1) para las diferencias finitas (5), Gauss-Seidel y Thomas (3), Euler y
+trapecio (6), interpolación (4) y bisección (2) para leer los resultados.
+\end{frame}
+
+\begin{frame}{Pasos para resolver un problema numéricamente}
+\small
+\begin{enumerate}
+  \item Plantear el modelo y los datos, con unidades; estimar el orden de magnitud de la respuesta.
+  \item Clasificar el problema y elegir el método con los cuatro criterios.
+  \item Probar el programa con un caso de solución conocida.
+  \item Resolver y verificar: refinar \(h\) o la malla, cambiar la tolerancia o el valor inicial.
+  \item Interpretar: ¿tiene sentido físico? ¿cuántas cifras son confiables?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Clasificar cuatro EDP, una de tipo variable (E1).
+  \item Placa con cuatro temperaturas de borde: sistema directo y refinamiento (E2).
+  \item Factor de relajación óptimo en Liebmann (E4).
+  \item Método explícito a mano, estable e inestable (E9).
+  \item Raíces y reglas de integración: orden y costo (E13 y E14).
+\end{enumerate}
+\medskip
+Son ejercicios de la \textbf{guía paso a paso de la Unidad 7}, que trae las respuestas y ejercicios por programa:
+canaleta conductora, resistencia impresa y difusión de dopante (Electrónica), placa de un motor y eje que sale del
+horno (Mecatrónica), costo de mallas finas y de pasos de tiempo (Sistemas).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U7-edp/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U7.tex}): cuatro capítulos con teoría, ejemplos resueltos (del libro
+        y propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código, comparación de los métodos del
+        curso y 14 ejercicios con respuestas.
+\end{itemize}
+Los programas están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py} y la comparación de métodos con \texttt{comparacion\_metodos.py}.
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 8: introducción (pp.~657--662), cap.~29 (p.~663), cap.~30
+        (p.~678) y epílogo (p.~722); epílogos de las partes 2, 3, 5, 6 y 7 (pp.~177, 269, 454, 542 y 653).
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Sección 7.4 y
+        capítulo 12.
+\end{itemize}
+\end{frame}
+
 \end{document}

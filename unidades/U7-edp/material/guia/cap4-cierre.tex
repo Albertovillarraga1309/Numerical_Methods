@@ -1,0 +1,366 @@
+% ==================================================================
+\section{Comparación de los métodos del curso}
+% ==================================================================
+\lectura{Chapra y Canale (2015), epílogos de cada parte: tablas PT2.3 (raíces, p.~177), PT3.2 (sistemas lineales,
+p.~269), PT5.4 (ajuste de curvas, p.~454), PT6.4 (integración, p.~542), PT7.3 (EDO, p.~653) y sección PT8.3 (EDP,
+p.~722).}
+
+\subsection{Motivación}
+A lo largo del curso se estudiaron varios métodos para cada tipo de problema: cuatro para hallar raíces, dos
+familias para resolver sistemas lineales, varias formas de interpolar, tres reglas de integración, cuatro métodos
+para EDO y tres para la ecuación de calor. En la práctica de la ingeniería no basta con saber aplicar cada método:
+hay que \textbf{elegir} uno y saber \textbf{cuánto confiar} en su resultado. Este capítulo reúne los criterios que
+se usaron en cada unidad y los aplica a todos los métodos con los mismos problemas de prueba.
+
+\subsection{Cuatro criterios para comparar}
+\begin{definicion}{Criterios de comparación de un método numérico}
+\begin{enumerate}[nosep]
+  \item \textbf{Exactitud (orden).} Cómo disminuye el error de truncamiento cuando se refina la discretización. Un
+        método de orden $p$ tiene error $O(h^p)$: al dividir $h$ entre 2, el error se divide entre $2^p$.
+  \item \textbf{Convergencia.} Si el método llega a la solución y con qué rapidez. En los métodos iterativos (raíces,
+        Gauss-Seidel, Liebmann) se pregunta si la sucesión converge y con qué orden; en los de discretización
+        (integración, EDO, EDP), si el error tiende a cero cuando $h\to0$.
+  \item \textbf{Estabilidad.} Si los errores (de redondeo, de los datos o de los pasos anteriores) se mantienen
+        acotados o crecen. Un método inestable puede dar resultados sin sentido aunque su orden sea alto.
+  \item \textbf{Costo.} El trabajo para alcanzar una exactitud dada: número de evaluaciones de la función, de
+        operaciones de punto flotante o de iteraciones, y la memoria. Se compara el costo \emph{para el mismo error},
+        no el costo por paso.
+\end{enumerate}
+\end{definicion}
+A estos se suman criterios prácticos que Chapra y Canale (2015) incluyen en sus tablas comparativas: qué información
+requiere el método (valores iniciales, derivadas, datos tabulados o una función) y la dificultad de programarlo.
+
+\subsubsection*{Cómo medir el orden en la práctica}
+Si se conoce la solución exacta, el orden observado se obtiene del cociente de errores al dividir $h$ entre 2:
+\[
+p\approx\log_2\frac{E(h)}{E(h/2)} .
+\]
+Para un método iterativo con errores $E_i$ en iteraciones sucesivas, $E_{i+1}\approx C\,E_i^{\,p}$ y
+\[
+p\approx\frac{\ln(E_{i+1}/E_i)}{\ln(E_i/E_{i-1})} .
+\]
+Si no se conoce la solución exacta, se compara el resultado con $h$, $h/2$ y $h/4$: las diferencias sucesivas
+también se dividen entre $2^p$ (así se hizo en el ejercicio de la placa con fuente, E8).
+
+\subsection{Comparación con problemas de prueba}
+El programa \texttt{codigo/comparacion\_metodos.py} aplica los métodos de tres unidades a problemas con solución
+exacta conocida y mide el error verdadero en función del costo.
+
+\begin{ejemplo}{Ejemplo 4.1. Raíces: convergencia lineal, superlineal y cuadrática}
+Para $f(x)=e^{-x}-x$ (raíz $0.56714329\ldots$, la misma función de la Unidad 2) con bisección en $[0,1]$, Newton
+desde $x_0=0$ y secante desde $x_{-1}=0$, $x_0=1$:
+\begin{salida}
+1. Raíces de e^(-x) - x: error verdadero |Et| en cada iteración
+   Bisección      6.7e-02  1.8e-01  5.8e-02  4.6e-03  2.7e-02  1.1e-02  3.2e-03
+   Newton-Raphson 6.7e-02  8.3e-04  1.3e-07  2.8e-15
+   Secante        4.6e-02  3.3e-03  2.7e-05  1.6e-08  7.9e-14  0.0e+00
+   Cota (b-a)/2^i 5.0e-01  2.5e-01  1.2e-01  6.2e-02  3.1e-02  1.6e-02  7.8e-03
+   Orden observado p = ln(E[i+1]/E[i]) / ln(E[i]/E[i-1]):
+   (en bisección el error no baja con regularidad; solo su cota se divide entre 2)
+   Newton-Raphson 2.00  2.00
+   Secante        1.83  1.54  1.65
+\end{salida}
+Newton duplica las cifras correctas en cada iteración (orden 2); la secante es algo más lenta (orden teórico
+$1.618$) pero no necesita la derivada; la bisección gana una cifra cada 3.3 iteraciones, pero \emph{siempre}
+converge si el intervalo inicial encierra la raíz.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.2. Integración: orden 2 frente a orden 4}
+Para $\int_0^1e^x\,dx=e-1$ con las reglas compuestas de la Unidad 5:
+\begin{salida}
+    n   evaluaciones   trapecio     Simpson 1/3
+    2        3       3.56e-02    5.79e-04
+    4        5       8.94e-03    3.70e-05
+    8        9       2.24e-03    2.33e-06
+   16       17       5.59e-04    1.46e-07
+   32       33       1.40e-04    9.10e-09
+   64       65       3.50e-05    5.69e-10
+   cociente al duplicar n: trapecio 4.0 4.0 4.0 4.0 4.0
+                           Simpson  15.7 15.9 16.0 16.0 16.0
+\end{salida}
+Los cocientes 4 y 16 confirman los órdenes 2 y 4. Con el \textbf{mismo costo} (las mismas evaluaciones de $f$),
+Simpson 1/3 es entre 60 y 60\,000 veces más exacto. Para lograr el error de Simpson con $n=8$
+($2.3\times10^{-6}$), el trapecio necesitaría unos 250 segmentos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 4.3. EDO: Euler, Heun y RK4 con el mismo trabajo}
+Para $y'=y\cos x$, $y(0)=1$, cuya solución es $y=e^{\operatorname{sen}x}$, error en $x=2$:
+\begin{salida}
+   pasos   Euler      Heun       RK4
+      4   3.56e-01   1.31e-01   6.76e-04
+      8   1.84e-01   3.12e-02   4.24e-05
+     16   9.32e-02   7.53e-03   2.60e-06
+     32   4.68e-02   1.84e-03   1.60e-07
+     64   2.34e-02   4.55e-04   9.87e-09
+   cociente al duplicar los pasos:
+   Euler 1.9 2.0 2.0 2.0
+   Heun  4.2 4.1 4.1 4.0
+   RK4   15.9 16.3 16.3 16.2
+   Con 64 evaluaciones de f:
+   Euler (64 pasos) 2.3e-02, Heun (32 pasos) 1.8e-03, RK4 (16 pasos) 2.6e-06
+\end{salida}
+RK4 cuesta cuatro veces más por paso que Euler, pero con el mismo número total de evaluaciones su error es casi
+10\,000 veces menor. La figura~\ref{fig:comparacion-orden} muestra el error frente al costo: en escala log-log cada
+método es una recta de pendiente $-p$, y la recta más inclinada siempre termina por debajo.
+\end{ejemplo}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{comparacion-orden.png}
+\caption{Error verdadero frente al número de evaluaciones de la función. Izquierda: reglas de integración (Unidad 5).
+Derecha: métodos para EDO (Unidad 6). Programa: \texttt{codigo/comparacion\_metodos.py}.}
+\label{fig:comparacion-orden}
+\end{figure}
+
+\subsection{Estabilidad: lo que el orden no dice}
+Un orden alto no sirve si el método es inestable o si el problema está mal condicionado. En el curso aparecieron
+cuatro situaciones distintas:
+\begin{itemize}
+  \item \textbf{Problema mal condicionado} (Unidad 3): en un sistema con número de condición grande, pequeños
+        errores en los datos producen grandes cambios en la solución, con cualquier método. No es culpa del método.
+  \item \textbf{Método divergente} (Unidad 2): Newton, la secante y el punto fijo pueden diverger con un mal valor
+        inicial; Gauss-Seidel puede diverger si la matriz no es diagonalmente dominante (Unidad 3).
+  \item \textbf{Oscilaciones de la interpolación} (Unidad 4): un polinomio de grado alto con puntos equidistantes
+        oscila cerca de los extremos (fenómeno de Runge); los trazadores cúbicos lo evitan.
+  \item \textbf{Inestabilidad numérica de un método de pasos} (Unidades 6 y 7): Euler en un circuito RL con
+        $h>2L/R$ y el método explícito para la ecuación de calor con $\lambda>1/2$ amplifican los errores en cada
+        paso. Los métodos implícitos (implícito simple, Crank-Nicolson) son estables con cualquier paso, a cambio de
+        resolver un sistema en cada paso.
+\end{itemize}
+\begin{cuidado}[Estable y convergente no es lo mismo que exacto]
+Un método estable con un paso grande da números razonables pero puede tener un error grande (el implícito simple
+con $\lambda=2$ en el ejemplo 3.4). Siempre se verifica repitiendo el cálculo con un paso menor.
+\end{cuidado}
+
+\subsection{Costo computacional}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.6cm}p{5.2cm}p{5.6cm}@{}}
+\toprule
+Problema & Método & Costo aproximado\\
+\midrule
+Raíz de $f(x)=0$ & Bisección / Newton / secante & 1 / 2 / 1 evaluaciones por iteración; Newton necesita $f'$\\
+Sistema $n\times n$ denso & Gauss, LU & $\tfrac23n^3$ flops; la sustitución, $n^2$\\
+Sistema tridiagonal & Thomas & $\approx8n$ flops\\
+Sistema disperso grande & Gauss-Seidel, Liebmann & $\approx$ (vecinos por fila)$\times n$ por iteración\\
+Integral con $n$ segmentos & Trapecio, Simpson & $n+1$ evaluaciones de $f$\\
+EDO con $N$ pasos & Euler / Heun / RK4 & $N$ / $2N$ / $4N$ evaluaciones de $f$\\
+Calor 1D, $m$ nodos & Explícito / implícitos & $O(m)$ por paso en ambos; el explícito exige $\Delta t\le\Delta x^2/(2k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+El costo por paso engaña: el método explícito es el más barato por paso, pero su límite de estabilidad obliga a
+usar muchos pasos pequeños cuando la malla es fina (ejercicio E12). Del mismo modo, Liebmann cuesta poco por
+iteración, pero el número de iteraciones crece con la malla; la sobrerrelajación óptima lo reduce mucho
+(ejercicio E7).
+
+\subsection{¿Qué método usar?}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.2cm}p{5.4cm}p{5.8cm}@{}}
+\toprule
+Problema & Recomendado & Por qué\\
+\midrule
+Raíces & Bisección para acotar, luego Newton o secante & Seguridad de los cerrados y rapidez de los abiertos
+(estrategia híbrida, como el método de Brent)\\
+Sistemas lineales & LU con pivoteo; Gauss-Seidel o SOR si es grande y disperso & Exactitud limitada solo por la
+condición; iterativos ahorran memoria\\
+Datos con ruido & Regresión por mínimos cuadrados & No obliga a pasar por cada punto\\
+Datos exactos & Trazadores cúbicos; Newton o Lagrange de grado bajo & Evitan las oscilaciones de Runge\\
+Integrales & Simpson 1/3 (con 3/8 si $n$ es impar) & Orden 4 con el costo del trapecio\\
+Derivadas de datos & Diferencias centradas & Orden 2; cuidado con el ruido y el redondeo\\
+EDO & RK4, verificando con $h/2$ & Orden 4 y fácil de programar\\
+EDP elípticas & Liebmann con $\lambda$ óptimo, o solución directa dispersa & Matriz grande y dispersa\\
+EDP parabólicas & Crank-Nicolson & Estable con cualquier $\Delta t$ y de segundo orden en el tiempo\\
+\bottomrule
+\end{tabular}
+\end{center}
+Estas recomendaciones resumen la experiencia general, como advierten las tablas de Chapra y Canale (2015); un
+problema concreto puede requerir otra elección.
+
+% ==================================================================
+\section{Ejercicios propuestos}
+% ==================================================================
+Resuelva cada ejercicio primero a mano o con calculadora cuando sea posible y luego con Python, usando los
+programas de la unidad. Las respuestas están al final de la sección y se obtuvieron con
+\texttt{codigo/ejercicios\_respuestas.py}. Los ejercicios son propios de esta guía, sus datos son simulados y están
+ordenados por capítulo. Los que llevan el nombre de un programa son aplicaciones de ese campo, pero todos los
+estudiantes pueden resolverlos.
+
+\subsection*{Capítulo 1: clasificación y malla}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \textbf{Clasificación.} Clasifique (a) $u_{xx}+2u_{xy}+u_{yy}=0$, (b) $3u_{xx}-u_{yy}=0$,
+        (c) $u_{xx}+4u_{xy}+5u_{yy}=0$ y (d) $u_{xx}+x\,u_{yy}=0$. En (d), ¿depende el tipo del punto?
+  \item \textbf{Placa con cuatro temperaturas.} Una placa cuadrada de 40~cm tiene los bordes superior, inferior,
+        izquierdo y derecho a 200, 20, 100 y 60~°C. (a) Con $\Delta x=\Delta y=10$~cm, arme y resuelva el sistema de
+        9 ecuaciones. (b) Verifique que la temperatura del centro es el promedio de las cuatro de borde. (c) Repita
+        con $\Delta x=5$~cm y compare $T(20,30)$ y $T(10,30)$.
+  \item \textbf{Potencial eléctrico en una canaleta (Electrónica).} Una canaleta conductora de sección cuadrada de
+        2~cm tiene la tapa superior a $V_0=10$~V y las otras tres paredes a 0~V. El potencial cumple la ecuación de
+        Laplace. Calcule $V(1,\,1.5)$~cm con $\Delta x=0.5$, $0.25$ y $0.125$~cm y compare con la solución exacta
+        \[
+        V(x,y)=\sum_{n\ \text{impar}}\frac{4V_0}{n\pi}\,\operatorname{sen}\frac{n\pi x}{a}\,
+        \frac{\operatorname{senh}(n\pi y/a)}{\operatorname{senh}(n\pi)},\qquad a=2~\text{cm}.
+        \]
+        ¿Por qué $V(1,1)$ sale exactamente $2.5$~V con cualquier malla?
+\end{enumerate}
+
+\subsection*{Capítulo 2: EDP elípticas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=4]
+  \item \textbf{Factor de relajación.} Resuelva la placa del E2 con $\Delta x=5$~cm (49 nodos) por Liebmann con
+        $\lambda=1$, $1.2$, $1.5$, $1.8$ y el óptimo $2/(1+\operatorname{sen}(\pi/8))$, desde ceros en el interior y
+        con $\varepsilon_s=0.01\,\%$. Cuente las iteraciones.
+  \item \textbf{Flujo de calor.} Para la placa del E2 con $\Delta x=10$~cm, suponga que es de aluminio
+        ($k'=0.49$~cal/(s·cm·°C)). Calcule $q_x$, $q_y$, $q_n$ y $\theta$ en los nodos (2,2), (1,3) y (3,1).
+        ¿Hacia dónde fluye el calor?
+  \item \textbf{Placa de montaje de un motor (Mecatrónica).} Una placa de 20~cm $\times$ 20~cm sostiene un motor:
+        su borde superior está a 90~°C, los laterales a 30~°C y el inferior se apoya sobre un aislante
+        ($\partial T/\partial y=0$). (a) Con $\Delta x=5$~cm, arme el sistema de 12 ecuaciones (incluya los nodos del
+        borde aislado) y resuélvalo. (b) Repita con $\Delta x=2.5$~cm y compare la temperatura en el centro del
+        borde aislado.
+  \item \textbf{Costo de una malla fina (Sistemas).} Para la placa del E2 con 9, 19 y 39 nodos por lado, cuente las
+        iteraciones de Gauss-Seidel ($\lambda=1$) y de Liebmann con $\lambda$ óptimo hasta $\varepsilon_s=10^{-4}\,\%$.
+        Compare con la solución directa con matrices dispersas (\texttt{spsolve}). ¿Cómo crece el número de
+        iteraciones con el número de nodos por lado?
+  \item \textbf{Resistencia impresa en una placa cerámica (Electrónica).} Una placa cerámica cuadrada de 4~cm tiene
+        una resistencia impresa que genera calor de manera uniforme; los bordes están a 30~°C y
+        $T_{xx}+T_{yy}=-q/k$ con $q/k=20$~°C/cm$^2$. Calcule la temperatura del centro con $h=1$, $0.5$, $0.25$ y
+        $0.125$~cm. Con las diferencias sucesivas, verifique que el método es de segundo orden. La solución exacta en
+        el centro es $53.5748$~°C.
+\end{enumerate}
+
+\subsection*{Capítulo 3: EDP parabólicas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=9]
+  \item \textbf{Método explícito a mano.} Una barra de 4~cm con $k=0.5$~cm$^2$/s está a 0~°C y sus extremos se
+        llevan a 100 y 50~°C. Con $\Delta x=1$~cm, haga a mano dos pasos del método explícito con $\Delta t=0.5$~s y
+        cuatro con $\Delta t=1.5$~s. Explique el segundo resultado.
+  \item \textbf{Eje que sale del horno (Mecatrónica).} Un eje de acero de 20~cm ($k=0.12$~cm$^2$/s) sale del horno a
+        200~°C y sus extremos se sujetan con mordazas a 20~°C. Calcule $T(10~\text{cm},\,300~\text{s})$ con los tres
+        métodos, $\Delta x=2$~cm y $\Delta t=10$ y $50$~s. La solución exacta es
+        \[
+        T(x,t)=20+180\sum_{n\ \text{impar}}\frac{4}{n\pi}\operatorname{sen}\frac{n\pi x}{L}\,
+        e^{-n^2\pi^2kt/L^2}.
+        \]
+  \item \textbf{Difusión de un dopante en silicio (Electrónica).} La concentración $C$ de un dopante que se difunde
+        en una oblea de silicio cumple $C_t=D\,C_{xx}$, con $D=0.5~\mu$m$^2$/h. La superficie se mantiene a la
+        concentración $C_s$ y la oblea está inicialmente limpia. Con Crank-Nicolson, $\Delta x=0.25~\mu$m,
+        $\Delta t=0.1$~h y un dominio de 10~$\mu$m con $C=0$ al fondo, calcule $C/C_s$ en $x=1$, 2 y 4~$\mu$m después de
+        4~h y la profundidad donde $C/C_s=0.01$. Compare con la solución de un medio semiinfinito,
+        $C/C_s=\operatorname{erfc}\bigl(x/(2\sqrt{Dt})\bigr)$, cuya profundidad es $x=2\sqrt{Dt}\,(1.821386)$.
+  \item \textbf{Costo por exactitud (Sistemas).} Para la barra del ejemplo 3.1 con $\Delta x=0.5$~cm, calcule $T(6,\,12)$
+        con el método explícito ($\Delta t=0.1$~s), el implícito simple ($\Delta t=0.5$~s) y Crank-Nicolson
+        ($\Delta t=0.5$ y $2$~s). Compare el número de pasos y el error frente a la solución analítica. ¿Por qué el
+        explícito no puede usar $\Delta t=0.5$~s?
+\end{enumerate}
+
+\subsection*{Comparación de métodos}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*, start=13]
+  \item \textbf{Raíces.} Halle la raíz de $x^3-x-1$ con bisección y falsa posición en $[1,2]$, Newton desde
+        $x_0=1.5$ y secante desde 1 y 2, hasta $|\varepsilon_a|<10^{-6}\,\%$. Ordene los métodos por número de
+        iteraciones y por número de evaluaciones de $f$ y $f'$.
+  \item \textbf{Mismo trabajo.} (a) Calcule $\int_0^\pi\operatorname{sen}x\,dx=2$ con trapecio y Simpson 1/3 para
+        $n=2$, 4, 8 y 16 y obtenga el orden observado de cada uno. (b) Resuelva $y'=y$, $y(0)=1$, hasta $x=1$ con 16
+        evaluaciones de $f$ en total: Euler con $h=1/16$, Heun con $h=1/8$ y RK4 con $h=1/4$. Compare con $e$.
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item $B^2-4AC$: (a) $0$, parabólica; (b) $12$, hiperbólica; (c) $-4$, elíptica; (d) $-4x$: elíptica si $x>0$,
+        parabólica en $x=0$ e hiperbólica si $x<0$. El tipo puede cambiar de un punto a otro.
+  \item (a) Filas de arriba hacia abajo: $134.2857$, $137.3214$, $120.0000$; $99.8214$, $95.0000$, $82.6786$;
+        $70.0000$, $60.1786$, $55.7143$. (b) $(200+20+100+60)/4=95$. (c) Con $\Delta x=5$~cm: $T(20,30)=138.5531$
+        (antes $137.3214$) y $T(10,30)=134.8317$ (antes $134.2857$); el centro sigue en $95$.
+  \item $V(1,1.5)$: $5.2679$, $5.3608$ y $5.3933$~V; exacta $5.4053$~V. El error baja de $0.137$ a $0.045$ y a
+        $0.012$~V. Por superposición, el centro de un cuadrado con un lado a $V_0$ vale $V_0/4$ con cualquier malla
+        simétrica (capítulo 1).
+  \item Iteraciones: $\lambda=1$: 53; $1.2$: 37; $1.5$: 19; óptimo $1.4465$: 19; $1.8$: 50. Un $\lambda$ cercano al
+        óptimo reduce las iteraciones a menos de la mitad; uno demasiado grande vuelve a aumentarlas.
+  \item (2,2): $q_x=0.4200$, $q_y=-1.8900$, $q_n=1.9361$~cal/(cm$^2$·s), $\theta=-77.47^\circ$.
+        (1,3): $-0.9144$, $-2.4544$, $2.6192$, $-110.43^\circ$. (3,1): $0.0044$, $-1.5356$, $1.5356$, $-89.84^\circ$.
+        En los tres nodos el calor fluye hacia abajo, del borde de 200~°C al de 20~°C ($\theta$ entre $-77^\circ$ y
+        $-110^\circ$); la componente horizontal apunta hacia el borde lateral más frío que esté cerca.
+  \item (a) Filas de arriba hacia abajo: $56.1379$, $62.2058$, $56.1379$; $42.3458$, $46.5473$, $42.3458$;
+        $36.6981$, $39.2917$, $36.6981$; borde aislado: $35.1549$, $37.2233$, $35.1549$~°C. (b) Centro del borde aislado:
+        $37.2233$ y $36.7581$~°C; centro de la placa: $46.5473$ y $46.3730$~°C.
+  \item $81$ incógnitas: 124 y 31 iteraciones ($\lambda_{\text{opt}}=1.5279$); $361$: 439 y 60
+        ($1.7295$); $1521$: 1525 y 116 ($1.8545$). Al duplicar los nodos por lado, con $\lambda=1$ las
+        iteraciones se multiplican por unos 3.5 (casi el cuadrado); con $\lambda$ óptimo, solo por unos 2. Las
+        soluciones difieren de la directa en menos de $3\times10^{-4}$~°C.
+  \item Centro: $52.5000$, $53.2904$, $53.5026$ y $53.5567$~°C. Diferencias sucesivas $0.7904$, $0.2122$, $0.0541$;
+        cocientes $3.72$ y $3.92\approx4$: segundo orden. Con $h=0.125$~cm el error es $0.018$~°C.
+  \item $\lambda=0.25$: $\{25,\,0,\,12.5\}$ y $\{37.5,\,9.375,\,18.75\}$. $\lambda=0.75$: $\{75,\,0,\,37.5\}$,
+        $\{37.5,\,84.375,\,18.75\}$, $\{119.53,\,0,\,91.41\}$, $\{15.23,\,158.20,\,-8.20\}$. Con $\lambda>1/2$ la solución
+        oscila y crece: aparecen temperaturas mayores que 100~°C y negativas, imposibles.
+  \item Exacta $114.2531$~°C. $\Delta t=10$~s ($\lambda=0.30$): explícito $112.9369$, implícito $115.2949$,
+        Crank-Nicolson $114.1388$. $\Delta t=50$~s ($\lambda=1.50$): explícito $24\,803.75$ (inestable), implícito
+        $119.3507$, Crank-Nicolson $114.0204$.
+  \item $\lambda=0.8$. $C/C_s$: $0.61693$, $0.31733$ y $0.04591$; erfc: $0.61708$, $0.31731$ y $0.04550$. Profundidad
+        para $0.01$: $5.179~\mu$m (interpolando entre nodos) frente a $5.152~\mu$m. La pequeña diferencia viene de la
+        malla, de la interpolación lineal y de que el dominio no es infinito.
+  \item Analítica $36.3994$~°C. Explícito: 120 pasos, error $-0.1308$; implícito: 24 pasos, error $0.5989$;
+        Crank-Nicolson: 24 pasos, error $-0.0085$; con 6 pasos, error $-0.0776$. El explícito es estable solo si
+        $\Delta t\le\Delta x^2/(2k)=0.1497$~s. Crank-Nicolson con 6 pasos es más exacto que el explícito con 120.
+  \item Raíz $1.3247180$. Iteraciones: Newton 5 (10 evaluaciones de $f$ y $f'$), secante 7 (9 evaluaciones de $f$,
+        contando las dos iniciales), falsa posición 21 y bisección 27. Por evaluaciones, la secante compite con
+        Newton sin necesitar la derivada.
+  \item (a) Errores del trapecio: $0.429$, $0.104$, $0.0258$, $0.00643$ (cociente $\approx4$, orden 2); de Simpson:
+        $-0.0944$, $-0.00456$, $-2.69\times10^{-4}$, $-1.66\times10^{-5}$ (cociente $\approx16$, orden 4).
+        (b) Euler $2.637928$ (error $8.0\times10^{-2}$), Heun $2.711841$ ($6.4\times10^{-3}$), RK4 $2.718210$
+        ($7.2\times10^{-5}$); $e=2.718282$.
+\end{enumerate}
+
+% ==================================================================
+\section{Cierre de la unidad y del curso}
+% ==================================================================
+\subsection*{Resumen de la Unidad 7}
+\begin{itemize}
+  \item \textbf{Clasificación:} con $B^2-4AC$ una EDP lineal de segundo orden es elíptica (equilibrio: Laplace,
+        Poisson), parabólica (evolución con difusión: calor) o hiperbólica (ondas).
+  \item \textbf{Malla:} las derivadas se reemplazan por diferencias centradas; cada nodo da una ecuación algebraica.
+        El laplaciano de 5 puntos es de segundo orden.
+  \item \textbf{Elípticas:} un sistema lineal grande y disperso. Se resuelve por Liebmann (Gauss-Seidel con
+        sobrerrelajación) o con un método directo para matrices dispersas. Las fronteras con derivada se tratan con
+        nodos imaginarios; las irregulares, con distancias fraccionarias.
+  \item \textbf{Parabólicas:} se avanza en el tiempo. El explícito es simple pero estable solo si
+        $\lambda\le1/2$; el implícito simple y Crank-Nicolson son estables siempre y resuelven un sistema tridiagonal
+        (Thomas) en cada paso. Crank-Nicolson es de segundo orden en el tiempo.
+  \item \textbf{Verificación:} refinar la malla y comparar; buscar soluciones analíticas para problemas sencillos;
+        comprobar el sentido físico (máximos en el borde para Laplace, temperaturas entre los extremos).
+\end{itemize}
+
+\subsection*{El curso en una tabla}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.3cm}p{4.2cm}p{6.8cm}@{}}
+\toprule
+Unidad & Problema & Idea clave\\
+\midrule
+1. Errores y Taylor & Medir y controlar el error & Todo método reemplaza un problema por otro aproximado; la serie de
+Taylor mide la diferencia\\
+2. Raíces & $f(x)=0$ & Acotar (seguro y lento) o extrapolar con la pendiente (rápido, puede diverger)\\
+3. Sistemas lineales & $[A]\{x\}=\{b\}$ & Eliminación $O(n^3)$ o iteración; la condición limita la exactitud\\
+4. Ajuste e interpolación & Curva a partir de datos & Regresión para datos con ruido; interpolación por tramos
+para datos exactos\\
+5. Derivación e integración & $f'$ y $\int f$ & Integrar o derivar un polinomio de interpolación; error
+$O(h^p)$\\
+6. EDO & $y'=f(x,y)$, $y(x_0)$ & Avanzar con una pendiente promedio; orden y estabilidad del paso\\
+7. EDP & Calor, potencial & Malla de diferencias finitas: sistema lineal (elípticas) o paso a paso en el tiempo
+(parabólicas)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las unidades se apoyan unas en otras: la Unidad 7 usa la serie de Taylor (1) para las diferencias finitas (5), los
+métodos de las Unidades 3 (Gauss-Seidel, Thomas) y 6 (Euler, trapecio) para resolver la malla, la interpolación
+(4) para leer resultados entre nodos y la bisección (2) para hallar el instante en que se alcanza una temperatura.
+
+\subsection*{Pasos para resolver un problema numéricamente}
+\begin{enumerate}[nosep]
+  \item Plantear el modelo y sus datos, con unidades, y estimar el orden de magnitud de la respuesta.
+  \item Clasificar el problema (raíz, sistema, ajuste, integral, EDO, EDP) y elegir el método con los cuatro
+        criterios de este capítulo.
+  \item Probar el programa con un caso de solución conocida.
+  \item Resolver y verificar: refinar $h$ o la malla, cambiar el criterio de parada o el valor inicial, y comprobar
+        que el resultado no cambia de manera significativa.
+  \item Interpretar: ¿tiene sentido físico? ¿Cuántas cifras son confiables, dados los datos y el error del
+        método?
+\end{enumerate}
