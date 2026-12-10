@@ -1,0 +1,364 @@
+% ==================================================================
+\section{Ecuaciones diferenciales parciales y diferencias finitas en una malla}
+\lectura{Chapra y Canale (2015), parte 8: motivación y orientación (pp.~657--662); cap.~29, sección 29.1, la
+ecuación de Laplace (pp.~663--664), y sección 29.2.1, la ecuación laplaciana en diferencias (pp.~664--666).}
+% ==================================================================
+
+\subsection{Motivación}
+En la Unidad 6 la incógnita dependía de una sola variable, casi siempre el tiempo: la velocidad del paracaidista
+$v(t)$, el voltaje del condensador $v_C(t)$. Muchas magnitudes de la ingeniería dependen además de la
+\textbf{posición}: la temperatura en una placa $T(x,y)$, la temperatura a lo largo de una barra que se calienta
+$T(x,t)$, el desplazamiento de una cuerda que vibra $y(x,t)$, el potencial eléctrico en el espacio $V(x,y,z)$.
+Cuando se escribe la ley de conservación (de energía, carga o masa) para un elemento pequeño de material, aparecen
+derivadas respecto a varias variables: una \textbf{ecuación diferencial parcial} (EDP).
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica:} la temperatura en una placa de circuito impreso o en un disipador; el potencial eléctrico
+        en una región sin carga, que cumple la misma ecuación que la temperatura en una placa
+        (Chapra y Canale, 2015, figura PT8.1c, p.~659, muestra el campo eléctrico cerca de un conductor).
+  \item \textbf{Mecatrónica:} el calentamiento del eje de un motor o de la carcasa de un actuador; la vibración de una
+        viga o de una cuerda tensa (figura PT8.3, p.~660).
+  \item \textbf{Sistemas:} en procesamiento de imágenes, rellenar una zona dañada asignando a cada píxel el promedio de
+        sus vecinos es resolver la ecuación de Laplace en una malla; la difusión de calor o de información se simula
+        con la ecuación de calor.
+\end{itemize}
+Salvo en geometrías muy simples, las EDP no tienen solución analítica manejable. Los métodos de diferencias finitas
+de esta unidad reemplazan las derivadas por las diferencias de la Unidad 5 en una malla de puntos, y convierten la EDP
+en un \textbf{sistema de ecuaciones algebraicas} como los de la Unidad 3.
+
+\subsection{Fundamento matemático}
+\subsubsection*{Derivadas parciales}
+Si $u$ depende de $x$ y de $y$, la derivada parcial respecto a $x$ mide cómo cambia $u$ cuando solo cambia $x$
+(Chapra y Canale, 2015, ecs.~PT8.1 y PT8.2, p.~657):
+\[
+\frac{\partial u}{\partial x}=\lim_{\Delta x\to0}\frac{u(x+\Delta x,y)-u(x,y)}{\Delta x},\qquad
+\frac{\partial u}{\partial y}=\lim_{\Delta y\to0}\frac{u(x,y+\Delta y)-u(x,y)}{\Delta y}.
+\]
+
+\begin{definicion}{Ecuación diferencial parcial, orden y linealidad}
+Una \textbf{EDP} es una ecuación que contiene derivadas parciales de una función desconocida de dos o más variables
+independientes. Su \textbf{orden} es el de la derivada parcial de mayor orden. Es \textbf{lineal} si es lineal en la
+función desconocida y en todas sus derivadas, con coeficientes que dependen solo de las variables independientes
+(Chapra y Canale, 2015, p.~657).
+\end{definicion}
+
+Los ejemplos del libro (ecs.~PT8.3 a PT8.6, p.~657) son:
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Ecuación & & Orden & ¿Lineal?\\
+\midrule
+$\dfrac{\partial^2u}{\partial x^2}+2xy\dfrac{\partial^2u}{\partial y^2}+u=1$ & (PT8.3) & 2 & Sí: el coeficiente $2xy$ solo depende de $x,y$\\
+$\dfrac{\partial^3u}{\partial x^2\partial y}+x\dfrac{\partial^2u}{\partial y^2}+8u=5y$ & (PT8.4) & 3 & Sí\\
+$\left(\dfrac{\partial^2u}{\partial x^2}\right)^3+6\dfrac{\partial^3u}{\partial x\,\partial y^2}=x$ & (PT8.5) & 3 & No: una derivada está al cubo\\
+$\dfrac{\partial^2u}{\partial x^2}+xu\dfrac{\partial u}{\partial y}=x$ & (PT8.6) & 2 & No: producto $u\,\partial u/\partial y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Observe que un coeficiente variable como $2xy$ no quita la linealidad; lo que la quita es que la incógnita multiplique
+a sus derivadas o que estas aparezcan elevadas a una potencia.
+
+\subsubsection*{Clasificación de las EDP lineales de segundo orden}
+Esta unidad trata EDP lineales de segundo orden con dos variables independientes, que se escriben (Chapra y Canale,
+2015, ec.~PT8.7, p.~657)
+\[
+A\frac{\partial^2u}{\partial x^2}+B\frac{\partial^2u}{\partial x\,\partial y}+C\frac{\partial^2u}{\partial y^2}+D=0,
+\]
+donde $A$, $B$ y $C$ son funciones de $x$ y $y$, y $D$ puede depender de $x$, $y$, $u$, $\partial u/\partial x$ y
+$\partial u/\partial y$. Según el signo del discriminante $B^2-4AC$, la ecuación pertenece a una de tres categorías
+(tabla PT8.1, p.~658):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}cllp{5cm}@{}}
+\toprule
+$B^2-4AC$ & Categoría & Ejemplo & Tipo de problema\\
+\midrule
+$<0$ & Elíptica & $\dfrac{\partial^2T}{\partial x^2}+\dfrac{\partial^2T}{\partial y^2}=0$ (Laplace) &
+  Estado estacionario en dos dimensiones espaciales: una ``fotografía''.\\
+$=0$ & Parabólica & $\dfrac{\partial T}{\partial t}=k'\dfrac{\partial^2T}{\partial x^2}$ (conducción de calor) &
+  Propagación: cómo cambia una distribución en el tiempo, una ``película''.\\
+$>0$ & Hiperbólica & $\dfrac{\partial^2y}{\partial x^2}=\dfrac1{c^2}\dfrac{\partial^2y}{\partial t^2}$ (onda) &
+  Propagación con oscilaciones: cuerdas, vigas, señales.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las imágenes de ``fotografía'' y ``película'' son del libro (p.~659). Si $A$, $B$ o $C$ dependen de $x$ y $y$, la
+categoría puede cambiar de una zona del dominio a otra (p.~658). Esta unidad estudia las elípticas (capítulo 2) y las
+parabólicas (capítulo 3). Chapra y Canale (2015, p.~660) omiten las hiperbólicas por estar fuera del alcance del libro.
+
+\subsubsection*{Deducción de la ecuación de Laplace}
+Se considera una placa rectangular delgada de espesor $\Delta z$, aislada en sus dos caras, de modo que el calor solo
+fluye en las direcciones $x$ y $y$. En \textbf{estado estacionario}, el calor que entra a un elemento
+$\Delta x\times\Delta y$ durante un tiempo $\Delta t$ es igual al que sale (Chapra y Canale, 2015, ec.~29.1 y
+figura 29.1, p.~663):
+\[
+q(x)\,\Delta y\,\Delta z\,\Delta t+q(y)\,\Delta x\,\Delta z\,\Delta t
+=q(x+\Delta x)\,\Delta y\,\Delta z\,\Delta t+q(y+\Delta y)\,\Delta x\,\Delta z\,\Delta t ,
+\]
+donde $q(x)$ y $q(y)$ son los flujos de calor en $x$ y $y$, en cal/(cm$^2\cdot$s). Al dividir entre
+$\Delta x\,\Delta y\,\Delta z\,\Delta t$ y tomar el límite se obtiene la conservación de la energía (ec.~29.3):
+\[
+-\frac{\partial q}{\partial x}-\frac{\partial q}{\partial y}=0 .
+\]
+Para escribirla en términos de la temperatura se usa la \textbf{ley de Fourier} (ec.~29.4, p.~664): el flujo es
+proporcional al gradiente de temperatura y va de lo caliente a lo frío,
+\[
+q_i=-k\rho C\,\frac{\partial T}{\partial i}=-k'\frac{\partial T}{\partial i},
+\]
+con $k$ la difusividad térmica (cm$^2$/s), $\rho$ la densidad, $C$ la capacidad calorífica y $k'=k\rho C$ la
+conductividad térmica en cal/(s$\cdot$cm$\cdot$°C) (ec.~29.5). El signo menos aparece porque una pendiente negativa de
+$T$ produce un flujo en la dirección positiva (figura 29.2). Al sustituir se llega a la \textbf{ecuación de Laplace}
+(ec.~29.6); si dentro de la placa hay fuentes o sumideros de calor descritos por $f(x,y)$, se obtiene la
+\textbf{ecuación de Poisson} (ec.~29.7):
+\[
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=0,
+\qquad
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=f(x,y).
+\]
+La misma ecuación describe el potencial eléctrico en una región sin carga, el flujo de agua bajo una presa o la
+deflexión de una membrana: en todos los casos el valor en un punto queda determinado por lo que ocurre en el borde.
+
+\subsubsection*{Condiciones de frontera}
+Una EDP elíptica necesita información en todo el borde de la región. Los dos tipos básicos son:
+\begin{itemize}[nosep]
+  \item \textbf{Dirichlet:} se fija el valor de la incógnita en el borde, por ejemplo un borde a 100 °C
+        (Chapra y Canale, 2015, p.~665).
+  \item \textbf{Neumann:} se fija la derivada normal, es decir, el flujo. Un borde aislado tiene
+        $\partial T/\partial n=0$ (sección 29.3.1, p.~669). Se trata en el capítulo 2.
+\end{itemize}
+
+\subsection{Método y algoritmo}
+\subsubsection*{La malla}
+Se reemplaza la placa por una malla de puntos $x_i=i\,\Delta x$, $y_j=j\,\Delta y$ y se escribe
+$T_{i,j}\approx T(x_i,y_j)$ (figura 29.3, p.~665). Los nodos del borde tienen valores conocidos (Dirichlet); los
+interiores son las incógnitas.
+
+\subsubsection*{El laplaciano de cinco puntos}
+En la Unidad 5 se dedujo la diferencia centrada de la segunda derivada, con error $O(h^2)$. Aplicada en cada dirección
+(Chapra y Canale, 2015, p.~665):
+\[
+\frac{\partial^2T}{\partial x^2}\approx\frac{T_{i+1,j}-2T_{i,j}+T_{i-1,j}}{\Delta x^2},\qquad
+\frac{\partial^2T}{\partial y^2}\approx\frac{T_{i,j+1}-2T_{i,j}+T_{i,j-1}}{\Delta y^2}.
+\]
+\begin{definicion}{Ecuación laplaciana en diferencias (ec.~29.8, p.~665)}
+Con una malla cuadrada, $\Delta x=\Delta y$, la ecuación de Laplace en cada nodo interior se convierte en
+\[
+T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}-4T_{i,j}=0
+\qquad\Longleftrightarrow\qquad
+T_{i,j}=\frac{T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}}{4}.
+\]
+La temperatura de cada nodo es el \textbf{promedio de sus cuatro vecinos}. El error de truncamiento es
+$O(\Delta x^2)+O(\Delta y^2)$.
+\end{definicion}
+Una consecuencia de la forma de promedio: en la solución discreta ningún nodo interior puede estar más caliente que
+todos sus vecinos ni más frío que todos ellos, de modo que el máximo y el mínimo de la temperatura están en el borde.
+Es una buena prueba para detectar errores de programación.
+
+\begin{definicion}{Algoritmo: solución directa de Laplace con fronteras de Dirichlet}
+\begin{enumerate}[nosep]
+  \item Datos: dimensiones de la región, número de nodos interiores $n\times n$ y valores en los cuatro bordes.
+  \item Numerar los nodos interiores, por ejemplo fila por fila: $k=(j-1)n+(i-1)$.
+  \item Para cada nodo $(i,j)$: poner 4 en $A_{kk}$. Para cada uno de sus cuatro vecinos, si es interior poner $-1$
+        en la columna del vecino; si está en el borde, sumar su valor conocido a $b_k$.
+  \item Resolver $A\,T=b$ (eliminación de Gauss, Unidad 3).
+  \item Verificar: todos los valores deben estar entre el mínimo y el máximo del borde.
+\end{enumerate}
+\end{definicion}
+
+\subsection{Ejemplos resueltos}
+\begin{ejemplo}{Ejemplo 1.1. Clasificación de EDP}
+Clasifique: (a) la ecuación de Laplace; (b) la ecuación de conducción de calor $\partial T/\partial t=k'\,\partial^2T/\partial x^2$;
+(c) la ecuación de onda $\partial^2y/\partial x^2=(1/c^2)\,\partial^2y/\partial t^2$.
+
+\textbf{Solución.}
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item Variables $x$, $y$: $A=1$, $B=0$, $C=1$. $B^2-4AC=-4<0$: \textbf{elíptica}.
+  \item Variables $x$ (primera) y $t$ (segunda): el término de segunda derivada es $k'\,\partial^2T/\partial x^2$;
+        $\partial T/\partial t$ es de primer orden y va en $D$. Así $A=k'$, $B=0$, $C=0$ y $B^2-4AC=0$:
+        \textbf{parabólica}.
+  \item Se escribe $\partial^2y/\partial x^2-(1/c^2)\,\partial^2y/\partial t^2=0$: $A=1$, $B=0$, $C=-1/c^2$.
+        $B^2-4AC=4/c^2>0$: \textbf{hiperbólica}.
+\end{enumerate}
+Coinciden con la tabla PT8.1 de Chapra y Canale (2015, p.~658).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 1.2. Placa caliente con temperaturas fijas en el borde}
+La placa de la figura 29.4 de Chapra y Canale (2015, p.~666) tiene el borde superior a 100 °C, el inferior a 0 °C, el
+izquierdo a 75 °C y el derecho a 50 °C. Con una malla de $3\times3$ nodos interiores, plantee y resuelva el sistema de
+ecuaciones.
+
+\textbf{Paso 1. Nodo (1,1).} La ecuación 29.8 en $i=1$, $j=1$ es (ec.~29.9, p.~665)
+\[
+T_{21}+T_{01}+T_{12}+T_{10}-4T_{11}=0 .
+\]
+$T_{01}=75$ (borde izquierdo) y $T_{10}=0$ (borde inferior) son conocidos y pasan al lado derecho:
+\[
+4T_{11}-T_{21}-T_{12}=75 .
+\]
+\textbf{Paso 2. Nodo (2,1).} Sus vecinos son $T_{31}$, $T_{11}$, $T_{22}$ (interiores) y $T_{20}=0$:
+$\;4T_{21}-T_{31}-T_{11}-T_{22}=0$.
+
+\textbf{Paso 3. Nodo (2,2).} Los cuatro vecinos son interiores: $\;4T_{22}-T_{32}-T_{12}-T_{23}-T_{21}=0$.
+
+\textbf{Paso 4. Nodo (1,3).} Dos vecinos de borde, $T_{03}=75$ y $T_{14}=100$: $\;4T_{13}-T_{23}-T_{12}=175$.
+
+\textbf{Paso 5. Sistema completo.} Con los nueve nodos numerados fila por fila se obtiene el sistema 29.10 (p.~665):
+\[
+\left[\begin{array}{rrrrrrrrr}
+ 4&-1& 0&-1& 0& 0& 0& 0& 0\\
+-1& 4&-1& 0&-1& 0& 0& 0& 0\\
+ 0&-1& 4& 0& 0&-1& 0& 0& 0\\
+-1& 0& 0& 4&-1& 0&-1& 0& 0\\
+ 0&-1& 0&-1& 4&-1& 0&-1& 0\\
+ 0& 0&-1& 0&-1& 4& 0& 0&-1\\
+ 0& 0& 0&-1& 0& 0& 4&-1& 0\\
+ 0& 0& 0& 0&-1& 0&-1& 4&-1\\
+ 0& 0& 0& 0& 0&-1& 0&-1& 4
+\end{array}\right]
+\begin{Bmatrix}T_{11}\\T_{21}\\T_{31}\\T_{12}\\T_{22}\\T_{32}\\T_{13}\\T_{23}\\T_{33}\end{Bmatrix}
+=
+\begin{Bmatrix}75\\0\\50\\75\\0\\50\\175\\100\\150\end{Bmatrix}
+\]
+\textbf{Paso 6. Solución.} Con eliminación de Gauss (\texttt{np.linalg.solve}), en °C:
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & $i=1$ & $i=2$ & $i=3$\\
+\midrule
+$j=3$ & 78.5714 & 76.1161 & 69.6429\\
+$j=2$ & 63.1696 & 56.2500 & 52.4554\\
+$j=1$ & 42.8571 & 33.2589 & 33.9286\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Paso 7. Verificación.} Todos los valores están entre 0 y 100 °C. En el nodo (2,2):
+$(52.4554+63.1696+76.1161+33.2589)/4=225/4=56.25$, que es $T_{22}$. El calor fluye de los bordes calientes (arriba y a
+la izquierda) hacia el frío (abajo).
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+Chapra y Canale (2015, ejemplo 29.1, p.~667) resuelven este mismo sistema con el método iterativo de Liebmann y se
+detienen cuando el error aproximado baja de $\varepsilon_s=1\,\%$. Por eso su figura 29.5 muestra, por ejemplo,
+$T_{11}=43.00$ y $T_{22}=56.11$, en lugar de los valores exactos del sistema, $42.8571$ y $56.2500$. Ninguno de los dos
+resultados está mal: el del libro tiene además el error de detener la iteración. El capítulo 2 reproduce ese cálculo.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 1.3. Refinamiento de la malla (propio)}
+Con la placa del ejemplo 1.2, de 40 cm $\times$ 40 cm, ¿cuánto cambia la temperatura en el punto $(x,y)=(10,30)$~cm
+si se usan mallas más finas?
+
+\textbf{Solución.} Con $n\times n$ nodos interiores, $\Delta x=40/(n+1)$. Si $n=4m-1$, el punto $(10,30)$ es el nodo
+$i=m$, $j=3m$. El programa \texttt{codigo/placa\_malla\_fina.py} arma el sistema con la misma función del ejemplo 1.2 y
+lo resuelve como matriz dispersa:
+\begin{salida}
+  n   incógnitas   T(10, 30)
+  3            9     78.5714
+  7           49     78.8816
+ 15          225     78.9724
+ 31          961     78.9957
+ 63         3969     79.0016
+\end{salida}
+\textbf{Análisis.} El valor converge hacia 79.00 °C. Las diferencias sucesivas son $0.3102$, $0.0908$, $0.0233$ y
+$0.0059$; cada una es $3.4$, $3.9$ y $3.9$ veces menor que la anterior. Como $\Delta x$ se divide aproximadamente
+entre dos de una malla a la siguiente, una razón cercana a 4 es lo que corresponde a un error $O(\Delta x^2)$. La
+primera razón se aparta más porque con 9 nodos la malla es muy gruesa y en las esquinas la temperatura del borde salta
+de un valor a otro. La malla de $3\times3$ ya
+da un resultado con un error cercano a $0.5\,\%$ en ese punto, pero describe la placa con solo nueve valores.
+
+En la malla de $63\times63$ la matriz tiene $3969^2\approx1.6\times10^7$ elementos, de los cuales solo el
+$0.12\,\%$ no son cero. Guardarla completa y aplicarle eliminación de Gauss desperdicia memoria y tiempo; por eso se
+usan matrices dispersas o métodos iterativos como el de Liebmann (Chapra y Canale, 2015, p.~666).
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{placa-temperatura.png}
+\caption{Temperatura en la placa del ejemplo 1.2 con $63\times63$ nodos interiores. Las líneas blancas son isotermas de
+10, 25, 50 y 75 °C. Figura generada con \texttt{codigo/placa\_malla\_fina.py}.}
+\label{fig:placa-temperatura}
+\end{figure}
+
+\begin{nota}[Una curiosidad que sirve de prueba]
+En los cinco cálculos del ejemplo 1.3 la temperatura del centro de la placa es exactamente $56.25$ °C, el promedio de
+las cuatro temperaturas de borde: $(100+0+75+50)/4$. La razón es la \textbf{superposición}: si se giran las
+condiciones de borde $90^\circ$, $180^\circ$ y $270^\circ$ y se suman las cuatro soluciones, el resultado es una placa
+con los cuatro bordes a $225$ °C, cuya solución es $225$ en todas partes; por simetría, las cuatro soluciones tienen el
+mismo valor en el centro, que entonces es $225/4$. Como la ecuación en diferencias también es lineal y la malla es
+simétrica, la propiedad se cumple con cualquier $n$ impar. Es una forma rápida de verificar un programa.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 1.4. Potencial eléctrico en un canal (propio, Electrónica)}
+Una región cuadrada sin carga está rodeada por cuatro electrodos: el superior a 10~V y los otros tres a 0~V. El
+potencial cumple $\nabla^2V=0$. Con $3\times3$ nodos interiores, calcule el potencial.
+
+\textbf{Solución.} Es el mismo problema del ejemplo 1.2 con otros valores de borde. Con
+\texttt{sistema\_laplace(T\_sup=10, T\_inf=0, T\_izq=0, T\_der=0, n=3)}:
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & $i=1$ & $i=2$ & $i=3$\\
+\midrule
+$j=3$ & 4.2857 & 5.2679 & 4.2857\\
+$j=2$ & 1.8750 & 2.5000 & 1.8750\\
+$j=1$ & 0.7143 & 0.9821 & 0.7143\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Análisis.} La solución es simétrica respecto a la vertical central, como los datos. En el centro
+$V=2.5$~V $=10/4$, de acuerdo con la nota anterior. El potencial cae rápidamente al alejarse del electrodo superior:
+en la fila de abajo es menor que 1~V. En un circuito impreso, esto indica qué tan bien un plano a 0~V apantalla una
+pista.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\texttt{codigo/laplace\_directo.py} implementa el algoritmo para una placa con valores fijos en los cuatro bordes:
+\codigo[firstline=10,lastline=35]{laplace_directo.py}
+Detalles a observar:
+\begin{itemize}[nosep]
+  \item Los índices \texttt{i} y \texttt{j} van de 1 a $n$, como en el libro; los valores 0 y $n+1$ corresponden al
+        borde. Así el código se lee igual que la ecuación 29.8.
+  \item Un vecino es de borde si alguno de sus índices vale 0 o $n+1$; su valor se suma a \texttt{b}. Si es interior, se
+        pone $-1$ en la columna correspondiente de \texttt{A}.
+  \item La función devuelve \texttt{A} y \texttt{b}; la solución se obtiene con \texttt{np.linalg.solve} para mallas
+        pequeñas o con \texttt{scipy.sparse.linalg.spsolve} para mallas grandes (\texttt{placa\_malla\_fina.py}).
+\end{itemize}
+La salida del programa para el ejemplo 1.2:
+\begin{salida}
+Temperaturas interiores (fila superior arriba):
+T13 =  78.5714  T23 =  76.1161  T33 =  69.6429
+T12 =  63.1696  T22 =  56.2500  T32 =  52.4554
+T11 =  42.8571  T21 =  33.2589  T31 =  33.9286
+\end{salida}
+
+\begin{cuidado}[El número de incógnitas crece muy rápido]
+Con $n$ nodos por lado hay $n^2$ incógnitas y la matriz tiene $n^4$ elementos. Con $n=100$ son 10\,000 incógnitas y
+$10^8$ elementos: 800 MB en doble precisión, casi todos ceros. Para mallas de ese tamaño no use
+\texttt{np.zeros((N, N))}; use matrices dispersas o el método de Liebmann del capítulo 2, que no guarda la matriz.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item Las EDP lineales de segundo orden se clasifican por el signo de $B^2-4AC$. Las elípticas describen estados
+        estacionarios y necesitan condiciones en todo el borde; las parabólicas y las hiperbólicas describen
+        propagación en el tiempo.
+  \item Las diferencias finitas centradas convierten la ecuación de Laplace en ``cada nodo es el promedio de sus cuatro
+        vecinos''. El error de truncamiento es $O(\Delta x^2)$: dividir el espaciamiento entre dos divide el error
+        aproximadamente entre cuatro.
+  \item El resultado es un sistema lineal grande, simétrico, disperso y diagonalmente dominante. Las dos primeras
+        propiedades permiten guardarlo con poca memoria; la última garantiza que Gauss-Seidel converge (Unidad 3).
+  \item Refinar la malla mejora la exactitud, pero el costo crece como $n^2$ incógnitas. En la práctica se resuelve
+        con dos mallas y se comparan los resultados, como en las unidades anteriores.
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Clasifique: (a) $3u_{xx}+2u_{xy}+5u_{yy}=0$; (b) $u_{xx}-4u_{xy}+4u_{yy}=0$; (c) $y\,u_{xx}+u_{yy}=0$.
+        \emph{Respuesta:} (a) $4-60<0$, elíptica; (b) $16-16=0$, parabólica; (c) $B^2-4AC=-4y$: elíptica si $y>0$,
+        hiperbólica si $y<0$ y parabólica en $y=0$.
+  \item Una placa cuadrada tiene $2\times2$ nodos interiores, el borde superior a 100 °C y los otros tres a 0 °C.
+        Plantee las cuatro ecuaciones y resuélvalas a mano usando la simetría.
+        \emph{Respuesta:} nodos superiores $37.5$ °C, inferiores $12.5$ °C.
+  \item Verifique a mano que la tabla del ejemplo 1.4 cumple la ecuación 29.8 en los nodos (1,1) y (2,3).
+        \emph{Respuesta:} $(0+0.9821+1.8750+0)/4=0.7143$; $(4.2857+4.2857+10+2.5)/4=5.2679$.
+\end{enumerate}

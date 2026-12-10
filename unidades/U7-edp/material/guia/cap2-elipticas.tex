@@ -1,0 +1,403 @@
+% ==================================================================
+\section{EDP elípticas: método de Liebmann, flujo de calor y condiciones de frontera}
+\lectura{Chapra y Canale (2015), cap.~29: método de Liebmann, sección 29.2.2 (pp.~666--667); variables
+secundarias, sección 29.2.3 (pp.~667--668); condiciones en la frontera, sección 29.3 (pp.~669--673).}
+% ==================================================================
+
+\subsection{Motivación}
+El capítulo 1 terminó con un sistema lineal que crece muy rápido: una malla de $100\times100$ nodos interiores da
+10\,000 ecuaciones y una matriz de $10^8$ elementos, casi todos nulos. Además, los problemas reales no siempre tienen
+todos los bordes a temperatura fija:
+\begin{itemize}[nosep]
+  \item \textbf{Electrónica:} un disipador tiene zonas que reciben calor (el transistor) y bordes que lo entregan; lo que
+        se quiere saber es la temperatura máxima y por dónde fluye el calor.
+  \item \textbf{Mecatrónica:} la carcasa de un actuador puede tener una cara aislada o una esquina redondeada; ninguna de
+        las dos encaja en el problema modelo del capítulo 1.
+  \item \textbf{Sistemas:} para rellenar una zona de una imagen (miles de píxeles) no se arma una matriz: se repite
+        ``cada píxel = promedio de sus vecinos'' hasta que los valores dejan de cambiar.
+\end{itemize}
+Este capítulo resuelve las tres necesidades: un método iterativo que no guarda la matriz (Liebmann), el cálculo del
+flujo de calor a partir de la temperatura, y el tratamiento de bordes aislados, irregulares y con fuentes de calor.
+
+\subsection{Fundamento matemático}
+\subsubsection*{Gauss-Seidel aplicado a la malla}
+En la Unidad 3 se vio que Gauss-Seidel despeja la incógnita de la diagonal de cada ecuación y usa de inmediato cada
+valor nuevo, y que converge si la matriz es diagonalmente dominante. La ecuación 29.8 ya está despejada:
+\[
+T_{i,j}=\frac{T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}}{4}\qquad\text{(Chapra y Canale, 2015, ec.~29.11, p.~666)},
+\]
+y su diagonal (4) es igual a la suma de los valores absolutos de los demás coeficientes ($1+1+1+1$), con desigualdad
+estricta en los nodos vecinos al borde. Por eso Gauss-Seidel converge (sección 11.2.1 del libro). Aplicado a una malla,
+Gauss-Seidel recibe el nombre de \textbf{método de Liebmann}.
+
+\subsubsection*{Sobrerrelajación}
+Como en la Unidad 3, la convergencia se acelera combinando el valor nuevo con el anterior (ec.~29.12):
+\[
+T_{i,j}^{\text{nuevo}}=\lambda\,T_{i,j}^{\text{nuevo}}+(1-\lambda)\,T_{i,j}^{\text{anterior}},\qquad 1\le\lambda<2 .
+\]
+Con $\lambda=1$ es Gauss-Seidel puro; con $1<\lambda<2$ se ``empuja'' cada corrección más allá del promedio.
+
+\subsubsection*{Criterio de parada}
+Se itera hasta que el error relativo porcentual aproximado de \textbf{todos} los nodos esté por debajo de
+$\varepsilon_s$ (ec.~29.13):
+\[
+(\varepsilon_a)_{i,j}=\left|\frac{T_{i,j}^{\text{nuevo}}-T_{i,j}^{\text{anterior}}}{T_{i,j}^{\text{nuevo}}}\right|100\,\% .
+\]
+
+\subsubsection*{Variables secundarias: el flujo de calor}
+La temperatura es la \textbf{variable principal}. El flujo de calor es una \textbf{variable secundaria} que se obtiene
+de ella con la ley de Fourier y diferencias centradas (Chapra y Canale, 2015, ecs.~29.14 a 29.18, pp.~667--668):
+\[
+q_x=-k'\,\frac{T_{i+1,j}-T_{i-1,j}}{2\Delta x},\qquad
+q_y=-k'\,\frac{T_{i,j+1}-T_{i,j-1}}{2\Delta y},\qquad
+q_n=\sqrt{q_x^2+q_y^2},
+\]
+\[
+\theta=\tan^{-1}\!\left(\frac{q_y}{q_x}\right)\ \text{si } q_x>0,\qquad
+\theta=\tan^{-1}\!\left(\frac{q_y}{q_x}\right)+\pi\ \text{si } q_x<0 ,
+\]
+y $\theta=90^\circ$ o $270^\circ$ si $q_x=0$, según el signo de $q_y$.
+
+\begin{nota}[Una diferencia con el libro]
+En Chapra y Canale (2015, p.~668) la ecuación 29.15 aparece como ``$q_x=\dots$'', pero contiene la diferencia en la
+dirección $y$: es la fórmula de $q_y$. El ejemplo 29.2 del libro la usa correctamente como $q_y$.
+\end{nota}
+
+\subsubsection*{Condición de Neumann: derivada conocida en el borde}
+Si en el borde se conoce el flujo, y no la temperatura, la temperatura del borde pasa a ser una incógnita. En el nodo
+$(0,j)$ del borde izquierdo la ecuación 29.8 necesita un vecino $T_{-1,j}$ que está fuera de la placa (ec.~29.19 y
+figura 29.7, p.~669):
+\[
+T_{1,j}+T_{-1,j}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0 .
+\]
+Ese \textbf{nodo imaginario} se elimina con la diferencia centrada de la derivada conocida,
+$\dfrac{\partial T}{\partial x}\approx\dfrac{T_{1,j}-T_{-1,j}}{2\Delta x}$, de donde
+$T_{-1,j}=T_{1,j}-2\Delta x\,\dfrac{\partial T}{\partial x}$. Al sustituir (ec.~29.20):
+\[
+2T_{1,j}-2\Delta x\,\frac{\partial T}{\partial x}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0 .
+\]
+Para un borde aislado, $\partial T/\partial x=0$ y el vecino interior simplemente cuenta dos veces. La aproximación
+conserva el error $O(\Delta x^2)$ porque usa una diferencia centrada.
+
+\subsubsection*{Fronteras irregulares}
+Cuando el borde no pasa por los nodos de la malla, el nodo vecino del borde está a una fracción de la distancia normal:
+$\alpha_1\Delta x$ a la izquierda, $\alpha_2\Delta x$ a la derecha, $\beta_1\Delta y$ abajo y $\beta_2\Delta y$
+arriba (figura 29.9, p.~671). Con diferencias de primera derivada en cada medio intervalo se llega a (ec.~29.24):
+\[
+\frac{2}{\Delta x^2}\left[\frac{T_{i-1,j}-T_{i,j}}{\alpha_1(\alpha_1+\alpha_2)}+\frac{T_{i+1,j}-T_{i,j}}{\alpha_2(\alpha_1+\alpha_2)}\right]
++\frac{2}{\Delta y^2}\left[\frac{T_{i,j-1}-T_{i,j}}{\beta_1(\beta_1+\beta_2)}+\frac{T_{i,j+1}-T_{i,j}}{\beta_2(\beta_1+\beta_2)}\right]=0 .
+\]
+Si todos los coeficientes valen 1, se recupera el laplaciano de cinco puntos.
+
+\subsubsection*{Ecuación de Poisson}
+Con una fuente de calor $Q$ (potencia por unidad de volumen) en una placa de conductividad $k$, el balance del
+capítulo 1 da $\nabla^2T=-Q/k$, que es la ecuación de Poisson (ec.~29.7, p.~664) con $f=-Q/k$. Con $\Delta x=\Delta y=h$:
+\[
+4T_{i,j}-\left(T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}\right)=\frac{h^2\,Q_{i,j}}{k}.
+\]
+La matriz es la misma que la de Laplace; solo cambia el vector $b$.
+
+\subsection{Método y algoritmo}
+\begin{definicion}{Algoritmo de Liebmann}
+\begin{enumerate}[nosep]
+  \item Datos: malla con los valores de borde, estimación inicial del interior (por ejemplo, ceros), $\lambda$,
+        $\varepsilon_s$ y un número máximo de iteraciones.
+  \item Repetir:
+    \begin{enumerate}[nosep]
+      \item Para $j=1,\dots,n$ y, dentro, $i=1,\dots,m$: guardar el valor anterior, calcular el promedio de los cuatro
+            vecinos (con los valores más recientes), aplicar la sobrerrelajación y calcular $(\varepsilon_a)_{i,j}$.
+      \item Si el mayor $(\varepsilon_a)_{i,j}$ es menor que $\varepsilon_s$, terminar.
+    \end{enumerate}
+  \item Calcular las variables secundarias (flujos) si se necesitan.
+\end{enumerate}
+Los nodos de un borde con derivada conocida se incluyen en el recorrido con su propia ecuación (29.20).
+\end{definicion}
+
+\subsection{Ejemplos resueltos}
+\begin{ejemplo}{Ejemplo 2.1. Placa caliente con el método de Liebmann}
+Resuelva la placa del ejemplo 1.2 (bordes a 100, 0, 75 y 50 °C) con Liebmann, $\lambda=1.5$ y $\varepsilon_s=1\,\%$
+(Chapra y Canale, 2015, ejemplo 29.1, pp.~666--667).
+
+\textbf{Paso 1. Primera iteración, fila $j=1$.} Todos los valores iniciales son 0.
+\begin{align*}
+T_{11}&=\frac{0+75+0+0}{4}=18.75 &&\Rightarrow\ T_{11}=1.5(18.75)+(1-1.5)(0)=28.125\\
+T_{21}&=\frac{0+28.125+0+0}{4}=7.03125 &&\Rightarrow\ T_{21}=1.5(7.03125)-0.5(0)=10.54688\\
+T_{31}&=\frac{50+10.54688+0+0}{4}=15.13672 &&\Rightarrow\ T_{31}=1.5(15.13672)=22.70508
+\end{align*}
+Observe que $T_{21}$ ya usa el $T_{11}$ calculado un renglón antes: eso es lo que distingue a Gauss-Seidel de Jacobi.
+
+\textbf{Paso 2. Resto de la primera iteración.} Con las filas $j=2$ y $j=3$:
+$T_{12}=38.67188$, $T_{22}=18.45703$, $T_{32}=34.18579$, $T_{13}=80.12695$, $T_{23}=74.46899$, $T_{33}=96.99554$.
+Como todos los valores anteriores eran 0, todos los errores de esta iteración son $100\,\%$.
+
+\textbf{Paso 3. Segunda iteración.}
+$T_{11}=32.51953$, $T_{21}=22.35718$, $T_{31}=28.60107$, $T_{12}=57.95288$, $T_{22}=61.63330$, $T_{32}=71.86832$,
+$T_{13}=75.21973$, $T_{23}=87.95872$, $T_{33}=67.68737$. El error en el nodo (1,1) es
+\[
+(\varepsilon_a)_{1,1}=\frac{32.51953-28.12500}{32.51953}\,100\,\%=13.5\,\%>1\,\%,
+\]
+así que se continúa.
+
+\textbf{Paso 4. Convergencia.} En la novena iteración el error máximo es $0.71\,\%<1\,\%$:
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & $i=1$ & $i=2$ & $i=3$\\
+\midrule
+$j=3$ & 78.58717 & 76.06401 & 69.71051\\
+$j=2$ & 63.21151 & 56.11237 & 52.33998\\
+$j=1$ & 43.00060 & 33.29754 & 33.88506\\
+\bottomrule
+\end{tabular}
+\end{center}
+Estos valores coinciden con los del libro (figura 29.5) hasta la cuarta cifra decimal; la quinta difiere en una unidad
+por el redondeo de los cálculos intermedios del libro.
+
+\textbf{Paso 5. Comparación con la solución exacta del sistema.} En el capítulo 1 se obtuvo $T_{11}=42.8571$ y
+$T_{22}=56.2500$. Liebmann se detuvo con diferencias de $0.14$ °C ($0.3\,\%$). El criterio $\varepsilon_s=1\,\%$ mide
+cuánto cambió cada valor en la última iteración, no qué tan lejos está de la solución; con iteraciones que convergen
+despacio, la distancia real puede ser mayor que el último cambio.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.2. Elección del factor de sobrerrelajación (propio)}
+¿Cuántas iteraciones necesita Liebmann para la placa del ejemplo 2.1 según el valor de $\lambda$? Use
+$\varepsilon_s=0.01\,\%$ y dos mallas: $3\times3$ y $15\times15$ nodos interiores.
+
+\textbf{Solución.} El programa \texttt{codigo/liebmann\_lambda.py} repite el cálculo para $\lambda=1.00, 1.05, \dots, 1.95$
+(extracto):
+\begin{salida}
+ lam   it(3x3)  it(15x15)
+1.00       16        178
+1.20        9        127
+1.50       17         69
+1.65       26         42
+1.70       30         37
+1.75       36         43
+1.90       97        105
+1.95      194        222
+\end{salida}
+\textbf{Análisis.} Para cada malla hay un $\lambda$ que minimiza las iteraciones: cerca de $1.2$ en la malla de
+$3\times3$ y cerca de $1.7$ en la de $15\times15$. En la malla fina, el $\lambda$ adecuado reduce las iteraciones de 178
+a 37, casi cinco veces menos. Un $\lambda$ demasiado cercano a 2 vuelve a ser lento. Para la placa cuadrada con
+$n\times n$ nodos interiores se puede demostrar que el óptimo es $\lambda=2/\bigl(1+\sin\frac{\pi}{n+1}\bigr)$, que
+da $1.17$ y $1.67$, de acuerdo con la tabla (la teoría de la sobrerrelajación está en Burden y Faires, 2010,
+sección 7.4). Por eso el $\lambda=1.5$ del libro no es el mejor para la malla de $3\times3$: necesita 17 iteraciones
+con $\varepsilon_s=0.01\,\%$, frente a 9 con $\lambda=1.2$.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{liebmann-lambda.png}
+\caption{Iteraciones de Liebmann hasta $\varepsilon_a<0.01\,\%$ según el factor de sobrerrelajación. Figura generada
+con \texttt{codigo/liebmann\_lambda.py}.}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 2.3. Flujo de calor en la placa}
+La placa del ejemplo 2.1 mide 40 cm $\times$ 40 cm y es de aluminio, $k'=0.49$ cal/(s$\cdot$cm$\cdot$°C). Calcule el
+flujo de calor en los nodos interiores (Chapra y Canale, 2015, ejemplo 29.2, p.~668).
+
+\textbf{Paso 1. Nodo (1,1).} $\Delta x=\Delta y=10$ cm. Los vecinos horizontales son $T_{21}=33.29755$ y
+$T_{01}=75$; los verticales, $T_{12}=63.21152$ y $T_{10}=0$:
+\[
+q_x=-0.49\,\frac{33.29755-75}{2(10)}=1.022\ \frac{\text{cal}}{\text{cm}^2\cdot\text{s}},\qquad
+q_y=-0.49\,\frac{63.21152-0}{2(10)}=-1.549\ \frac{\text{cal}}{\text{cm}^2\cdot\text{s}}.
+\]
+\textbf{Paso 2. Magnitud y dirección.}
+\[
+q_n=\sqrt{1.022^2+(-1.549)^2}=1.856\ \frac{\text{cal}}{\text{cm}^2\cdot\text{s}},\qquad
+\theta=\tan^{-1}\frac{-1.549}{1.022}=-0.98758\ \text{rad}=-56.58^\circ .
+\]
+El flujo apunta hacia abajo y a la derecha. (Sin redondear $q_x$ y $q_y$, el programa da $q_n=1.855$.)
+
+\textbf{Paso 3. Todos los nodos.} \texttt{codigo/flujo\_calor.py} aplica las mismas fórmulas a toda la malla:
+\begin{salida}
+nodo     qx       qy       qn     theta (°)
+(1,3)   -0.026   -0.901   0.902    -91.66
+(2,3)    0.217   -1.075   1.097    -78.57
+(3,3)    0.639   -1.168   1.331    -61.33
+(1,2)    0.463   -0.872   0.987    -62.04
+(2,2)    0.266   -1.048   1.081    -75.74
+(3,2)    0.150   -0.878   0.890    -80.32
+(1,1)    1.022   -1.549   1.855    -56.59
+(2,1)    0.223   -1.375   1.393    -80.77
+(3,1)   -0.409   -1.282   1.346   -107.70
+\end{salida}
+\textbf{Análisis.} Todos los flujos tienen componente $q_y$ negativa: el calor baja hacia el borde a 0 °C. El mayor
+flujo está en la esquina inferior izquierda, entre el borde a 75 °C y el borde a 0 °C, donde el gradiente es mayor. En
+(3,1) el flujo tiene $q_x<0$: ahí el calor va hacia la izquierda, porque el nodo (2,1) está más frío que el borde
+derecho a 50 °C. Para $q_x<0$ el ángulo se calcula con la ecuación 29.18 (se suma $\pi$); \texttt{np.arctan2} lo hace
+automáticamente y entrega el ángulo entre $-180^\circ$ y $180^\circ$.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{flujo-calor.png}
+\caption{Temperaturas y flujo de calor (flechas proporcionales a $q_n$) en la placa del ejemplo 2.1. Comparar con la
+figura 29.6 de Chapra y Canale (2015, p.~668). Figura generada con \texttt{codigo/flujo\_calor.py}.}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 2.4. Placa con el borde inferior aislado}
+Repita el ejemplo 2.1 con el borde inferior aislado (Chapra y Canale, 2015, ejemplo 29.3, pp.~669--670).
+
+\textbf{Paso 1. Ecuación de los nodos del borde aislado.} En $j=0$ la derivada $\partial T/\partial y$ es cero. Con el
+nodo imaginario $T_{i,-1}=T_{i,1}$:
+\[
+T_{i+1,0}+T_{i-1,0}+2T_{i,1}-4T_{i,0}=0 .
+\]
+\textbf{Paso 2. Nodo (1,0).} Su vecino izquierdo es el borde a 75 °C:
+$4T_{10}-T_{20}-2T_{11}=75$.
+
+\textbf{Paso 3. Sistema.} Ahora son 12 incógnitas: $T_{10},T_{20},T_{30}$ y las nueve interiores. Los nodos de la fila
+$j=1$ ya no tienen un vecino conocido abajo, sino las incógnitas de la fila $j=0$. Con la numeración fila por fila
+desde $j=0$, la matriz es la del libro (p.~670), con $-2$ en las tres primeras filas.
+
+\textbf{Paso 4. Solución} (\texttt{codigo/placa\_aislada.py}), en °C:
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & $i=1$ & $i=2$ & $i=3$\\
+\midrule
+$j=3$ & 83.41 & 82.63 & 74.26\\
+$j=2$ & 76.02 & 72.84 & 64.42\\
+$j=1$ & 72.81 & 68.31 & 60.57\\
+$j=0$ & 71.91 & 67.01 & 59.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+Coinciden con el libro excepto $T_{12}$: el libro da $76.01$ y el valor es $76.0151$, que se redondea a $76.02$.
+
+\textbf{Análisis.} Toda la placa está más caliente que en el ejemplo 2.1, porque el calor ya no puede salir por abajo:
+solo sale por el borde derecho a 50 °C. Por eso el flujo se desvía a la derecha y corre paralelo a la pared aislada
+(figura 29.8 del libro). En el borde aislado las isotermas llegan perpendiculares.
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 2.5. Placa con una esquina redondeada}
+La esquina inferior izquierda de la placa es un arco de circunferencia a 75 °C y el borde inferior también está a
+75 °C. El nodo (1,1) queda a $0.732\,\Delta x$ del arco por la izquierda y por abajo (Chapra y Canale, 2015,
+ejemplo 29.4 y figura 29.9, pp.~671--672).
+
+\textbf{Paso 1. Coeficientes.} $\alpha_1=\beta_1=0.732$, $\alpha_2=\beta_2=1$, $\Delta x=\Delta y$:
+\[
+\frac{2}{\alpha_1(\alpha_1+\alpha_2)}=\frac{2}{0.732(1.732)}=1.5775,\qquad
+\frac{2}{\alpha_2(\alpha_1+\alpha_2)}=\frac{2}{1.732}=1.1547 .
+\]
+\textbf{Paso 2. Ecuación del nodo (1,1).} La suma de los cuatro coeficientes es $2(1.5775+1.1547)=5.4644$. Para que el
+nodo tenga coeficiente 4, como en el laplaciano estándar, se multiplica por $4/5.4644$:
+\[
+4T_{11}-0.8453\,T_{21}-0.8453\,T_{12}=1.1547\,T_{01}+1.1547\,T_{10}=1.1547(75)+1.1547(75)=173.2 .
+\]
+\textbf{Paso 3. Solución} (\texttt{codigo/frontera\_irregular.py}), en °C:
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & $i=1$ & $i=2$ & $i=3$\\
+\midrule
+$j=3$ & 83.93 & 83.48 & 75.00\\
+$j=2$ & 77.23 & 75.00 & 66.52\\
+$j=1$ & 75.00 & 72.77 & 66.07\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ejemplo}
+
+\begin{nota}[Diferencias con el libro]
+\begin{itemize}[nosep]
+  \item El texto del ejemplo 29.4 (p.~672) da $T_{12}=74.23$, pero la figura 29.10 muestra $77.23$, que es el valor que
+        resulta del sistema.
+  \item El libro obtiene $T_{11}=74.98$ y $T_{21}=72.76$ porque usa el coeficiente redondeado $0.845$; con $0.8453$ se
+        obtiene $75.00$ y $72.77$.
+  \item En la matriz impresa del libro la última fila termina en $-4$; debe ser $+4$, como en todas las demás filas.
+\end{itemize}
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 2.6. Ecuación de Poisson: disipador de un transistor (propio, Electrónica)}
+Una placa de aluminio de 10 cm $\times$ 10 cm y 0.2 cm de espesor ($k=2.37$ W/(cm$\cdot$°C)) tiene los cuatro bordes a
+25 °C, sujetos a un marco refrigerado. Un transistor disipa $P=10$ W en la zona central $4\le x,y\le6$ cm. Se supone que
+las caras de la placa no pierden calor. Estime la temperatura máxima.
+
+\textbf{Paso 1. Modelo.} $\nabla^2T=-Q/k$, con $Q$ la potencia por unidad de volumen en la zona del transistor y 0
+fuera de ella.
+
+\textbf{Paso 2. Malla.} $h=0.25$ cm, $39\times39=1521$ nodos interiores. Hay $9\times9=81$ nodos en la zona del
+transistor. Cada nodo representa un área $h^2$, así que se toma $Q=P/(81\,h^2\cdot0.2)=9.8765$ W/cm$^3$; de este modo la
+potencia total del modelo discreto es exactamente 10 W.
+
+\textbf{Paso 3. Sistema.} Se usa la función del capítulo 1 con los cuatro bordes a 25 °C y se suma
+$h^2Q/k$ al vector $b$ en los nodos del transistor:
+\codigo[firstline=32,lastline=34]{poisson_disipador.py}
+\textbf{Paso 4. Resultado.}
+\begin{salida}
+Temperatura máxima: 31.52 °C en el centro (x, y) = (5, 5) cm
+Temperatura en (5, 8) cm: 26.93 °C
+\end{salida}
+\textbf{Análisis.} El transistor eleva la temperatura de la placa $6.5$ °C por encima del marco. Como el problema es
+lineal, el aumento es proporcional a la potencia: con 20 W serían 13 °C. En una placa real las caras también entregan
+calor al aire por convección, de modo que la temperatura real sería menor; el modelo da una cota superior útil para
+verificar que el transistor no supere su temperatura máxima de operación.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{poisson-disipador.png}
+\caption{Temperatura en el disipador del ejemplo 2.6. El recuadro marca la zona del transistor. Figura generada con
+\texttt{codigo/poisson\_disipador.py}.}
+\end{figure}
+
+\subsection{Implementación en Python}
+\texttt{codigo/liebmann.py} trabaja directamente sobre la malla, sin armar la matriz:
+\codigo[firstline=10,lastline=32]{liebmann.py}
+Detalles a observar:
+\begin{itemize}[nosep]
+  \item El arreglo \texttt{T} incluye los bordes (filas y columnas $0$ y $n+1$); los ciclos solo recorren el interior,
+        así que los valores de borde nunca se modifican.
+  \item El arreglo se modifica en el lugar: cada valor nuevo queda disponible para el nodo siguiente. Eso es
+        Gauss-Seidel.
+  \item Si un valor es 0, el error relativo no se puede calcular y ese nodo no se tiene en cuenta en esa iteración.
+  \item Si se alcanza \texttt{max\_iter} sin cumplir el criterio, la función se detiene con un mensaje en lugar de
+        devolver un resultado que no convergió.
+\end{itemize}
+La salida para el ejemplo 2.1:
+\begin{salida}
+Iteraciones: 9, error máximo en la última: 0.71 %
+T13 = 78.58717  T23 = 76.06401  T33 = 69.71051
+T12 = 63.21151  T22 = 56.11237  T32 = 52.33998
+T11 = 43.00060  T21 = 33.29754  T31 = 33.88506
+\end{salida}
+El programa \texttt{codigo/flujo\_calor.py} calcula el flujo en toda la malla a la vez, con operaciones de
+arreglos en lugar de ciclos:
+\codigo[firstline=14,lastline=23]{flujo_calor.py}
+
+\begin{cuidado}[Liebmann en Python puro es lento con mallas grandes]
+Cada iteración recorre todos los nodos con dos ciclos \texttt{for}, que en Python son lentos. El programa es ideal para
+entender el método y para mallas de cientos de nodos. Para decenas de miles de nodos conviene armar la matriz dispersa y
+usar \texttt{scipy.sparse.linalg.spsolve}, como en los ejemplos 1.3 y 2.6.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{itemize}
+  \item El método de Liebmann es Gauss-Seidel aplicado a la ecuación laplaciana en diferencias. No guarda la matriz y
+        siempre converge, porque el sistema es diagonalmente dominante.
+  \item La sobrerrelajación reduce mucho el número de iteraciones, pero el mejor $\lambda$ depende de la malla: se
+        acerca a 2 a medida que la malla se refina.
+  \item $\varepsilon_s$ controla el cambio entre iteraciones. El resultado tiene entonces tres errores: el de
+        truncamiento de la malla ($O(h^2)$), el de detener la iteración y el de redondeo.
+  \item Las variables secundarias, como el flujo de calor, se obtienen de la variable principal con diferencias
+        centradas. A menudo son las que el ingeniero necesita.
+  \item Un borde con derivada conocida agrega incógnitas y se trata con un nodo imaginario; un borde irregular, con
+        coeficientes que dependen de la distancia al borde. Las fuentes internas (Poisson) solo cambian el vector $b$.
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Una placa con $2\times2$ nodos interiores tiene el borde superior a 100 °C, el izquierdo a 50 °C y los otros
+        dos a 0 °C. Haga dos iteraciones de Liebmann con $\lambda=1$, en el orden (1,1), (2,1), (1,2), (2,2), partiendo
+        de ceros. Compare con la solución exacta.
+        \emph{Respuesta:} iteración 1: $12.5$, $3.125$, $40.625$, $35.9375$; iteración 2: $23.4375$, $14.84375$,
+        $52.34375$, $41.796875$; exacta: $31.25$, $18.75$, $56.25$, $43.75$.
+  \item Con las temperaturas del ejemplo 2.1, calcule el flujo de calor en el nodo (2,2).
+        \emph{Respuesta:} $q_x=0.266$, $q_y=-1.048$ cal/(cm$^2\cdot$s), $q_n=1.081$, $\theta=-75.74^\circ$.
+  \item Calcule con la fórmula $\lambda=2/\bigl(1+\sin\frac{\pi}{n+1}\bigr)$ el factor óptimo para $n=3$, $7$ y
+        $15$ nodos por lado. \emph{Respuesta:} $1.1716$, $1.4465$, $1.6735$.
+  \item En el ejemplo 2.6, ¿qué potencia máxima puede disipar el transistor si la placa no debe superar 60 °C?
+        \emph{Respuesta:} el aumento es proporcional a $P$: $10\cdot(60-25)/6.52\approx53.7$ W.
+\end{enumerate}

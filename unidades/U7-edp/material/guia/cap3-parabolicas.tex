@@ -1,0 +1,408 @@
+% ==================================================================
+\section{EDP parabólicas: la ecuación de conducción del calor}
+\lectura{Chapra y Canale (2015), cap.~30: la ecuación de conducción de calor, sección 30.1 (p.~678); métodos
+explícitos, sección 30.2 (pp.~679--681); método implícito simple, sección 30.3 (pp.~682--684); método de
+Crank-Nicolson, sección 30.4 (pp.~684--686).}
+% ==================================================================
+
+\subsection{Motivación}
+Las EDP elípticas del capítulo 2 describen el estado final, cuando ya nada cambia. Muchas preguntas de ingeniería
+son sobre el camino hacia ese estado:
+\begin{itemize}[nosep]
+  \item \textbf{Mecatrónica:} cuando un motor arranca, ¿cuánto tarda en calentarse el soporte o el eje que lo une al
+        resto de la máquina? ¿Llega un sensor de temperatura a su límite antes de que actúe la protección?
+  \item \textbf{Electrónica:} en un pulso de corriente, ¿cuánto sube la temperatura de una pista o de la unión de un
+        semiconductor? La difusión de dopantes en el silicio también sigue la ecuación de calor.
+  \item \textbf{Sistemas:} la ecuación de calor es el modelo de difusión más simple; aplicada a una imagen la suaviza
+        (difumina el ruido) y es la base de muchos filtros.
+\end{itemize}
+En estos problemas la incógnita depende de la posición y del tiempo, $T(x,t)$. La ecuación resultante es parabólica
+y, a diferencia de las elípticas, su solución avanza en el tiempo como la de una EDO.
+
+\subsection{Fundamento matemático}
+\subsubsection*{La ecuación de conducción del calor}
+Se considera una barra larga y delgada, aislada excepto en sus extremos (Chapra y Canale, 2015, figura 30.1,
+p.~678). El balance de un elemento ahora incluye el calor que se almacena en él durante $\Delta t$:
+entradas $-$ salidas $=$ acumulación,
+\[
+q(x)\,\Delta y\,\Delta z\,\Delta t-q(x+\Delta x)\,\Delta y\,\Delta z\,\Delta t=\Delta x\,\Delta y\,\Delta z\,\rho C\,\Delta T .
+\]
+Al dividir entre el volumen $\Delta x\,\Delta y\,\Delta z$ y entre $\Delta t$, y tomar el límite, resulta
+$-\partial q/\partial x=\rho C\,\partial T/\partial t$. Con la ley de Fourier, $q=-k\rho C\,\partial T/\partial x$,
+se llega a la \textbf{ecuación de conducción del calor} (ec.~30.1):
+\[
+k\,\frac{\partial^2T}{\partial x^2}=\frac{\partial T}{\partial t},
+\]
+donde $k$ es la difusividad térmica (cm$^2$/s). Para tener una solución única hacen falta una \textbf{condición
+inicial}, la temperatura de toda la barra en $t=0$, y una \textbf{condición de frontera} en cada extremo. La malla
+está cerrada en $x$ pero \textbf{abierta en el tiempo} (figura 30.2, p.~679): la solución se calcula paso a paso.
+
+\subsubsection*{Notación}
+$T_i^l\approx T(x_i,t_l)$, con $x_i=i\,\Delta x$ y $t_l=l\,\Delta t$. El superíndice es el tiempo, no una potencia.
+Los nodos $i=0$ y $i=m+1$ son los extremos; los interiores son $i=1,\dots,m$.
+
+\subsubsection*{Convergencia y estabilidad}
+Al resolver una EDP que cambia en el tiempo aparecen dos preguntas distintas (Chapra y Canale, 2015, sección 30.2.1,
+p.~681):
+\begin{itemize}[nosep]
+  \item \textbf{Convergencia:} cuando $\Delta x$ y $\Delta t$ tienden a cero, ¿la solución numérica tiende a la
+        verdadera?
+  \item \textbf{Estabilidad:} los errores (de redondeo o de truncamiento) que se cometen en un paso, ¿se atenúan o
+        se amplifican en los pasos siguientes?
+\end{itemize}
+Un método inestable no sirve aunque sea consistente: sus errores crecen sin límite. Es el mismo fenómeno que se vio con
+Euler en el circuito RC de la Unidad 6.
+
+\subsection{Métodos y algoritmos}
+\subsubsection*{Método explícito}
+La segunda derivada en el espacio se aproxima con una diferencia centrada en el tiempo $l$ (ec.~30.2, error
+$O(\Delta x^2)$) y la derivada en el tiempo con una diferencia hacia adelante (ec.~30.3, error $O(\Delta t)$):
+\[
+k\,\frac{T_{i+1}^l-2T_i^l+T_{i-1}^l}{\Delta x^2}=\frac{T_i^{l+1}-T_i^l}{\Delta t}\qquad\text{(ec.~30.4)}.
+\]
+\begin{definicion}{Método explícito (ec.~30.5, p.~679)}
+\[
+T_i^{l+1}=T_i^l+\lambda\left(T_{i+1}^l-2T_i^l+T_{i-1}^l\right),\qquad \lambda=\frac{k\,\Delta t}{(\Delta x)^2}.
+\]
+Es estable y convergente si (ec.~30.6, p.~681)
+\[
+\lambda\le\frac12\qquad\Longleftrightarrow\qquad\Delta t\le\frac12\,\frac{(\Delta x)^2}{k}.
+\]
+Con $\lambda<1/4$ los errores no oscilan, y $\lambda=1/6$ tiende a minimizar el error de truncamiento.
+\end{definicion}
+La temperatura nueva de cada nodo se calcula directamente con tres valores del tiempo anterior (molécula de la
+figura 30.3, p.~680). Como señalan Chapra y Canale (2015, p.~680), es el método de Euler aplicado al sistema de EDO que
+resulta de discretizar solo el espacio.
+
+La condición de estabilidad es una limitación seria: si se divide $\Delta x$ entre 2 para mejorar la exactitud
+espacial, $\Delta t$ debe dividirse entre 4 y hay el doble de nodos, de modo que el trabajo se multiplica por 8
+(p.~681).
+
+\subsubsection*{Método implícito simple}
+La segunda derivada se evalúa en el tiempo nuevo $l+1$ (ec.~30.7):
+\[
+k\,\frac{T_{i+1}^{l+1}-2T_i^{l+1}+T_{i-1}^{l+1}}{\Delta x^2}=\frac{T_i^{l+1}-T_i^l}{\Delta t}.
+\]
+\begin{definicion}{Método implícito simple (ecs.~30.8, 30.10 y 30.11, pp.~682--683)}
+Para los nodos interiores,
+\[
+-\lambda T_{i-1}^{l+1}+(1+2\lambda)\,T_i^{l+1}-\lambda T_{i+1}^{l+1}=T_i^l .
+\]
+En el primer y el último nodo interior, el valor conocido del extremo pasa al lado derecho:
+\[
+(1+2\lambda)\,T_1^{l+1}-\lambda T_2^{l+1}=T_1^l+\lambda f_0(t^{l+1}),\qquad
+-\lambda T_{m-1}^{l+1}+(1+2\lambda)\,T_m^{l+1}=T_m^l+\lambda f_{m+1}(t^{l+1}).
+\]
+\end{definicion}
+Cada ecuación tiene tres incógnitas, así que en cada paso se resuelve un sistema de $m$ ecuaciones. El sistema es
+\textbf{tridiagonal}: se resuelve con el algoritmo de Thomas de la Unidad 3 en un número de operaciones proporcional a
+$m$. El método es \textbf{incondicionalmente estable}, pero su exactitud en el tiempo es de primer orden (p.~684).
+
+\subsubsection*{Método de Crank-Nicolson}
+Para tener segundo orden también en el tiempo, las diferencias se centran en el instante intermedio $t^{l+1/2}$: la
+derivada temporal $(T_i^{l+1}-T_i^l)/\Delta t$ es una diferencia centrada en ese instante (ec.~30.12) y la segunda
+derivada espacial se toma como el promedio de sus valores en $t^l$ y $t^{l+1}$ (ec.~30.13).
+\begin{definicion}{Método de Crank-Nicolson (ecs.~30.14 a 30.16, pp.~684--685)}
+\[
+-\lambda T_{i-1}^{l+1}+2(1+\lambda)\,T_i^{l+1}-\lambda T_{i+1}^{l+1}=\lambda T_{i-1}^l+2(1-\lambda)\,T_i^l+\lambda T_{i+1}^l .
+\]
+En el primer nodo interior,
+\[
+2(1+\lambda)T_1^{l+1}-\lambda T_2^{l+1}=\lambda f_0(t^l)+2(1-\lambda)T_1^l+\lambda T_2^l+\lambda f_0(t^{l+1}),
+\]
+y en forma análoga en el último.
+\end{definicion}
+El sistema sigue siendo tridiagonal y el costo por paso es el mismo que el del implícito simple, pero el error es
+$O(\Delta x^2)+O(\Delta t^2)$. En el tiempo, el método equivale a la regla del trapecio de la Unidad 5 aplicada a la
+derivada temporal.
+
+\begin{nota}[Una diferencia con el libro]
+En la copia consultada, la ecuación 30.16 (p.~685) no muestra varios símbolos $\lambda$ y su primer término aparece
+como $T_{m+1}^{l+1}$, que es el extremo conocido; debe ser $T_{m-1}^{l+1}$. La forma correcta, simétrica de la 30.15,
+es
+$-\lambda T_{m-1}^{l+1}+2(1+\lambda)T_m^{l+1}=\lambda f_{m+1}(t^l)+2(1-\lambda)T_m^l+\lambda T_{m-1}^l+\lambda f_{m+1}(t^{l+1})$.
+\end{nota}
+
+\subsubsection*{Extremos con derivada conocida}
+Como en el capítulo 2, un extremo aislado o con flujo conocido se trata con un nodo imaginario (sección 30.2.2,
+p.~681). En el extremo derecho aislado, $T_{m+1}=T_{m-1}$, y el nodo $m$ pasa a ser una incógnita más; en su ecuación,
+el vecino $T_{m-1}$ aparece multiplicado por 2.
+
+\begin{definicion}{Algoritmo para un problema parabólico en una dimensión}
+\begin{enumerate}[nosep]
+  \item Datos: $k$, longitud $L$, $\Delta x$, $\Delta t$, tiempo final, temperatura inicial y condiciones en los
+        extremos. Calcular $\lambda=k\,\Delta t/\Delta x^2$.
+  \item Si el método es explícito, verificar $\lambda\le1/2$.
+  \item Para cada paso de tiempo:
+    \begin{itemize}[nosep]
+      \item explícito: aplicar la ecuación 30.5 a todos los nodos interiores;
+      \item implícito o Crank-Nicolson: armar las tres diagonales y el lado derecho con los valores del paso
+            anterior y los extremos, y resolver con el algoritmo de Thomas.
+    \end{itemize}
+  \item Verificar el resultado repitiendo con $\Delta x$ y $\Delta t$ más pequeños.
+\end{enumerate}
+\end{definicion}
+
+\subsection{Ejemplos resueltos}
+\begin{ejemplo}{Ejemplo 3.1. Barra de aluminio con el método explícito}
+Una barra de aluminio de 10 cm tiene $k'=0.49$ cal/(s$\cdot$cm$\cdot$°C), $C=0.2174$ cal/(g$\cdot$°C) y
+$\rho=2.7$ g/cm$^3$. En $t=0$ toda la barra está a 0 °C y desde ese instante los extremos se mantienen a
+$T(0)=100$ °C y $T(10)=50$ °C. Con $\Delta x=2$ cm y $\Delta t=0.1$ s, calcule la temperatura en $t=0.1$ y $0.2$ s
+(Chapra y Canale, 2015, ejemplo 30.1, p.~680).
+
+\textbf{Paso 1. Parámetros.} $k=k'/(\rho C)=0.49/(2.7\times0.2174)=0.835$ cm$^2$/s y
+$\lambda=0.835(0.1)/2^2=0.020875<1/2$: el método es estable.
+
+\textbf{Paso 2. $t=0.1$ s.} Nodos interiores en $x=2,4,6,8$ cm:
+\begin{align*}
+T_1^1&=0+0.020875\,[0-2(0)+100]=2.0875, & T_2^1&=0+0.020875\,[0-2(0)+0]=0,\\
+T_3^1&=0, & T_4^1&=0+0.020875\,[50-2(0)+0]=1.0438 .
+\end{align*}
+\textbf{Paso 3. $t=0.2$ s.}
+\begin{align*}
+T_1^2&=2.0875+0.020875\,[0-2(2.0875)+100]=4.0878,\\
+T_2^2&=0+0.020875\,[0-2(0)+2.0875]=0.043577,\\
+T_3^2&=0+0.020875\,[1.0438-2(0)+0]=0.021788,\\
+T_4^2&=1.0438+0.020875\,[50-2(1.0438)+0]=2.0439 .
+\end{align*}
+\textbf{Análisis.} En el primer paso solo cambian los nodos vecinos de los extremos; el calor ``avanza'' un nodo por
+paso. La figura~\ref{fig:calor-explicito} compara el método con la solución analítica en $t=3$, 6, 9 y 12 s: con
+$\lambda$ pequeño la coincidencia es muy buena.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{calor-explicito.png}
+\caption{Ejemplo 3.1: método explícito ($\Delta x=2$ cm, $\Delta t=0.1$ s) y solución analítica. Figura generada con
+\texttt{codigo/comparacion\_calor.py}.}
+\label{fig:calor-explicito}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 3.2. Inestabilidad del método explícito}
+Repita el ejemplo 3.1 con $\lambda=0.735$, es decir, $\Delta t=0.735\cdot2^2/0.835=3.52$ s (Chapra y Canale, 2015,
+figura 30.5, p.~681).
+
+\textbf{Solución.} Como $\lambda>1/2$, la condición 30.6 no se cumple. En el primer paso,
+$T_1^1=0+0.735(0-0+100)=73.5$ °C, un valor que ya no se parece al de la barra real; en los pasos siguientes aparecen
+oscilaciones de un nodo a otro que crecen sin límite (figura~\ref{fig:calor-inestable}): a los 12 pasos hay
+temperaturas de más de 1000 °C y de menos de $-1000$ °C, aunque los extremos solo están a 100 y 50 °C.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{calor-inestable.png}
+\caption{Método explícito con $\lambda=0.735$: los errores se amplifican en cada paso. Figura generada con
+\texttt{codigo/comparacion\_calor.py}.}
+\label{fig:calor-inestable}
+\end{figure}
+
+\begin{ejemplo}{Ejemplo 3.3. La barra con el método implícito simple}
+Resuelva el ejemplo 3.1 con el método implícito simple (Chapra y Canale, 2015, ejemplo 30.2, pp.~683--684).
+
+\textbf{Paso 1. Coeficientes.} $\lambda=0.020875$; diagonal $1+2\lambda=1.04175$.
+
+\textbf{Paso 2. Sistema para $t=0.1$ s.} El primer nodo recibe $\lambda f_0=0.020875(100)=2.0875$ y el último
+$\lambda f_5=0.020875(50)=1.04375$:
+\[
+\begin{bmatrix}
+1.04175 & -0.020875 & & \\
+-0.020875 & 1.04175 & -0.020875 & \\
+ & -0.020875 & 1.04175 & -0.020875\\
+ & & -0.020875 & 1.04175
+\end{bmatrix}
+\begin{Bmatrix}T_1^1\\T_2^1\\T_3^1\\T_4^1\end{Bmatrix}
+=\begin{Bmatrix}2.0875\\0\\0\\1.04375\end{Bmatrix}
+\]
+Solución: $T_1^1=2.0047$, $T_2^1=0.0406$, $T_3^1=0.0209$, $T_4^1=1.0023$.
+
+\textbf{Paso 3. $t=0.2$ s.} El lado derecho es el resultado anterior más los términos de los extremos:
+$\{2.0047+2.0875,\ 0.0406,\ 0.0209,\ 1.0023+1.04375\}=\{4.09215,\ 0.04059,\ 0.02090,\ 2.04069\}$ (con las cifras
+completas). Solución: $T_1^2=3.9305$, $T_2^2=0.1190$, $T_3^2=0.0618$, $T_4^2=1.9653$.
+
+\textbf{Análisis.} A diferencia del método explícito, en el primer paso \emph{todos} los nodos se apartan de la
+condición inicial: en la barra real el efecto de los extremos se siente en toda la barra de inmediato, aunque sea
+pequeño. El método explícito excluye esa información (figura 30.6, p.~682).
+\end{ejemplo}
+
+\begin{ejemplo}{Ejemplo 3.4. La barra con el método de Crank-Nicolson}
+Resuelva el ejemplo 3.1 con Crank-Nicolson (Chapra y Canale, 2015, ejemplo 30.3, p.~685).
+
+\textbf{Paso 1. Coeficientes.} Diagonal $2(1+\lambda)=2.04175$.
+
+\textbf{Paso 2. Lado derecho del primer paso.} Los nodos interiores valen 0; los extremos están fijos en los dos
+tiempos, así que el primer nodo recibe $\lambda f_0(t^0)+\lambda f_0(t^1)=2(0.020875)(100)=4.175$ y el último
+$2(0.020875)(50)=2.0875$:
+\[
+\begin{bmatrix}
+2.04175 & -0.020875 & & \\
+-0.020875 & 2.04175 & -0.020875 & \\
+ & -0.020875 & 2.04175 & -0.020875\\
+ & & -0.020875 & 2.04175
+\end{bmatrix}
+\begin{Bmatrix}T_1^1\\T_2^1\\T_3^1\\T_4^1\end{Bmatrix}
+=\begin{Bmatrix}4.175\\0\\0\\2.0875\end{Bmatrix}
+\]
+Solución: $T_1^1=2.0450$, $T_2^1=0.0210$, $T_3^1=0.0107$, $T_4^1=1.0225$.
+
+\textbf{Paso 3. $t=0.2$ s.} El primer elemento del lado derecho es
+$\lambda(100)+2(1-\lambda)(2.0450)+\lambda(0.0210)+\lambda(100)=8.1801$; los demás, $0.0841$, $0.0427$ y $4.0901$.
+Solución: $T_1^2=4.0073$, $T_2^2=0.0826$, $T_3^2=0.0422$, $T_4^2=2.0036$.
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+En la matriz del ejemplo 30.3 (p.~685) el primer elemento de la segunda fila aparece como $-0.20875$; el valor
+correcto es $-\lambda=-0.020875$, como en las demás posiciones fuera de la diagonal. Los resultados del libro sí
+corresponden al valor correcto.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.5. Comparación con la solución analítica}
+Compare los tres métodos con la solución analítica en $x=2$ cm y $t=10$ s, con $\Delta x=2$ cm y varios $\Delta t$
+(Chapra y Canale, 2015, ejemplo 30.4 y tabla 30.1, pp.~685--686).
+
+\textbf{Paso 1. Solución analítica.} Para una barra inicialmente a 0 °C, con el extremo izquierdo a 0 °C y el derecho
+elevado de repente a $\overline T$, la solución es
+\[
+T=\overline T\left[\frac xL+\sum_{n=1}^{\infty}\frac{2}{n\pi}(-1)^n\operatorname{sen}\!\left(\frac{n\pi x}{L}\right)
+\exp\!\left(\frac{-n^2\pi^2kt}{L^2}\right)\right].
+\]
+Para la barra del ejemplo se suman, por superposición, el efecto del extremo derecho a 50 °C y el del izquierdo a
+100 °C (este último es la misma fórmula con $x$ reemplazado por $L-x$). Con 200 términos:
+$T(2,10)=64.8018$ °C, el valor del libro.
+
+\textbf{Paso 2. Resultados numéricos} (\texttt{codigo/comparacion\_calor.py}), que coinciden con la tabla 30.1:
+\begin{salida}
+  dt     lambda    Explícito  Implícito  Crank-Nicolson   (dx = 2 cm)
+ 10.0   2.087500     208.75      53.01      79.77
+  5.0   1.043750      -9.13      58.49      64.79
+  2.0   0.417500      67.12      62.22      64.87
+  1.0   0.208750      65.91      63.49      64.77
+  0.5   0.104375      65.33      64.12      64.74
+  0.2   0.041750      64.97      64.49      64.73
+\end{salida}
+\textbf{Paso 3. Reducir también $\Delta x$.} Con Crank-Nicolson y $\Delta t$ proporcional a $\Delta x$:
+\begin{salida}
+  dx     dt     T(2,10) Crank-Nicolson   error
+ 2.00   0.200       64.7316        0.0702
+ 1.00   0.100       64.7863        0.0155
+ 0.50   0.050       64.7980        0.0038
+ 0.25   0.025       64.8009        0.0009
+\end{salida}
+\textbf{Análisis.}
+\begin{itemize}[nosep]
+  \item El método explícito da resultados absurdos con $\lambda>1/2$ (208.75 °C y $-9.13$ °C); los implícitos nunca
+        se vuelven inestables.
+  \item Con el mismo $\Delta t$, Crank-Nicolson es mucho más exacto que el implícito simple: con $\Delta t=5$ s ya da
+        $64.79$, mientras que el implícito da $58.49$.
+  \item Al reducir solo $\Delta t$ los tres métodos tienden a $64.73$, no a $64.80$: queda el error de $\Delta x=2$ cm.
+        Para acercarse a la solución exacta hay que refinar ambas variables. En la segunda tabla el error se divide
+        aproximadamente entre 4 cada vez que $\Delta x$ y $\Delta t$ se dividen entre 2: segundo orden en ambas.
+\end{itemize}
+\end{ejemplo}
+
+\begin{nota}[Una diferencia con el libro]
+La ecuación 30.17 (p.~685) está impresa con la suma desde $n=0$ y con $\operatorname{sen}(nx/L)$. El término $n=0$
+no está definido (divide entre cero) y el argumento del seno debe ser $n\pi x/L$; con esas dos correcciones se obtiene
+el valor $64.8018$ que da el libro.
+\end{nota}
+
+\begin{ejemplo}{Ejemplo 3.6. Barra unida a la carcasa de un motor (propio, Mecatrónica)}
+Un soporte de aluminio de 10 cm ($k=0.835$ cm$^2$/s) está a 25 °C. En $t=0$ el motor arranca y el extremo $x=0$, que
+toca la carcasa, pasa a 80 °C; el otro extremo está aislado. Se desprecian las pérdidas por la superficie lateral.
+¿Cuánto tarda el extremo libre en llegar a 70 °C?
+
+\textbf{Paso 1. Modelo.} $k\,T_{xx}=T_t$, $T(x,0)=25$, $T(0,t)=80$, $\partial T/\partial x(L,t)=0$.
+
+\textbf{Paso 2. Extremo aislado.} El nodo $m$ (en $x=L$) es una incógnita. Con el nodo imaginario $T_{m+1}=T_{m-1}$,
+su ecuación de Crank-Nicolson queda
+\[
+-2\lambda T_{m-1}^{l+1}+2(1+\lambda)T_m^{l+1}=2\lambda T_{m-1}^l+2(1-\lambda)T_m^l .
+\]
+\textbf{Paso 3. Solución} (\texttt{codigo/aleta\_motor.py}). El tiempo en que se cruzan los 70 °C se obtiene por
+interpolación lineal entre dos pasos (Unidad 4):
+\begin{salida}
+dx = 1.00  dt = 1.00  lambda = 0.835  T(L, 60 s) =  59.65  t(70 °C) =   94.6 s
+dx = 0.50  dt = 0.50  lambda = 1.670  T(L, 60 s) =  59.66  t(70 °C) =   94.5 s
+dx = 0.25  dt = 0.25  lambda = 3.340  T(L, 60 s) =  59.66  t(70 °C) =   94.5 s
+Analítica: T(L, 60 s) =  59.66
+Analítica: t(70 °C) =   94.5 s
+\end{salida}
+\textbf{Análisis.} El extremo libre llega a 70 °C en unos 94.5 s, algo más de minuto y medio. Las tres mallas usan
+$\lambda>1/2$, con las que el método explícito sería inestable, y aun así Crank-Nicolson da tres cifras correctas
+con solo 10 nodos. La solución analítica, una serie de Fourier para una barra con un extremo aislado, confirma el
+resultado; el instante exacto se obtuvo con bisección (Unidad 2). En un soporte real la superficie entrega calor al
+aire, así que el tiempo real sería mayor: el modelo es una estimación del caso más desfavorable.
+\end{ejemplo}
+
+\subsection{Implementación en Python}
+\texttt{codigo/calor\_1d.py} implementa un paso de cada método. Los tres reciben los nodos interiores en el tiempo
+$l$, el valor de $\lambda$ y las temperaturas de los extremos, y devuelven los nodos interiores en el tiempo $l+1$:
+\codigo[firstline=26,lastline=54]{calor_1d.py}
+Detalles a observar:
+\begin{itemize}[nosep]
+  \item \texttt{explicito} usa operaciones de arreglos: \texttt{Tc[2:]} son los vecinos derechos y \texttt{Tc[:-2]} los
+        izquierdos de todos los nodos a la vez.
+  \item \texttt{implicito} y \texttt{crank\_nicolson} solo difieren en la diagonal y en el lado derecho; los dos
+        resuelven el sistema con \texttt{thomas}, la misma función de la Unidad 3.
+  \item La función \texttt{resolver(metodo, T0, lam, Ta, Tb, pasos)} recibe el método como argumento, como
+        \texttt{euler(f, \dots)} en la Unidad 6. Así se comparan los tres con el mismo código.
+\end{itemize}
+La salida de \texttt{calor\_1d.py} reproduce los ejemplos 3.1, 3.3 y 3.4:
+\begin{salida}
+Explícito
+  t = 0.1 s: [2.0875 0.     0.     1.0438]
+  t = 0.2 s: [4.0878 0.0436 0.0218 2.0439]
+Implícito
+  t = 0.1 s: [2.0047 0.0406 0.0209 1.0023]
+  t = 0.2 s: [3.9305 0.119  0.0618 1.9653]
+Crank-Nicolson
+  t = 0.1 s: [2.045  0.021  0.0107 1.0225]
+  t = 0.2 s: [4.0073 0.0826 0.0422 2.0036]
+\end{salida}
+
+\begin{cuidado}[Estable no quiere decir exacto]
+Los métodos implícitos no se vuelven inestables, pero con $\Delta t$ grande pueden dar resultados malos: con
+$\Delta t=10$ s el implícito simple da $53.01$ °C y Crank-Nicolson $79.77$ °C, frente a $64.80$ °C. Crank-Nicolson,
+además, puede producir oscilaciones amortiguadas cuando $\lambda$ es muy grande y los datos cambian de golpe. Siempre
+verifique repitiendo el cálculo con pasos más pequeños.
+\end{cuidado}
+
+\subsection{Análisis de resultados}
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Método & Error en $t$ & Error en $x$ & Estabilidad & Trabajo por paso\\
+\midrule
+Explícito & $O(\Delta t)$ & $O(\Delta x^2)$ & $\lambda\le1/2$ & Una fórmula por nodo\\
+Implícito simple & $O(\Delta t)$ & $O(\Delta x^2)$ & Siempre & Sistema tridiagonal\\
+Crank-Nicolson & $O(\Delta t^2)$ & $O(\Delta x^2)$ & Siempre & Sistema tridiagonal\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item El método explícito es el más sencillo, pero la condición $\lambda\le1/2$ obliga a usar pasos de tiempo muy
+        pequeños cuando la malla es fina.
+  \item Los métodos implícitos permiten pasos grandes a cambio de resolver un sistema tridiagonal en cada paso, que con
+        el algoritmo de Thomas cuesta poco. Crank-Nicolson es el más usado en una dimensión porque tiene segundo orden en
+        las dos variables (Chapra y Canale, 2015, p.~686).
+  \item Discretizar solo el espacio convierte la EDP en un sistema de EDO, una por nodo (\emph{método de líneas},
+        sección 30.2.3, p.~681). Desde ese punto de vista, el método explícito es Euler y Crank-Nicolson es la regla
+        del trapecio: todo lo aprendido en la Unidad 6 sobre orden y estabilidad se aplica aquí.
+  \item Cuando solo interesa el estado estacionario, un método implícito con pasos grandes es otra forma de llegar a él,
+        alternativa al método de Liebmann (p.~684).
+\end{itemize}
+
+\subsection{Ejercicios}
+\begin{enumerate}
+  \item Para la barra del ejemplo 3.1 ($k=0.835$ cm$^2$/s), ¿cuál es el mayor $\Delta t$ con el que el método
+        explícito es estable si $\Delta x=1$ cm? ¿Y si $\Delta x=0.5$ cm?
+        \emph{Respuesta:} $\Delta t\le0.599$ s y $\Delta t\le0.150$ s.
+  \item Una barra con tres nodos interiores, inicialmente a 0 °C, tiene los extremos a 100 °C y 0 °C. Con $\lambda=0.25$
+        haga dos pasos del método explícito.
+        \emph{Respuesta:} $T^1=\{25,\,0,\,0\}$; $T^2=\{37.5,\,6.25,\,0\}$.
+  \item Para la misma barra, haga un paso con el método implícito simple y uno con Crank-Nicolson.
+        \emph{Respuesta:} implícito $\{17.157,\,2.941,\,0.490\}$; Crank-Nicolson $\{20.204,\,2.041,\,0.204\}$.
+  \item Escriba el sistema de EDO que resulta de discretizar solo el espacio en la barra del ejemplo 3.1 y verifique que
+        un paso de Euler con $h=\Delta t$ es exactamente la ecuación 30.5.
+        \emph{Respuesta:} $\dfrac{dT_i}{dt}=\dfrac{k}{\Delta x^2}\left(T_{i+1}-2T_i+T_{i-1}\right)$, $i=1,\dots,4$, con
+        $T_0=100$ y $T_5=50$; Euler da $T_i^{l+1}=T_i^l+\Delta t\,\frac{k}{\Delta x^2}(\dots)$, que es la ecuación 30.5.
+\end{enumerate}

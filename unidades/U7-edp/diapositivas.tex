@@ -2,140 +2,1175 @@
 \newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Ecuaciones Diferenciales Parciales}
+\section{Ecuaciones diferenciales parciales}
 
-% --- Diapositiva 1: Definición de derivada parcial ---
-\begin{frame}{Motivación: Derivadas Parciales}
-\small
-Dada una función \( u(x, y) \), la derivada parcial con respecto a \( x \) se define como:
-\[
-\frac{\partial u}{\partial x} = \lim_{\Delta x \to 0} \frac{u(x + \Delta x, y) - u(x, y)}{\Delta x}
-\]
-De forma similar, la derivada parcial con respecto a \( y \) es:
-\[
-\frac{\partial u}{\partial y} = \lim_{\Delta y \to 0} \frac{u(x, y + \Delta y) - u(x, y)}{\Delta y}
-\]
+%==================================================
+% 1. EDP: CLASIFICACIÓN Y DIFERENCIAS FINITAS EN UNA MALLA
+%==================================================
+
+\subsection{EDP: clasificación y diferencias finitas en una malla}
+
+\begin{frame}{Motivación: magnitudes que cambian en el espacio}
+\footnotesize
+En la Unidad 6 la incógnita dependía de \textbf{una} variable (\(t\)). Muchas magnitudes dependen de la
+\textbf{posición} y a veces también del tiempo: \(T(x,y)\), \(u(x,t)\), \(V(x,y,z)\).
+\begin{itemize}
+  \item \textbf{Electrónica:} temperatura en una placa de circuito impreso o en un disipador; potencial eléctrico
+        entre conductores (\(\nabla^2V=0\) sin carga, \(\nabla^2V=-\rho/\varepsilon\) con carga).
+  \item \textbf{Mecatrónica:} calentamiento del eje de un motor; distribución de temperatura en la carcasa de un
+        actuador; vibración de una viga o de una cuerda.
+  \item \textbf{Sistemas:} suavizado y relleno de imágenes (el valor de un píxel como promedio de sus vecinos);
+        difusión de información o de calor en simulaciones.
+\end{itemize}
+\medskip
+Al escribir el balance de calor, carga o masa en un elemento pequeño aparecen \textbf{derivadas parciales}: una
+\textbf{ecuación diferencial parcial} (EDP).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección PT8.1.1 y figuras PT8.1 a PT8.3, pp.~658--660.}
 \end{frame}
 
-% --- Diapositiva 2: ¿Qué es una EDP? ---
-\begin{frame}{¿Qué es una Ecuación Diferencial Parcial (EDP)?}
-\small
-Una EDP es una ecuación que contiene derivadas parciales de una función desconocida de dos o más variables independientes.
+\begin{frame}{Derivadas parciales y EDP}
+\footnotesize
+Para \(u(x,y)\), la derivada parcial respecto a \(x\) deja \(y\) fija:
+\[
+\frac{\partial u}{\partial x}=\lim_{\Delta x\to0}\frac{u(x+\Delta x,y)-u(x,y)}{\Delta x},\qquad
+\frac{\partial u}{\partial y}=\lim_{\Delta y\to0}\frac{u(x,y+\Delta y)-u(x,y)}{\Delta y}.
+\]
+\textbf{EDP:} ecuación con derivadas parciales de una función desconocida de \textbf{dos o más} variables
+independientes. \textbf{Orden:} el de la derivada de mayor orden. \textbf{Lineal:} \(u\) y sus derivadas aparecen a
+la primera potencia y sin productos entre ellas; los coeficientes dependen solo de \(x\) y \(y\).
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Ecuación & Orden & ¿Lineal?\\
+\midrule
+\(u_{xx}+2xy\,u_{yy}+u=1\) & 2 & Sí\\
+\(u_{xxy}+x\,u_{yy}+8u=5y\) & 3 & Sí\\
+\((u_{xx})^3+6\,u_{xyy}=x\) & 3 & No (derivada al cubo)\\
+\(u_{xx}+xu\,u_{y}=x\) & 2 & No (producto \(u\,u_y\))\\
+\bottomrule
+\end{tabular}
+\end{center}
+Notación: \(u_{xx}=\partial^2u/\partial x^2\), \(u_{xxy}=\partial^3u/\partial x^2\partial y\), etc.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT8.1 a PT8.6, p.~657.}
+\end{frame}
 
-\textbf{Ejemplos:}
+\begin{frame}{Clasificación de las EDP lineales de segundo orden}
+\footnotesize
+\[
+A\frac{\partial^2u}{\partial x^2}+B\frac{\partial^2u}{\partial x\,\partial y}+C\frac{\partial^2u}{\partial y^2}+D=0
+\]
+(\(A,B,C\) dependen de \(x,y\); \(D\) puede depender de \(x,y,u,\partial u/\partial x,\partial u/\partial y\)).
+\begin{center}
+\begin{tabular}{@{}cllp{3.6cm}@{}}
+\toprule
+\(B^2-4AC\) & Tipo & Ejemplo & Describe\\
+\midrule
+\(<0\) & \textbf{Elíptica} & Laplace: \(\dfrac{\partial^2T}{\partial x^2}+\dfrac{\partial^2T}{\partial y^2}=0\) &
+  Estado estacionario en 2D (cap.~2)\\[2ex]
+\(=0\) & \textbf{Parabólica} & Calor: \(\dfrac{\partial T}{\partial t}=k\dfrac{\partial^2T}{\partial x^2}\) &
+  Evolución en el tiempo en 1D (cap.~3)\\[2ex]
+\(>0\) & \textbf{Hiperbólica} & Onda: \(\dfrac{\partial^2y}{\partial x^2}=\dfrac1{c^2}\dfrac{\partial^2y}{\partial t^2}\) &
+  Vibraciones, propagación\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ejercicio rápido.} En la ecuación del calor, \(x\) y \(t\) son las variables: \(A=k\), \(B=0\),
+\(C=0\Rightarrow B^2-4AC=0\): parabólica. En la de onda, \(A=1\), \(C=-1/c^2\Rightarrow B^2-4AC=4/c^2>0\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~PT8.7, p.~657, y tabla PT8.1, p.~658.}
+\end{frame}
+
+\begin{frame}{La ecuación de Laplace: balance de calor en una placa}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+Placa delgada de espesor \(\Delta z\), aislada en sus caras, en \textbf{estado estacionario}: el calor que entra a un
+elemento \(\Delta x\times\Delta y\) en \(\Delta t\) es igual al que sale:
+\begin{multline*}
+q(x)\,\Delta y\,\Delta z\,\Delta t+q(y)\,\Delta x\,\Delta z\,\Delta t\\
+=q(x+\Delta x)\,\Delta y\,\Delta z\,\Delta t+q(y+\Delta y)\,\Delta x\,\Delta z\,\Delta t
+\end{multline*}
+\(q\): flujo de calor (cal/(cm\(^2\)\,s)). Se divide entre \(\Delta x\,\Delta y\,\Delta z\,\Delta t\) y se toma el
+límite:
+\(\displaystyle -\frac{\partial q_x}{\partial x}-\frac{\partial q_y}{\partial y}=0 .\)
+\end{column}
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \fill[ColorPrimario!12] (0,0) rectangle (2.4,2);
+  \draw[thick] (0,0) rectangle (2.4,2);
+  \draw[->, thick, red] (-1,1) -- (-0.05,1) node[pos=0.4, above] {\tiny $q(x)$};
+  \draw[->, thick, red] (2.45,1) -- (3.4,1) node[pos=0.6, above] {\tiny $q(x{+}\Delta x)$};
+  \draw[->, thick, red] (1.2,-0.9) -- (1.2,-0.05) node[pos=0.4, right] {\tiny $q(y)$};
+  \draw[->, thick, red] (1.2,2.05) -- (1.2,2.9) node[pos=0.6, right] {\tiny $q(y{+}\Delta y)$};
+  \draw[<->] (0,-0.2) -- (1,-0.2) node[midway, below] {\tiny $\Delta x$};
+  \draw[<->] (-0.2,1.2) -- (-0.2,2) node[midway, left] {\tiny $\Delta y$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+\textbf{Ley de Fourier:} el calor fluye de lo caliente a lo frío, \(q_x=-k'\dfrac{\partial T}{\partial x}\),
+\(q_y=-k'\dfrac{\partial T}{\partial y}\) (\(k'\): conductividad térmica). Al sustituir:
+\[
+\boxed{\ \frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=0\ }\ \text{(Laplace)}
+\qquad
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=f(x,y)\ \text{(Poisson: con fuentes)}
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.1, ecs.~29.1 a 29.7, pp.~663--664.}
+\end{frame}
+
+\begin{frame}{Problema bien planteado: condiciones de frontera}
+\footnotesize
+Una EDP elíptica en una región necesita información en \textbf{todo el borde}:
+\begin{itemize}
+  \item \textbf{Dirichlet:} se conoce el valor de \(T\) en el borde (borde a temperatura fija).
+  \item \textbf{Neumann:} se conoce la derivada normal \(\partial T/\partial n\), es decir, el flujo
+        (borde aislado: \(\partial T/\partial n=0\)). Se trata en el capítulo 2.
+\end{itemize}
+\medskip
+\textbf{Problema modelo de este capítulo.} Placa cuadrada de 40 cm \(\times\) 40 cm con los bordes a temperatura
+constante:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Superior & Inferior & Izquierdo & Derecho\\
+\midrule
+100 °C & 0 °C & 75 °C & 50 °C\\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Cuál es la temperatura en el interior? No hay fórmula sencilla para \(T(x,y)\): se aproxima en una malla de puntos.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.1 y figura 29.4, pp.~665--666.}
+\end{frame}
+
+\begin{frame}{Diferencias finitas: la malla y el laplaciano de 5 puntos}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+Se divide la placa en nodos \(x_i=i\,\Delta x\), \(y_j=j\,\Delta y\) y se escribe \(T_{i,j}\approx T(x_i,y_j)\).
+
+\medskip
+Con la diferencia centrada de la \textbf{Unidad 5}, error \(O(h^2)\):
+\begin{gather*}
+\frac{\partial^2T}{\partial x^2}\approx\frac{T_{i+1,j}-2T_{i,j}+T_{i-1,j}}{\Delta x^2}\\
+\frac{\partial^2T}{\partial y^2}\approx\frac{T_{i,j+1}-2T_{i,j}+T_{i,j-1}}{\Delta y^2}
+\end{gather*}
+Con \(\Delta x=\Delta y\), Laplace se vuelve
+\begin{block}{Laplaciano de 5 puntos}
+\[
+T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}-4T_{i,j}=0
+\]
+\end{block}
+\(T_{i,j}\) es el \textbf{promedio de sus cuatro vecinos}.
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tikzpicture}[scale=0.95]
+  \draw[gray!50] (-0.3,-0.3) grid (3.3,3.3);
+  \fill[ColorPrimario] (1.5,1.5) circle (3.5pt);
+  \node[below right, ColorPrimario] at (1.5,1.5) {\scriptsize $(i,j)$};
+  \foreach \x/\y/\t in {2.5/1.5/{i{+}1,j}, 0.5/1.5/{i{-}1,j}, 1.5/2.5/{i,j{+}1}, 1.5/0.5/{i,j{-}1}}{
+    \fill[red] (\x,\y) circle (3pt);
+    \node[above right, font=\tiny] at (\x,\y) {$(\t)$};
+  }
+  \draw[red, thick] (0.5,1.5) -- (2.5,1.5);
+  \draw[red, thick] (1.5,0.5) -- (1.5,2.5);
+  \draw[<->] (0.5,-0.5) -- (1.5,-0.5) node[midway, below] {\scriptsize $\Delta x$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.1, ec.~29.8 y figura 29.3, pp.~664--665.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: placa con 3 \(\times\) 3 nodos interiores (1/3)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] (0,0) rectangle (4,4);
+  \foreach \i in {1,2,3} \foreach \j in {1,2,3} {
+    \fill[ColorPrimario] (\i,\j) circle (3pt);
+    \node[below right, font=\tiny] at (\i,\j) {$T_{\i\j}$};
+  }
+  \foreach \k in {1,2,3} {
+    \draw[gray] (\k,0) -- (\k,4); \draw[gray] (0,\k) -- (4,\k);
+  }
+  \node[above] at (2,4) {\scriptsize 100 °C};
+  \node[below] at (2,0) {\scriptsize 0 °C};
+  \node[left] at (0,2) {\scriptsize 75 °C};
+  \node[right] at (4,2) {\scriptsize 50 °C};
+\end{tikzpicture}
+
+\scriptsize \(\Delta x=\Delta y=10\) cm; nueve incógnitas.
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{Nodo (1,1)} (esquina inferior izquierda): sus vecinos \(T_{01}=75\) y \(T_{10}=0\) están en el borde:
+\[
+T_{21}+75+T_{12}+0-4T_{11}=0\ \Rightarrow\ 4T_{11}-T_{21}-T_{12}=75
+\]
+\textbf{Nodo (2,2)} (centro): todos los vecinos son incógnitas:
+\[
+4T_{22}-T_{32}-T_{12}-T_{23}-T_{21}=0
+\]
+\textbf{Nodo (3,3)} (esquina superior derecha):
+\[
+4T_{33}-T_{23}-T_{32}=50+100=150
+\]
+Los valores de borde conocidos pasan al lado derecho.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~29.9 y 29.10 y figura 29.4, pp.~665--666.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: el sistema lineal (2/3)}
+\footnotesize
+Numerando los nodos fila por fila, \(T_{11},T_{21},T_{31},T_{12},\dots,T_{33}\):
+\[
+\left[\begin{array}{rrrrrrrrr}
+ 4&-1& 0&-1& 0& 0& 0& 0& 0\\
+-1& 4&-1& 0&-1& 0& 0& 0& 0\\
+ 0&-1& 4& 0& 0&-1& 0& 0& 0\\
+-1& 0& 0& 4&-1& 0&-1& 0& 0\\
+ 0&-1& 0&-1& 4&-1& 0&-1& 0\\
+ 0& 0&-1& 0&-1& 4& 0& 0&-1\\
+ 0& 0& 0&-1& 0& 0& 4&-1& 0\\
+ 0& 0& 0& 0&-1& 0&-1& 4&-1\\
+ 0& 0& 0& 0& 0&-1& 0&-1& 4
+\end{array}\right]
+\begin{Bmatrix}T_{11}\\T_{21}\\T_{31}\\T_{12}\\T_{22}\\T_{32}\\T_{13}\\T_{23}\\T_{33}\end{Bmatrix}
+=
+\begin{Bmatrix}75\\0\\50\\75\\0\\50\\175\\100\\150\end{Bmatrix}
+\]
+\begin{itemize}
+  \item \textbf{Simétrica, en banda y dispersa}: a lo sumo 5 elementos no nulos por fila.
+  \item \textbf{Diagonalmente dominante} (\(4\ge1+1+1+1\)): Gauss-Seidel converge (Unidad 3).
+  \item Una EDP elíptica se convierte en un \textbf{sistema de ecuaciones lineales}.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~29.10, p.~665.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: solución y refinamiento de la malla (3/3)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\scriptsize
+Solución con eliminación de Gauss (\texttt{np.linalg.solve}):
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 78.5714 & 76.1161 & 69.6429\\
+\(j=2\) & 63.1696 & 56.2500 & 52.4554\\
+\(j=1\) & 42.8571 & 33.2589 & 33.9286\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Refinamiento:} temperatura en \((x,y)=(10,30)\) cm
+\begin{center}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}rrc@{}}
+\toprule
+\(n\times n\) & Incógnitas & \(T(10,30)\)\\
+\midrule
+3 \(\times\) 3 & 9 & 78.5714\\
+7 \(\times\) 7 & 49 & 78.8816\\
+15 \(\times\) 15 & 225 & 78.9724\\
+31 \(\times\) 31 & 961 & 78.9957\\
+63 \(\times\) 63 & 3969 & 79.0016\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=0.85\textwidth]{unidades/U7-edp/img/placa-temperatura.png}
+
+\scriptsize
+Con 9 nodos la diferencia con la malla más fina es de 0.5 \%. Al refinar, el número de incógnitas crece como \(n^2\): con 63 \(\times\)
+63 hay casi 4000 ecuaciones, por eso se usan matrices dispersas o métodos iterativos (capítulo 2).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Programas: \texttt{codigo/laplace\_directo.py} y \texttt{codigo/placa\_malla\_fina.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Armar el sistema en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont,firstline=17,lastline=35]{unidades/U7-edp/codigo/laplace_directo.py}
+\footnotesize
+\texttt{sistema\_laplace(T\_sup, T\_inf, T\_izq, T\_der, n)} recorre los nodos fila por fila con
+\(k=(j-1)n+(i-1)\). Cada nodo interior aporta una fila: 4 en la diagonal, \(-1\) por cada vecino interior y el valor de cada vecino de
+borde en \(b\).
+\end{frame}
+
+\begin{frame}{Resumen: EDP y diferencias finitas}
+\small
+\begin{itemize}
+  \item Una EDP tiene dos o más variables independientes. Las de segundo orden se clasifican con \(B^2-4AC\):
+        elípticas (Laplace, Poisson), parabólicas (calor) e hiperbólicas (onda).
+  \item Las elípticas describen estados estacionarios y necesitan condiciones en todo el borde.
+  \item Diferencias finitas: derivadas \(\to\) diferencias centradas \(O(h^2)\) en una malla. Laplace \(\to\)
+        \(T_{i,j}=\) promedio de sus 4 vecinos.
+  \item Resultado: un sistema lineal \textbf{grande, disperso y diagonalmente dominante}.
+  \item Siguiente paso: resolverlo sin guardar la matriz, con Gauss-Seidel (\textbf{método de Liebmann}).
+\end{itemize}
+\end{frame}
+
+%==================================================
+% 2. EDP ELÍPTICAS: LIEBMANN, FLUJO Y CONDICIONES DE FRONTERA
+%==================================================
+
+\subsection{EDP elípticas: Liebmann, flujo de calor y fronteras}
+
+\begin{frame}{¿Por qué iterar?}
+\footnotesize
+\begin{itemize}
+  \item Malla de \(10\times10\) nodos interiores \(\Rightarrow\) 100 ecuaciones; de \(100\times100\) \(\Rightarrow\)
+        10\,000 ecuaciones y \(10^8\) elementos en \(A\), casi todos ceros.
+  \item Eliminación de Gauss sobre la matriz completa: mucha memoria guardando ceros.
+  \item Cada ecuación solo relaciona un nodo con sus 4 vecinos y la matriz es diagonalmente dominante
+        \(\Rightarrow\) \textbf{Gauss-Seidel} (Unidad 3) converge y no necesita guardar \(A\).
+\end{itemize}
+\begin{block}{Método de Liebmann (Gauss-Seidel aplicado a la malla)}
+\[
+T_{i,j}=\frac{T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}}{4}\qquad(j=1\dots n,\ i=1\dots m)
+\]
+Sobrerrelajación, con \(1\le\lambda<2\):\quad
+\(T_{i,j}^{\text{nuevo}}=\lambda\,T_{i,j}^{\text{nuevo}}+(1-\lambda)\,T_{i,j}^{\text{anterior}}\)
+
+Criterio de parada: \(\displaystyle|(\varepsilon_a)_{i,j}|=\left|\frac{T_{i,j}^{\text{nuevo}}-T_{i,j}^{\text{anterior}}}{T_{i,j}^{\text{nuevo}}}\right|100\,\%<\varepsilon_s\) en \textbf{todos} los nodos.
+\end{block}
+Cada valor nuevo se usa de inmediato en los nodos siguientes, como en Gauss-Seidel.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.2, ecs.~29.11 a 29.13, p.~666.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.1: placa caliente con Liebmann (1/2)}
+\footnotesize
+Placa de la figura 29.4 (bordes 100, 0, 75 y 50 °C), \(\lambda=1.5\), \(\varepsilon_s=1\,\%\), valores iniciales 0.
+
+\medskip
+\textbf{Iteración 1}, recorriendo de abajo hacia arriba y de izquierda a derecha:
 \begin{align*}
-\frac{\partial^2 u}{\partial x^2} + x y \frac{\partial^2 u}{\partial y^2} + u &= 1 \\
-\frac{\partial^3 u}{\partial x^2 \partial y} + 8x \frac{\partial u}{\partial y} + 5u &= y \\
-\frac{\partial^2 u}{\partial x^2} + \frac{\partial^3 u}{\partial x \partial y^2} &= 6 \\
-\frac{\partial^2 u}{\partial x^2} + x \frac{\partial u}{\partial x} &= \frac{\partial u}{\partial y}
+(1,1):&\quad \tfrac{0+75+0+0}{4}=18.75 &&\Rightarrow\ T_{11}=1.5(18.75)+(1-1.5)(0)=28.125\\
+(2,1):&\quad \tfrac{0+28.125+0+0}{4}=7.03125 &&\Rightarrow\ T_{21}=1.5(7.03125)=10.54688\\
+(3,1):&\quad \tfrac{50+10.54688+0+0}{4}=15.13672 &&\Rightarrow\ T_{31}=22.70508
 \end{align*}
+Observe que en (2,1) ya se usa el \(T_{11}\) recién calculado.
+
+\medskip
+\textbf{Iteración 2}, nodo (1,1): \(T_{11}=32.51953\)
+\[
+(\varepsilon_a)_{1,1}=\frac{32.51953-28.12500}{32.51953}\,100\,\%=13.5\,\%>1\,\%\ \Rightarrow\ \text{continuar}.
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.1, pp.~666--667.}
 \end{frame}
 
-% --- Diapositiva 3: Orden y linealidad de una EDP ---
-\begin{frame}{Orden y Linealidad}
-\small
-\textbf{Orden:} Determinado por la derivada de mayor orden presente.
+\begin{frame}{Ejemplo 2.1: resultado (2/2)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+Tras \textbf{9 iteraciones} el error máximo es \(0.71\,\%\):
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 78.587 & 76.064 & 69.711\\
+\(j=2\) & 63.212 & 56.112 & 52.340\\
+\(j=1\) & 43.001 & 33.298 & 33.885\\
+\bottomrule
+\end{tabular}
+\end{center}
+Solución exacta del sistema (capítulo 1): \(T_{11}=42.857\), \(T_{22}=56.250\).
 
-\textbf{Ejemplos:}
+\medskip
+La diferencia (\(\approx0.3\,\%\)) es el error de \textbf{detener la iteración}: \(\varepsilon_s=1\,\%\) controla el
+cambio entre iteraciones, no la distancia a la solución.
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/liebmann-lambda.png}
+
+\scriptsize
+Iteraciones para \(\varepsilon_a<0.01\,\%\) según \(\lambda\). Hay un \(\lambda\) óptimo, que se acerca a 2 al
+refinar la malla: \(\approx1.17\) con \(3\times3\) nodos, \(\approx1.7\) con \(15\times15\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.1 y figura 29.5, p.~667. Programas: \texttt{codigo/liebmann.py}, \texttt{codigo/liebmann\_lambda.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Liebmann en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont,firstline=19,lastline=32]{unidades/U7-edp/codigo/liebmann.py}
+\footnotesize
 \begin{itemize}
-  \item PT8.3: Orden 2
-  \item PT8.4: Orden 3
-\end{itemize}
-
-\textbf{Linealidad:} Una EDP es lineal si es lineal en \( u \) y sus derivadas, con coeficientes que dependen solo de las variables independientes.
-
-\textbf{Ejemplos:}
-\begin{itemize}
-  \item PT8.3 y PT8.4: lineales
-  \item PT8.5 y PT8.6: no lineales
-\end{itemize}
-\end{frame}
-
-% --- Clasificación de EDPs ---
-\begin{frame}{Clasificación de EDPs de segundo orden}
-\small
-Forma general:
-\[
-A \frac{\partial^2 u}{\partial x^2} + B \frac{\partial^2 u}{\partial x \partial y} + C \frac{\partial^2 u}{\partial y^2} + D = 0
-\]
-\textbf{Clasificación según } \( B^2 - 4AC \):
-\begin{itemize}
-  \item \( < 0 \): Elíptica
-  \item \( = 0 \): Parabólica
-  \item \( > 0 \): Hiperbólica
-\end{itemize}
-\end{frame}
-
-% --- Ejemplos de cada categoría ---
-\begin{frame}{Ejemplos de Clasificación}
-\small
-\begin{itemize}
-  \item Elíptica: \( \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0 \)
-  \item Parabólica: \( \frac{\partial T}{\partial t} = k' \frac{\partial^2 T}{\partial x^2} \)
-  \item Hiperbólica: \( \frac{\partial^2 y}{\partial x^2} = \frac{1}{c^2} \frac{\partial^2 y}{\partial t^2} \)
-\end{itemize}
-\end{frame}
-
-% --- Motivación física: placa caliente ---
-\begin{frame}{29.1 La ecuación de Laplace: Motivación Física}
-\small
-Placa rectangular delgada con espesor \(\Delta z\), aislada excepto en los extremos.
-
-Flujo neto de calor en estado estacionario:
-\[
-q(x) \Delta y \Delta z \Delta t + q(y) \Delta x \Delta z \Delta t = q(x + \Delta x) \Delta y \Delta z \Delta t + q(y + \Delta y) \Delta x \Delta z \Delta t
-\]
-Dividiendo entre \( \Delta z \Delta t \) y reorganizando:
-\[
-[q(x) - q(x + \Delta x)] \Delta y + [q(y) - q(y + \Delta y)] \Delta x = 0
-\]
-\end{frame}
-
-% --- De flujo a derivadas ---
-\begin{frame}{Derivadas parciales del flujo}
-\small
-Reescribiendo con cocientes de diferencia:
-\[
-\frac{q(x) - q(x + \Delta x)}{\Delta x} + \frac{q(y) - q(y + \Delta y)}{\Delta y} = 0
-\]
-Tomando el límite cuando \( \Delta x, \Delta y \to 0 \):
-\[
--\frac{\partial q}{\partial x} - \frac{\partial q}{\partial y} = 0
-\]
-\end{frame}
-
-% --- Ley de Fourier ---
-\begin{frame}{Ley de Fourier del calor}
-\small
-\textbf{Ley de Fourier:} El flujo de calor es proporcional al gradiente de temperatura:
-\[
-q_i = -k \rho C \frac{\partial T}{\partial x_i}
-\]
-\textbf{Definición de conductividad térmica:}
-\[
-k' = k \rho C
-\]
-\textbf{Sustituyendo en la ecuación:}
-\[
-\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0 \quad \text{(Ecuación de Laplace)}
-\]
-\end{frame}
-
-% --- Ecuación de Poisson ---
-\begin{frame}{Ecuación de Poisson}
-\small
-Si existen fuentes o pérdidas de calor:
-\[
-\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = f(x, y)
-\]
-\textbf{f(x,y)} representa las fuentes internas (positiva) o sumideros (negativa) de calor en el dominio.
-
-\textbf{Ecuaciones:}
-\begin{itemize}
-  \item \textbf{Laplace:} sin fuentes internas
-  \item \textbf{Poisson:} con fuentes internas
+  \item \texttt{T} incluye los bordes: las filas y columnas 0 y \(n+1\) tienen los valores fijos y no se modifican.
+  \item No se arma ninguna matriz: memoria proporcional al número de nodos.
+  \item Con \(\lambda=1.5\) reproduce el ejemplo 29.1: 9 iteraciones, error máximo \(0.71\,\%\).
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Variable secundaria: el flujo de calor}
+\footnotesize
+La temperatura es la variable principal; en ingeniería a menudo interesa más el \textbf{flujo de calor}. Ley de
+Fourier con diferencias centradas (Unidad 5):
+\[
+q_x=-k'\,\frac{T_{i+1,j}-T_{i-1,j}}{2\Delta x},\qquad
+q_y=-k'\,\frac{T_{i,j+1}-T_{i,j-1}}{2\Delta y}
+\]
+\[
+q_n=\sqrt{q_x^2+q_y^2},\qquad
+\theta=\begin{cases}\tan^{-1}(q_y/q_x), & q_x>0\\ \tan^{-1}(q_y/q_x)+\pi, & q_x<0\end{cases}
+\]
+En Python, \texttt{np.arctan2(qy, qx)} da el ángulo correcto en los cuatro cuadrantes.
+
+\medskip
+\textbf{Nota:} en el libro la ecuación 29.15 aparece rotulada como \(q_x\); es \(q_y\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.3, ecs.~29.14 a 29.18, pp.~667--668.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.2: flujo de calor en la placa}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+Placa de aluminio de 40 cm \(\times\) 40 cm, \(k'=0.49\) cal/(s\,cm\,°C), \(\Delta x=\Delta y=10\) cm, temperaturas
+del ejemplo 2.1. Nodo (1,1):
+\[
+q_x=-0.49\,\frac{33.29755-75}{2(10)}=1.022\ \tfrac{\text{cal}}{\text{cm}^2\,\text{s}}
+\]
+\[
+q_y=-0.49\,\frac{63.21152-0}{2(10)}=-1.549\ \tfrac{\text{cal}}{\text{cm}^2\,\text{s}}
+\]
+\[
+q_n=\sqrt{1.022^2+1.549^2}=1.856
+\]
+\[
+\theta=\tan^{-1}\tfrac{-1.549}{1.022}=-56.58^\circ
+\]
+El calor va hacia abajo y a la derecha: de los bordes calientes al borde a 0 °C.
+\end{column}
+\begin{column}{0.42\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/flujo-calor.png}
+
+\scriptsize Flechas proporcionales a \(q_n\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.2 y figura 29.6, p.~668. Programa: \texttt{codigo/flujo\_calor.py}.}
+\end{frame}
+
+\begin{frame}{Condición de Neumann: borde con derivada conocida}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+Se conoce \(\partial T/\partial x\) en el borde \(i=0\) (p.~ej. \textbf{aislado}: \(\partial T/\partial x=0\)).
+Ahora \(T_{0,j}\) es una incógnita. Ecuación 29.8 en \((0,j)\):
+\[
+T_{1,j}+T_{-1,j}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0
+\]
+\(T_{-1,j}\) es un \textbf{nodo imaginario} fuera de la placa. Con la diferencia centrada
+\(\dfrac{\partial T}{\partial x}\approx\dfrac{T_{1,j}-T_{-1,j}}{2\Delta x}\):
+\[
+T_{-1,j}=T_{1,j}-2\Delta x\,\frac{\partial T}{\partial x}
+\]
+\begin{block}{Nodo de borde con derivada}
+\[
+2T_{1,j}-2\Delta x\,\frac{\partial T}{\partial x}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0
+\]
+\end{block}
+Borde aislado: el vecino interior cuenta \textbf{doble}.
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{tikzpicture}[scale=0.9]
+  \fill[ColorPrimario!10] (1,-0.3) rectangle (3.3,2.3);
+  \draw[very thick] (1,-0.3) -- (1,2.3);
+  \foreach \x/\y/\t in {1/1/{0,j}, 2/1/{1,j}, 1/2/{0,j{+}1}, 1/0/{0,j{-}1}}{
+    \fill[ColorPrimario] (\x,\y) circle (2.5pt);
+    \node[right, font=\tiny] at (\x,\y+0.15) {$(\t)$};
+  }
+  \draw[red, dashed] (0,1) -- (1,1);
+  \draw[red] (0,1) circle (2.5pt);
+  \node[below, font=\tiny, red] at (0,0.9) {$(-1,j)$};
+  \node[font=\tiny, rotate=90] at (0.75,1.6) {borde};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.3.1, ecs.~29.19 y 29.20 y figura 29.7, p.~669.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.3: placa con el borde inferior aislado}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+Placa del ejemplo 2.1 con el borde inferior \textbf{aislado}. Nodos \((i,0)\):
+\[
+T_{i+1,0}+T_{i-1,0}+2T_{i,1}-4T_{i,0}=0
+\]
+Ahora hay \(12\) incógnitas (sistema \(12\times12\)): las 9 interiores y 3 del borde inferior.
+
+\medskip
+\textbf{Resultado} (°C):
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 83.41 & 82.63 & 74.26\\
+\(j=2\) & 76.02 & 72.84 & 64.42\\
+\(j=1\) & 72.81 & 68.31 & 60.57\\
+\(j=0\) & 71.91 & 67.01 & 59.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Interpretación}
+\begin{itemize}
+  \item La placa está más caliente que con el borde a 0 °C: el calor ya no sale por abajo.
+  \item El flujo se desvía hacia la derecha (borde a 50 °C) y corre \textbf{paralelo} a la pared aislada.
+  \item En el borde aislado \(\partial T/\partial y=0\): las isotermas llegan perpendiculares a él.
+\end{itemize}
+\medskip
+El libro da \(T_{12}=76.01\); con más cifras el valor es \(76.0151\), que se redondea a \(76.02\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.3 y figura 29.8, pp.~669--670. Programa: \texttt{codigo/placa\_aislada.py}.}
+\end{frame}
+
+\begin{frame}{Fronteras irregulares}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+Si el borde no coincide con la malla, el nodo vecino está a \(\alpha_1\Delta x\) (izquierda), \(\alpha_2\Delta x\)
+(derecha), \(\beta_1\Delta y\) (abajo), \(\beta_2\Delta y\) (arriba):
+\begin{multline*}
+\frac{2}{\Delta x^2}\left[\frac{T_{i-1,j}-T_{i,j}}{\alpha_1(\alpha_1+\alpha_2)}+\frac{T_{i+1,j}-T_{i,j}}{\alpha_2(\alpha_1+\alpha_2)}\right]\\
++\frac{2}{\Delta y^2}\left[\frac{T_{i,j-1}-T_{i,j}}{\beta_1(\beta_1+\beta_2)}+\frac{T_{i,j+1}-T_{i,j}}{\beta_2(\beta_1+\beta_2)}\right]=0
+\end{multline*}
+Con \(\alpha_1=\alpha_2=\beta_1=\beta_2=1\) vuelve al laplaciano de 5 puntos.
+
+\medskip
+\textbf{Ejemplo 2.4.} Esquina inferior izquierda redondeada a 75 °C, \(\alpha_1=\beta_1=0.732\). Nodo (1,1):
+\[
+4T_{11}-0.8453\,T_{21}-0.8453\,T_{12}=2(1.1547)(75)=173.2
+\]
+\end{column}
+\begin{column}{0.38\textwidth}
+\textbf{Resultado} (°C):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 83.93 & 83.48 & 75.00\\
+\(j=2\) & 77.23 & 75.00 & 66.52\\
+\(j=1\) & 75.00 & 72.77 & 66.07\\
+\bottomrule
+\end{tabular}
+\end{center}
+\scriptsize
+El libro escribe \(T_{12}=74.23\) en el texto, pero su figura 29.10 muestra \(77.23\), que es el valor correcto. Su
+\(T_{11}=74.98\) sale de redondear el coeficiente a \(0.845\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.3.2, ec.~29.24, ejemplo 29.4 y figuras 29.9--29.10, pp.~670--672. Programa: \texttt{codigo/frontera\_irregular.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.5: ecuación de Poisson en un disipador (Electrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+Placa de aluminio de \(10\times10\times0.2\) cm, bordes a 25 °C, \(k=2.37\) W/(cm\,°C). Un transistor disipa
+\(P=10\) W en la zona central \(4\le x,y\le6\) cm:
+\[
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=-\frac{Q}{k}
+\]
+\(Q\): potencia por unidad de volumen. En diferencias:
+\[
+4T_{i,j}-(\text{suma de los 4 vecinos})=\frac{h^2Q_{i,j}}{k}
+\]
+Es el mismo sistema de Laplace con un término más en \(b\).
+
+\medskip
+Con \(h=0.25\) cm (1521 incógnitas): \(T_{\max}=31.52\) °C en el centro, \(26.93\) °C en \((5,8)\) cm.
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/poisson-disipador.png}
+
+\scriptsize
+Se supone que las caras no pierden calor, así que la estimación es conservadora.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Ejemplo propio. Ecuación de Poisson: Chapra y Canale (2015), ec.~29.7, p.~664. Programa: \texttt{codigo/poisson\_disipador.py}.}
+\end{frame}
+
+\begin{frame}{Resumen: EDP elípticas}
+\small
+\begin{itemize}
+  \item \textbf{Liebmann} = Gauss-Seidel en la malla: cada nodo se reemplaza por el promedio de sus vecinos. No
+        guarda la matriz; converge porque el sistema es diagonalmente dominante.
+  \item La \textbf{sobrerrelajación} reduce mucho las iteraciones; el \(\lambda\) óptimo se acerca a 2 en mallas finas.
+  \item \(\varepsilon_s\) controla el cambio entre iteraciones, no el error frente a la solución.
+  \item \textbf{Variables secundarias:} el flujo se obtiene de \(T\) con diferencias centradas y la ley de Fourier.
+  \item \textbf{Neumann:} nodo imaginario y diferencia centrada; borde aislado \(\Rightarrow\) el vecino interior
+        cuenta doble.
+  \item \textbf{Fronteras irregulares:} pesos \(\alpha,\beta\). \textbf{Poisson:} un término más en \(b\).
+\end{itemize}
+\end{frame}
+
+%==================================================
+% 3. EDP PARABÓLICAS: ECUACIÓN DE CALOR
+%==================================================
+
+\subsection{EDP parabólicas: la ecuación de calor}
+
+\begin{frame}{La ecuación de conducción del calor}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+Barra delgada, aislada excepto en sus extremos. Ahora el balance incluye el calor \textbf{almacenado} en
+\(\Delta t\) (entradas \(-\) salidas \(=\) acumulación):
+\[
+q(x)\,\Delta y\,\Delta z\,\Delta t-q(x+\Delta x)\,\Delta y\,\Delta z\,\Delta t=\Delta x\,\Delta y\,\Delta z\,\rho C\,\Delta T
+\]
+Se divide entre el volumen y \(\Delta t\), se toma el límite y se usa la ley de Fourier:
+\[
+\boxed{\ k\,\frac{\partial^2T}{\partial x^2}=\frac{\partial T}{\partial t}\ }\qquad(k:\ \text{difusividad, cm}^2/\text{s})
+\]
+\begin{itemize}
+  \item Necesita una \textbf{condición inicial} \(T(x,0)\) y \textbf{condiciones de frontera} en \(x=0\) y \(x=L\).
+  \item La malla está \textbf{abierta en el tiempo}: se avanza paso a paso, como en las EDO.
+\end{itemize}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (0,0) -- (4.4,0) node[right] {\scriptsize $x$};
+  \draw[->] (0,0) -- (0,3.6) node[above] {\scriptsize $t$};
+  \foreach \x in {0,1,2,3,4} \draw[gray!60] (\x,0) -- (\x,3.2);
+  \foreach \y in {0,1,2,3} \draw[gray!60] (0,\y) -- (4,\y);
+  \foreach \x in {0,1,2,3,4} \fill[red] (\x,0) circle (2pt);
+  \foreach \y in {1,2,3} {\fill[ColorPrimario] (0,\y) circle (2pt); \fill[ColorPrimario] (4,\y) circle (2pt);}
+  \node[below, font=\tiny, red] at (2,-0.05) {condición inicial};
+  \node[rotate=90, font=\tiny, ColorPrimario] at (-0.35,2) {frontera};
+  \node[rotate=90, font=\tiny, ColorPrimario] at (4.35,2) {frontera};
+  \node[font=\tiny] at (2,3.45) {$\vdots$ abierta};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 30.1, ec.~30.1 y figuras 30.1--30.2, pp.~678--679.}
+\end{frame}
+
+\begin{frame}{Método explícito}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+Notación: \(T_i^l\approx T(x_i,t_l)\). Espacio: diferencia \textbf{centrada} \(O(\Delta x^2)\); tiempo: diferencia
+\textbf{hacia adelante} \(O(\Delta t)\):
+\[
+k\,\frac{T_{i+1}^l-2T_i^l+T_{i-1}^l}{\Delta x^2}=\frac{T_i^{l+1}-T_i^l}{\Delta t}
+\]
+\begin{block}{Método explícito}
+\[
+T_i^{l+1}=T_i^l+\lambda\left(T_{i+1}^l-2T_i^l+T_{i-1}^l\right),\qquad \lambda=\frac{k\,\Delta t}{\Delta x^2}
+\]
+\end{block}
+\begin{itemize}
+  \item Cada valor nuevo se calcula \textbf{directamente} con valores del tiempo anterior.
+  \item Es el \textbf{método de Euler} (Unidad 6) aplicado a la barra.
+\end{itemize}
+\end{column}
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[gray] (0,0) -- (2,0); \draw[gray] (1,0) -- (1,1);
+  \fill[ColorPrimario] (0,0) circle (3pt); \fill[ColorPrimario] (1,0) circle (3pt); \fill[ColorPrimario] (2,0) circle (3pt);
+  \fill[red] (1,1) circle (3pt);
+  \node[below, font=\tiny] at (0,-0.1) {$i{-}1,l$};
+  \node[below, font=\tiny] at (1,-0.1) {$i,l$};
+  \node[below, font=\tiny] at (2,-0.1) {$i{+}1,l$};
+  \node[above, font=\tiny] at (1,1.1) {$i,l{+}1$};
+\end{tikzpicture}
+
+\scriptsize Molécula computacional: tres valores conocidos dan uno nuevo.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 30.2, ecs.~30.2 a 30.5 y figura 30.3, pp.~679--680.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.1: barra de aluminio con el método explícito}
+\footnotesize
+Barra de 10 cm, \(k=0.49/(2.7\times0.2174)=0.835\) cm\(^2\)/s, \(T(x,0)=0\), \(T(0)=100\) °C, \(T(10)=50\) °C,
+\(\Delta x=2\) cm, \(\Delta t=0.1\) s:\quad \(\lambda=0.835(0.1)/2^2=0.020875\).
+
+\medskip
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{\(t=0.1\) s}
+\begin{align*}
+T_1^1&=0+0.020875(0-0+100)=2.0875\\
+T_2^1&=T_3^1=0\\
+T_4^1&=0+0.020875(50-0+0)=1.0438
+\end{align*}
+\textbf{\(t=0.2\) s}
+\begin{align*}
+T_1^2&=2.0875+0.020875(0-2(2.0875)+100)\\
+&=4.0878\\
+T_2^2&=0.043577,\quad T_3^2=0.021788\\
+T_4^2&=2.0439
+\end{align*}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/calor-explicito.png}
+
+\scriptsize El calor se difunde desde los extremos hacia el interior.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 30.1 y figura 30.4, p.~680. Programa: \texttt{codigo/calor\_1d.py}.}
+\end{frame}
+
+\begin{frame}{Convergencia y estabilidad del método explícito}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Convergencia:} al reducir \(\Delta x\) y \(\Delta t\), el resultado se acerca a la solución verdadera.
+  \item \textbf{Estabilidad:} los errores no crecen de un paso al siguiente.
+\end{itemize}
+\begin{block}{Condición de estabilidad del método explícito}
+\[
+\lambda=\frac{k\,\Delta t}{\Delta x^2}\le\frac12\qquad\Longleftrightarrow\qquad\Delta t\le\frac12\,\frac{\Delta x^2}{k}
+\]
+(\(\lambda<1/4\): sin oscilaciones; \(\lambda=1/6\): tiende a minimizar el error de truncamiento.)
+\end{block}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/calor-inestable.png}
+
+\textbf{Costo:} si \(\Delta x\) se divide entre 2, \(\Delta t\) debe dividirse entre 4 y hay el doble de nodos:
+\textbf{8 veces} más cálculos.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 30.2.1, ec.~30.6 y figura 30.5, p.~681. Programa: \texttt{codigo/comparacion\_calor.py}.}
+\end{frame}
+
+\begin{frame}{Método implícito simple}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+La derivada espacial se evalúa en el tiempo \textbf{nuevo} \(l+1\):
+\[
+k\,\frac{T_{i+1}^{l+1}-2T_i^{l+1}+T_{i-1}^{l+1}}{\Delta x^2}=\frac{T_i^{l+1}-T_i^l}{\Delta t}
+\]
+\begin{block}{Método implícito simple}
+\[
+-\lambda T_{i-1}^{l+1}+(1+2\lambda)\,T_i^{l+1}-\lambda T_{i+1}^{l+1}=T_i^l
+\]
+\end{block}
+\begin{itemize}
+  \item Hay \textbf{varias incógnitas} por ecuación: en cada paso se resuelve un sistema \textbf{tridiagonal}
+        (algoritmo de Thomas, Unidad 3).
+  \item Extremos conocidos: pasan al lado derecho, \(+\lambda f_0(t^{l+1})\) y \(+\lambda f_{m+1}(t^{l+1})\).
+  \item \textbf{Incondicionalmente estable}, pero de primer orden en el tiempo.
+\end{itemize}
+\end{column}
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[gray] (0,1) -- (2,1); \draw[gray] (1,0) -- (1,1);
+  \fill[red] (0,1) circle (3pt); \fill[red] (1,1) circle (3pt); \fill[red] (2,1) circle (3pt);
+  \fill[ColorPrimario] (1,0) circle (3pt);
+  \node[above, font=\tiny] at (0,1.1) {$i{-}1,l{+}1$};
+  \node[above, font=\tiny] at (1,1.35) {$i,l{+}1$};
+  \node[above, font=\tiny] at (2,1.1) {$i{+}1,l{+}1$};
+  \node[below, font=\tiny] at (1,-0.1) {$i,l$};
+\end{tikzpicture}
+
+\scriptsize Un valor conocido; tres incógnitas.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 30.3, ecs.~30.7 a 30.11 y figuras 30.7--30.8, pp.~682--684.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.2: la barra con el método implícito}
+\footnotesize
+\(\lambda=0.020875\): diagonal \(1+2\lambda=1.04175\). En \(t=0.1\) s:
+\[
+\begin{bmatrix}
+1.04175 & -0.020875 & & \\
+-0.020875 & 1.04175 & -0.020875 & \\
+ & -0.020875 & 1.04175 & -0.020875\\
+ & & -0.020875 & 1.04175
+\end{bmatrix}
+\begin{Bmatrix}T_1^1\\T_2^1\\T_3^1\\T_4^1\end{Bmatrix}
+=\begin{Bmatrix}0+0.020875(100)\\0\\0\\0+0.020875(50)\end{Bmatrix}
+=\begin{Bmatrix}2.0875\\0\\0\\1.04375\end{Bmatrix}
+\]
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \(T_1\) & \(T_2\) & \(T_3\) & \(T_4\)\\
+\midrule
+\(t=0.1\) s & 2.0047 & 0.0406 & 0.0209 & 1.0023\\
+\(t=0.2\) s & 3.9305 & 0.1190 & 0.0618 & 1.9653\\
+\bottomrule
+\end{tabular}
+\end{center}
+A diferencia del explícito, \textbf{todos} los nodos cambian en el primer paso: la información del borde llega a toda
+la barra de inmediato, como en la realidad. Para \(t=0.2\) s el lado derecho es \(T^1\) más los términos de borde:
+\(\{4.09215,\ 0.04059,\ 0.02090,\ 2.04069\}\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 30.2, pp.~683--684.}
+\end{frame}
+
+\begin{frame}{Método de Crank-Nicolson}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.64\textwidth}
+Diferencias centradas en \(t^{l+1/2}\); la derivada espacial es el \textbf{promedio} entre \(t^l\) y \(t^{l+1}\):
+\[
+\frac{\partial^2T}{\partial x^2}\approx\frac12\left[\frac{T_{i+1}^l-2T_i^l+T_{i-1}^l}{\Delta x^2}
++\frac{T_{i+1}^{l+1}-2T_i^{l+1}+T_{i-1}^{l+1}}{\Delta x^2}\right]
+\]
+\begin{block}{Crank-Nicolson}
+\[
+-\lambda T_{i-1}^{l+1}+2(1+\lambda)T_i^{l+1}-\lambda T_{i+1}^{l+1}=\lambda T_{i-1}^l+2(1-\lambda)T_i^l+\lambda T_{i+1}^l
+\]
+\end{block}
+\begin{itemize}
+  \item \textbf{Segundo orden} en espacio y tiempo; estable para cualquier \(\lambda\).
+  \item Tridiagonal: mismo costo por paso que el implícito simple.
+  \item En el tiempo es la \textbf{regla del trapecio} (Unidad 5).
+\end{itemize}
+\end{column}
+\begin{column}{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[gray] (0,0) -- (2,0); \draw[gray] (0,1.4) -- (2,1.4); \draw[gray] (1,0) -- (1,1.4);
+  \foreach \x in {0,1,2} {\fill[ColorPrimario] (\x,0) circle (3pt); \fill[red] (\x,1.4) circle (3pt);}
+  \draw[dashed] (-0.2,0.7) -- (2.2,0.7);
+  \node[right, font=\tiny] at (2.2,0.7) {$t^{l+1/2}$};
+  \node[right, font=\tiny] at (2.2,0) {$t^{l}$};
+  \node[right, font=\tiny] at (2.2,1.4) {$t^{l+1}$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 30.4, ecs.~30.12 a 30.16 y figura 30.9, pp.~684--685.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.3: la barra con Crank-Nicolson}
+\footnotesize
+Diagonal \(2(1+\lambda)=2.04175\). Lado derecho del primer paso: los nodos interiores valen 0 y los extremos están
+fijos en los dos tiempos, así que el primer nodo recibe \(\lambda(100)+\lambda(100)=4.175\) y el último
+\(\lambda(50)+\lambda(50)=2.0875\):
+\[
+\begin{bmatrix}
+2.04175 & -0.020875 & & \\
+-0.020875 & 2.04175 & -0.020875 & \\
+ & -0.020875 & 2.04175 & -0.020875\\
+ & & -0.020875 & 2.04175
+\end{bmatrix}
+\begin{Bmatrix}T_1^1\\T_2^1\\T_3^1\\T_4^1\end{Bmatrix}
+=\begin{Bmatrix}4.175\\0\\0\\2.0875\end{Bmatrix}
+\]
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \(T_1\) & \(T_2\) & \(T_3\) & \(T_4\)\\
+\midrule
+\(t=0.1\) s & 2.0450 & 0.0210 & 0.0107 & 1.0225\\
+\(t=0.2\) s & 4.0073 & 0.0826 & 0.0422 & 2.0036\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Nota:} en la matriz del libro el primer elemento de la segunda fila aparece como \(-0.20875\); es \(-0.020875\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 30.3, p.~685. Programa: \texttt{codigo/calor\_1d.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.4: comparación con la solución analítica}
+\footnotesize
+\(T(2\text{ cm},10\text{ s})\), \(\Delta x=2\) cm. Analítica (ec.~30.17 con superposición): \(\mathbf{64.8018}\).
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(\Delta t\) & \(\lambda\) & Explícito & Implícito & C-N\\
+\midrule
+10 & 2.0875 & 208.75 & 53.01 & 79.77\\
+5 & 1.04375 & \(-9.13\) & 58.49 & 64.79\\
+2 & 0.4175 & 67.12 & 62.22 & 64.87\\
+1 & 0.20875 & 65.91 & 63.49 & 64.77\\
+0.5 & 0.104375 & 65.33 & 64.12 & 64.74\\
+0.2 & 0.04175 & 64.97 & 64.49 & 64.73\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{itemize}
+  \item Explícito: inestable si \(\lambda>1/2\).
+  \item Implícitos: siempre estables.
+  \item C-N: exacto ya con \(\lambda\) moderado.
+  \item Todos tienden a \(64.73\), no a \(64.80\): falta reducir \(\Delta x\).
+\end{itemize}
+\end{column}
+\end{columns}
+\medskip
+Crank-Nicolson reduciendo \textbf{también} \(\Delta x\) (y \(\Delta t\) a la mitad):
+\(\Delta x=2,1,0.5,0.25\) cm \(\Rightarrow\) error \(0.070,\ 0.016,\ 0.0038,\ 0.0009\): se divide entre \(\approx4\),
+segundo orden.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~30.17, ejemplo 30.4 y tabla 30.1, pp.~685--686. Programa: \texttt{codigo/comparacion\_calor.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Los tres métodos en Python}
+\codigo[basicstyle=\ttfamily\fontsize{5.6}{6.4}\selectfont,firstline=26,lastline=54]{unidades/U7-edp/codigo/calor_1d.py}
+\end{frame}
+
+\begin{frame}{Ejemplo 3.5: barra unida a un motor, extremo aislado (Mecatrónica)}
+\footnotesize
+Barra de aluminio de 10 cm a 25 °C. En \(t=0\) el extremo \(x=0\) toca la carcasa de un motor a 80 °C; el otro
+extremo está \textbf{aislado}. ¿Cuándo llega a 70 °C el extremo libre?
+
+\medskip
+\textbf{Frontera de Neumann:} nodo imaginario \(T_{m+1}=T_{m-1}\) \(\Rightarrow\) en la última fila el coeficiente de
+\(T_{m-1}\) es \(-2\lambda\) (como en el capítulo 2).
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(\Delta x\) (cm) & \(\Delta t\) (s) & \(\lambda\) & \(T(L,60\text{ s})\) & \(t\) para 70 °C\\
+\midrule
+1.00 & 1.00 & 0.835 & 59.65 & 94.6 s\\
+0.50 & 0.50 & 1.670 & 59.66 & 94.5 s\\
+0.25 & 0.25 & 3.340 & 59.66 & 94.5 s\\
+\midrule
+\multicolumn{3}{c}{Solución analítica} & 59.66 & 94.5 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con \(\lambda>1/2\) el explícito sería inestable; Crank-Nicolson da 3 cifras correctas con pasos grandes. El tiempo
+para 70 °C se obtuvo interpolando (Unidad 4); el exacto, con bisección (Unidad 2).
+\par\vfill{\scriptsize Ejemplo propio. Se desprecian las pérdidas laterales. Programa: \texttt{codigo/aleta\_motor.py}.}
+\end{frame}
+
+\begin{frame}{Resumen: EDP parabólicas}
+\small
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Método & Tiempo & Espacio & Estabilidad & Costo por paso\\
+\midrule
+Explícito & \(O(\Delta t)\) & \(O(\Delta x^2)\) & \(\lambda\le1/2\) & Muy bajo (fórmula directa)\\
+Implícito simple & \(O(\Delta t)\) & \(O(\Delta x^2)\) & Siempre & Sistema tridiagonal\\
+Crank-Nicolson & \(O(\Delta t^2)\) & \(O(\Delta x^2)\) & Siempre & Sistema tridiagonal\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Discretizar el espacio convierte la EDP en un \textbf{sistema de EDO}: explícito \(=\) Euler; Crank-Nicolson
+        \(=\) trapecio (\emph{método de líneas}).
+  \item Estabilidad no es exactitud: con \(\lambda\) grande los implícitos son estables pero pueden ser inexactos.
+  \item Bordes con derivada: nodo imaginario, igual que en las elípticas.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), secciones 30.2.3, 30.3 y 30.4, pp.~681--686.}
+\end{frame}
+
+%==================================================
+% 4. COMPARACIÓN DE LOS MÉTODOS DEL CURSO Y CIERRE
+%==================================================
+
+\subsection{Comparación de los métodos del curso y cierre}
+
+\begin{frame}{¿Cómo elegir un método?}
+\footnotesize
+Para cada problema del curso hay varios métodos. Se comparan con \textbf{cuatro criterios}:
+\begin{enumerate}
+  \item \textbf{Exactitud (orden \(p\)):} error \(O(h^p)\); al dividir \(h\) entre 2 el error se divide entre \(2^p\).
+  \item \textbf{Convergencia:} ¿llega a la solución? ¿con qué rapidez? (iterativos: \(E_{i+1}\approx C\,E_i^{\,p}\)).
+  \item \textbf{Estabilidad:} ¿los errores se mantienen acotados o crecen paso a paso?
+  \item \textbf{Costo:} evaluaciones de \(f\), operaciones o iteraciones \textbf{para el mismo error}.
+\end{enumerate}
+\medskip
+Además: qué necesita el método (valores iniciales, derivadas, datos o función) y qué tan fácil es programarlo.
+\medskip
+
+Orden observado: \(\;p\approx\log_2\dfrac{E(h)}{E(h/2)}\), \quad o, sin solución exacta, con las diferencias
+entre \(h\), \(h/2\) y \(h/4\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), tablas comparativas de los epílogos: PT2.3 (p.~177), PT3.2 (p.~269), PT5.4 (p.~454), PT6.4 (p.~542), PT7.3 (p.~653) y sección PT8.3 (p.~722).}
+\end{frame}
+
+\begin{frame}{Convergencia: raíces de \(e^{-x}-x\) (Unidad 2)}
+\footnotesize
+Error verdadero \(|E_t|\) en cada iteración:
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Iteración & 1 & 2 & 3 & 4 & 5 & 6 & Orden\\
+\midrule
+Bisección \([0,1]\) & 6.7e-2 & 1.8e-1 & 5.8e-2 & 4.6e-3 & 2.7e-2 & 1.1e-2 & 1 (cota)\\
+Newton, \(x_0=0\) & 6.7e-2 & 8.3e-4 & 1.3e-7 & 2.8e-15 & & & 2.00\\
+Secante, \(0\) y \(1\) & 4.6e-2 & 3.3e-3 & 2.7e-5 & 1.6e-8 & 7.9e-14 & & \(\approx1.6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Newton duplica las cifras correctas en cada iteración, pero necesita \(f'\) y puede diverger.
+  \item La secante es casi tan rápida (orden teórico \(1.618\)) y no necesita la derivada.
+  \item La bisección es lenta (una cifra cada 3.3 iteraciones) pero \textbf{siempre} converge.
+  \item En la práctica: acotar con bisección y terminar con un método abierto (estrategia híbrida).
+\end{itemize}
+\par\vfill{\scriptsize Programa: \texttt{codigo/comparacion\_metodos.py}.}
+\end{frame}
+
+\begin{frame}{Exactitud y costo: integración (U5) y EDO (U6)}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{unidades/U7-edp/img/comparacion-orden.png}
+\end{center}
+\footnotesize
+\begin{itemize}
+  \item Cocientes al dividir \(h\) entre 2: trapecio 4.0, Simpson 16.0; Euler 2.0, Heun 4.1, RK4 16.2.
+  \item Con 64 evaluaciones de \(f\): Euler \(2.3\times10^{-2}\), Heun \(1.8\times10^{-3}\), RK4 \(2.6\times10^{-6}\).
+  \item En log-log cada método es una recta de pendiente \(-p\): la más inclinada gana.
+\end{itemize}
+\par\vfill{\scriptsize \(\int_0^1e^x\,dx\) y \(y'=y\cos x\), \(y(0)=1\), error en \(x=2\). Programa: \texttt{codigo/comparacion\_metodos.py}.}
+\end{frame}
+
+\begin{frame}{Estabilidad: lo que el orden no dice}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Problema mal condicionado} (U3): número de condición grande \(\Rightarrow\) cualquier método pierde
+        cifras. No es culpa del método.
+  \item \textbf{Método divergente} (U2, U3): Newton o secante con mal valor inicial; Gauss-Seidel sin dominancia
+        diagonal.
+  \item \textbf{Oscilaciones} (U4): polinomio de grado alto con puntos equidistantes (Runge) \(\Rightarrow\)
+        trazadores.
+  \item \textbf{Inestabilidad del paso} (U6, U7): Euler en un circuito RL con \(h>2L/R\); explícito para el calor con
+        \(\lambda>1/2\). Los implícitos son estables con cualquier paso, a cambio de resolver un sistema.
+\end{itemize}
+\begin{alertblock}{Estable y convergente no es lo mismo que exacto}
+Un método estable con un paso grande da números razonables con un error grande. Siempre se verifica con un paso menor.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Costo computacional}
+\scriptsize
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problema & Método & Costo aproximado\\
+\midrule
+Raíz de \(f(x)=0\) & Bisección / Newton / secante & 1 / 2 / 1 evaluaciones por iteración\\
+Sistema \(n\times n\) denso & Gauss, LU & \(\tfrac23n^3\) flops (+ \(n^2\) sustitución)\\
+Sistema tridiagonal & Thomas & \(\approx8n\) flops\\
+Sistema grande y disperso & Gauss-Seidel, Liebmann & pocos flops por iteración, muchas iteraciones\\
+Integral, \(n\) segmentos & Trapecio, Simpson & \(n+1\) evaluaciones de \(f\)\\
+EDO, \(N\) pasos & Euler / Heun / RK4 & \(N\) / \(2N\) / \(4N\) evaluaciones\\
+Calor 1D, \(m\) nodos & Explícito / implícitos & \(O(m)\) por paso; explícito: \(\Delta t\le\Delta x^2/(2k)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item El costo \textbf{por paso} engaña: en la barra del ej.~3.1 con \(\Delta x=0.5\) cm, el explícito necesita
+        120 pasos (error 0.13); Crank-Nicolson, 6 pasos (error 0.08) o 24 (error 0.009).
+  \item Liebmann en una malla de \(39\times39\): 1525 iteraciones con \(\lambda=1\) y 116 con \(\lambda\) óptimo.
+\end{itemize}
+\par\vfill{\scriptsize Ejercicios E7 y E12 de la guía. Programa: \texttt{codigo/ejercicios\_respuestas.py}.}
+\end{frame}
+
+\begin{frame}{¿Qué método usar?}
+\scriptsize
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{4.3cm}p{4.3cm}@{}}
+\toprule
+Problema & Recomendado & Por qué\\
+\midrule
+Raíces & Bisección para acotar, luego Newton o secante & Seguridad + rapidez\\
+Sistemas lineales & LU con pivoteo; Gauss-Seidel/SOR si es grande y disperso & Exactitud limitada por la condición\\
+Datos con ruido & Regresión por mínimos cuadrados & No pasa por cada punto\\
+Datos exactos & Trazadores cúbicos & Sin oscilaciones de Runge\\
+Integrales & Simpson 1/3 (y 3/8 si \(n\) impar) & Orden 4 al costo del trapecio\\
+Derivadas & Diferencias centradas & Orden 2; cuidado con el ruido\\
+EDO & RK4, verificando con \(h/2\) & Orden 4, fácil de programar\\
+EDP elípticas & Liebmann con \(\lambda\) óptimo o directo disperso & Matriz grande y dispersa\\
+EDP parabólicas & Crank-Nicolson & Estable y de orden 2 en el tiempo\\
+\bottomrule
+\end{tabular}
+\end{center}
+Son recomendaciones de la experiencia general: un problema concreto puede pedir otra elección.
+\end{frame}
+
+\begin{frame}{Resumen de la Unidad 7}
+\small
+\begin{itemize}
+  \item \textbf{Clasificación} por \(B^2-4AC\): elípticas (equilibrio), parabólicas (difusión), hiperbólicas (ondas).
+  \item \textbf{Malla:} derivadas \(\to\) diferencias centradas; cada nodo, una ecuación. Laplaciano de 5 puntos,
+        orden 2.
+  \item \textbf{Elípticas:} sistema grande y disperso; Liebmann (Gauss-Seidel + sobrerrelajación) o directo disperso.
+        Bordes con derivada: nodo imaginario.
+  \item \textbf{Parabólicas:} explícito (simple, \(\lambda\le1/2\)); implícito y Crank-Nicolson (siempre estables,
+        Thomas en cada paso). Crank-Nicolson: orden 2 en el tiempo.
+  \item \textbf{Verificación:} refinar la malla, comparar con soluciones analíticas, revisar el sentido físico.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{El curso en una tabla}
+\footnotesize
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Unidad & Problema & Idea clave\\
+\midrule
+1. Errores y Taylor & Medir el error & Taylor mide la diferencia con el problema exacto\\
+2. Raíces & \(f(x)=0\) & Acotar (seguro) o extrapolar con la pendiente (rápido)\\
+3. Sistemas lineales & \([A]\{x\}=\{b\}\) & Eliminación \(O(n^3)\) o iteración; la condición\\
+4. Ajuste e interpolación & Curva desde datos & Regresión (ruido) o interpolación por tramos\\
+5. Derivación e integración & \(f'\), \(\int f\) & Derivar o integrar un polinomio; error \(O(h^p)\)\\
+6. EDO & \(y'=f(x,y)\) & Avanzar con una pendiente promedio\\
+7. EDP & Calor, potencial & Malla: sistema lineal o pasos en el tiempo\\
+\bottomrule
+\end{tabular}
+\end{center}
+La Unidad 7 usa todo lo anterior: Taylor (1) para las diferencias finitas (5), Gauss-Seidel y Thomas (3), Euler y
+trapecio (6), interpolación (4) y bisección (2) para leer los resultados.
+\end{frame}
+
+\begin{frame}{Pasos para resolver un problema numéricamente}
+\small
+\begin{enumerate}
+  \item Plantear el modelo y los datos, con unidades; estimar el orden de magnitud de la respuesta.
+  \item Clasificar el problema y elegir el método con los cuatro criterios.
+  \item Probar el programa con un caso de solución conocida.
+  \item Resolver y verificar: refinar \(h\) o la malla, cambiar la tolerancia o el valor inicial.
+  \item Interpretar: ¿tiene sentido físico? ¿cuántas cifras son confiables?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Ejercicios propuestos}
+\small
+\begin{enumerate}
+  \item Clasificar cuatro EDP, una de tipo variable (E1).
+  \item Placa con cuatro temperaturas de borde: sistema directo y refinamiento (E2).
+  \item Factor de relajación óptimo en Liebmann (E4).
+  \item Método explícito a mano, estable e inestable (E9).
+  \item Raíces y reglas de integración: orden y costo (E13 y E14).
+\end{enumerate}
+\medskip
+Son ejercicios de la \textbf{guía paso a paso de la Unidad 7}, que trae las respuestas y ejercicios por programa:
+canaleta conductora, resistencia impresa y difusión de dopante (Electrónica), placa de un motor y eje que sale del
+horno (Mecatrónica), costo de mallas finas y de pasos de tiempo (Sistemas).
+\end{frame}
+
+\begin{frame}{Material adicional de la unidad}
+\small
+En la carpeta \texttt{unidades/U7-edp/material/}:
+\begin{itemize}
+  \item \textbf{Guía paso a paso} (\texttt{guia-U7.tex}): cuatro capítulos con teoría, ejemplos resueltos (del libro
+        y propios, con aplicaciones a Electrónica, Mecatrónica y Sistemas), código, comparación de los métodos del
+        curso y 14 ejercicios con respuestas.
+\end{itemize}
+Los programas están en \texttt{codigo/}; las respuestas de los ejercicios se generan con
+\texttt{ejercicios\_respuestas.py} y la comparación de métodos con \texttt{comparacion\_metodos.py}.
+\end{frame}
+
+\begin{frame}{Bibliografía de la unidad}
+\small
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \textit{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 8: introducción (pp.~657--662), cap.~29 (p.~663), cap.~30
+        (p.~678) y epílogo (p.~722); epílogos de las partes 2, 3, 5, 6 y 7 (pp.~177, 269, 454, 542 y 653).
+  \item Burden, R. L. y Faires, J. D. (2010). \textit{Numerical Analysis} (9th ed.). Brooks/Cole. Sección 7.4 y
+        capítulo 12.
+\end{itemize}
+\end{frame}
 
 \end{document}
