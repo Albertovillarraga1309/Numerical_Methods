@@ -270,7 +270,7 @@ Después de ocho iteraciones, Chapra obtiene $x\approx1.4427$; el valor de refer
   axis lines=middle,
   xlabel={$x$},ylabel={$f(x)$},
   grid=major,
-  ymin=-3.5,ymax=2.2
+  ymin=-3.5,ymax=2.8
 ]
 \addplot[blue,thick] {2*sin(deg(x))-x^2/10};
 \addplot[only marks,mark=*,red,mark size=2.5pt] coordinates {(1.4276,1.7757)};
@@ -281,7 +281,7 @@ Después de ocho iteraciones, Chapra obtiene $x\approx1.4427$; el valor de refer
 
 \begin{frame}[fragile]{Python: búsqueda de la sección dorada}
 \scriptsize
-\codigo[firstline=5,lastline=24]{unidades/extra-optimizacion/codigo/seccion_dorada.py}
+\codigo[basicstyle=\ttfamily\fontsize{6}{6.9}\selectfont,firstline=5,lastline=24]{unidades/extra-optimizacion/codigo/seccion_dorada.py}
 \end{frame}
 
 \subsubsection{Interpolación parabólica}
@@ -356,7 +356,7 @@ f''(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2}.
 
 \begin{frame}[fragile]{Python: Newton para un mínimo unidimensional}
 \scriptsize
-\codigo[firstline=5,lastline=19]{unidades/extra-optimizacion/codigo/newton_optimizacion.py}
+\codigo[basicstyle=\ttfamily\fontsize{6.8}{7.9}\selectfont,firstline=5,lastline=19]{unidades/extra-optimizacion/codigo/newton_optimizacion.py}
 \end{frame}
 
 \begin{frame}{Brent combina confiabilidad y rapidez}
@@ -433,7 +433,7 @@ La iteración básica es
 \[
 \mathbf{x}_{k+1}
 =
-\mathbf{x}_k-alpha_k\nabla f(\mathbf{x}_k),
+\mathbf{x}_k-\alpha_k\nabla f(\mathbf{x}_k),
 \]
 donde $\alpha_k>0$ es el tamaño del paso.
 
@@ -482,7 +482,7 @@ Cuando la función es ruidosa, no diferenciable o proviene de una simulación qu
 
 \begin{frame}[fragile]{Python: descenso con retroceso}
 \scriptsize
-\codigo[firstline=5,lastline=21]{unidades/extra-optimizacion/codigo/descenso_retroceso.py}
+\codigo[basicstyle=\ttfamily\fontsize{6.8}{7.9}\selectfont,firstline=5,lastline=21]{unidades/extra-optimizacion/codigo/descenso_retroceso.py}
 \end{frame}
 
 %==================================================
@@ -665,7 +665,7 @@ Reportar $r^*$, $n^*$, costo, tiempo de impacto, velocidad de impacto y holgura 
 
 \begin{frame}[fragile]{Python: estructura del estudio de caso}
 \scriptsize
-\codigo[firstline=6,lastline=23]{unidades/extra-optimizacion/codigo/estudio_caso.py}
+\codigo[basicstyle=\ttfamily\fontsize{6}{6.9}\selectfont,firstline=6,lastline=23]{unidades/extra-optimizacion/codigo/estudio_caso.py}
 
 Los parámetros económicos y físicos deben definirse antes de producir una solución numérica reproducible.
 \end{frame}
@@ -677,7 +677,7 @@ Los parámetros económicos y físicos deben definirse antes de producir una sol
 \subsection{Selección y verificación del método}
 
 \begin{frame}{La elección del método depende de la información disponible}
-\small
+\footnotesize
 \begin{tabular}{p{0.30\textwidth}p{0.28\textwidth}p{0.32\textwidth}}
 \toprule
 \textbf{Situación} & \textbf{Método sugerido} & \textbf{Comprobación clave}\\
