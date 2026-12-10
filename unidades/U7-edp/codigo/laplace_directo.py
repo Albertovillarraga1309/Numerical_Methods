@@ -8,7 +8,7 @@ import numpy as np
 
 
 def sistema_laplace(T_sup, T_inf, T_izq, T_der, n):
-    """Arma A T = b para una malla de n x n nodos interiores (Dirichlet en los 4 bordes).
+    """Arma A T = b para n x n nodos interiores (Dirichlet en los 4 bordes).
 
     Ecuación de cada nodo (laplaciano de 5 puntos, dx = dy):
         4 T[i,j] - T[i+1,j] - T[i-1,j] - T[i,j+1] - T[i,j-1] = 0
@@ -23,7 +23,7 @@ def sistema_laplace(T_sup, T_inf, T_izq, T_der, n):
             A[k, k] = 4.0
             for ii, jj in [(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)]:
                 if ii == 0:
-                    b[k] += T_izq          # vecino en el borde izquierdo: valor conocido
+                    b[k] += T_izq          # vecino en el borde: valor conocido
                 elif ii == n + 1:
                     b[k] += T_der
                 elif jj == 0:
@@ -31,7 +31,7 @@ def sistema_laplace(T_sup, T_inf, T_izq, T_der, n):
                 elif jj == n + 1:
                     b[k] += T_sup
                 else:
-                    A[k, (jj - 1) * n + (ii - 1)] = -1.0   # vecino interior: incógnita
+                    A[k, (jj - 1) * n + (ii - 1)] = -1.0  # vecino interior
     return A, b
 
 

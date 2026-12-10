@@ -36,25 +36,22 @@ Para \(u(x,y)\), la derivada parcial respecto a \(x\) deja \(y\) fija:
 \frac{\partial u}{\partial y}=\lim_{\Delta y\to0}\frac{u(x,y+\Delta y)-u(x,y)}{\Delta y}.
 \]
 \textbf{EDP:} ecuación con derivadas parciales de una función desconocida de \textbf{dos o más} variables
-independientes.
-\begin{itemize}
-  \item \textbf{Orden:} el de la derivada de mayor orden.
-  \item \textbf{Lineal:} \(u\) y sus derivadas aparecen a la primera potencia y sin productos entre ellas; los
-        coeficientes dependen solo de \(x\) y \(y\).
-\end{itemize}
+independientes. \textbf{Orden:} el de la derivada de mayor orden. \textbf{Lineal:} \(u\) y sus derivadas aparecen a
+la primera potencia y sin productos entre ellas; los coeficientes dependen solo de \(x\) y \(y\).
 \begin{center}
-\renewcommand{\arraystretch}{0.95}
+\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Ecuación & Orden & ¿Lineal?\\
 \midrule
-\(\dfrac{\partial^2u}{\partial x^2}+2xy\dfrac{\partial^2u}{\partial y^2}+u=1\) & 2 & Sí\\[1.2ex]
-\(\dfrac{\partial^3u}{\partial x^2\partial y}+x\dfrac{\partial^2u}{\partial y^2}+8u=5y\) & 3 & Sí\\[1.2ex]
-\(\Bigl(\dfrac{\partial^2u}{\partial x^2}\Bigr)^3+6\dfrac{\partial^3u}{\partial x\,\partial y^2}=x\) & 3 & No (derivada al cubo)\\
-\(\dfrac{\partial^2u}{\partial x^2}+xu\dfrac{\partial u}{\partial y}=x\) & 2 & No (producto \(u\,\partial u/\partial y\))\\
+\(u_{xx}+2xy\,u_{yy}+u=1\) & 2 & Sí\\
+\(u_{xxy}+x\,u_{yy}+8u=5y\) & 3 & Sí\\
+\((u_{xx})^3+6\,u_{xyy}=x\) & 3 & No (derivada al cubo)\\
+\(u_{xx}+xu\,u_{y}=x\) & 2 & No (producto \(u\,u_y\))\\
 \bottomrule
 \end{tabular}
 \end{center}
+Notación: \(u_{xx}=\partial^2u/\partial x^2\), \(u_{xxy}=\partial^3u/\partial x^2\partial y\), etc.
 \par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT8.1 a PT8.6, p.~657.}
 \end{frame}
 
@@ -313,6 +310,306 @@ borde en \(b\).
         \(T_{i,j}=\) promedio de sus 4 vecinos.
   \item Resultado: un sistema lineal \textbf{grande, disperso y diagonalmente dominante}.
   \item Siguiente paso: resolverlo sin guardar la matriz, con Gauss-Seidel (\textbf{método de Liebmann}).
+\end{itemize}
+\end{frame}
+
+%==================================================
+% 2. EDP ELÍPTICAS: LIEBMANN, FLUJO Y CONDICIONES DE FRONTERA
+%==================================================
+
+\subsection{EDP elípticas: Liebmann, flujo de calor y fronteras}
+
+\begin{frame}{¿Por qué iterar?}
+\footnotesize
+\begin{itemize}
+  \item Malla de \(10\times10\) nodos interiores \(\Rightarrow\) 100 ecuaciones; de \(100\times100\) \(\Rightarrow\)
+        10\,000 ecuaciones y \(10^8\) elementos en \(A\), casi todos ceros.
+  \item Eliminación de Gauss sobre la matriz completa: mucha memoria guardando ceros.
+  \item Cada ecuación solo relaciona un nodo con sus 4 vecinos y la matriz es diagonalmente dominante
+        \(\Rightarrow\) \textbf{Gauss-Seidel} (Unidad 3) converge y no necesita guardar \(A\).
+\end{itemize}
+\begin{block}{Método de Liebmann (Gauss-Seidel aplicado a la malla)}
+\[
+T_{i,j}=\frac{T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}}{4}\qquad(j=1\dots n,\ i=1\dots m)
+\]
+Sobrerrelajación, con \(1\le\lambda<2\):\quad
+\(T_{i,j}^{\text{nuevo}}=\lambda\,T_{i,j}^{\text{nuevo}}+(1-\lambda)\,T_{i,j}^{\text{anterior}}\)
+
+Criterio de parada: \(\displaystyle|(\varepsilon_a)_{i,j}|=\left|\frac{T_{i,j}^{\text{nuevo}}-T_{i,j}^{\text{anterior}}}{T_{i,j}^{\text{nuevo}}}\right|100\,\%<\varepsilon_s\) en \textbf{todos} los nodos.
+\end{block}
+Cada valor nuevo se usa de inmediato en los nodos siguientes, como en Gauss-Seidel.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.2, ecs.~29.11 a 29.13, p.~666.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.1: placa caliente con Liebmann (1/2)}
+\footnotesize
+Placa de la figura 29.4 (bordes 100, 0, 75 y 50 °C), \(\lambda=1.5\), \(\varepsilon_s=1\,\%\), valores iniciales 0.
+
+\medskip
+\textbf{Iteración 1}, recorriendo de abajo hacia arriba y de izquierda a derecha:
+\begin{align*}
+(1,1):&\quad \tfrac{0+75+0+0}{4}=18.75 &&\Rightarrow\ T_{11}=1.5(18.75)+(1-1.5)(0)=28.125\\
+(2,1):&\quad \tfrac{0+28.125+0+0}{4}=7.03125 &&\Rightarrow\ T_{21}=1.5(7.03125)=10.54688\\
+(3,1):&\quad \tfrac{50+10.54688+0+0}{4}=15.13672 &&\Rightarrow\ T_{31}=22.70508
+\end{align*}
+Observe que en (2,1) ya se usa el \(T_{11}\) recién calculado.
+
+\medskip
+\textbf{Iteración 2}, nodo (1,1): \(T_{11}=32.51953\)
+\[
+(\varepsilon_a)_{1,1}=\frac{32.51953-28.12500}{32.51953}\,100\,\%=13.5\,\%>1\,\%\ \Rightarrow\ \text{continuar}.
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.1, pp.~666--667.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.1: resultado (2/2)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+Tras \textbf{9 iteraciones} el error máximo es \(0.71\,\%\):
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 78.587 & 76.064 & 69.711\\
+\(j=2\) & 63.212 & 56.112 & 52.340\\
+\(j=1\) & 43.001 & 33.298 & 33.885\\
+\bottomrule
+\end{tabular}
+\end{center}
+Solución exacta del sistema (capítulo 1): \(T_{11}=42.857\), \(T_{22}=56.250\).
+
+\medskip
+La diferencia (\(\approx0.3\,\%\)) es el error de \textbf{detener la iteración}: \(\varepsilon_s=1\,\%\) controla el
+cambio entre iteraciones, no la distancia a la solución.
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/liebmann-lambda.png}
+
+\scriptsize
+Iteraciones para \(\varepsilon_a<0.01\,\%\) según \(\lambda\). Hay un \(\lambda\) óptimo, que se acerca a 2 al
+refinar la malla: \(\approx1.17\) con \(3\times3\) nodos, \(\approx1.7\) con \(15\times15\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.1 y figura 29.5, p.~667. Programas: \texttt{codigo/liebmann.py}, \texttt{codigo/liebmann\_lambda.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Liebmann en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont,firstline=19,lastline=32]{unidades/U7-edp/codigo/liebmann.py}
+\footnotesize
+\begin{itemize}
+  \item \texttt{T} incluye los bordes: las filas y columnas 0 y \(n+1\) tienen los valores fijos y no se modifican.
+  \item No se arma ninguna matriz: memoria proporcional al número de nodos.
+  \item Con \(\lambda=1.5\) reproduce el ejemplo 29.1: 9 iteraciones, error máximo \(0.71\,\%\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Variable secundaria: el flujo de calor}
+\footnotesize
+La temperatura es la variable principal; en ingeniería a menudo interesa más el \textbf{flujo de calor}. Ley de
+Fourier con diferencias centradas (Unidad 5):
+\[
+q_x=-k'\,\frac{T_{i+1,j}-T_{i-1,j}}{2\Delta x},\qquad
+q_y=-k'\,\frac{T_{i,j+1}-T_{i,j-1}}{2\Delta y}
+\]
+\[
+q_n=\sqrt{q_x^2+q_y^2},\qquad
+\theta=\begin{cases}\tan^{-1}(q_y/q_x), & q_x>0\\ \tan^{-1}(q_y/q_x)+\pi, & q_x<0\end{cases}
+\]
+En Python, \texttt{np.arctan2(qy, qx)} da el ángulo correcto en los cuatro cuadrantes.
+
+\medskip
+\textbf{Nota:} en el libro la ecuación 29.15 aparece rotulada como \(q_x\); es \(q_y\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.3, ecs.~29.14 a 29.18, pp.~667--668.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.2: flujo de calor en la placa}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+Placa de aluminio de 40 cm \(\times\) 40 cm, \(k'=0.49\) cal/(s\,cm\,°C), \(\Delta x=\Delta y=10\) cm, temperaturas
+del ejemplo 2.1. Nodo (1,1):
+\[
+q_x=-0.49\,\frac{33.29755-75}{2(10)}=1.022\ \tfrac{\text{cal}}{\text{cm}^2\,\text{s}}
+\]
+\[
+q_y=-0.49\,\frac{63.21152-0}{2(10)}=-1.549\ \tfrac{\text{cal}}{\text{cm}^2\,\text{s}}
+\]
+\[
+q_n=\sqrt{1.022^2+1.549^2}=1.856
+\]
+\[
+\theta=\tan^{-1}\tfrac{-1.549}{1.022}=-56.58^\circ
+\]
+El calor va hacia abajo y a la derecha: de los bordes calientes al borde a 0 °C.
+\end{column}
+\begin{column}{0.42\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/flujo-calor.png}
+
+\scriptsize Flechas proporcionales a \(q_n\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.2 y figura 29.6, p.~668. Programa: \texttt{codigo/flujo\_calor.py}.}
+\end{frame}
+
+\begin{frame}{Condición de Neumann: borde con derivada conocida}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+Se conoce \(\partial T/\partial x\) en el borde \(i=0\) (p.~ej. \textbf{aislado}: \(\partial T/\partial x=0\)).
+Ahora \(T_{0,j}\) es una incógnita. Ecuación 29.8 en \((0,j)\):
+\[
+T_{1,j}+T_{-1,j}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0
+\]
+\(T_{-1,j}\) es un \textbf{nodo imaginario} fuera de la placa. Con la diferencia centrada
+\(\dfrac{\partial T}{\partial x}\approx\dfrac{T_{1,j}-T_{-1,j}}{2\Delta x}\):
+\[
+T_{-1,j}=T_{1,j}-2\Delta x\,\frac{\partial T}{\partial x}
+\]
+\begin{block}{Nodo de borde con derivada}
+\[
+2T_{1,j}-2\Delta x\,\frac{\partial T}{\partial x}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0
+\]
+\end{block}
+Borde aislado: el vecino interior cuenta \textbf{doble}.
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{tikzpicture}[scale=0.9]
+  \fill[ColorPrimario!10] (1,-0.3) rectangle (3.3,2.3);
+  \draw[very thick] (1,-0.3) -- (1,2.3);
+  \foreach \x/\y/\t in {1/1/{0,j}, 2/1/{1,j}, 1/2/{0,j{+}1}, 1/0/{0,j{-}1}}{
+    \fill[ColorPrimario] (\x,\y) circle (2.5pt);
+    \node[right, font=\tiny] at (\x,\y+0.15) {$(\t)$};
+  }
+  \draw[red, dashed] (0,1) -- (1,1);
+  \draw[red] (0,1) circle (2.5pt);
+  \node[below, font=\tiny, red] at (0,0.9) {$(-1,j)$};
+  \node[font=\tiny, rotate=90] at (0.75,1.6) {borde};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.3.1, ecs.~29.19 y 29.20 y figura 29.7, p.~669.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.3: placa con el borde inferior aislado}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+Placa del ejemplo 2.1 con el borde inferior \textbf{aislado}. Nodos \((i,0)\):
+\[
+T_{i+1,0}+T_{i-1,0}+2T_{i,1}-4T_{i,0}=0
+\]
+Ahora hay \(12\) incógnitas (sistema \(12\times12\)): las 9 interiores y 3 del borde inferior.
+
+\medskip
+\textbf{Resultado} (°C):
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 83.41 & 82.63 & 74.26\\
+\(j=2\) & 76.02 & 72.84 & 64.42\\
+\(j=1\) & 72.81 & 68.31 & 60.57\\
+\(j=0\) & 71.91 & 67.01 & 59.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Interpretación}
+\begin{itemize}
+  \item La placa está más caliente que con el borde a 0 °C: el calor ya no sale por abajo.
+  \item El flujo se desvía hacia la derecha (borde a 50 °C) y corre \textbf{paralelo} a la pared aislada.
+  \item En el borde aislado \(\partial T/\partial y=0\): las isotermas llegan perpendiculares a él.
+\end{itemize}
+\medskip
+El libro da \(T_{12}=76.01\); con más cifras el valor es \(76.0151\), que se redondea a \(76.02\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ejemplo 29.3 y figura 29.8, pp.~669--670. Programa: \texttt{codigo/placa\_aislada.py}.}
+\end{frame}
+
+\begin{frame}{Fronteras irregulares}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+Si el borde no coincide con la malla, el nodo vecino está a \(\alpha_1\Delta x\) (izquierda), \(\alpha_2\Delta x\)
+(derecha), \(\beta_1\Delta y\) (abajo), \(\beta_2\Delta y\) (arriba):
+\begin{multline*}
+\frac{2}{\Delta x^2}\left[\frac{T_{i-1,j}-T_{i,j}}{\alpha_1(\alpha_1+\alpha_2)}+\frac{T_{i+1,j}-T_{i,j}}{\alpha_2(\alpha_1+\alpha_2)}\right]\\
++\frac{2}{\Delta y^2}\left[\frac{T_{i,j-1}-T_{i,j}}{\beta_1(\beta_1+\beta_2)}+\frac{T_{i,j+1}-T_{i,j}}{\beta_2(\beta_1+\beta_2)}\right]=0
+\end{multline*}
+Con \(\alpha_1=\alpha_2=\beta_1=\beta_2=1\) vuelve al laplaciano de 5 puntos.
+
+\medskip
+\textbf{Ejemplo 2.4.} Esquina inferior izquierda redondeada a 75 °C, \(\alpha_1=\beta_1=0.732\). Nodo (1,1):
+\[
+4T_{11}-0.8453\,T_{21}-0.8453\,T_{12}=2(1.1547)(75)=173.2
+\]
+\end{column}
+\begin{column}{0.38\textwidth}
+\textbf{Resultado} (°C):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 83.93 & 83.48 & 75.00\\
+\(j=2\) & 77.23 & 75.00 & 66.52\\
+\(j=1\) & 75.00 & 72.77 & 66.07\\
+\bottomrule
+\end{tabular}
+\end{center}
+\scriptsize
+El libro escribe \(T_{12}=74.23\) en el texto, pero su figura 29.10 muestra \(77.23\), que es el valor correcto. Su
+\(T_{11}=74.98\) sale de redondear el coeficiente a \(0.845\).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.3.2, ec.~29.24, ejemplo 29.4 y figuras 29.9--29.10, pp.~670--672. Programa: \texttt{codigo/frontera\_irregular.py}.}
+\end{frame}
+
+\begin{frame}{Ejemplo 2.5: ecuación de Poisson en un disipador (Electrónica)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+Placa de aluminio de \(10\times10\times0.2\) cm, bordes a 25 °C, \(k=2.37\) W/(cm\,°C). Un transistor disipa
+\(P=10\) W en la zona central \(4\le x,y\le6\) cm:
+\[
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=-\frac{Q}{k}
+\]
+\(Q\): potencia por unidad de volumen. En diferencias:
+\[
+4T_{i,j}-(\text{suma de los 4 vecinos})=\frac{h^2Q_{i,j}}{k}
+\]
+Es el mismo sistema de Laplace con un término más en \(b\).
+
+\medskip
+Con \(h=0.25\) cm (1521 incógnitas): \(T_{\max}=31.52\) °C en el centro, \(26.93\) °C en \((5,8)\) cm.
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{unidades/U7-edp/img/poisson-disipador.png}
+
+\scriptsize
+Se supone que las caras no pierden calor, así que la estimación es conservadora.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Ejemplo propio. Ecuación de Poisson: Chapra y Canale (2015), ec.~29.7, p.~664. Programa: \texttt{codigo/poisson\_disipador.py}.}
+\end{frame}
+
+\begin{frame}{Resumen: EDP elípticas}
+\small
+\begin{itemize}
+  \item \textbf{Liebmann} = Gauss-Seidel en la malla: cada nodo se reemplaza por el promedio de sus vecinos. No
+        guarda la matriz; converge porque el sistema es diagonalmente dominante.
+  \item La \textbf{sobrerrelajación} reduce mucho las iteraciones; el \(\lambda\) óptimo se acerca a 2 en mallas finas.
+  \item \(\varepsilon_s\) controla el cambio entre iteraciones, no el error frente a la solución.
+  \item \textbf{Variables secundarias:} el flujo se obtiene de \(T\) con diferencias centradas y la ley de Fourier.
+  \item \textbf{Neumann:} nodo imaginario y diferencia centrada; borde aislado \(\Rightarrow\) el vecino interior
+        cuenta doble.
+  \item \textbf{Fronteras irregulares:} pesos \(\alpha,\beta\). \textbf{Poisson:} un término más en \(b\).
 \end{itemize}
 \end{frame}
 
