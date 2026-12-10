@@ -4,7 +4,7 @@ Divida la ecuación polinómica
 f(x)=x^4-7.5x^3+14.5x^2+3x-20
 \]
 entre el factor monomio \(x-2\). ¿Es \(x=2\) una raíz?
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.1, p. 158.}
 \begin{solution}
 Aplicamos división sintética con \(x=2\).
 
@@ -50,7 +50,7 @@ Divida el polinomio
 f(x)=x^5-5x^4+x^3-6x^2-7x+10
 \]
 entre el monomio \(x-2\).
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.2, p. 158.}
 \begin{solution}
 Aplicamos división sintética con \(x=2\).
 
@@ -96,7 +96,7 @@ Use el método de Müller para determinar la raíz real positiva de:
 \item \(f(x)=x^3+x^2-4x-4\)
 \item \(f(x)=x^3-0.5x^2+4x-2\)
 \end{enumerate}
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.3, p. 158.}
 \begin{solution}
 \textbf{a) Función \(f(x)=x^3+x^2-4x-4\)}
 
@@ -145,7 +145,7 @@ Use el método de Müller o Python para determinar las raíces reales y compleja
 \item \(f(x)=2x^4+6x^2+8\)
 \item \(f(x)=x^4-2x^3+6x^2-2x+5\)
 \end{enumerate}
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.4, p. 158.}
 \begin{solution}
 \textbf{a) \(f(x)=x^3-x^2+2x-2\)}
 
@@ -227,7 +227,7 @@ Use el método de Bairstow para determinar las raíces de:
 \item \(f(x)=9.34-21.97x+16.3x^2-3.704x^3\)
 \item \(f(x)=x^4-2x^3+6x^2-2x+5\)
 \end{enumerate}
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.5, p. 158.}
 \begin{solution}
 \textbf{a) \(f(x)=0.7x^3-4x^2+6.2x-2\)}
 
@@ -263,7 +263,7 @@ Por tanto:
 
 Usando Bairstow o Python, las raíces aproximadas son:
 \[
-\boxed{x_1\approx 0.936,\quad x_2\approx 1.178,\quad x_3\approx 2.287}
+\boxed{x_1\approx 0.9535,\quad x_2\approx 1.1525,\quad x_3\approx 2.2947}
 \]
 
 \textbf{c) \(f(x)=x^4-2x^3+6x^2-2x+5\)}
@@ -281,187 +281,84 @@ Entonces:
 \end{solution}
 }
 \newcommand{\polyRootsF}{%
-Desarrolle un programa en Python para implementar el método de Müller. Pruébelo repitiendo el ejemplo 7.2.
+Escriba en Python una función \texttt{muller(f, x0, x1, x2, es, imax)} para el método de Müller. Con tres puntos se calculan
+\[
+h_0=x_1-x_0,\quad h_1=x_2-x_1,\quad \delta_0=\frac{f(x_1)-f(x_0)}{h_0},\quad \delta_1=\frac{f(x_2)-f(x_1)}{h_1},
+\]
+\[
+a=\frac{\delta_1-\delta_0}{h_1+h_0},\qquad b=ah_1+\delta_1,\qquad c=f(x_2),\qquad
+x_3=x_2+\frac{-2c}{b\pm\sqrt{b^2-4ac}},
+\]
+donde se elige el signo que da el denominador de mayor magnitud. Luego $x_0\leftarrow x_1$, $x_1\leftarrow x_2$, $x_2\leftarrow x_3$. Use aritmética compleja para que el programa también encuentre raíces complejas.
 
+Pruébelo con $f(x)=x^3-13x-12$ (raíces $-3$, $-1$ y $4$) y valores iniciales $x_0=4.5$, $x_1=5.5$, $x_2=5$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.6, p. 158; datos del ejemplo 7.2, p. 144.}
 \begin{solution}
-El método de Müller utiliza tres estimaciones iniciales:
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-muller.py}
+Primera iteración: $f(4.5)=20.625$, $f(5.5)=82.875$, $f(5)=48$; $\delta_0=62.25$, $\delta_1=69.75$, $a=15$, $b=62.25$, $c=48$, $\sqrt{b^2-4ac}=31.5446$ y
 \[
-x_0,\quad x_1,\quad x_2
+x_3=5-\frac{2(48)}{62.25+31.5446}=3.976487,\qquad \varepsilon_a=25.74\%.
 \]
-y construye una parábola que interpola \(f(x)\) en esos puntos. Luego, una raíz de esa parábola se usa como nueva aproximación.
-
-\textbf{Pasos del algoritmo}
-
-\begin{enumerate}[1.]
-\item Elegir \(x_0\), \(x_1\), \(x_2\).
-\item Calcular:
-\[
-h_0=x_1-x_0,\qquad h_1=x_2-x_1
-\]
-\item Calcular:
-\[
-\delta_0=\frac{f(x_1)-f(x_0)}{h_0},\qquad
-\delta_1=\frac{f(x_2)-f(x_1)}{h_1}
-\]
-\item Hallar:
-\[
-a=\frac{\delta_1-\delta_0}{h_1+h_0},\qquad
-b=a h_1+\delta_1,\qquad
-c=f(x_2)
-\]
-\item Calcular:
-\[
-x_3=x_2+\frac{-2c}{b\pm\sqrt{b^2-4ac}}
-\]
-eligiendo el denominador de mayor magnitud.
-\item Repetir hasta cumplir tolerancia.
-\end{enumerate}
-
-\textbf{En Python}
-
-La implementación puede hacerse con funciones numéricas estándar y números complejos nativos de Python.
-
-\textbf{Conclusión}
-
-El programa debe reproducir el resultado del ejemplo 7.2 y mostrar:
-\begin{itemize}
-\item aproximación de la raíz,
-\item error relativo aproximado,
-\item número de iteraciones.
-\end{itemize}
-
+Siguientes: $4.001050$, $4.000001$, $4.000000$. Converge a $x=4$ en 4 iteraciones, como en el ejemplo 7.2 del libro.
 \end{solution}
 }
 \newcommand{\polyRootsG}{%
-Use el programa del problema anterior para determinar las raíces reales del problema 7.4. Construya una gráfica para elegir valores iniciales apropiados.
-
+La función $f(x)=x^3-x^2+2x-2$ tiene una sola raíz real.
+\begin{enumerate}[a)]
+\item Grafíquela y elija tres valores iniciales.
+\item Con $x_0=0$, $x_1=0.5$ y $x_2=1.5$, haga a mano la primera iteración del método de Müller.
+\item Complete el cálculo con un programa (puede usar la función \texttt{muller} en Python) hasta $\varepsilon_a<10^{-4}\%$.
+\item Factorice $f$ para comprobar el resultado y hallar las raíces complejas.
+\end{enumerate}
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problema 7.7, p. 158 (raíces reales de la ecuación del problema 7.4a).}
 \begin{solution}
-Del problema 7.4:
+a) La gráfica cruza el eje $x$ una sola vez, cerca de $x=1$ ($f(0)=-2$, $f(1.5)=2.125$).
 
+b) $f(0)=-2$, $f(0.5)=-1.125$, $f(1.5)=2.125$; $h_0=0.5$, $h_1=1$, $\delta_0=1.75$, $\delta_1=3.25$,
 \[
-f(x)=x^3-x^2+2x-2
+a=\frac{3.25-1.75}{1.5}=1,\quad b=1(1)+3.25=4.25,\quad c=2.125,
 \]
-
-Se factoriza como:
 \[
-f(x)=(x-1)(x^2+2)
+\sqrt{4.25^2-4(1)(2.125)}=3.0923,
 \]
-
-La única raíz real es:
 \[
-\boxed{x=1}
+x_3=1.5-\frac{2(2.125)}{4.25+3.0923}=0.921165,\qquad \varepsilon_a=62.8\%.
 \]
+c) Siguientes: $0.993914$, $0.999921$, $1.000000$, $1.000000$; converge a $x=1$ en 5 iteraciones.
 
-Las otras dos raíces son complejas:
-\[
-x=\pm i\sqrt{2}
-\]
-
-\textbf{Selección gráfica}
-
-Al graficar la función, se observa un único cruce con el eje \(x\) alrededor de:
-\[
-x=1
-\]
-
-Por tanto, una elección razonable para Müller sería:
-\[
-x_0=0.5,\quad x_1=1,\quad x_2=1.5
-\]
-
-Con esas aproximaciones, el método converge a:
-\[
-\boxed{x=1}
-\]
-
+d) $f(x)=x^2(x-1)+2(x-1)=(x-1)(x^2+2)$: raíz real $x=1$ y complejas $x=\pm i\sqrt2$.
 \end{solution}
 }
 \newcommand{\polyRootsH}{%
-Desarrolle un programa en Python para implementar el método de Bairstow. Pruébelo repitiendo el ejemplo 7.3.
-
-\begin{solution}
-El método de Bairstow busca un factor cuadrático de la forma:
-\[
-x^2-rx-s
-\]
-
-de modo que un polinomio de grado \(n\) se reduzca a uno de grado \(n-2\). Luego el proceso se repite hasta obtener todas las raíces.
-
-\textbf{Idea general}
-
-Para el polinomio:
-\[
-a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
-\]
-se suponen valores iniciales de \(r\) y \(s\), y mediante correcciones sucesivas \(\Delta r\), \(\Delta s\), se mejora el factor cuadrático.
-
-\textbf{Pasos básicos}
-
-\begin{enumerate}[1.]
-\item Suponer \(r\) y \(s\).
-\item Aplicar división sintética doble.
-\item Calcular correcciones \(\Delta r\), \(\Delta s\).
-\item Actualizar:
-\[
-r\leftarrow r+\Delta r,\qquad s\leftarrow s+\Delta s
-\]
-\item Repetir hasta convergencia.
-\item Resolver:
-\[
-x^2-rx-s=0
-\]
-para obtener dos raíces.
-\end{enumerate}
-
-\textbf{Conclusión}
-
-El programa en Python debe devolver:
+Escriba en Python una función para el método de Bairstow, que extrae factores cuadráticos $x^2-rx-s$ de un polinomio $f_n(x)=a_0+a_1x+\cdots+a_nx^n$:
 \begin{itemize}
-\item las raíces del polinomio,
-\item el número de iteraciones,
-\item los valores finales de \(r\) y \(s\).
+\item División sintética doble: $b_n=a_n$, $b_{n-1}=a_{n-1}+rb_n$, $b_i=a_i+rb_{i+1}+sb_{i+2}$; y $c_n=b_n$, $c_{n-1}=b_{n-1}+rc_n$, $c_i=b_i+rc_{i+1}+sc_{i+2}$, para $i=n-2,\ldots,0$.
+\item Correcciones: resolver $c_2\Delta r+c_3\Delta s=-b_1$, \ $c_1\Delta r+c_2\Delta s=-b_0$, y actualizar $r\leftarrow r+\Delta r$, $s\leftarrow s+\Delta s$ hasta que $|\Delta r/r|$ y $|\Delta s/s|$ sean menores que $\varepsilon_s$.
+\item Raíces del factor: $x=\dfrac{r\pm\sqrt{r^2+4s}}{2}$; el cociente $b_2,\ldots,b_n$ se procesa de nuevo hasta que quede de grado 2 o 1.
 \end{itemize}
-
+Pruébelo con $f_5(x)=x^5-3.5x^4+2.75x^3+2.125x^2-3.875x+1.25$, valores iniciales $r=s=-1$ y $\varepsilon_s=1\%$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.8, p. 158; datos del ejemplo 7.3, p. 148.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-bairstow.py}
+Primera iteración: $b_1=-10.5$, $b_0=11.375$; el sistema da $\Delta r=0.3558$, $\Delta s=1.1381$, luego $r=-0.6442$, $s=0.1381$. En 4 iteraciones $r=-0.5$, $s=0.5$: factor $x^2+0.5x-0.5$, con raíces $0.5$ y $-1$. El cociente $x^3-4x^2+5.25x-2.5$ da, en 5 iteraciones, $r=2.0001$ y $s=-1.2494$: raíces $1\pm0.499i$. Queda el factor lineal con raíz $\approx2$ (el programa da $2.0071$ por la tolerancia de 1\,\%; con $\varepsilon_s$ menor se obtiene $2$). Las raíces exactas son $-1$, $0.5$, $1\pm0.5i$ y $2$; los resultados coinciden con el ejemplo 7.3 del libro.
 \end{solution}
 }
 \newcommand{\polyRootsI}{%
-Use el programa del problema 7.8 para determinar las raíces de las ecuaciones del problema 7.5.
-
+Use un programa del método de Bairstow (por ejemplo, el de la función \texttt{bairstow} en Python), con $r=s=-1$ y $\varepsilon_s=0.01\%$, para determinar todas las raíces de:
+\begin{enumerate}[a)]
+\item $f(x)=-2+6.2x-4x^2+0.7x^3$
+\item $f(x)=9.34-21.97x+16.3x^2-3.704x^3$
+\item $f(x)=x^4-2x^3+6x^2-2x+5$
+\end{enumerate}
+Compruebe cada resultado sustituyendo una raíz en $f$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.9, p. 158; polinomios del problema 7.5, p. 158.}
 \begin{solution}
-Retomando los resultados del problema 7.5:
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-bairstow-uso.py}
+a) Primer factor: $r=2.4357$, $s=-0.8715$ (8 iteraciones), raíces $2$ y $0.4357$; el factor lineal da $3.2786$. Comprobación: $f(2)=-2+12.4-16+5.6=0$.
 
-\textbf{a)}
-\[
-f(x)=-2+6.2x-4x^2+0.7x^3
-\]
+b) $r=2.1060$, $s=-1.0989$ (8 iteraciones): raíces $1.1525$ y $0.9535$; el factor lineal da $2.2947$.
 
-Raíces:
-\[
-\boxed{x\approx 0.4357,\quad x=2,\quad x\approx 3.2786}
-\]
-
-\textbf{b)}
-\[
-f(x)=9.34-21.97x+16.3x^2-3.704x^3
-\]
-
-Raíces aproximadas:
-\[
-\boxed{x\approx 0.936,\quad x\approx 1.178,\quad x\approx 2.287}
-\]
-
-\textbf{c)}
-\[
-f(x)=x^4-2x^3+6x^2-2x+5
-\]
-
-Raíces:
-\[
-\boxed{x=\pm i,\quad x=1\pm 2i}
-\]
-
-Estas son las mismas raíces que debe producir el programa de Bairstow implementado en Python.
-
+c) $r=0$, $s=-1$ (7 iteraciones): factor $x^2+1$, raíces $\pm i$; el cociente $x^2-2x+5$ da $1\pm2i$. En efecto, $f(x)=(x^2+1)(x^2-2x+5)$.
 \end{solution}
 }
 \newcommand{\polyRootsJ}{%
@@ -470,7 +367,7 @@ Determine la raíz de
 x^{3.5}=80
 \]
 usando Python.
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.10, p. 158.}
 \begin{solution}
 La ecuación es:
 \[
@@ -517,7 +414,7 @@ La velocidad de un paracaidista que cae está dada por
 v=\frac{gm}{c}\left(1-e^{-ct/m}\right)
 \]
 donde \(g=9.81\ \mathrm{m/s^2}\). Para un paracaidista con coeficiente de arrastre \(c=15\ \mathrm{kg/s}\), calcule la masa \(m\) para que la velocidad sea \(v=35\ \mathrm{m/s}\) en \(t=8\ \mathrm{s}\). Use Python para determinar \(m\).
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.11, p. 158.}
 \begin{solution}
 Sustituyendo datos:
 
@@ -561,7 +458,7 @@ y=-x^2+x+0.75
 y+5xy=x^2
 \]
 Use valores iniciales \(x=y=1.2\) y Python.
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.12, p. 158.}
 \begin{solution}
 Las ecuaciones se escriben como:
 \[
@@ -602,7 +499,7 @@ Determine las raíces de las ecuaciones no lineales simultáneas:
 x^2+y^2=16
 \]
 Use un método gráfico para obtener los valores iniciales y luego Python para refinarlos.
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.13, p. 158.}
 \begin{solution}
 Las ecuaciones representan dos circunferencias.
 
@@ -636,89 +533,45 @@ Usando Python para refinar, se obtiene:
 \end{solution}
 }
 \newcommand{\polyRootsN}{%
-Repita las operaciones del problema anterior, pero ahora para encontrar todas las raíces de la ecuación polinómica
+Con las funciones de polinomios de \texttt{numpy}, trabaje con
 \[
-f(x)=(x+2)(x+5)(x-6)(x-4)(x-8)
+f(x)=(x+2)(x+5)(x-6)(x-4)(x-8).
 \]
-usando Python.
-
+\begin{enumerate}[a)]
+\item Obtenga los coeficientes del polinomio expandido a partir de sus raíces (\texttt{numpy.poly}).
+\item Evalúe $f(1)$ (\texttt{numpy.polyval}).
+\item Divida $f$ entre $(x-4)$ (\texttt{numpy.polydiv}) y verifique el residuo.
+\item Halle las raíces del cociente y de $f$ (\texttt{numpy.roots}).
+\item Multiplique el cociente por $(x-4)$ (\texttt{numpy.polymul}) y compruebe que recupera $f$.
+\end{enumerate}
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problema 7.14, p. 158 (operaciones del ejemplo 7.7 del libro, en MATLAB).}
 \begin{solution}
-La función ya está factorizada:
-\[
-f(x)=(x+2)(x+5)(x-6)(x-4)(x-8)
-\]
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-numpy-polinomios.py}
+a) $f(x)=x^5-11x^4-12x^3+356x^2-304x-1920$.
 
-Por lo tanto, sus raíces se obtienen igualando cada factor a cero:
+b) $f(1)=1-11-12+356-304-1920=-1890$.
 
-\[
-x+2=0 \Rightarrow x=-2
-\]
+c) Cociente $x^4-7x^3-40x^2+196x+480$, residuo $0$ (porque $x=4$ es raíz).
 
-\[
-x+5=0 \Rightarrow x=-5
-\]
+d) Raíces del cociente: $8,\,6,\,-5,\,-2$; raíces de $f$: $8,\,6,\,4,\,-5,\,-2$.
 
-\[
-x-6=0 \Rightarrow x=6
-\]
-
-\[
-x-4=0 \Rightarrow x=4
-\]
-
-\[
-x-8=0 \Rightarrow x=8
-\]
-
-Así, todas las raíces son:
-\[
-\boxed{x=-5,\,-2,\,4,\,6,\,8}
-\]
-
-En Python, estas raíces pueden verificarse con \texttt{numpy.roots()} después de expandir el polinomio.
-
+e) Se recuperan los coeficientes de a).
 \end{solution}
 }
 \newcommand{\polyRootsO}{%
-Use Python para determinar las raíces de las ecuaciones del problema 7.5. Observe que es posible usar la función equivalente a \texttt{poly} para convertir las raíces en un polinomio.
-
+Use \texttt{numpy.roots} para determinar las raíces de:
+\begin{enumerate}[a)]
+\item $f(x)=-2+6.2x-4x^2+0.7x^3$
+\item $f(x)=9.34-21.97x+16.3x^2-3.704x^3$
+\item $f(x)=x^4-2x^3+6x^2-2x+5$
+\end{enumerate}
+Luego use \texttt{numpy.poly} para reconstruir cada polinomio a partir de sus raíces. ¿Por qué hay que multiplicar el resultado por el coeficiente principal?
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.15, p. 159; polinomios del problema 7.5, p. 158.}
 \begin{solution}
-Retomando las ecuaciones del problema 7.5:
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-numpy-raices.py}
+a) $3.2786$, $2$, $0.4357$. \quad b) $2.2947$, $1.1525$, $0.9535$. \quad c) $1\pm2i$, $\pm i$.
 
-\textbf{a)}
-\[
--2+6.2x-4x^2+0.7x^3=0
-\]
-
-Raíces:
-\[
-\boxed{x\approx 0.4357,\quad x=2,\quad x\approx 3.2786}
-\]
-
-\textbf{b)}
-\[
-9.34-21.97x+16.3x^2-3.704x^3=0
-\]
-
-Raíces aproximadas:
-\[
-\boxed{x\approx 0.936,\quad x\approx 1.178,\quad x\approx 2.287}
-\]
-
-\textbf{c)}
-\[
-x^4-2x^3+6x^2-2x+5=0
-\]
-
-Raíces:
-\[
-\boxed{x=\pm i,\quad x=1\pm 2i}
-\]
-
-\textbf{Observación}
-
-Una vez conocidas las raíces, en Python puede reconstruirse el polinomio a partir de ellas mediante herramientas numéricas equivalentes a la función \texttt{poly} de otros paquetes.
-
+\texttt{numpy.poly} devuelve el polinomio \emph{mónico} (coeficiente principal 1) con esas raíces, porque las raíces no determinan el factor de escala. Al multiplicar por $0.7$, $-3.704$ y $1$ se recuperan los coeficientes originales. Observe que \texttt{numpy} ordena los coeficientes de mayor a menor grado.
 \end{solution}
 }
 \newcommand{\polyRootsP}{%
@@ -731,7 +584,7 @@ Un cilindro circular se coloca en un flujo de velocidad constante. Se miden los 
 \end{array}
 \]
 Use el método de Müller para encontrar el momento en que la presión es igual a cero.
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.16, p. 159.}
 \begin{solution}
 Tomamos los tres puntos:
 \[
@@ -828,7 +681,7 @@ Volviendo a \(t=x+0.60\):
 t_1\approx 0.6890,\qquad t_2\approx 0.5910
 \]
 
-El instante posterior a los datos medidos es:
+Con el método de Müller desde $x_0=0.60$, $x_1=0.62$, $x_2=0.64$ se obtiene $a=-25\,000$, $b=0$ y $c=60$: como $b=0$, los dos denominadores $b\pm\sqrt{b^2-4ac}$ tienen la misma magnitud y el método no decide por sí solo; ambas raíces de la parábola son candidatas. La presión sube de 20 a 60 y la parábola tiene su máximo en $t=0.64$, así que el cero que sigue a las mediciones es
 \[
 \boxed{t\approx 0.689\ \text{s}}
 \]
@@ -841,7 +694,7 @@ La acidez de una solución de hidróxido de magnesio en ácido clorhídrico se m
 A(x)=x^3+3.5x^2-40
 \]
 donde \(x\) es la concentración molar del ion hidronio. Calcule la concentración cuando la acidez es igual a cero por medio de dos métodos diferentes en Python.
-
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.17, p. 159.}
 \begin{solution}
 Debemos resolver:
 \[
@@ -882,5 +735,158 @@ Por tanto, la concentración buscada es:
 \boxed{x\approx 2.568}
 \]
 
+\end{solution}
+}
+
+% ---------------------------------------------------------------
+% Ejercicios nuevos (2026-12-10)
+% ---------------------------------------------------------------
+
+% Burden 2.6.1a
+\newcommand{\polyRootsR}{%
+Sea $f(x)=x^3-2x^2-5$.
+\begin{enumerate}[a)]
+\item Muestre que $f$ tiene una sola raíz real (analice $f'$ y los valores en los puntos críticos).
+\item Aplique el método de Newton con $p_0=2$, evaluando $f(p)$ y $f'(p)$ con división sintética (método de Horner), hasta que $|p_n-p_{n-1}|<10^{-4}$.
+\item ¿Qué pasaría si se empezara en $p_0=1$? Explique por qué.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.6, n.º 1a, p. 100.}
+\begin{solution}
+a) $f'(x)=3x^2-4x=x(3x-4)$: puntos críticos $x=0$ (máximo, $f(0)=-5$) y $x=4/3$ (mínimo, $f(4/3)=-6.19$). Ambos valores son negativos y $f\to+\infty$, así que hay una sola raíz real, mayor que $4/3$.
+
+b) Horner en $p_0=2$: los coeficientes $1,\,-2,\,0,\,-5$ dan $b$: $1,\ 0,\ 0,\ -5$, es decir, $f(2)=-5$; repitiendo con $1,0,0$ se obtiene $c$: $1,\ 2,\ 4$, es decir, $f'(2)=4$. Entonces $p_1=2-\frac{-5}{4}=3.25$.
+\begin{center}\small
+\begin{tabular}{rrr}
+\hline
+$n$ & $p_n$ & $|p_n-p_{n-1}|$\\ \hline
+1 & 3.250000 & 1.25\\
+2 & 2.811037 & 0.439\\
+3 & 2.697990 & 0.113\\
+4 & 2.690677 & $7.3\times10^{-3}$\\
+5 & 2.690647 & $3.0\times10^{-5}$\\ \hline
+\end{tabular}
+\end{center}
+La raíz es $p\approx2.69065$. Las otras dos son complejas: $-0.34532\pm1.31873i$.
+
+c) Con $p_0=1$, $f'(1)=-1$ es pequeña y negativa: la tangente lleva lejos ($p_1=1-\frac{-6}{-1}=-5$) y el método necesita 22 iteraciones para volver a la raíz. Cerca de un punto crítico, Newton se comporta mal.
+\end{solution}
+}
+
+% Burden 2.6.2c y 2.6.4 (Müller con raíces complejas)
+\newcommand{\polyRootsS}{%
+El polinomio $f(x)=x^4+x^3+3x^2+2x+2$ no tiene raíces reales.
+\begin{enumerate}[a)]
+\item Explique por qué el método de Newton con valores iniciales reales no puede encontrar sus raíces.
+\item Use el método de Müller con aritmética compleja (por ejemplo, la función \texttt{muller} en Python), con $x_0=-1$, $x_1=0$, $x_2=1$, hasta $\varepsilon_a<10^{-5}\%$.
+\item Con la raíz hallada, deflacione el polinomio (divida entre el factor cuadrático correspondiente) y obtenga las demás raíces.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.6, n.º 2c y 4, p. 100.}
+\begin{solution}
+a) Si $p_0$ es real, todas las iteraciones de Newton son reales (solo usan sumas, productos y cocientes de reales), así que nunca pueden llegar a una raíz compleja.
+
+b) Müller, al usar la raíz cuadrada del discriminante, produce números complejos desde la primera iteración: $x_3=-0.375+0.599i$, luego $-0.3526+0.7797i$, $-0.4420+0.8986i$, $-0.5034+0.8677i$, $-0.49995+0.86604i$, \ldots{} Converge en 7 iteraciones a $x=-0.5+0.866025i=-\tfrac12+\tfrac{\sqrt3}{2}i$.
+
+c) La raíz y su conjugada dan el factor $(x-x_r)(x-\bar x_r)=x^2-2\operatorname{Re}(x_r)\,x+|x_r|^2=x^2+x+1$. Al dividir: $f(x)=(x^2+x+1)(x^2+2)$, con residuo cero. Las otras raíces son $\pm i\sqrt2=\pm1.414214i$.
+\end{solution}
+}
+
+% Burden 2.6.6
+\newcommand{\polyRootsT}{%
+La ecuación $f(x)=10x^3-8.3x^2+2.295x-0.21141=0$ tiene una raíz en $x=0.29$. Aplique el método de Newton con $p_0=0.28$ para intentar hallarla. Explique lo que sucede. (Sugerencia: calcule $f(0.28)$, $f'(0.28)$ y divida $f$ entre $x-0.29$.)
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.6, n.º 6, p. 100.}
+\begin{solution}
+$f'(x)=30x^2-16.6x+2.295$. En $p_0=0.28$: $f(0.28)=-1.0\times10^{-5}$ y $f'(0.28)=-0.001$, así que
+\[
+p_1=0.28-\frac{-1.0\times10^{-5}}{-0.001}=0.27,
+\]
+y en $0.27$ se tiene $f(0.27)=0$: el método se queda en $0.27$, no en $0.29$.
+
+La explicación es la factorización $f(x)=10(x-0.29)(x-0.27)^2$: $x=0.27$ es una raíz doble, y entre $0.27$ y $0.29$ la función es casi plana ($f'$ muy pequeña). Con $p_0=0.28$, justo entre las dos raíces, la tangente es casi horizontal y lleva a la otra raíz. Raíces muy cercanas (y múltiples) hacen que Newton dependa mucho del valor inicial; en la práctica el redondeo también afecta, porque $f$ y $f'$ son del orden de $10^{-5}$ y $10^{-3}$.
+\end{solution}
+}
+
+% Burden 2.6.9
+\newcommand{\polyRootsU}{%
+Escriba un programa en Python que resuelva
+\[
+600x^4-550x^3+200x^2-20x-1=0
+\]
+en $[0.1,\,1]$ con exactitud de $10^{-4}$ (criterio $|p_n-p_{n-1}|<10^{-4}$) usando: a) bisección, b) Newton, c) secante, d) falsa posición y e) Müller. Compare el número de iteraciones y comente los resultados.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.6, n.º 9, p. 100.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-cinco-metodos.py}
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+Método (valores iniciales) & Resultado & Iteraciones\\ \hline
+Bisección $[0.1,1]$ & 0.232385 & 13\\
+Newton $p_0=0.1$ & 0.232353 & 5\\
+Secante $0.1,\ 1$ & 0.232353 & 7\\
+Falsa posición $[0.1,1]$ & 0.230346 & 87\\
+Müller $0.1,\ 0.55,\ 1$ & $0.360077+0.265492i$ & 9\\
+Müller $0.1,\ 0.2,\ 0.3$ & 0.232353 & 3\\ \hline
+\end{tabular}
+\end{center}
+La raíz en $[0.1,1]$ es $0.23235$ (el libro da el mismo valor). Observaciones:
+\begin{itemize}
+\item La falsa posición se estanca (un extremo queda fijo) y el criterio $|p_n-p_{n-1}|<10^{-4}$ se cumple con un error real de $2\times10^{-3}$: el criterio engaña cuando el método avanza muy poco por paso.
+\item Müller desde $0.1,\,0.55,\,1$ converge a una raíz compleja, $0.3601\pm0.2655i$; con puntos cercanos a la raíz real converge a ella en 3 iteraciones.
+\item Newton es el más rápido entre los que usan un solo punto; la secante, sin derivada, necesita pocas iteraciones más.
+\end{itemize}
+\end{solution}
+}
+
+% Chapra 7.18
+\newcommand{\polyRootsV}{%
+Considere el sistema con tres incógnitas $a$, $u$ y $v$:
+\[
+u^2-2v^2=a^2,\qquad u+v=2,\qquad a^2-2a-u=0.
+\]
+\begin{enumerate}[a)]
+\item Elimine $u$ y $v$ para obtener un polinomio $P(a)=0$.
+\item Escriba un programa en Python que construya $P(a)$ con las funciones de polinomios de \texttt{numpy} y halle con \texttt{numpy.roots} todas las soluciones reales del sistema. Compruebe cada solución.
+\end{enumerate}
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problema 7.18, p. 159 (el libro pide Solver de Excel o un paquete simbólico).}
+\begin{solution}
+a) De la tercera ecuación, $u=a^2-2a$; de la segunda, $v=2-u=-a^2+2a+2$. Sustituyendo en la primera:
+\[
+(a^2-2a)^2-2(-a^2+2a+2)^2-a^2=0\ \Rightarrow\ P(a)=-a^4+4a^3+3a^2-16a-8=0.
+\]
+b)
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-sistema-polinomio.py}
+$P$ tiene dos raíces reales y dos complejas ($3.0916\pm0.3373i$). Soluciones reales:
+\[
+(a,u,v)=(-1.695205,\ 6.264129,\ -4.264129),
+\]
+\[
+(a,u,v)=(-0.487945,\ 1.213980,\ 0.786020),
+\]
+y en ambas el residuo de $u^2-2v^2-a^2$ es del orden de $10^{-14}$.
+\end{solution}
+}
+
+% Chapra 7.19
+\newcommand{\polyRootsW}{%
+La función de transferencia de un sistema de posicionamiento robotizado es
+\[
+G(s)=\frac{C(s)}{N(s)}=\frac{s^3+9s^2+26s+24}{s^4+5s^3+77s^2+153s+90},
+\]
+donde $C(s)$ es la salida, $N(s)$ la entrada y $s$ la frecuencia compleja de la transformada de Laplace. Use un método numérico (Müller, Bairstow o \texttt{numpy.roots}) para hallar las raíces del numerador y del denominador, y escriba
+\[
+G(s)=\frac{(s+a_1)(s+a_2)(s+a_3)}{(s+b_1)(s+b_2)(s+b_3)(s+b_4)}.
+\]
+Exprese también el denominador como producto de dos factores cuadráticos con coeficientes reales. ¿Es estable el sistema (todos los polos con parte real negativa)?
+\Fuente{Chapra y Canale, 7.ª ed., problema 7.19, p. 159.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-raices-polinomios/codigo/U2-funcion-transferencia.py}
+Numerador: raíces $-2,-3,-4$ (se comprueba: $(s+2)(s+3)(s+4)=s^3+9s^2+26s+24$). Denominador: $-1.0729\pm0.3773i$ y $-1.4271\pm8.2186i$.
+\[
+G(s)=\frac{(s+2)(s+3)(s+4)}{(s+1.0729\mp0.3773i)\,(s+1.4271\mp8.2186i)},
+\]
+donde cada factor con $\mp$ representa los dos factores conjugados (por ejemplo, $(s+1.0729-0.3773i)(s+1.0729+0.3773i)$):
+\[
+b_{1,2}=1.0729\mp0.3773i,\qquad b_{3,4}=1.4271\mp8.2186i.
+\]
+Con coeficientes reales: $N(s)=(s^2+2.1458s+1.2934)(s^2+2.8542s+69.582)$. Todos los polos tienen parte real negativa: el sistema es estable. El par $-1.4271\pm8.2186i$ produce una oscilación amortiguada de frecuencia $\approx8.22$ rad/s.
 \end{solution}
 }

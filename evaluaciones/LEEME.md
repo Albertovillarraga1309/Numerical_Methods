@@ -51,10 +51,22 @@ Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercic
 - `permitir-excluidos` deja entrar al sorteo los ejercicios excluidos del banco.
 - Use una semilla distinta para el taller, el preparcial y el parcial.
 
+## Contenido de los bancos (2026-12-10)
+
+| Banco | Total | Básico | Intermedio | Avanzado | Código | Aplicación | Excluidos |
+|---|---|---|---|---|---|---|---|
+| U1-errores-taylor | 30 | 9 | 5 | 4 | 4 | 8 | 0 |
+| U2-metodos-abiertos | 34 | 11 | 8 | 6 | 5 | 4 | 0 |
+| U2-metodos-cerrados | 33 | 6 | 8 | 4 | 6 | 9 | 0 |
+| U2-raices-polinomios | 23 | 3 | 4 | 2 | 10 | 4 | 0 |
+| U4-regresion | 14 | 3 | 3 | 3 | 0 | 5 | 1 |
+
+U1 y U2 están completas. U4-regresion es el banco original sin completar: el ejercicio 4 remite al libro y no tiene ejercicios de código. Faltan los bancos de U3 (sistemas lineales), U4 (interpolación y splines), U5, U6 y U7.
+
 ## Agregar un banco nuevo
 
 1. Cree `bancos/<temática>/ejercicios.tex` con un `\newcommand` por ejercicio. Use nombres únicos, por ejemplo `\gaussA`.
-2. Cree `niveles.tex` con `\TituloBanco`, `\EjerciciosBanco`, los cuatro `\NivelBanco` y `\ExcluidosBanco`. Cada ejercicio va en un solo nivel.
+2. Cree `niveles.tex` con `\TituloBanco`, `\EjerciciosBanco`, los cinco `\NivelBanco` y `\ExcluidosBanco`. Cada ejercicio va en un solo nivel.
 3. No use `verbatim` dentro de un ejercicio. Guarde el código en un archivo `.py` e insértelo con `\VerbatimInput{...}`.
 
 ## Fuentes y verificación

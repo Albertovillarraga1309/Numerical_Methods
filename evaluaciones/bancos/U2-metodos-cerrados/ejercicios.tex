@@ -2271,15 +2271,9 @@ f(T)=o_f(T)-o_{f,\text{dado}}
 
 usando:
 \[
-o_f(T)=\exp\left(
--139.34411+\frac{1.575701\times 10^5}{T_a}
--\frac{6.642308\times 10^7}{T_a^2}
-+\frac{1.243800\times 10^{10}}{T_a^3}
--\frac{8.621949\times 10^{11}}{T_a^4}
-\right)
+o_f(T)=e^{\ln o_f(T)},
 \]
-
-con \(T_a=T+273.15\).
+con $\ln o_f(T)$ dado por la fórmula del enunciado y \(T_a=T+273.15\).
 
 Aplicando bisección en \([0,40]\), con error absoluto menor que \(0.05^\circ\mathrm{C}\), se obtiene:
 
@@ -2574,621 +2568,311 @@ h_1\approx 0.87578\ \mathrm{m}
 
 \end{solution}
 }
+
+% 5.21: bisección amigable (fig. 5.10, ejemplos 5.3 y 5.4)
 \newcommand{\closedRootsU}{%
-Integre el algoritmo que se bosquejó en la figura 5.10 en forma de subprograma completo para el método de bisección amigable para el usuario. Entre otras cosas:
+Escriba en Python una función \texttt{biseccion(f, xl, xu, es, imax)} amigable para el usuario que:
 \begin{enumerate}[a)]
-\item Construya enunciados de documentación en el subprograma a fin de identificar lo que se pretende que realice cada sección.
-\item Etiquete la entrada y la salida.
-\item Agregue una comprobación de la respuesta, en la que se sustituya la estimación de la raíz en la función original para verificar si el resultado final se acerca a cero.
-\item Pruebe el subprograma por medio de repetir los cálculos de los ejemplos 5.3 y 5.4.
+\item tenga comentarios que identifiquen cada sección (validación, cálculo de $x_r=(x_l+x_u)/2$, elección del subintervalo, criterio de parada);
+\item documente las entradas y las salidas;
+\item verifique al inicio que $f(x_l)f(x_u)<0$ y, al final, sustituya la raíz estimada en $f$ para comprobar que el resultado es cercano a cero;
+\item use como criterio de parada el error relativo aproximado $\varepsilon_a=\left|\dfrac{x_r^{\text{nuevo}}-x_r^{\text{anterior}}}{x_r^{\text{nuevo}}}\right|100\% < \varepsilon_s$.
 \end{enumerate}
-
+Pruebe la función con el paracaidista: halle el coeficiente de arrastre $c$ que hace que un paracaidista de $m=68.1$ kg alcance $v=40$ m/s en $t=10$ s ($g=9.81$ m/s$^2$), es decir, la raíz de
+\[
+f(c)=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)-v,
+\]
+con $x_l=12$, $x_u=16$ y $\varepsilon_s=0.5\%$. Presente la tabla de iteraciones.
+\Fuente{Chapra y Canale, 7.ª ed., problema 5.21, p. 112; algoritmo de la fig. 5.10, p. 104; datos de los ejemplos 5.3 y 5.4, pp. 100--101.}
 \begin{solution}
-Se desea construir un subprograma amigable para el usuario del método de bisección. La idea principal del método consiste en:
-
-\begin{enumerate}[1.]
-\item Verificar que el intervalo inicial \([x_l,x_u]\) encierre una raíz.
-\item Calcular el punto medio:
-\[
-x_r=\frac{x_l+x_u}{2}
-\]
-\item Evaluar el signo de \(f(x_l)f(x_r)\) para decidir el nuevo intervalo.
-\item Repetir hasta que el error relativo aproximado sea menor que una tolerancia o se alcance un número máximo de iteraciones.
-\end{enumerate}
-
-\textbf{Estructura recomendada del subprograma}
-
-El subprograma debe incluir:
-
-\begin{itemize}
-\item nombre del método,
-\item entradas claramente identificadas,
-\item salidas claramente identificadas,
-\item validación del intervalo inicial,
-\item cálculo iterativo,
-\item comprobación final sustituyendo la raíz aproximada en la función original.
-\end{itemize}
-
-\textbf{Ejemplo de implementación en Python}
-
-\begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}
-\ttfamily\small\obeylines\obeyspaces
-def biseccion\_usuario(f, xl, xu, es=0.0001, imax=50):
-    """
-    Metodo de biseccion amigable para el usuario.
-
-    Entradas:
-        f    : funcion a evaluar
-        xl   : limite inferior
-        xu   : limite superior
-        es   : error relativo aproximado permitido (\%)
-        imax : numero maximo de iteraciones
-
-    Salidas:
-        xr   : raiz aproximada
-        ea   : error relativo aproximado final (\%)
-        it   : numero de iteraciones realizadas
-        prueba : valor de f(xr) para comprobar cercania a cero
-    """
-
-    fl = f(xl)
-    fu = f(xu)
-
-    if fl * fu > 0:
-        raise ValueError("El intervalo inicial no encierra una raiz.")
-
-    xr = xl
-    ea = 100.0
-    it = 0
-
-    while True:
-        xrold = xr
-        xr = (xl + xu) / 2.0
-        it += 1
-
-        fr = f(xr)
-
-        if xr != 0:
-            ea = abs((xr - xrold) / xr) * 100
-
-        prueba\_signo = fl * fr
-
-        if prueba\_signo < 0:
-            xu = xr
-            fu = fr
-        elif prueba\_signo > 0:
-            xl = xr
-            fl = fr
-        else:
-            ea = 0
-
-        if ea < es or it >= imax:
-            break
-
-    prueba = f(xr)
-    return xr, ea, it, prueba
-\end{minipage}}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-metodos-cerrados/codigo/U2-biseccion.py}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$i$ & $x_l$ & $x_u$ & $x_r$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 12 & 16 & 14 & ---\\
+2 & 14 & 16 & 15 & 6.667\\
+3 & 14 & 15 & 14.5 & 3.448\\
+4 & 14.5 & 15 & 14.75 & 1.695\\
+5 & 14.75 & 15 & 14.875 & 0.840\\
+6 & 14.75 & 14.875 & 14.8125 & 0.422\\ \hline
+\end{tabular}
 \end{center}
-
-\textbf{Comprobación de la respuesta}
-
-Una vez obtenida la estimación \(x_r\), se sustituye en la función original:
-\[
-f(x_r)
-\]
-
-Si el método ha convergido correctamente, entonces:
-\[
-f(x_r)\approx 0
-\]
-
-\textbf{Interpretación}
-
-Este tipo de comprobación es importante porque no solo confirma que hubo convergencia numérica, sino que además valida que la raíz aproximada satisface la ecuación original.
-
-\textbf{Prueba con los ejemplos 5.3 y 5.4}
-
-Para comprobar el subprograma, se deben ingresar las funciones y los intervalos de los ejemplos 5.3 y 5.4 del libro. El resultado esperado es que el programa entregue:
-
-\begin{itemize}
-\item una raíz aproximada,
-\item el error final,
-\item el número de iteraciones,
-\item y el valor \(f(x_r)\) cercano a cero.
-\end{itemize}
-
-Con esto se verifica que el subprograma es reutilizable y amigable para el usuario.
-
+En la sexta iteración $\varepsilon_a=0.422\%<0.5\%$ y se detiene: $c\approx 14.8125$ kg/s. Comprobación: $f(14.8125)=-0.0221$ m/s, cercano a cero frente a $v=40$ m/s. El valor verdadero es $c=14.8011$ kg/s ($\varepsilon_t=0.077\%$).
 \end{solution}
 }
+
+% 5.22: bisección con mínimo de evaluaciones (fig. 5.11, ejemplo 5.6)
 \newcommand{\closedRootsV}{%
-Desarrolle un subprograma para el método de bisección que minimice las evaluaciones de la función, con base en el pseudocódigo que se presenta en la figura 5.11. Determine el número de evaluaciones de la función \(n\) para el total de iteraciones. Pruebe el programa con la repetición del ejemplo 5.6.
+En bisección, cada iteración suele evaluar $f(x_l)$ y $f(x_r)$, aunque $f(x_l)$ ya se conocía. Escriba una función de bisección que \emph{minimice las evaluaciones de la función}: guarde $f_l=f(x_l)$, evalúe solo $f_r=f(x_r)$ en cada iteración y, cuando $x_l$ se reemplace por $x_r$, reutilice $f_r$ como nuevo $f_l$. La función debe contar el número total $n$ de evaluaciones de $f$.
 
+Pruébela con $f(x)=x^{10}-1$ en $[0,\,1.3]$ y $\varepsilon_s=0.01\%$. ¿Cuántas iteraciones y cuántas evaluaciones se necesitan? ¿Cuántas evaluaciones haría la versión que evalúa $f(x_l)$ y $f(x_r)$ en cada iteración?
+\Fuente{Chapra y Canale, 7.ª ed., problema 5.22, p. 112; pseudocódigo de la fig. 5.11, p. 105; función del ejemplo 5.6, p. 107.}
 \begin{solution}
-La idea de optimizar el método de bisección consiste en evitar recalcular valores de la función que ya fueron obtenidos en iteraciones anteriores.
-
-En el algoritmo clásico, en varias ocasiones se vuelve a evaluar \(f(x_l)\) o \(f(x_u)\), aunque esos valores ya se conocían. Para reducir el costo computacional, se almacenan:
-
-\[
-f_l=f(x_l), \qquad f_u=f(x_u), \qquad f_r=f(x_r)
-\]
-
-y solo se calcula una nueva evaluación por iteración.
-
-\textbf{Ventaja principal}
-
-Si se reducen las evaluaciones de la función, entonces el algoritmo es más eficiente, especialmente cuando \(f(x)\) es costosa de evaluar.
-
-\textbf{Subprograma optimizado en Python}
-
-\begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}
-\ttfamily\small\obeylines\obeyspaces
-def biseccion\_optima(f, xl, xu, es=0.0001, imax=50):
-    """
-    Metodo de biseccion con minimo numero de evaluaciones de la funcion.
-    """
-
-    fl = f(xl)
-    fu = f(xu)
-    n = 2
-
-    if fl * fu > 0:
-        raise ValueError("El intervalo inicial no encierra una raiz.")
-
-    xr = xl
-    ea = 100.0
-    it = 0
-
-    while True:
-        xrold = xr
-        xr = (xl + xu) / 2.0
-        fr = f(xr)
-        n += 1
-        it += 1
-
-        if xr != 0:
-            ea = abs((xr - xrold) / xr) * 100
-
-        test = fl * fr
-
-        if test < 0:
-            xu = xr
-            fu = fr
-        elif test > 0:
-            xl = xr
-            fl = fr
-        else:
-            ea = 0
-
-        if ea < es or it >= imax:
-            break
-
-    return xr, ea, it, n
-\end{minipage}}
-\end{center}
-
-\textbf{Número de evaluaciones de la función}
-
-En este algoritmo:
-
-\begin{itemize}
-\item al inicio se realizan dos evaluaciones:
-\[
-f(x_l),\qquad f(x_u)
-\]
-\item luego, en cada iteración, solo se evalúa:
-\[
-f(x_r)
-\]
-\end{itemize}
-
-Por tanto, si se realizan \(i\) iteraciones, el número total de evaluaciones es:
-\[
-n=2+i
-\]
-
-\textbf{Aplicación al ejemplo 5.6}
-
-Al repetir el ejemplo 5.6, si el proceso tarda \(i\) iteraciones, entonces el número total de evaluaciones es:
-\[
-n=2+i
-\]
-
-\textbf{Conclusión}
-
-El algoritmo optimizado conserva la lógica del método de bisección, pero reduce trabajo repetitivo. Esto mejora la eficiencia sin alterar la convergencia.
-
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-metodos-cerrados/codigo/U2-biseccion-min.py}
+Resultado: $x_r=0.999994$ con $\varepsilon_a=0.0079\%$ tras 14 iteraciones. Evaluaciones: una inicial, $f(x_l)$, más una por iteración, $n=1+14=15$. La versión sin optimizar evalúa dos veces por iteración, $2\cdot14=28$ evaluaciones, casi el doble. El ahorro importa cuando $f$ es costosa (por ejemplo, cuando cada evaluación es una simulación).
 \end{solution}
 }
+
+% 5.23: falsa posición amigable (ejemplo 5.5)
 \newcommand{\closedRootsW}{%
-Desarrolle un programa amigable para el usuario para el método de la falsa posición. La estructura del programa debe ser similar al algoritmo de la bisección que se bosquejó en la figura 5.10. Pruebe el programa con la repetición del ejemplo 5.5.
-
+Escriba en Python una función \texttt{falsa\_posicion(f, xl, xu, es, imax)} amigable para el usuario, con la misma estructura de la bisección (validación del intervalo, comentarios, entradas y salidas documentadas, comprobación final de $f(x_r)$), pero calculando la nueva estimación con
+\[
+x_r = x_u-\frac{f(x_u)\,(x_l-x_u)}{f(x_l)-f(x_u)}.
+\]
+Pruébela con el problema del paracaidista,
+\[
+f(c)=\frac{9.81(68.1)}{c}\left(1-e^{-(c/68.1)10}\right)-40,
+\]
+con $x_l=12$, $x_u=16$ y $\varepsilon_s=0.01\%$. Compare el número de iteraciones con el de la bisección para la misma tolerancia.
+\Fuente{Chapra y Canale, 7.ª ed., problema 5.23, p. 112; datos del ejemplo 5.5, p. 106.}
 \begin{solution}
-El método de la falsa posición usa una recta secante entre los extremos del intervalo para estimar la raíz. La fórmula principal es:
-
-\[
-x_r=x_u-\frac{f(x_u)(x_l-x_u)}{f(x_l)-f(x_u)}
-\]
-
-Al igual que en bisección, el algoritmo debe:
-
-\begin{enumerate}[1.]
-\item verificar que el intervalo encierre una raíz,
-\item calcular una nueva aproximación \(x_r\),
-\item decidir el nuevo intervalo según el signo de \(f(x_l)f(x_r)\),
-\item repetir hasta satisfacer el criterio de convergencia.
-\end{enumerate}
-
-\textbf{Subprograma amigable para el usuario}
-
-\begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}
-\ttfamily\small\obeylines\obeyspaces
-def falsa\_posicion\_usuario(f, xl, xu, es=0.0001, imax=50):
-    """
-    Metodo de la falsa posicion amigable para el usuario.
-
-    Entradas:
-        f    : funcion
-        xl   : limite inferior
-        xu   : limite superior
-        es   : error relativo aproximado permitido (\%)
-        imax : numero maximo de iteraciones
-
-    Salidas:
-        xr   : raiz aproximada
-        ea   : error relativo aproximado final
-        it   : numero de iteraciones
-        prueba : valor de f(xr)
-    """
-
-    fl = f(xl)
-    fu = f(xu)
-
-    if fl * fu > 0:
-        raise ValueError("El intervalo inicial no encierra una raiz.")
-
-    xr = xl
-    ea = 100.0
-    it = 0
-
-    while True:
-        xrold = xr
-        xr = xu - (fu * (xl - xu)) / (fl - fu)
-        it += 1
-        fr = f(xr)
-
-        if xr != 0 and it > 1:
-            ea = abs((xr - xrold) / xr) * 100
-
-        test = fl * fr
-
-        if test < 0:
-            xu = xr
-            fu = fr
-        elif test > 0:
-            xl = xr
-            fl = fr
-        else:
-            ea = 0
-
-        if ea < es or it >= imax:
-            break
-
-    prueba = f(xr)
-    return xr, ea, it, prueba
-\end{minipage}}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-metodos-cerrados/codigo/U2-falsa-posicion.py}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$i$ & $x_l$ & $x_u$ & $x_r$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 12 & 16 & 14.93087 & ---\\
+2 & 12 & 14.93087 & 14.81508 & 0.7816\\
+3 & 12 & 14.81508 & 14.80263 & 0.0841\\
+4 & 12 & 14.80263 & 14.80130 & 0.0090\\ \hline
+\end{tabular}
 \end{center}
-
-\textbf{Comprobación final}
-
-La raíz aproximada se valida sustituyendo:
-\[
-f(x_r)
-\]
-
-Si:
-\[
-f(x_r)\approx 0
-\]
-entonces el resultado es consistente.
-
-\textbf{Prueba con el ejemplo 5.5}
-
-Para validar el programa, se debe usar la ecuación y el intervalo del ejemplo 5.5. El programa debe devolver una raíz aproximada coherente con el resultado obtenido manualmente.
-
-\textbf{Conclusión}
-
-La estructura del programa es análoga a la del método de bisección, pero reemplazando el punto medio por la fórmula de falsa posición.
-
+$c\approx14.8013$ kg/s con $f(c)=-3.1\times10^{-4}$. La bisección necesita 12 iteraciones para $\varepsilon_a<0.01\%$; la falsa posición, solo 4, porque usa la magnitud de $f$ en los extremos. Observe que $x_l=12$ queda fijo: la función es convexa en el intervalo y solo se mueve un extremo.
 \end{solution}
 }
+
+% 5.24: falsa posición con mínimo de evaluaciones (ejemplo 5.6)
 \newcommand{\closedRootsX}{%
-Desarrolle un subprograma para el método de la falsa posición que minimice las evaluaciones de la función en forma similar a la figura 5.11. Determine el número de evaluaciones de la función \(n\) para el total de iteraciones. Pruebe el programa por medio de la duplicación del ejemplo 5.6.
+Escriba una función de falsa posición que minimice las evaluaciones de la función: guarde $f_l$ y $f_u$, evalúe solo $f(x_r)$ en cada iteración y reutilícelo en el extremo que se reemplaza. Cuente el número total $n$ de evaluaciones.
 
+Pruébela con $f(x)=x^{10}-1$ en $[0,\,1.3]$ y $\varepsilon_s=0.01\%$. Reporte la raíz, las iteraciones, $n$ y el error verdadero (la raíz exacta es $x=1$). Compare con la bisección para la misma tolerancia (14 iteraciones) y explique el resultado.
+\Fuente{Chapra y Canale, 7.ª ed., problema 5.24, p. 112; función del ejemplo 5.6, p. 107.}
 \begin{solution}
-En el método clásico de falsa posición, es frecuente recalcular varias veces \(f(x_l)\) y \(f(x_u)\). Para optimizar el algoritmo, se almacenan estos valores y solo se calcula una nueva evaluación por iteración, la correspondiente a \(f(x_r)\).
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-metodos-cerrados/codigo/U2-falsa-posicion-min.py}
+Resultado: $x_r=0.999689$, $\varepsilon_a=0.0095\%$, 39 iteraciones y $n=2+39=41$ evaluaciones. El error verdadero es $\varepsilon_t=0.031\%$, mayor que $\varepsilon_a$: el criterio de parada subestima el error.
 
-\textbf{Algoritmo optimizado}
-
-\begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}
-\ttfamily\small\obeylines\obeyspaces
-def falsa\_posicion\_optima(f, xl, xu, es=0.0001, imax=50):
-    """
-    Metodo de falsa posicion minimizando evaluaciones de la funcion.
-    """
-
-    fl = f(xl)
-    fu = f(xu)
-    n = 2
-
-    if fl * fu > 0:
-        raise ValueError("El intervalo inicial no encierra una raiz.")
-
-    xr = xl
-    ea = 100.0
-    it = 0
-
-    while True:
-        xrold = xr
-        xr = xu - (fu * (xl - xu)) / (fl - fu)
-        fr = f(xr)
-        n += 1
-        it += 1
-
-        if xr != 0 and it > 1:
-            ea = abs((xr - xrold) / xr) * 100
-
-        test = fl * fr
-
-        if test < 0:
-            xu = xr
-            fu = fr
-        elif test > 0:
-            xl = xr
-            fl = fr
-        else:
-            ea = 0
-
-        if ea < es or it >= imax:
-            break
-
-    return xr, ea, it, n
-\end{minipage}}
-\end{center}
-
-\textbf{Número total de evaluaciones}
-
-Al inicio:
-\[
-f(x_l),\qquad f(x_u)
-\]
-aportan dos evaluaciones.
-
-En cada iteración se agrega una nueva:
-\[
-f(x_r)
-\]
-
-Por tanto, si el algoritmo realiza \(i\) iteraciones:
-\[
-n=2+i
-\]
-
-\textbf{Prueba con el ejemplo 5.6}
-
-Repitiendo el ejemplo 5.6, si se requieren \(i\) iteraciones, el número total de evaluaciones será:
-\[
-n=2+i
-\]
-
-\textbf{Conclusión}
-
-Este subprograma es más eficiente que una versión no optimizada, ya que evita evaluaciones redundantes. Esto resulta especialmente útil cuando la función es complicada o costosa de calcular.
-
+La falsa posición es mucho más lenta que la bisección (39 frente a 14 iteraciones) porque $x^{10}-1$ es casi plana cerca de 0 y muy empinada cerca de 1.3: el extremo $x_u=1.3$ queda fijo y $x_r$ avanza muy poco en cada paso. Es el caso del ejemplo 5.6 del libro, en que la bisección es preferible.
 \end{solution}
 }
+
+% 5.25: falsa posición modificada (fig. 5.15, ejemplo 5.6)
 \newcommand{\closedRootsY}{%
-Desarrolle un subprograma amigable para el usuario para el método de la falsa posición modificada, con base en la figura 5.15. Pruebe el programa con la determinación de la raíz de la función del ejemplo 5.6. Ejecute corridas hasta que el error relativo porcentual verdadero esté por debajo de \(0.01\%\). Elabore una gráfica en un entorno semilogarítmico de los errores relativo porcentual aproximado y verdadero versus el número de iteraciones. Interprete los resultados.
+La \emph{falsa posición modificada} corrige el estancamiento de la falsa posición: si un mismo extremo permanece fijo en dos iteraciones seguidas, el valor de la función guardado en ese extremo se divide entre 2, lo que hace girar la recta secante hacia la raíz.
 
+Escriba una función en Python con esta modificación y aplíquela a $f(x)=x^{10}-1$ en $[0,\,1.3]$. Itere hasta que el error relativo porcentual verdadero sea menor que $0.01\%$ (la raíz exacta es $x=1$). Grafique en escala semilogarítmica $\varepsilon_a$ y $\varepsilon_t$ contra el número de iteración e interprete los resultados.
+\Fuente{Chapra y Canale, 7.ª ed., problema 5.25, p. 112; pseudocódigo de la fig. 5.15, p. 109; función del ejemplo 5.6, p. 107.}
 \begin{solution}
-La falsa posición modificada se diseñó para reducir el problema de convergencia lenta que presenta la falsa posición clásica cuando uno de los extremos del intervalo permanece fijo durante muchas iteraciones.
-
-La modificación consiste en ajustar el valor funcional del extremo que no cambia repetidamente. De esta manera, se obliga a la recta secante a girar y mejorar la convergencia.
-
-\textbf{Idea del algoritmo}
-
-Si un extremo permanece sin cambiar dos veces consecutivas, entonces su valor de función se divide entre 2. Esto modifica la pendiente de la recta secante y acelera el proceso.
-
-\textbf{Subprograma en Python}
-
-\begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}
-\ttfamily\small\obeylines\obeyspaces
-def falsa\_posicion\_modificada(f, xl, xu, es=0.01, imax=100, xr\_verdadera=None):
-    """
-    Metodo de falsa posicion modificada.
-    """
-
-    fl = f(xl)
-    fu = f(xu)
-
-    if fl * fu > 0:
-        raise ValueError("El intervalo inicial no encierra una raiz.")
-
-    il = 0
-    iu = 0
-    xr = xl
-    ea = 100.0
-    it = 0
-
-    errores\_aprox = []
-    errores\_verd = []
-
-    while True:
-        xrold = xr
-        xr = xu - (fu * (xl - xu)) / (fl - fu)
-        fr = f(xr)
-        it += 1
-
-        if it > 1 and xr != 0:
-            ea = abs((xr - xrold) / xr) * 100
-        errores\_aprox.append(ea)
-
-        if xr\_verdadera is not None:
-            et = abs((xr\_verdadera - xr) / xr\_verdadera) * 100
-            errores\_verd.append(et)
-
-        test = fl * fr
-
-        if test < 0:
-            xu = xr
-            fu = fr
-            iu = 0
-            il += 1
-            if il >= 2:
-                fl = fl / 2.0
-        elif test > 0:
-            xl = xr
-            fl = fr
-            il = 0
-            iu += 1
-            if iu >= 2:
-                fu = fu / 2.0
-        else:
-            ea = 0
-
-        if xr\_verdadera is not None and et < es:
-            break
-
-        if it >= imax:
-            break
-
-    return xr, ea, it, errores\_aprox, errores\_verd
-\end{minipage}}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-metodos-cerrados/codigo/U2-falsa-posicion-mod.py}
+\begin{center}\small
+\begin{tabular}{rrrr|rrrr}
+\hline
+$i$ & $x_r$ & $\varepsilon_a$ (\%) & $\varepsilon_t$ (\%) & $i$ & $x_r$ & $\varepsilon_a$ (\%) & $\varepsilon_t$ (\%)\\ \hline
+1 & 0.094300 & --- & 90.57 & 7 & 0.945492 & 13.69 & 5.451\\
+2 & 0.181759 & 48.12 & 81.82 & 8 & 0.982801 & 3.796 & 1.720\\
+3 & 0.333017 & 45.42 & 66.70 & 9 & 1.004095 & 2.121 & 0.4095\\
+4 & 0.563442 & 40.90 & 43.66 & 10 & 0.999676 & 0.4421 & 0.0324\\
+5 & 0.846364 & 33.43 & 15.36 & 11 & 0.999994 & 0.0319 & 0.0006\\
+6 & 1.074910 & 21.26 & 7.491 & & & & \\ \hline
+\end{tabular}
 \end{center}
-
-\textbf{Criterio de detención}
-
-En este ejercicio se pide continuar hasta que el error relativo porcentual verdadero cumpla:
-\[
-\varepsilon_t<0.01\%
-\]
-
-donde:
-\[
-\varepsilon_t=\left|\frac{x_t-x_r}{x_t}\right|100
-\]
-
-\textbf{Gráfica semilogarítmica}
-
-Se deben graficar:
-
-\begin{itemize}
-\item error relativo porcentual aproximado \(\varepsilon_a\),
-\item error relativo porcentual verdadero \(\varepsilon_t\),
-\end{itemize}
-
-contra el número de iteración, usando escala semilogarítmica en el eje del error.
-
-\textbf{Interpretación esperada}
-
-La gráfica suele mostrar que:
-
-\begin{enumerate}[1.]
-\item al inicio, ambos errores disminuyen rápidamente,
-\item la falsa posición modificada converge más rápido que la falsa posición clásica,
-\item el error verdadero cae de forma más uniforme cuando se activa la corrección sobre el extremo repetido.
-\end{enumerate}
-
-\textbf{Conclusión}
-
-La falsa posición modificada mejora notablemente la convergencia en problemas donde la falsa posición clásica se estanca. La gráfica semilogarítmica permite visualizar claramente esta ventaja.
-
+Se alcanza $\varepsilon_t<0.01\%$ en 11 iteraciones (la falsa posición simple necesita 39 para $\varepsilon_a<0.01\%$). En la gráfica, ambos errores bajan lento al principio y luego caen rápido. Desde la iteración 5, $\varepsilon_a$ es mayor que $\varepsilon_t$, así que es un criterio de parada conservador. La división de $f$ en el extremo fijo hace que $x_r$ salte al otro lado de la raíz (iteración 6) y deshace el estancamiento.
 \end{solution}
 }
+
+% 5.26: bisección con n = log2(dx0/Ead) (ec. 5.5, ejemplo 5.3)
 \newcommand{\closedRootsZ}{%
-Desarrolle una función para bisección de modo similar a la figura 5.10. Sin embargo, en vez de usar iteraciones máximas y la ecuación (5.2), utilice la ecuación (5.5) como criterio de detención. Asegúrese de redondear el resultado de la ecuación (5.5) al máximo entero siguiente. Pruebe su función resolviendo el ejemplo 5.3 usando \(E_{a,d}=0.0001\).
-
+En bisección, después de $n$ iteraciones la raíz queda dentro de un intervalo de ancho $\Delta x^0/2^n$, donde $\Delta x^0=x_u-x_l$ es el ancho inicial. Si se desea un error absoluto $E_{a,d}$, el número de iteraciones necesario es
+\[
+n=\log_2\!\left(\frac{\Delta x^0}{E_{a,d}}\right).
+\]
+Escriba una función de bisección que, en lugar de usar un máximo de iteraciones y el error relativo aproximado, calcule $n$ con esta ecuación, lo redondee al entero siguiente y ejecute exactamente $n$ iteraciones. Pruébela con el problema del paracaidista,
+\[
+f(c)=\frac{9.81(68.1)}{c}\left(1-e^{-(c/68.1)10}\right)-40,
+\]
+en $[12,16]$ con $E_{a,d}=0.0001$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 5.26, p. 112; ecuación (5.5), p. 103; datos del ejemplo 5.3, p. 100.}
 \begin{solution}
-En este ejercicio, el método de bisección no debe detenerse con base en un número máximo de iteraciones fijado arbitrariamente, sino usando directamente la fórmula teórica del número mínimo de iteraciones necesarias.
-
-Para bisección, si se desea un error absoluto máximo \(E_{a,d}\), se usa:
-
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U2-metodos-cerrados/codigo/U2-biseccion-n.py}
 \[
-n \ge \log_2\left(\frac{x_u-x_l}{E_{a,d}}\right)
+n=\left\lceil\log_2\frac{4}{0.0001}\right\rceil=\lceil\log_2 40\,000\rceil=\lceil 15.29\rceil=16.
 \]
+Tras 16 iteraciones, $c\approx14.801086$ kg/s, $x_r$ es un extremo del intervalo final, de ancho $4/2^{16}=6.1\times10^{-5}<10^{-4}$, que acota el error absoluto, y $f(c)=9.7\times10^{-5}$. La ventaja es que el número de iteraciones se conoce antes de empezar y garantiza el error absoluto pedido; la desventaja es que no aprovecha una convergencia más rápida.
+\end{solution}
+}
 
-Como el número de iteraciones debe ser entero, se redondea hacia arriba:
+% ---------------------------------------------------------------
+% Ejercicios nuevos (2026-12-10), tomados de Burden y Faires, 9.ª ed.
+% ---------------------------------------------------------------
 
-\[
-n=\left\lceil \log_2\left(\frac{x_u-x_l}{E_{a,d}}\right)\right\rceil
-\]
-
-\textbf{Función en Python}
-
-\begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}
-\ttfamily\small\obeylines\obeyspaces
-import math
-
-def biseccion\_con\_n\_teorico(f, xl, xu, Ead):
-    """
-    Metodo de biseccion usando como criterio de paro
-    el numero teorico de iteraciones.
-    """
-
-    fl = f(xl)
-    fu = f(xu)
-
-    if fl * fu > 0:
-        raise ValueError("El intervalo inicial no encierra una raiz.")
-
-    n = math.ceil(math.log((xu - xl) / Ead, 2))
-
-    xr = xl
-
-    for \_ in range(n):
-        xr = (xl + xu) / 2.0
-        fr = f(xr)
-
-        if fl * fr < 0:
-            xu = xr
-            fu = fr
-        elif fl * fr > 0:
-            xl = xr
-            fl = fr
-        else:
-            break
-
-    return xr, n, f(xr)
-\end{minipage}}
+% Burden 2.1.1
+\newcommand{\closedRootsAA}{%
+Use el método de bisección para hallar $p_3$ (la tercera aproximación) de la raíz de $f(x)=\sqrt{x}-\cos x$ en $[0,1]$. Presente una tabla con $a_n$, $b_n$, $p_n$ y $f(p_n)$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 1, p. 54.}
+\begin{solution}
+$f(0)=-1<0$ y $f(1)=1-\cos 1=0.4597>0$: hay cambio de signo.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $a_n$ & $b_n$ & $p_n$ & $f(p_n)$\\ \hline
+1 & 0 & 1 & 0.5 & $-0.17048$\\
+2 & 0.5 & 1 & 0.75 & $0.13434$\\
+3 & 0.5 & 0.75 & 0.625 & $-0.02039$\\ \hline
+\end{tabular}
 \end{center}
+$p_3=0.625$. Como $f(0.625)<0$, la raíz está en $[0.625,\,0.75]$ (el valor verdadero es $0.641714$).
+\end{solution}
+}
 
-\textbf{Interpretación del criterio}
+% Burden 2.1.2
+\newcommand{\closedRootsAB}{%
+Sea $f(x)=3(x+1)\left(x-\tfrac12\right)(x-1)$. Use el método de bisección para hallar $p_3$ en cada intervalo:
+\begin{enumerate}[a)]
+\item $[-2,\,1.5]$;
+\item $[-1.25,\,2.5]$.
+\end{enumerate}
+¿Hacia cuál de las raíces $-1$, $\tfrac12$ o $1$ se dirige el método en cada caso?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 2, p. 54.}
+\begin{solution}
+a) $f(-2)=-22.5<0$, $f(1.5)=3.75>0$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $a_n$ & $b_n$ & $p_n$ & $f(p_n)$\\ \hline
+1 & $-2$ & 1.5 & $-0.25$ & 2.10938\\
+2 & $-2$ & $-0.25$ & $-1.125$ & $-1.29492$\\
+3 & $-1.125$ & $-0.25$ & $-0.6875$ & 1.87866\\ \hline
+\end{tabular}
+\end{center}
+$p_3=-0.6875$; la raíz queda en $[-1.125,\,-0.6875]$, así que el método converge a $x=-1$.
 
-Este enfoque garantiza que, después de \(n\) iteraciones, el error absoluto máximo será menor o igual a \(E_{a,d}\).
+b) $f(-1.25)=-2.953<0$, $f(2.5)=31.5>0$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $a_n$ & $b_n$ & $p_n$ & $f(p_n)$\\ \hline
+1 & $-1.25$ & 2.5 & 0.625 & $-0.22852$\\
+2 & 0.625 & 2.5 & 1.5625 & 4.59448\\
+3 & 0.625 & 1.5625 & 1.09375 & 0.34964\\ \hline
+\end{tabular}
+\end{center}
+$p_3=1.09375$; la raíz queda en $[0.625,\,1.09375]$ y el método converge a $x=1$. Aunque ambos intervalos contienen las tres raíces, la bisección converge a la que dicten los cambios de signo.
+\end{solution}
+}
 
-\textbf{Aplicación al ejemplo 5.3}
+% Burden 2.1.13
+\newcommand{\closedRootsAC}{%
+Use el método de bisección con $f(x)=x^2-3$ en $[1,2]$ para aproximar $\sqrt3$.
+\begin{enumerate}[a)]
+\item ¿Cuántas iteraciones garantizan un error absoluto menor que $10^{-4}$? Use la cota $|p_n-p|\le \dfrac{b-a}{2^n}$.
+\item Realice las cuatro primeras iteraciones a mano.
+\item Indique el valor de $p_n$ con el número de iteraciones del literal a) (puede usar Python) y su error verdadero.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 13, p. 55.}
+\begin{solution}
+a) $\dfrac{1}{2^n}<10^{-4}\Rightarrow n>\log_2 10^4=13.29$, es decir, $n=14$.
 
-Si el intervalo inicial del ejemplo 5.3 es \([x_l,x_u]\), entonces se calcula:
+b)
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $a_n$ & $b_n$ & $p_n$ & $f(p_n)$\\ \hline
+1 & 1 & 2 & 1.5 & $-0.75$\\
+2 & 1.5 & 2 & 1.75 & 0.0625\\
+3 & 1.5 & 1.75 & 1.625 & $-0.35938$\\
+4 & 1.625 & 1.75 & 1.6875 & $-0.15234$\\ \hline
+\end{tabular}
+\end{center}
+c) $p_{14}=1.7319946$; $\sqrt3=1.7320508$, error $|p_{14}-\sqrt3|=5.6\times10^{-5}<10^{-4}$.
+\end{solution}
+}
 
+% Burden 2.1.15
+\newcommand{\closedRootsAD}{%
+La ecuación $x^3+x-4=0$ tiene una raíz en $[1,4]$.
+\begin{enumerate}[a)]
+\item Demuestre que la raíz es única en ese intervalo.
+\item Use la cota del error de la bisección, $|p_n-p|\le \dfrac{b-a}{2^n}$, para hallar el número de iteraciones que garantiza una exactitud de $10^{-3}$.
+\item Calcule la aproximación con ese número de iteraciones y compare con la raíz verdadera.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 15, p. 55. La respuesta del libro para este número ($n\ge14$, $p_{14}=1.32477$) corresponde al ejercicio 16, $x^3-x-1=0$.}
+\begin{solution}
+a) $f(1)=-2<0$ y $f(4)=64>0$; además $f'(x)=3x^2+1>0$, así que $f$ es creciente y la raíz es única.
+
+b) $\dfrac{3}{2^n}\le10^{-3}\Rightarrow 2^n\ge3000\Rightarrow n\ge\log_2 3000=11.55$, es decir, $n=12$.
+
+c) Las primeras iteraciones: $p_1=2.5$ ($f>0$), $p_2=1.75$ ($f>0$), $p_3=1.375$ ($f<0$), $p_4=1.5625$ ($f>0$), $p_5=1.46875$, $p_6=1.421875$, \ldots{} Tras 12 iteraciones $p_{12}=1.378662$. La raíz verdadera es $p=1.378797$; el error es $1.3\times10^{-4}<10^{-3}$, como garantiza la cota (que es pesimista: el error real es casi diez veces menor).
+\end{solution}
+}
+
+% Burden 2.1.12 (la respuesta del libro aparece bajo el n.º 11)
+\newcommand{\closedRootsAE}{%
+Sea $f(x)=(x+2)(x+1)\,x\,(x-1)^3(x-2)$. ¿A cuál de sus ceros converge el método de bisección en cada uno de los siguientes intervalos? Justifique con las primeras iteraciones.
+\begin{enumerate}[a)]
+\item $[-3,\,2.5]$
+\item $[-2.5,\,3]$
+\item $[-1.75,\,1.5]$
+\item $[-1.5,\,1.75]$
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 12, p. 55.}
+\begin{solution}
+Los ceros son $-2,-1,0,2$ (simples) y $1$ (triple). Todos cambian de signo, porque la multiplicidad de $x=1$ es impar. En cada caso $f(a)f(b)<0$.
+
+a) $f(-3)=-1920<0$. Puntos medios y signos de $f$: $p_1=-0.25\,(-)$, $p_2=1.125\,(-)$, $p_3=1.8125\,(-)$, $p_4=2.15625\,(+)$, $p_5=1.984375\,(-)$, $p_6=2.0703\,(+)$. El intervalo se cierra alrededor de $\mathbf{2}$.
+
+b) $f(-2.5)=-361.8<0$: $p_1=0.25\,(+)$, $p_2=-1.125\,(+)$, $p_3=-1.8125\,(+)$, $p_4=-2.15625\,(-)$, $p_5=-1.984375\,(+)$, $p_6=-2.0703\,(-)$. Converge a $\mathbf{-2}$.
+
+c) $p_1=-0.125\,(-)$, $p_2=-0.9375\,(-)$, $p_3=-1.34375\,(+)$, $p_4=-1.1406\,(+)$, $p_5=-1.0391\,(+)$, $p_6=-0.9883\,(-)$. Converge a $\mathbf{-1}$.
+
+d) $p_1=0.125\,(+)$, $p_2=0.9375\,(+)$, $p_3=1.34375\,(-)$, $p_4=1.1406\,(-)$, $p_5=1.0391\,(-)$, $p_6=0.9883\,(+)$. Converge a $\mathbf{1}$.
+
+La lección es que, cuando el intervalo contiene varias raíces, no se puede saber de antemano cuál encontrará la bisección: depende de dónde caigan los puntos medios.
+\end{solution}
+}
+
+% Burden 2.1.17
+\newcommand{\closedRootsAF}{%
+La función $f(x)=\sin(\pi x)$ tiene ceros en todos los enteros. Demuestre que, si $-1<a<0$ y $2<b<3$, el método de bisección aplicado en $[a,b]$ converge a
+\begin{enumerate}[a)]
+\item $0$, si $a+b<2$;
+\item $2$, si $a+b>2$;
+\item $1$, si $a+b=2$.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 17, p. 55.}
+\begin{solution}
+Signos: en $(-1,0)$, $\sin\pi x<0$; en $(2,3)$, $\sin\pi x>0$; en $(0,1)$, $>0$; en $(1,2)$, $<0$. El primer punto medio es $p_1=\frac{a+b}{2}\in\left(\frac12,\frac32\right)$.
+
+c) Si $a+b=2$, $p_1=1$ y $f(p_1)=0$: el método termina en $1$.
+
+a) Si $a+b<2$, $p_1\in\left(\frac12,1\right)$ y $f(p_1)>0$. Como $f(a)<0$, el nuevo intervalo es $[a,p_1]$, con $a\in(-1,0)$ y $p_1\in(0,1)$, que contiene un único cero, $x=0$, en su interior (los extremos no son enteros). La bisección converge a $0$.
+
+b) Si $a+b>2$, $p_1\in\left(1,\frac32\right)$ y $f(p_1)<0$, igual que $f(a)$; el nuevo intervalo es $[p_1,b]$, con $p_1\in(1,2)$ y $b\in(2,3)$, que contiene solo el cero $x=2$. La bisección converge a $2$.
+\end{solution}
+}
+
+% Burden 2.1.19
+\newcommand{\closedRootsAG}{%
+Un canal de longitud $L$ tiene sección transversal semicircular de radio $r$. Cuando se llena con agua hasta una distancia $h$ del borde superior, el volumen de agua es
 \[
-n=\left\lceil \log_2\left(\frac{x_u-x_l}{0.0001}\right)\right\rceil
+V=L\left[0.5\pi r^2-r^2\arcsin\!\left(\frac hr\right)-h\left(r^2-h^2\right)^{1/2}\right].
 \]
-
-y luego se ejecutan exactamente \(n\) iteraciones.
-
-\textbf{Ventaja del método}
-
-La principal ventaja es que el criterio de parada está fundamentado teóricamente y no depende de una suposición arbitraria sobre el número máximo de iteraciones.
-
-\textbf{Conclusión}
-
-Este algoritmo es especialmente útil cuando se desea garantizar una precisión absoluta predeterminada antes de iniciar el proceso iterativo.
-
+Si $L=10$ ft, $r=1$ ft y $V=12.4$ ft$^3$, use el método de bisección para hallar la profundidad del agua, $r-h$, con un error menor que $0.01$ ft.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 2.1, n.º 19, p. 55.}
+\begin{solution}
+Se busca la raíz de $f(h)=10\left[0.5\pi-\arcsin h-h\sqrt{1-h^2}\right]-12.4$ en $[0,1]$: $f(0)=5\pi-12.4=3.308>0$ y $f(1)=-12.4<0$. Para un error menor que $0.01$: $1/2^n<0.01\Rightarrow n=7$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $a_n$ & $b_n$ & $p_n$ & $f(p_n)$\\ \hline
+1 & 0 & 1 & 0.5 & $-6.2582$\\
+2 & 0 & 0.5 & 0.25 & $-1.6395$\\
+3 & 0 & 0.25 & 0.125 & $0.8145$\\
+4 & 0.125 & 0.25 & 0.1875 & $-0.4199$\\
+5 & 0.125 & 0.1875 & 0.15625 & $0.1957$\\
+6 & 0.15625 & 0.1875 & 0.171875 & $-0.1125$\\
+7 & 0.15625 & 0.171875 & 0.1640625 & $0.0415$\\ \hline
+\end{tabular}
+\end{center}
+$h\approx0.164$ ft, profundidad $r-h\approx0.836$ ft. Con más iteraciones, $h=0.16617$ y la profundidad es $0.8338$ ft; el libro da $0.838$ ft, dentro de la tolerancia pedida.
 \end{solution}
 }

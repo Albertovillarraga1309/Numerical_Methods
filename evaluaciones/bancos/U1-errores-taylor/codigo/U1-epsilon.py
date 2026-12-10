@@ -1,4 +1,4 @@
-# Épsilon de máquina y número positivo más pequeño (doble precisión)
+# Épsilon de máquina y menor número positivo (doble precisión)
 import numpy as np
 
 def epsilon_maquina():
@@ -15,6 +15,7 @@ def minimo_positivo():
 
 eps = epsilon_maquina()
 xmin = minimo_positivo()
-print(f"épsilon calculado = {eps:.6e}   numpy: {np.finfo(float).eps:.6e}")
+print(f"épsilon calculado = {eps:.6e}")
+print(f"épsilon de numpy  = {np.finfo(float).eps:.6e}")
 print(f"x mínimo calculado = {xmin:.6e}  (subnormal)")
 print(f"mínimo normal numpy = {np.finfo(float).tiny:.6e}")

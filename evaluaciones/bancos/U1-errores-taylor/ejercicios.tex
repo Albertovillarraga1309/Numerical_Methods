@@ -61,7 +61,7 @@ e^{-0.2}\approx 0.818730753
 Por tanto:
 
 \[
-f(0.2)=0.818730753,\quad f'(0.2)=-0.818730753,\quad f''(0.2)=0.818730753,\quad f^{(3)}(0.2)=-0.818730753
+f(0.2)=f''(0.2)=0.818730753,\qquad f'(0.2)=f^{(3)}(0.2)=-0.818730753
 \]
 
 El valor verdadero es:
@@ -4752,7 +4752,7 @@ La serie
 \[
 f(n) = \sum_{i=1}^{n} \frac{1}{i^4}
 \]
-converge a $\pi^4/90$ cuando $n\to\infty$. Escriba un programa en Python en precisión sencilla (\texttt{numpy.float32}) que calcule $f(10\,000)$ sumando desde $i=1$ hasta $10\,000$, y luego en orden inverso, desde $i = 10\,000$ hasta 1. Calcule el error relativo porcentual verdadero en cada caso y explique los resultados.
+converge a $\pi^4/90$ cuando $n\to\infty$. Escriba un programa en Python que, en precisión sencilla (tipo \texttt{float32} de \texttt{numpy}), calcule $f(10\,000)$ sumando desde $i=1$ hasta $10\,000$, y luego en orden inverso, desde $i = 10\,000$ hasta 1. Calcule el error relativo porcentual verdadero en cada caso y explique los resultados.
 \Fuente{Chapra y Canale, 7.ª ed., problema 3.5, p. 62.}
 \begin{solution}
 \VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U1-errores-taylor/codigo/U1-suma-inversa.py}
