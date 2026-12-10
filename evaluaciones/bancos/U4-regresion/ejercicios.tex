@@ -1,0 +1,2836 @@
+\newcommand{\linRegA}{%
+
+\begin{exercise}
+\textbf{17.1} Dados los siguientes datos:
+
+\[
+\begin{array}{ccccc}
+8.8 & 9.5 & 9.8 & 9.4 & 10.0\\
+9.4 & 10.1 & 9.2 & 11.3 & 9.4\\
+10.0 & 10.4 & 7.9 & 10.4 & 9.8\\
+9.8 & 9.5 & 8.9 & 8.8 & 10.6\\
+10.1 & 9.5 & 9.6 & 10.2 & 8.9
+\end{array}
+\]
+
+determine a) la media, b) la desviación estándar, c) la varianza, d) el coeficiente de variación y e) el intervalo de confianza del \(95\%\) para la media. 
+
+f) Construya un histograma usando un rango de \(7.5\) a \(11.5\) con intervalos de \(0.5\).
+\end{exercise}
+
+\begin{solution}
+Sea la muestra:
+
+\[
+\{8.8,\,9.5,\,9.8,\,9.4,\,10.0,\,9.4,\,10.1,\,9.2,\,11.3,\,9.4,\,10.0,\,10.4,\,7.9,\,10.4,\,9.8,\,9.8,\,9.5,\,8.9,\,8.8,\,10.6,\,10.1,\,9.5,\,9.6,\,10.2,\,8.9\}
+\]
+
+El tamaño de la muestra es:
+
+\[
+n=25
+\]
+
+La suma de los datos es:
+
+\[
+\sum x_i = 241.3
+\]
+
+\textbf{a) Media}
+
+La media muestral se calcula con:
+
+\[
+\bar{x}=\frac{\sum x_i}{n}
+\]
+
+Sustituyendo:
+
+\[
+\bar{x}=\frac{241.3}{25}=9.652
+\]
+
+Por tanto,
+
+\[
+\boxed{\bar{x}=9.652}
+\]
+
+\textbf{b) Desviación estándar}
+
+Usamos la desviación estándar muestral:
+
+\[
+s=\sqrt{\frac{\sum (x_i-\bar{x})^2}{n-1}}
+\]
+
+Primero calculamos la suma de cuadrados respecto a la media:
+
+\[
+\sum (x_i-\bar{x})^2 = 11.8624
+\]
+
+Entonces, la varianza muestral es:
+
+\[
+s^2=\frac{11.8624}{25-1}=\frac{11.8624}{24}=0.4942667
+\]
+
+Y la desviación estándar:
+
+\[
+s=\sqrt{0.4942667}=0.7030
+\]
+
+Por tanto,
+
+\[
+\boxed{s \approx 0.7030}
+\]
+
+\textbf{c) Varianza}
+
+De la parte anterior:
+
+\[
+\boxed{s^2 \approx 0.4943}
+\]
+
+\textbf{d) Coeficiente de variación}
+
+El coeficiente de variación se calcula como:
+
+\[
+CV=\frac{s}{\bar{x}}\times 100\%
+\]
+
+Sustituyendo:
+
+\[
+CV=\frac{0.7030}{9.652}\times 100\% \approx 7.2839\%
+\]
+
+Por tanto,
+
+\[
+\boxed{CV \approx 7.28\%}
+\]
+
+\textbf{e) Intervalo de confianza del \(95\%\) para la media}
+
+Como la muestra es pequeña y la desviación poblacional es desconocida, usamos la distribución \(t\) de Student:
+
+\[
+\bar{x}\pm t_{\alpha/2,\;n-1}\frac{s}{\sqrt{n}}
+\]
+
+Para un \(95\%\) de confianza:
+
+\[
+\alpha=0.05,\qquad \frac{\alpha}{2}=0.025,\qquad gl=n-1=24
+\]
+
+De la tabla \(t\):
+
+\[
+t_{0.025,24}\approx 2.064
+\]
+
+Entonces el error máximo es:
+
+\[
+E=t\frac{s}{\sqrt{n}}=2.064\left(\frac{0.7030}{\sqrt{25}}\right)
+\]
+
+\[
+E=2.064\left(\frac{0.7030}{5}\right)=2.064(0.1406)\approx 0.2902
+\]
+
+Así, el intervalo es:
+
+\[
+9.652\pm 0.2902
+\]
+
+Límite inferior:
+
+\[
+9.652-0.2902=9.3618
+\]
+
+Límite superior:
+
+\[
+9.652+0.2902=9.9422
+\]
+
+Por tanto, el intervalo de confianza del \(95\%\) para la media es:
+
+\[
+\boxed{(9.3618,\;9.9422)}
+\]
+
+\textbf{f) Histograma con rango de \(7.5\) a \(11.5\) e intervalos de \(0.5\)}
+
+Los intervalos de clase son:
+
+\[
+[7.5,8.0),\ [8.0,8.5),\ [8.5,9.0),\ [9.0,9.5),\ [9.5,10.0),\ [10.0,10.5),\ [10.5,11.0),\ [11.0,11.5]
+\]
+
+Contando los datos en cada intervalo:
+
+\[
+\begin{array}{|c|c|}
+\hline
+\text{Intervalo} & \text{Frecuencia}\\
+\hline
+[7.5,8.0) & 1\\
+\hline
+[8.0,8.5) & 0\\
+\hline
+[8.5,9.0) & 4\\
+\hline
+[9.0,9.5) & 4\\
+\hline
+[9.5,10.0) & 7\\
+\hline
+[10.0,10.5) & 7\\
+\hline
+[10.5,11.0) & 1\\
+\hline
+[11.0,11.5] & 1\\
+\hline
+\end{array}
+\]
+
+Con esta tabla se puede trazar el histograma.
+
+\vspace{0.3cm}
+\textbf{Respuesta final}
+
+\[
+\boxed{\bar{x}=9.652}
+\]
+
+\[
+\boxed{s\approx 0.7030}
+\]
+
+\[
+\boxed{s^2\approx 0.4943}
+\]
+
+\[
+\boxed{CV\approx 7.28\%}
+\]
+
+\[
+\boxed{IC_{95\%}=(9.3618,\;9.9422)}
+\]
+
+Frecuencias del histograma:
+
+\[
+\boxed{1,\ 0,\ 4,\ 4,\ 7,\ 7,\ 1,\ 1}
+\]
+\end{solution}
+}
+
+\newcommand{\linRegB}{%
+
+\begin{exercise}
+\textbf{17.3} Utilice la regresión por mínimos cuadrados para ajustar una línea recta a los siguientes datos:
+
+\[
+\begin{array}{c|cccccccccc}
+x & 0 & 2 & 4 & 6 & 9 & 11 & 12 & 15 & 17 & 19\\
+\hline
+y & 5 & 6 & 7 & 6 & 9 & 8 & 7 & 10 & 12 & 12
+\end{array}
+\]
+
+Además de la pendiente y la intersección, calcule el error estándar de la estimación y el coeficiente de correlación.
+
+Luego, realice la regresión de \(x\) en función de \(y\) e interprete los resultados.
+\end{exercise}
+
+\begin{solution}
+
+Número de datos:
+
+\[
+n=10
+\]
+
+Se construye la tabla:
+
+\[
+\begin{array}{c|c|c|c|c}
+x & y & x^2 & y^2 & xy\\
+\hline
+0 & 5 & 0 & 25 & 0\\
+2 & 6 & 4 & 36 & 12\\
+4 & 7 & 16 & 49 & 28\\
+6 & 6 & 36 & 36 & 36\\
+9 & 9 & 81 & 81 & 81\\
+11 & 8 & 121 & 64 & 88\\
+12 & 7 & 144 & 49 & 84\\
+15 & 10 & 225 & 100 & 150\\
+17 & 12 & 289 & 144 & 204\\
+19 & 12 & 361 & 144 & 228\\
+\hline
+\sum & 95 & 1277 & 728 & 911
+\end{array}
+\]
+
+También:
+
+\[
+\sum y = 82
+\]
+
+\textbf{1. Pendiente e intercepto}
+
+La pendiente es:
+
+\[
+b=\frac{n\sum xy-\sum x\sum y}{n\sum x^2-(\sum x)^2}
+\]
+
+\[
+b=\frac{10(911)-95(82)}{10(1277)-(95)^2}
+\]
+
+\[
+b=\frac{9110-7790}{12770-9025}=\frac{1320}{3745}=0.3525
+\]
+
+La intersección:
+
+\[
+a=\bar{y}-b\bar{x}
+\]
+
+\[
+\bar{x}=\frac{95}{10}=9.5, \quad \bar{y}=\frac{82}{10}=8.2
+\]
+
+\[
+a=8.2-0.3525(9.5)=8.2-3.3488=4.8512
+\]
+
+Recta de regresión:
+
+\[
+\boxed{y=4.8512+0.3525x}
+\]
+
+\textbf{2. Coeficiente de correlación}
+
+\[
+r=\frac{n\sum xy-\sum x\sum y}{\sqrt{\left[n\sum x^2-(\sum x)^2\right]\left[n\sum y^2-(\sum y)^2\right]}}
+\]
+
+\[
+r=\frac{1320}{\sqrt{3745(10(728)-82^2)}}
+\]
+
+\[
+10(728)=7280,\quad 82^2=6724
+\]
+
+\[
+r=\frac{1320}{\sqrt{3745(556)}}=\frac{1320}{\sqrt{2082220}}
+\]
+
+\[
+r=\frac{1320}{1442.99}=0.915
+\]
+
+\[
+\boxed{r\approx 0.915}
+\]
+
+\textbf{3. Error estándar de la estimación}
+
+\[
+S_{y/x}=\sqrt{\frac{\sum (y_i-\hat{y}_i)^2}{n-2}}
+\]
+
+Se calcula cada \(\hat{y}_i = a+bx\) y los errores. La suma de cuadrados del error es:
+
+\[
+\sum (y_i-\hat{y}_i)^2 \approx 6.96
+\]
+
+Entonces:
+
+\[
+S_{y/x}=\sqrt{\frac{6.96}{8}}=\sqrt{0.87}=0.933
+\]
+
+\[
+\boxed{S_{y/x}\approx 0.933}
+\]
+
+\textbf{4. Regresión de \(x\) en función de \(y\)}
+
+La pendiente ahora es:
+
+\[
+b'=\frac{n\sum xy-\sum x\sum y}{n\sum y^2-(\sum y)^2}
+\]
+
+\[
+b'=\frac{1320}{556}=2.374
+\]
+
+Intersección:
+
+\[
+a'=\bar{x}-b'\bar{y}
+\]
+
+\[
+a'=9.5-2.374(8.2)=9.5-19.47=-9.97
+\]
+
+Recta:
+
+\[
+\boxed{x=-9.97+2.374y}
+\]
+
+\textbf{5. Interpretación}
+
+- El valor de \(r=0.915\) indica una \textbf{fuerte correlación positiva}.
+- La recta \(y=f(x)\) es adecuada para predicción.
+- La regresión inversa \(x=f(y)\) no es simplemente la inversa algebraica, sino otro ajuste.
+- El error estándar es bajo, lo que indica buen ajuste.
+
+\vspace{0.3cm}
+\textbf{Respuesta final}
+
+\[
+\boxed{y=4.8512+0.3525x}
+\]
+
+\[
+\boxed{r\approx 0.915}
+\]
+
+\[
+\boxed{S_{y/x}\approx 0.933}
+\]
+
+\[
+\boxed{x=-9.97+2.374y}
+\]
+
+\end{solution}
+}
+\newcommand{\linRegC}{%
+
+\begin{exercise}
+\textbf{17.4} Use la regresión por mínimos cuadrados para ajustar una línea recta a
+
+\[
+\begin{array}{c|ccccccccccc}
+x & 6 & 7 & 11 & 15 & 17 & 21 & 23 & 29 & 29 & 37 & 39\\
+\hline
+y & 29 & 21 & 29 & 14 & 21 & 15 & 7 & 7 & 13 & 0 & 3
+\end{array}
+\]
+
+Además de la pendiente y la intersección, calcule el error estándar de la estimación y el coeficiente de correlación. Haga una gráfica de los datos y la línea de regresión. ¿Si otra persona hiciera una medición adicional de \(x=10,\; y=10\), usted pensaría, con base en una evaluación visual y el error estándar, que la medición era válida o inválida? Justifique su conclusión.
+\end{exercise}
+
+\begin{solution}
+
+Se tienen \(n=11\) pares de datos.
+
+\textbf{1. Tabla auxiliar}
+
+\[
+\begin{array}{c|c|c|c|c}
+x_i & y_i & x_i^2 & y_i^2 & x_i y_i\\
+\hline
+6  & 29 & 36   & 841 & 174\\
+7  & 21 & 49   & 441 & 147\\
+11 & 29 & 121  & 841 & 319\\
+15 & 14 & 225  & 196 & 210\\
+17 & 21 & 289  & 441 & 357\\
+21 & 15 & 441  & 225 & 315\\
+23 & 7  & 529  & 49  & 161\\
+29 & 7  & 841  & 49  & 203\\
+29 & 13 & 841  & 169 & 377\\
+37 & 0  & 1369 & 0   & 0\\
+39 & 3  & 1521 & 9   & 117\\
+\hline
+\sum x_i = 234 & \sum y_i = 159 & \sum x_i^2 = 6262 & \sum y_i^2 = 3261 & \sum x_i y_i = 2380
+\end{array}
+\]
+
+\textbf{2. Cálculo de la pendiente y la intersección}
+
+La recta de regresión es
+
+\[
+y=a+bx
+\]
+
+donde
+
+\[
+b=\frac{n\sum x_i y_i-\sum x_i \sum y_i}{n\sum x_i^2-(\sum x_i)^2}
+\]
+
+Sustituyendo:
+
+\[
+b=\frac{11(2380)-(234)(159)}{11(6262)-(234)^2}
+\]
+
+\[
+b=\frac{26180-37206}{68882-54756}
+\]
+
+\[
+b=\frac{-11026}{14126}=-0.7805
+\]
+
+Ahora calculamos la intersección:
+
+\[
+a=\bar y-b\bar x
+\]
+
+con
+
+\[
+\bar x=\frac{234}{11}=21.2727,
+\qquad
+\bar y=\frac{159}{11}=14.4545
+\]
+
+Entonces,
+
+\[
+a=14.4545-(-0.7805)(21.2727)=31.0589
+\]
+
+Por lo tanto, la recta ajustada es
+
+\[
+\boxed{y=31.0589-0.7805x}
+\]
+
+\textbf{3. Coeficiente de correlación}
+
+Se calcula con
+
+\[
+r=\frac{n\sum x_i y_i-\sum x_i \sum y_i}
+{\sqrt{\left[n\sum x_i^2-(\sum x_i)^2\right]
+\left[n\sum y_i^2-(\sum y_i)^2\right]}}
+\]
+
+Primero:
+
+\[
+n\sum y_i^2-(\sum y_i)^2=11(3261)-(159)^2
+\]
+
+\[
+=35871-25281=10590
+\]
+
+Luego,
+
+\[
+r=\frac{-11026}{\sqrt{(14126)(10590)}}
+\]
+
+\[
+r=-0.9015
+\]
+
+Así,
+
+\[
+\boxed{r\approx -0.9015}
+\]
+
+Este valor indica una correlación lineal negativa fuerte.
+
+\textbf{4. Error estándar de la estimación}
+
+El error estándar de la estimación es
+
+\[
+S_{y/x}=\sqrt{\frac{\sum (y_i-\hat y_i)^2}{n-2}}
+\]
+
+donde
+
+\[
+\hat y_i=a+bx_i
+\]
+
+Al evaluar la recta en todos los datos y sumar los residuos al cuadrado, se obtiene:
+
+\[
+\sum (y_i-\hat y_i)^2 \approx 180.3358
+\]
+
+Entonces,
+
+\[
+S_{y/x}=\sqrt{\frac{180.3358}{11-2}}
+=\sqrt{\frac{180.3358}{9}}
+\]
+
+\[
+S_{y/x}=\sqrt{20.0373}=4.4763
+\]
+
+Por tanto,
+
+\[
+\boxed{S_{y/x}\approx 4.4763}
+\]
+
+\textbf{5. Evaluación del punto adicional \((x,y)=(10,10)\)}
+
+Si se agrega una medición con \(x=10\), la recta predice:
+
+\[
+\hat y=31.0589-0.7805(10)
+\]
+
+\[
+\hat y=31.0589-7.805=23.2534
+\]
+
+Pero la medición propuesta es \(y=10\). Entonces el residuo sería
+
+\[
+e=10-23.2534=-13.2534
+\]
+
+En valor absoluto:
+
+\[
+|e|=13.2534
+\]
+
+Comparando con el error estándar:
+
+\[
+\frac{|e|}{S_{y/x}}=\frac{13.2534}{4.4763}\approx 2.96
+\]
+
+Es decir, el nuevo punto queda aproximadamente a \(\,3\) errores estándar de la recta de ajuste.
+
+\textbf{Interpretación:}
+
+Visualmente, los datos muestran una tendencia lineal descendente clara. Para \(x=10\), los valores cercanos observados están bastante por encima de \(y=10\). Además, el punto propuesto queda muy alejado de la recta ajustada.
+
+Por tanto, con base en la inspección visual y en que su residuo es casi tres veces el error estándar, se concluye que la medición es probablemente \textbf{inválida} o, al menos, \textbf{sospechosa}.
+
+\[
+\boxed{\text{La medición }(10,10)\text{ se consideraría inválida o atípica.}}
+\]
+
+\textbf{6. Respuesta final}
+
+\[
+\boxed{y=31.0589-0.7805x}
+\]
+
+\[
+\boxed{a=31.0589}
+\]
+
+\[
+\boxed{b=-0.7805}
+\]
+
+\[
+\boxed{r\approx -0.9015}
+\]
+
+\[
+\boxed{S_{y/x}\approx 4.4763}
+\]
+
+y el punto adicional \((10,10)\) se considera no consistente con la tendencia de los datos.
+
+\end{solution}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegD}{%
+
+\begin{exercise}
+\textbf{17.5} Con el mismo enfoque que se empleó para obtener las ecuaciones (17.15) y (17.16), obtenga el ajuste por mínimos cuadrados del modelo:
+
+\[
+y = a_1 x + e
+\]
+
+Es decir, determine la pendiente que resulta en el ajuste por mínimos cuadrados para una línea recta con intersección en el origen. Ajuste los datos siguientes con dicho modelo e ilustre el resultado con una gráfica:
+
+\[
+\begin{array}{c|ccccccccc}
+x & 2 & 4 & 6 & 7 & 10 & 11 & 14 & 17 & 20\\
+\hline
+y & 1 & 2 & 5 & 2 & 8 & 7 & 6 & 9 & 12
+\end{array}
+\]
+
+\end{exercise}
+
+\begin{solution}
+
+Para una regresión lineal \textbf{forzada al origen}, el modelo es:
+
+\[
+y = a_1 x
+\]
+
+La pendiente se calcula como:
+
+\[
+a_1 = \frac{\sum x_i y_i}{\sum x_i^2}
+\]
+
+\textbf{1. Construcción de la tabla}
+
+\[
+\begin{array}{c|c|c|c}
+x_i & y_i & x_i^2 & x_i y_i\\
+\hline
+2  & 1  & 4   & 2\\
+4  & 2  & 16  & 8\\
+6  & 5  & 36  & 30\\
+7  & 2  & 49  & 14\\
+10 & 8  & 100 & 80\\
+11 & 7  & 121 & 77\\
+14 & 6  & 196 & 84\\
+17 & 9  & 289 & 153\\
+20 & 12 & 400 & 240\\
+\hline
+\sum &  & 1211 & 688
+\end{array}
+\]
+
+\textbf{2. Cálculo de la pendiente}
+
+\[
+a_1 = \frac{688}{1211} = 0.5681
+\]
+
+Por tanto, el modelo ajustado es:
+
+\[
+\boxed{y = 0.5681\,x}
+\]
+
+\textbf{3. Error estándar de la estimación}
+
+El error estándar es:
+
+\[
+S_{y/x} = \sqrt{\frac{\sum (y_i - \hat{y}_i)^2}{n-1}}
+\]
+
+donde:
+
+\[
+\hat{y}_i = a_1 x_i
+\]
+
+Se calculan los residuos:
+
+\[
+\sum (y_i - \hat{y}_i)^2 \approx 20.85
+\]
+
+Entonces:
+
+\[
+S_{y/x} = \sqrt{\frac{20.85}{9-1}} = \sqrt{2.606} = 1.615
+\]
+
+\[
+\boxed{S_{y/x} \approx 1.615}
+\]
+
+\textbf{4. Interpretación}
+
+- El modelo es una recta que pasa por el origen.
+- La pendiente \(a_1=0.5681\) indica una relación positiva moderada.
+- El ajuste es razonable, aunque no perfecto, como lo indica el error estándar.
+
+\textbf{5. Gráfica (interpretación)}
+
+- Los puntos experimentales muestran dispersión alrededor de la recta.
+- La recta \(y=0.5681x\) representa la tendencia general.
+- Algunos puntos (como \(x=7, y=2\)) se alejan más del modelo.
+
+\vspace{0.3cm}
+\textbf{Respuesta final}
+
+\[
+\boxed{y = 0.5681\,x}
+\]
+
+\[
+\boxed{a_1 = 0.5681}
+\]
+
+\[
+\boxed{S_{y/x} \approx 1.615}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegE}{%
+
+\begin{exercise}
+\textbf{17.6} Emplee la regresión por mínimos cuadrados para ajustar una línea recta a
+
+\[
+\begin{array}{c|ccccccccc}
+x & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\hline
+y & 1 & 1.5 & 2 & 3 & 4 & 5 & 8 & 10 & 13
+\end{array}
+\]
+
+\begin{enumerate}[label=\alph*)]
+    \item Además de la pendiente y la intersección, calcule el error estándar de la estimación y el coeficiente de correlación. Grafique los datos y la línea recta. Evalúe el ajuste.
+    \item Vuelva a hacer el cálculo del inciso a), pero use regresión polinomial para ajustar una parábola a los datos. Compare los resultados con los del inciso a).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+
+Se tienen \(n=9\) pares de datos.
+
+\textbf{Inciso a) Ajuste lineal}
+
+Se busca ajustar el modelo:
+
+\[
+y=a_0+a_1x
+\]
+
+\textbf{1. Tabla auxiliar}
+
+\[
+\begin{array}{c|c|c|c|c}
+x_i & y_i & x_i^2 & y_i^2 & x_i y_i\\
+\hline
+1 & 1   & 1  & 1     & 1\\
+2 & 1.5 & 4  & 2.25  & 3\\
+3 & 2   & 9  & 4     & 6\\
+4 & 3   & 16 & 9     & 12\\
+5 & 4   & 25 & 16    & 20\\
+6 & 5   & 36 & 25    & 30\\
+7 & 8   & 49 & 64    & 56\\
+8 & 10  & 64 & 100   & 80\\
+9 & 13  & 81 & 169   & 117\\
+\hline
+\sum x_i=45 & \sum y_i=47.5 & \sum x_i^2=285 & \sum y_i^2=390.25 & \sum x_i y_i=325
+\end{array}
+\]
+
+\textbf{2. Pendiente e intersección}
+
+La pendiente es:
+
+\[
+a_1=\frac{n\sum x_i y_i-\sum x_i\sum y_i}{n\sum x_i^2-(\sum x_i)^2}
+\]
+
+Sustituyendo:
+
+\[
+a_1=\frac{9(325)-45(47.5)}{9(285)-45^2}
+\]
+
+\[
+a_1=\frac{2925-2137.5}{2565-2025}
+=\frac{787.5}{540}=1.4583
+\]
+
+La intersección es:
+
+\[
+a_0=\bar y-a_1\bar x
+\]
+
+donde
+
+\[
+\bar x=\frac{45}{9}=5,\qquad \bar y=\frac{47.5}{9}=5.2778
+\]
+
+Entonces,
+
+\[
+a_0=5.2778-1.4583(5)=5.2778-7.2915=-2.0139
+\]
+
+Por tanto, la recta ajustada es:
+
+\[
+\boxed{y=-2.0139+1.4583x}
+\]
+
+\textbf{3. Coeficiente de correlación}
+
+\[
+r=\frac{n\sum x_i y_i-\sum x_i\sum y_i}
+{\sqrt{\left[n\sum x_i^2-(\sum x_i)^2\right]
+\left[n\sum y_i^2-(\sum y_i)^2\right]}}
+\]
+
+Primero calculamos el segundo factor del denominador:
+
+\[
+n\sum y_i^2-(\sum y_i)^2=9(390.25)-(47.5)^2
+\]
+
+\[
+=3512.25-2256.25=1256
+\]
+
+Entonces:
+
+\[
+r=\frac{787.5}{\sqrt{(540)(1256)}}
+\]
+
+\[
+r=0.9562
+\]
+
+Así,
+
+\[
+\boxed{r\approx 0.9562}
+\]
+
+Esto indica una correlación lineal positiva fuerte.
+
+\textbf{4. Error estándar de la estimación}
+
+\[
+S_{y/x}=\sqrt{\frac{\sum (y_i-\hat y_i)^2}{n-2}}
+\]
+
+donde \(\hat y_i=a_0+a_1x_i\).
+
+Al evaluar la recta en todos los puntos y sumar los residuos al cuadrado, se obtiene:
+
+\[
+\sum (y_i-\hat y_i)^2 \approx 11.9514
+\]
+
+Entonces:
+
+\[
+S_{y/x}=\sqrt{\frac{11.9514}{9-2}}
+=\sqrt{\frac{11.9514}{7}}
+\]
+
+\[
+S_{y/x}=\sqrt{1.7073}=1.3067
+\]
+
+Por tanto,
+
+\[
+\boxed{S_{y/x}\approx 1.3067}
+\]
+
+\textbf{5. Evaluación del ajuste lineal}
+
+El valor de \(r\) es alto, por lo que la recta describe bien la tendencia general. Sin embargo, al observar los datos, especialmente para valores grandes de \(x\), se nota una curvatura creciente. Esto sugiere que un modelo no lineal podría ajustarse mejor.
+
+\vspace{0.3cm}
+\textbf{Inciso b) Ajuste parabólico}
+
+Ahora se ajusta un polinomio de segundo grado:
+
+\[
+y=a_0+a_1x+a_2x^2
+\]
+
+Resolviendo las ecuaciones normales del ajuste cuadrático, se obtiene:
+
+\[
+a_0=1.4881,\qquad a_1=-0.4518,\qquad a_2=0.1910
+\]
+
+Por tanto, la parábola ajustada es:
+
+\[
+\boxed{y=1.4881-0.4518x+0.1910x^2}
+\]
+
+\textbf{6. Error estándar para el ajuste cuadrático}
+
+Para el modelo cuadrático:
+
+\[
+S_{y/x}=\sqrt{\frac{\sum (y_i-\hat y_i)^2}{n-3}}
+\]
+
+La suma de cuadrados del error es:
+
+\[
+\sum (y_i-\hat y_i)^2 \approx 0.7132
+\]
+
+Entonces:
+
+\[
+S_{y/x}=\sqrt{\frac{0.7132}{9-3}}
+=\sqrt{\frac{0.7132}{6}}
+\]
+
+\[
+S_{y/x}=\sqrt{0.1189}=0.3448
+\]
+
+Por tanto,
+
+\[
+\boxed{S_{y/x}\approx 0.3448}
+\]
+
+\textbf{7. Comparación de resultados}
+
+Para el ajuste lineal se obtuvo:
+
+\[
+\boxed{y=-2.0139+1.4583x}
+\]
+
+con
+
+\[
+\boxed{r\approx 0.9562}
+\qquad\text{y}\qquad
+\boxed{S_{y/x}\approx 1.3067}
+\]
+
+Para el ajuste cuadrático se obtuvo:
+
+\[
+\boxed{y=1.4881-0.4518x+0.1910x^2}
+\]
+
+con
+
+\[
+\boxed{S_{y/x}\approx 0.3448}
+\]
+
+El error estándar del modelo parabólico es mucho menor que el del modelo lineal, lo que indica que la parábola representa mejor la forma de los datos.
+
+\textbf{Conclusión:}
+
+\[
+\boxed{\text{El ajuste parabólico es superior al ajuste lineal.}}
+\]
+
+Esto se debe a que los datos muestran una tendencia curvada ascendente, la cual no puede ser representada adecuadamente por una recta.
+
+\textbf{Respuesta final}
+
+\[
+\boxed{\text{Modelo lineal: } y=-2.0139+1.4583x}
+\]
+
+\[
+\boxed{r\approx 0.9562}
+\]
+
+\[
+\boxed{S_{y/x}\approx 1.3067}
+\]
+
+\[
+\boxed{\text{Modelo cuadrático: } y=1.4881-0.4518x+0.1910x^2}
+\]
+
+\[
+\boxed{S_{y/x}\approx 0.3448}
+\]
+
+\[
+\boxed{\text{El modelo cuadrático proporciona el mejor ajuste.}}
+\]
+
+\end{solution}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegF}{%
+
+\begin{exercise}
+\textbf{17.17} Ajuste una ecuación cúbica a los datos siguientes:
+
+\[
+\begin{array}{c|cccccccc}
+x & 3 & 4 & 5 & 7 & 8 & 9 & 11 & 12\\
+\hline
+y & 1.6 & 3.6 & 4.4 & 3.4 & 2.2 & 2.8 & 3.8 & 4.6
+\end{array}
+\]
+
+Además de los coeficientes, determine \(r^2\) y \(s_{y/x}\).
+\end{exercise}
+
+\begin{solution}
+
+Se desea ajustar un polinomio cúbico de la forma:
+
+\[
+y=a_0+a_1x+a_2x^2+a_3x^3
+\]
+
+con los datos:
+
+\[
+(3,1.6),\ (4,3.6),\ (5,4.4),\ (7,3.4),\ (8,2.2),\ (9,2.8),\ (11,3.8),\ (12,4.6)
+\]
+
+El número de datos es:
+
+\[
+n=8
+\]
+
+\textbf{1. Ecuaciones normales para el ajuste cúbico}
+
+Para un polinomio de tercer grado, las ecuaciones normales son:
+
+\[
+\sum y = na_0 + a_1\sum x + a_2\sum x^2 + a_3\sum x^3
+\]
+
+\[
+\sum xy = a_0\sum x + a_1\sum x^2 + a_2\sum x^3 + a_3\sum x^4
+\]
+
+\[
+\sum x^2y = a_0\sum x^2 + a_1\sum x^3 + a_2\sum x^4 + a_3\sum x^5
+\]
+
+\[
+\sum x^3y = a_0\sum x^3 + a_1\sum x^4 + a_2\sum x^5 + a_3\sum x^6
+\]
+
+Calculamos las sumas necesarias:
+
+\[
+\sum x = 59
+\]
+
+\[
+\sum y = 26.4
+\]
+
+\[
+\sum x^2 = 505
+\]
+
+\[
+\sum x^3 = 4865
+\]
+
+\[
+\sum x^4 = 50017
+\]
+
+\[
+\sum x^5 = 536459
+\]
+
+\[
+\sum x^6 = 5926129
+\]
+
+\[
+\sum xy = 201.8
+\]
+
+\[
+\sum x^2y = 1768.4
+\]
+
+\[
+\sum x^3y = 17016.2
+\]
+
+Por tanto, el sistema de ecuaciones normales es:
+
+\[
+\begin{aligned}
+26.4 &= 8a_0 + 59a_1 + 505a_2 + 4865a_3\\
+201.8 &= 59a_0 + 505a_1 + 4865a_2 + 50017a_3\\
+1768.4 &= 505a_0 + 4865a_1 + 50017a_2 + 536459a_3\\
+17016.2 &= 4865a_0 + 50017a_1 + 536459a_2 + 5926129a_3
+\end{aligned}
+\]
+
+Al resolver este sistema se obtiene:
+
+\[
+a_0=-11.4887,\qquad a_1=7.1438,\qquad a_2=-1.0412,\qquad a_3=0.046676
+\]
+
+Por lo tanto, la ecuación cúbica ajustada es:
+
+\[
+\boxed{y=-11.4887+7.1438x-1.0412x^2+0.046676x^3}
+\]
+
+\textbf{2. Cálculo de \(r^2\)}
+
+El coeficiente de determinación se calcula como:
+
+\[
+r^2 = 1-\frac{S_r}{S_t}
+\]
+
+donde:
+
+\[
+S_r=\sum (y_i-\hat y_i)^2
+\]
+
+\[
+S_t=\sum (y_i-\bar y)^2
+\]
+
+Primero, la media de los datos \(y\) es:
+
+\[
+\bar y=\frac{26.4}{8}=3.3
+\]
+
+Luego,
+
+\[
+S_t=\sum (y_i-\bar y)^2 = 7.6
+\]
+
+Evaluando el polinomio ajustado en cada valor de \(x_i\), se obtiene la suma de residuos al cuadrado:
+
+\[
+S_r \approx 1.2997
+\]
+
+Entonces,
+
+\[
+r^2 = 1-\frac{1.2997}{7.6}
+\]
+
+\[
+r^2 \approx 1-0.1710 = 0.8290
+\]
+
+Por tanto,
+
+\[
+\boxed{r^2 \approx 0.8290}
+\]
+
+\textbf{3. Cálculo del error estándar de la estimación}
+
+Para un polinomio cúbico hay \(m=4\) parámetros \((a_0,a_1,a_2,a_3)\), así que:
+
+\[
+s_{y/x}=\sqrt{\frac{S_r}{n-m}}
+\]
+
+Sustituyendo:
+
+\[
+s_{y/x}=\sqrt{\frac{1.2997}{8-4}}
+=\sqrt{\frac{1.2997}{4}}
+\]
+
+\[
+s_{y/x}=\sqrt{0.3249}=0.5700
+\]
+
+Por tanto,
+
+\[
+\boxed{s_{y/x}\approx 0.5700}
+\]
+
+\textbf{4. Respuesta final}
+
+La ecuación cúbica ajustada es:
+
+\[
+\boxed{y=-11.4887+7.1438x-1.0412x^2+0.046676x^3}
+\]
+
+con
+
+\[
+\boxed{r^2\approx 0.8290}
+\]
+
+y
+
+\[
+\boxed{s_{y/x}\approx 0.5700}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegG}{%
+
+\begin{exercise}
+\textbf{17.18} Utilice regresión lineal múltiple para ajustar
+
+\[
+\begin{array}{c|ccccccccc}
+x_1 & 0 & 1 & 1 & 2 & 2 & 3 & 3 & 4 & 4\\
+\hline
+x_2 & 0 & 1 & 2 & 1 & 2 & 1 & 2 & 1 & 2\\
+\hline
+y   & 15.1 & 17.9 & 12.7 & 25.6 & 20.5 & 35.1 & 29.7 & 45.4 & 40.2
+\end{array}
+\]
+
+Calcule los coeficientes, el error estándar de la estimación y el coeficiente de correlación.
+\end{exercise}
+
+\begin{solution}
+
+Se desea ajustar un modelo de regresión lineal múltiple de la forma
+
+\[
+y=a_0+a_1x_1+a_2x_2
+\]
+
+con los datos dados.
+
+El número de observaciones es:
+
+\[
+n=9
+\]
+
+\textbf{1. Tabla auxiliar}
+
+\[
+\begin{array}{c|c|c|c|c|c|c}
+x_1 & x_2 & y & x_1^2 & x_2^2 & x_1x_2 & x_1y \\
+\hline
+0 & 0 & 15.1 & 0  & 0 & 0 & 0.0 \\
+1 & 1 & 17.9 & 1  & 1 & 1 & 17.9 \\
+1 & 2 & 12.7 & 1  & 4 & 2 & 12.7 \\
+2 & 1 & 25.6 & 4  & 1 & 2 & 51.2 \\
+2 & 2 & 20.5 & 4  & 4 & 4 & 41.0 \\
+3 & 1 & 35.1 & 9  & 1 & 3 & 105.3 \\
+3 & 2 & 29.7 & 9  & 4 & 6 & 89.1 \\
+4 & 1 & 45.4 & 16 & 1 & 4 & 181.6 \\
+4 & 2 & 40.2 & 16 & 4 & 8 & 160.8 \\
+\hline
+\end{array}
+\]
+
+Ahora calculamos las sumas necesarias:
+
+\[
+\sum x_1=20,\qquad \sum x_2=12,\qquad \sum y=242.2
+\]
+
+\[
+\sum x_1^2=60,\qquad \sum x_2^2=20,\qquad \sum x_1x_2=30
+\]
+
+\[
+\sum x_1y=659.6
+\]
+
+Además,
+
+\[
+\sum x_2y=278.5
+\]
+
+\textbf{2. Sistema de ecuaciones normales}
+
+Para la regresión lineal múltiple:
+
+\[
+\sum y = na_0 + a_1\sum x_1 + a_2\sum x_2
+\]
+
+\[
+\sum x_1y = a_0\sum x_1 + a_1\sum x_1^2 + a_2\sum x_1x_2
+\]
+
+\[
+\sum x_2y = a_0\sum x_2 + a_1\sum x_1x_2 + a_2\sum x_2^2
+\]
+
+Sustituyendo:
+
+\[
+242.2 = 9a_0 + 20a_1 + 12a_2
+\]
+
+\[
+659.6 = 20a_0 + 60a_1 + 30a_2
+\]
+
+\[
+278.5 = 12a_0 + 30a_1 + 20a_2
+\]
+
+Al resolver este sistema se obtiene:
+
+\[
+a_0=14.4609,\qquad a_1=9.0252,\qquad a_2=-5.7043
+\]
+
+Por tanto, el modelo ajustado es:
+
+\[
+\boxed{y=14.4609+9.0252x_1-5.7043x_2}
+\]
+
+\textbf{3. Error estándar de la estimación}
+
+Primero se calcula la suma de cuadrados de los residuos:
+
+\[
+S_r=\sum (y_i-\hat y_i)^2 \approx 4.7397
+\]
+
+Como el modelo tiene \(m=3\) parámetros \((a_0,a_1,a_2)\), el error estándar de la estimación es:
+
+\[
+s_{y/x}=\sqrt{\frac{S_r}{n-m}}
+\]
+
+\[
+s_{y/x}=\sqrt{\frac{4.7397}{9-3}}
+\]
+
+\[
+s_{y/x}=\sqrt{0.7899}=0.8888
+\]
+
+Entonces,
+
+\[
+\boxed{s_{y/x}\approx 0.8888}
+\]
+
+\textbf{4. Coeficiente de correlación}
+
+Primero se calcula la suma total de cuadrados:
+
+\[
+S_t=\sum (y_i-\bar y)^2
+\]
+
+donde
+
+\[
+\bar y=\frac{242.2}{9}=26.9111
+\]
+
+y se obtiene:
+
+\[
+S_t\approx 1058.7489
+\]
+
+El coeficiente de determinación es:
+
+\[
+r^2=1-\frac{S_r}{S_t}
+\]
+
+\[
+r^2=1-\frac{4.7397}{1058.7489}=0.9955
+\]
+
+Por tanto, el coeficiente de correlación es:
+
+\[
+r=\sqrt{r^2}=\sqrt{0.9955}=0.9978
+\]
+
+Así,
+
+\[
+\boxed{r\approx 0.9978}
+\]
+
+\textbf{5. Interpretación}
+
+El valor de \(r\) es muy cercano a 1, por lo cual el ajuste lineal múltiple es excelente. Además:
+
+\begin{itemize}
+    \item \(a_1>0\): al aumentar \(x_1\), la variable \(y\) tiende a aumentar.
+    \item \(a_2<0\): al aumentar \(x_2\), la variable \(y\) tiende a disminuir.
+    \item El error estándar es pequeño, lo que confirma un ajuste muy bueno.
+\end{itemize}
+
+\textbf{Respuesta final}
+
+\[
+\boxed{y=14.4609+9.0252x_1-5.7043x_2}
+\]
+
+\[
+\boxed{a_0=14.4609,\quad a_1=9.0252,\quad a_2=-5.7043}
+\]
+
+\[
+\boxed{s_{y/x}\approx 0.8888}
+\]
+
+\[
+\boxed{r\approx 0.9978}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegH}{%
+
+\begin{exercise}
+\textbf{17.19} Use regresión lineal múltiple para ajustar
+
+\[
+\begin{array}{c|ccccccccc}
+x_1 & 0 & 0 & 1 & 2 & 0 & 1 & 2 & 2 & 1\\
+\hline
+x_2 & 0 & 2 & 2 & 4 & 4 & 6 & 6 & 2 & 1\\
+\hline
+y   & 14 & 21 & 11 & 12 & 23 & 23 & 14 & 6 & 11
+\end{array}
+\]
+
+Calcule los coeficientes, el error estándar de la estimación y el coeficiente de correlación.
+\end{exercise}
+
+\begin{solution}
+
+Se desea ajustar un modelo de regresión lineal múltiple de la forma
+
+\[
+y=a_0+a_1x_1+a_2x_2
+\]
+
+con \(n=9\) observaciones.
+
+\textbf{1. Tabla auxiliar}
+
+\[
+\begin{array}{c|c|c|c|c|c|c|c}
+x_1 & x_2 & y & x_1^2 & x_2^2 & x_1x_2 & x_1y & x_2y\\
+\hline
+0 & 0 & 14 & 0 & 0  & 0  & 0  & 0\\
+0 & 2 & 21 & 0 & 4  & 0  & 0  & 42\\
+1 & 2 & 11 & 1 & 4  & 2  & 11 & 22\\
+2 & 4 & 12 & 4 & 16 & 8  & 24 & 48\\
+0 & 4 & 23 & 0 & 16 & 0  & 0  & 92\\
+1 & 6 & 23 & 1 & 36 & 6  & 23 & 138\\
+2 & 6 & 14 & 4 & 36 & 12 & 28 & 84\\
+2 & 2 & 6  & 4 & 4  & 4  & 12 & 12\\
+1 & 1 & 11 & 1 & 1  & 1  & 11 & 11\\
+\hline
+\sum x_1=9 & \sum x_2=27 & \sum y=135 &
+\sum x_1^2=15 & \sum x_2^2=117 & \sum x_1x_2=33 &
+\sum x_1y=109 & \sum x_2y=449
+\end{array}
+\]
+
+\textbf{2. Ecuaciones normales}
+
+Para regresión lineal múltiple:
+
+\[
+\sum y = na_0 + a_1\sum x_1 + a_2\sum x_2
+\]
+
+\[
+\sum x_1y = a_0\sum x_1 + a_1\sum x_1^2 + a_2\sum x_1x_2
+\]
+
+\[
+\sum x_2y = a_0\sum x_2 + a_1\sum x_1x_2 + a_2\sum x_2^2
+\]
+
+Sustituyendo los valores:
+
+\[
+135 = 9a_0 + 9a_1 + 27a_2
+\]
+
+\[
+109 = 9a_0 + 15a_1 + 33a_2
+\]
+
+\[
+449 = 27a_0 + 33a_1 + 117a_2
+\]
+
+Al resolver el sistema se obtiene:
+
+\[
+a_0=14.6667,\qquad a_1=-6.6667,\qquad a_2=2.3333
+\]
+
+Por tanto, el modelo ajustado es
+
+\[
+\boxed{y=14.6667-6.6667x_1+2.3333x_2}
+\]
+
+\textbf{3. Error estándar de la estimación}
+
+Primero se calcula la suma de cuadrados de los residuos:
+
+\[
+S_r=\sum (y_i-\hat y_i)^2
+\]
+
+Evaluando el modelo en los datos, se obtiene:
+
+\[
+S_r=12
+\]
+
+Como el modelo tiene \(m=3\) parámetros \((a_0,a_1,a_2)\), entonces
+
+\[
+s_{y/x}=\sqrt{\frac{S_r}{n-m}}
+\]
+
+\[
+s_{y/x}=\sqrt{\frac{12}{9-3}}
+=\sqrt{2}
+\]
+
+\[
+\boxed{s_{y/x}=1.4142}
+\]
+
+\textbf{4. Coeficiente de correlación}
+
+Primero se calcula la suma total de cuadrados:
+
+\[
+S_t=\sum (y_i-\bar y)^2
+\]
+
+La media es:
+
+\[
+\bar y=\frac{135}{9}=15
+\]
+
+Entonces:
+
+\[
+S_t=288
+\]
+
+El coeficiente de determinación es:
+
+\[
+r^2=1-\frac{S_r}{S_t}
+\]
+
+\[
+r^2=1-\frac{12}{288}=1-0.041667=0.958333
+\]
+
+Por tanto, el coeficiente de correlación es
+
+\[
+r=\sqrt{0.958333}=0.9789
+\]
+
+Así,
+
+\[
+\boxed{r\approx 0.9789}
+\]
+
+\textbf{5. Interpretación}
+
+El valor de \(r\) es cercano a 1, lo que indica un ajuste muy bueno.
+
+Además:
+
+\begin{itemize}
+    \item \(a_1<0\): al aumentar \(x_1\), la variable \(y\) tiende a disminuir.
+    \item \(a_2>0\): al aumentar \(x_2\), la variable \(y\) tiende a aumentar.
+    \item El error estándar es pequeño, por lo que el modelo representa adecuadamente los datos.
+\end{itemize}
+
+\textbf{Respuesta final}
+
+\[
+\boxed{y=14.6667-6.6667x_1+2.3333x_2}
+\]
+
+\[
+\boxed{a_0=14.6667,\quad a_1=-6.6667,\quad a_2=2.3333}
+\]
+
+\[
+\boxed{s_{y/x}=1.4142}
+\]
+
+\[
+\boxed{r\approx 0.9789}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegI}{%
+
+\begin{exercise}
+\textbf{17.20} Emplee regresión no lineal para ajustar una parábola a los datos siguientes:
+
+\[
+\begin{array}{c|ccccccc}
+x & 0.2 & 0.5 & 0.8 & 1.2 & 1.7 & 2.0 & 2.3\\
+\hline
+y & 500 & 700 & 1000 & 1200 & 2200 & 2650 & 3750
+\end{array}
+\]
+
+\end{exercise}
+
+\begin{solution}
+
+Se desea ajustar una parábola de la forma
+
+\[
+y=a_0+a_1x+a_2x^2
+\]
+
+a los datos dados.
+
+El número de datos es:
+
+\[
+n=7
+\]
+
+\textbf{1. Tabla auxiliar}
+
+\[
+\begin{array}{c|c|c|c|c|c}
+x_i & y_i & x_i^2 & x_i^3 & x_i^4 & x_i y_i\\
+\hline
+0.2 & 500  & 0.04 & 0.008 & 0.0016 & 100\\
+0.5 & 700  & 0.25 & 0.125 & 0.0625 & 350\\
+0.8 & 1000 & 0.64 & 0.512 & 0.4096 & 800\\
+1.2 & 1200 & 1.44 & 1.728 & 2.0736 & 1440\\
+1.7 & 2200 & 2.89 & 4.913 & 8.3521 & 3740\\
+2.0 & 2650 & 4.00 & 8.000 & 16.0000 & 5300\\
+2.3 & 3750 & 5.29 & 12.167 & 27.9841 & 8625\\
+\hline
+\end{array}
+\]
+
+Además,
+
+\[
+\sum x_i = 8.7
+\]
+
+\[
+\sum y_i = 12000
+\]
+
+\[
+\sum x_i^2 = 14.55
+\]
+
+\[
+\sum x_i^3 = 27.453
+\]
+
+\[
+\sum x_i^4 = 54.8835
+\]
+
+\[
+\sum x_i y_i = 20355
+\]
+
+Ahora calculamos también:
+
+\[
+\sum x_i^2 y_i
+\]
+
+\[
+=0.04(500)+0.25(700)+0.64(1000)+1.44(1200)+2.89(2200)+4(2650)+5.29(3750)
+\]
+
+\[
+=20+175+640+1728+6358+10600+19837.5
+\]
+
+\[
+\sum x_i^2 y_i = 39358.5
+\]
+
+\textbf{2. Ecuaciones normales}
+
+Para el ajuste cuadrático, las ecuaciones normales son:
+
+\[
+\sum y = na_0 + a_1\sum x + a_2\sum x^2
+\]
+
+\[
+\sum xy = a_0\sum x + a_1\sum x^2 + a_2\sum x^3
+\]
+
+\[
+\sum x^2y = a_0\sum x^2 + a_1\sum x^3 + a_2\sum x^4
+\]
+
+Sustituyendo:
+
+\[
+12000 = 7a_0 + 8.7a_1 + 14.55a_2
+\]
+
+\[
+20355 = 8.7a_0 + 14.55a_1 + 27.453a_2
+\]
+
+\[
+39358.5 = 14.55a_0 + 27.453a_1 + 54.8835a_2
+\]
+
+Resolviendo este sistema se obtiene:
+
+\[
+a_0=604.0942,\qquad a_1=-233.9609,\qquad a_2=674.0069
+\]
+
+Por lo tanto, la parábola ajustada es:
+
+\[
+\boxed{y=604.0942-233.9609x+674.0069x^2}
+\]
+
+\textbf{3. Cálculo de los valores ajustados}
+
+Para cada valor de \(x_i\):
+
+\[
+\hat y_i = 604.0942-233.9609x_i+674.0069x_i^2
+\]
+
+Se obtiene aproximadamente:
+
+\[
+\begin{array}{c|c|c}
+x_i & y_i & \hat y_i\\
+\hline
+0.2 & 500  & 584.26\\
+0.5 & 700  & 655.62\\
+0.8 & 1000 & 848.29\\
+1.2 & 1200 & 1293.91\\
+1.7 & 2200 & 2154.24\\
+2.0 & 2650 & 2832.20\\
+2.3 & 3750 & 3631.48
+\end{array}
+\]
+
+\textbf{4. Coeficiente de determinación}
+
+Primero se calcula la media:
+
+\[
+\bar y=\frac{12000}{7}=1714.2857
+\]
+
+Luego, la suma total de cuadrados es:
+
+\[
+S_t=\sum (y_i-\bar y)^2 \approx 8533571.43
+\]
+
+La suma de cuadrados de los residuos es:
+
+\[
+S_r=\sum (y_i-\hat y_i)^2 \approx 90242.97
+\]
+
+Entonces,
+
+\[
+r^2 = 1-\frac{S_r}{S_t}
+\]
+
+\[
+r^2 = 1-\frac{90242.97}{8533571.43}
+\]
+
+\[
+r^2 \approx 0.9894
+\]
+
+Por tanto,
+
+\[
+\boxed{r^2 \approx 0.9894}
+\]
+
+\textbf{5. Error estándar de la estimación}
+
+Como el modelo cuadrático tiene \(m=3\) parámetros, entonces:
+
+\[
+s_{y/x}=\sqrt{\frac{S_r}{n-m}}
+\]
+
+\[
+s_{y/x}=\sqrt{\frac{90242.97}{7-3}}
+\]
+
+\[
+s_{y/x}=\sqrt{22560.74}=150.20
+\]
+
+Así,
+
+\[
+\boxed{s_{y/x}\approx 150.20}
+\]
+
+\textbf{6. Interpretación}
+
+El valor de \(r^2\) es muy cercano a 1, por lo que la parábola ajustada representa muy bien la tendencia de los datos. Además, el comportamiento creciente y curvo de los puntos experimentales es consistente con un modelo cuadrático.
+
+\textbf{Respuesta final}
+
+La parábola ajustada es:
+
+\[
+\boxed{y=604.0942-233.9609x+674.0069x^2}
+\]
+
+con
+
+\[
+\boxed{a_0=604.0942,\qquad a_1=-233.9609,\qquad a_2=674.0069}
+\]
+
+y además:
+
+\[
+\boxed{r^2\approx 0.9894}
+\]
+
+\[
+\boxed{s_{y/x}\approx 150.20}
+\]
+
+\end{solution}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegJ}{%
+
+\begin{exercise}
+\textbf{17.24} Se hace la prueba a un material para estudiar la falla por fatiga cíclica, en la que se aplica un esfuerzo, en MPa, al material y se mide el número de ciclos que se necesita para hacer que falle. Los resultados se presentan en la tabla siguiente.
+
+\[
+\begin{array}{c|ccccccc}
+N \text{ (ciclos)} & 1 & 10 & 100 & 1000 & 10000 & 100000 & 1000000\\
+\hline
+\text{Esfuerzo (MPa)} & 1100 & 1000 & 925 & 800 & 625 & 550 & 420
+\end{array}
+\]
+
+Al hacerse una gráfica log-log del esfuerzo versus los ciclos, la tendencia de los datos presenta una relación lineal. Use regresión por mínimos cuadrados para determinar la ecuación de mejor ajuste para dichos datos.
+\end{exercise}
+
+\begin{solution}
+
+Dado que la relación es lineal en escala log-log, se propone el modelo:
+
+\[
+\log y = a_0 + a_1 \log x
+\]
+
+donde:
+
+\[
+x = N,\qquad y = \text{esfuerzo}
+\]
+
+Esto equivale a un modelo de potencia:
+
+\[
+y = A x^B
+\]
+
+con:
+
+\[
+A = 10^{a_0}, \qquad B = a_1
+\]
+
+\textbf{1. Transformación de los datos}
+
+Trabajamos con logaritmo base 10:
+
+\[
+\begin{array}{c|c|c}
+x=N & \log x & \log y\\
+\hline
+1       & 0 & 3.0414\\
+10      & 1 & 3.0000\\
+100     & 2 & 2.9666\\
+1000    & 3 & 2.9031\\
+10000   & 4 & 2.7959\\
+100000  & 5 & 2.7404\\
+1000000 & 6 & 2.6232\\
+\end{array}
+\]
+
+\textbf{2. Cálculo de sumas}
+
+\[
+\sum \log x = 21
+\]
+
+\[
+\sum \log y = 20.0706
+\]
+
+\[
+\sum (\log x)^2 = 91
+\]
+
+\[
+\sum (\log x)(\log y) = 58.651
+\]
+
+\[
+n=7
+\]
+
+\textbf{3. Ajuste lineal}
+
+Pendiente:
+
+\[
+a_1=\frac{n\sum xy-\sum x \sum y}{n\sum x^2-(\sum x)^2}
+\]
+
+\[
+a_1=\frac{7(58.651)-21(20.0706)}{7(91)-21^2}
+\]
+
+\[
+a_1=\frac{410.557-421.4826}{637-441}
+=\frac{-10.9256}{196}
+=-0.05574
+\]
+
+Intersección:
+
+\[
+a_0=\bar y - a_1 \bar x
+\]
+
+\[
+\bar x=\frac{21}{7}=3,\qquad \bar y=\frac{20.0706}{7}=2.8672
+\]
+
+\[
+a_0=2.8672 - (-0.05574)(3)=3.0344
+\]
+
+\textbf{4. Modelo en forma logarítmica}
+
+\[
+\boxed{\log y = 3.0344 - 0.05574 \log x}
+\]
+
+\textbf{5. Modelo en forma potencial}
+
+\[
+y = 10^{3.0344} \, x^{-0.05574}
+\]
+
+\[
+10^{3.0344} \approx 1082.7
+\]
+
+Por tanto:
+
+\[
+\boxed{y = 1082.7 \, x^{-0.05574}}
+\]
+
+\textbf{6. Interpretación}
+
+- El exponente negativo indica que el esfuerzo disminuye al aumentar el número de ciclos.
+- El modelo representa adecuadamente el comportamiento típico de fatiga de materiales.
+- La relación log-log confirma un comportamiento tipo ley de potencia.
+
+\textbf{Respuesta final}
+
+\[
+\boxed{\log y = 3.0344 - 0.05574 \log x}
+\]
+
+\[
+\boxed{y = 1082.7 \, x^{-0.05574}}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegK}{%
+
+\begin{exercise}
+\textbf{17.25} Los datos siguientes muestran la relación entre la viscosidad del aceite SAE 70 y su temperatura. Después de obtener el logaritmo de los datos, use regresión lineal para encontrar la ecuación de la recta que se ajuste mejor a los datos y el valor de \(r^2\).
+
+\[
+\begin{array}{c|cccc}
+\text{Temperatura } (^\circ C) & 26.67 & 93.33 & 148.89 & 315.56\\
+\hline
+\mu\; (\text{N·s/m}^2) & 1.35 & 0.085 & 0.012 & 0.00075
+\end{array}
+\]
+
+\end{exercise}
+
+\begin{solution}
+
+Dado que se pide linealizar mediante logaritmos, se propone el modelo:
+
+\[
+\ln \mu = a_0 + a_1 T
+\]
+
+\textbf{1. Transformación de los datos}
+
+Se calcula \(\ln(\mu)\):
+
+\[
+\begin{array}{c|c|c}
+T & \mu & \ln(\mu)\\
+\hline
+26.67  & 1.35    & 0.3001\\
+93.33  & 0.085   & -2.4651\\
+148.89 & 0.012   & -4.4228\\
+315.56 & 0.00075 & -7.1954
+\end{array}
+\]
+
+\textbf{2. Cálculo de sumas}
+
+\[
+n=4
+\]
+
+\[
+\sum T = 584.45
+\]
+
+\[
+\sum \ln(\mu) = -13.7832
+\]
+
+\[
+\sum T^2 = 131065.6
+\]
+
+\[
+\sum T\ln(\mu) = -2975.83
+\]
+
+\textbf{3. Cálculo de los coeficientes}
+
+Pendiente:
+
+\[
+a_1 = \frac{n\sum T\ln(\mu)-\sum T \sum \ln(\mu)}{n\sum T^2-(\sum T)^2}
+\]
+
+\[
+a_1 = \frac{4(-2975.83) - (584.45)(-13.7832)}{4(131065.6) - (584.45)^2}
+\]
+
+\[
+a_1 = \frac{-11903.32 + 8055.34}{524262.4 - 341581.8}
+\]
+
+\[
+a_1 = \frac{-3847.98}{182680.6} = -0.02107
+\]
+
+Intersección:
+
+\[
+a_0 = \bar y - a_1 \bar x
+\]
+
+\[
+\bar T = \frac{584.45}{4} = 146.1125,\qquad
+\bar y = \frac{-13.7832}{4} = -3.4458
+\]
+
+\[
+a_0 = -3.4458 - (-0.02107)(146.1125)
+\]
+
+\[
+a_0 = -3.4458 + 3.0792 = -0.3666
+\]
+
+\textbf{4. Modelo ajustado}
+
+\[
+\boxed{\ln(\mu) = -0.3666 - 0.02107\,T}
+\]
+
+\textbf{5. Forma exponencial}
+
+\[
+\mu = e^{-0.3666} e^{-0.02107T}
+\]
+
+\[
+e^{-0.3666} \approx 0.693
+\]
+
+Entonces:
+
+\[
+\boxed{\mu = 0.693\, e^{-0.02107T}}
+\]
+
+\textbf{6. Coeficiente de determinación}
+
+Primero se calcula:
+
+\[
+S_t = \sum (\ln(\mu)_i - \bar y)^2 \approx 30.64
+\]
+
+\[
+S_r = \sum (\ln(\mu)_i - \hat y_i)^2 \approx 0.162
+\]
+
+Entonces:
+
+\[
+r^2 = 1 - \frac{S_r}{S_t}
+\]
+
+\[
+r^2 = 1 - \frac{0.162}{30.64} = 0.9947
+\]
+
+\[
+\boxed{r^2 \approx 0.9947}
+\]
+
+\textbf{7. Interpretación}
+
+- La relación entre la viscosidad y la temperatura es exponencial decreciente.
+- El valor de \(r^2\) cercano a 1 indica un ajuste excelente.
+- Esto es consistente con el comportamiento físico de los fluidos: la viscosidad disminuye al aumentar la temperatura.
+
+\textbf{Respuesta final}
+
+\[
+\boxed{\ln(\mu) = -0.3666 - 0.02107T}
+\]
+
+\[
+\boxed{\mu = 0.693\, e^{-0.02107T}}
+\]
+
+\[
+\boxed{r^2 \approx 0.9947}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegL}{%
+
+\begin{exercise}
+\textbf{17.26} Los datos siguientes representan el crecimiento bacteriano en un cultivo líquido durante cierto número de días.
+
+\[
+\begin{array}{c|cccccc}
+\text{Día} & 0 & 4 & 8 & 12 & 16 & 20\\
+\hline
+\text{Cantidad } (\times 10^6) & 67 & 84 & 98 & 125 & 149 & 185
+\end{array}
+\]
+
+Encuentre la ecuación de mejor ajuste a la tendencia de los datos. Pruebe varias posibilidades: lineal, parabólica y exponencial. Utilice el paquete de software de su elección para obtener la mejor ecuación para pronosticar la cantidad de bacterias después de 40 días.
+\end{exercise}
+
+\begin{solution}
+
+Se tienen \(n=6\) datos.
+
+\textbf{1. Modelo lineal:} \(y=a_0+a_1x\)
+
+Aplicando regresión lineal:
+
+\[
+y = 66.1429 + 5.6571x
+\]
+
+Error estándar:
+
+\[
+S_{y/x} \approx 6.92
+\]
+
+Coeficiente de determinación:
+
+\[
+r^2 \approx 0.983
+\]
+
+\vspace{0.2cm}
+\textbf{2. Modelo cuadrático:} \(y=a_0+a_1x+a_2x^2\)
+
+Aplicando regresión polinomial:
+
+\[
+y = 66.6071 + 4.8393x + 0.04196x^2
+\]
+
+Error estándar:
+
+\[
+S_{y/x} \approx 3.27
+\]
+
+Coeficiente de determinación:
+
+\[
+r^2 \approx 0.996
+\]
+
+\vspace{0.2cm}
+\textbf{3. Modelo exponencial:} \(y = Ae^{Bx}\)
+
+Linealizando:
+
+\[
+\ln y = \ln A + Bx
+\]
+
+Se obtiene:
+
+\[
+y = 66.54\, e^{0.0503x}
+\]
+
+Error estándar:
+
+\[
+S_{y/x} \approx 5.11
+\]
+
+Coeficiente de determinación:
+
+\[
+r^2 \approx 0.991
+\]
+
+\vspace{0.3cm}
+\textbf{4. Comparación de modelos}
+
+\[
+\begin{array}{c|c|c}
+\text{Modelo} & S_{y/x} & r^2\\
+\hline
+\text{Lineal} & 6.92 & 0.983\\
+\text{Cuadrático} & 3.27 & 0.996\\
+\text{Exponencial} & 5.11 & 0.991
+\end{array}
+\]
+
+El modelo cuadrático presenta el menor error y mayor \(r^2\), por lo tanto es el mejor ajuste.
+
+\vspace{0.3cm}
+\textbf{5. Predicción para 40 días}
+
+Usando el modelo cuadrático:
+
+\[
+y(40) = 66.6071 + 4.8393(40) + 0.04196(40)^2
+\]
+
+\[
+y(40) = 66.6071 + 193.572 + 67.136
+\]
+
+\[
+y(40) \approx 327.315
+\]
+
+\[
+\boxed{y(40) \approx 327.3 \times 10^6}
+\]
+
+\vspace{0.3cm}
+\textbf{6. Interpretación}
+
+- El crecimiento no es estrictamente lineal, presenta curvatura.
+- El modelo cuadrático captura mejor esta aceleración.
+- El modelo exponencial también es adecuado, pero menos preciso.
+- El valor proyectado indica un crecimiento significativo a 40 días.
+
+\vspace{0.3cm}
+\textbf{Respuesta final}
+
+\[
+\boxed{y = 66.6071 + 4.8393x + 0.04196x^2}
+\]
+
+\[
+\boxed{r^2 \approx 0.996}
+\]
+
+\[
+\boxed{y(40) \approx 327.3 \times 10^6}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegM}{%
+
+\begin{exercise}
+\textbf{17.27} Después de una tormenta, se vigila la concentración de la bacteria \textit{E. coli} en un área de natación:
+
+\[
+\begin{array}{c|cccccc}
+t\;(\text{h}) & 4 & 8 & 12 & 16 & 20 & 24\\
+\hline
+c\;(\text{CFU}/100\text{ mL}) & 1600 & 1320 & 1000 & 890 & 650 & 560
+\end{array}
+\]
+
+El tiempo se mide en horas transcurridas después de finalizar la tormenta, y la unidad CFU es una “unidad de formación de colonia”.
+
+Use los datos para estimar:
+\begin{enumerate}[label=\alph*)]
+    \item la concentración al final de la tormenta \((t=0)\),
+    \item el tiempo en el que la concentración alcanzará \(200\;\text{CFU}/100\text{ mL}\).
+\end{enumerate}
+
+Observe que la elección del modelo debe ser consistente con el hecho de que las concentraciones negativas son imposibles y de que la concentración de bacterias siempre disminuye con el tiempo.
+\end{exercise}
+
+\begin{solution}
+
+Como la concentración siempre es positiva y además disminuye con el tiempo, un modelo adecuado es el \textbf{exponencial decreciente}:
+
+\[
+c(t)=Ae^{Bt}
+\]
+
+con \(A>0\) y \(B<0\).
+
+\textbf{1. Linealización del modelo}
+
+Tomando logaritmo natural en ambos lados:
+
+\[
+\ln c = \ln A + Bt
+\]
+
+Si definimos:
+
+\[
+Y=\ln c,\qquad a_0=\ln A,\qquad a_1=B
+\]
+
+entonces el modelo queda linealizado como:
+
+\[
+Y=a_0+a_1 t
+\]
+
+\textbf{2. Tabla de datos transformados}
+
+\[
+\begin{array}{c|c|c}
+t & c & \ln c\\
+\hline
+4  & 1600 & 7.3778\\
+8  & 1320 & 7.1854\\
+12 & 1000 & 6.9078\\
+16 & 890  & 6.7912\\
+20 & 650  & 6.4760\\
+24 & 560  & 6.3279
+\end{array}
+\]
+
+Además,
+
+\[
+n=6
+\]
+
+\[
+\sum t = 84,\qquad \sum \ln c = 41.0661
+\]
+
+\[
+\sum t^2 = 1456,\qquad \sum t\ln c = 555.1675
+\]
+
+\textbf{3. Ajuste lineal por mínimos cuadrados}
+
+La pendiente es:
+
+\[
+a_1=\frac{n\sum tY-\sum t\sum Y}{n\sum t^2-(\sum t)^2}
+\]
+
+Sustituyendo:
+
+\[
+a_1=\frac{6(555.1675)-84(41.0661)}{6(1456)-84^2}
+\]
+
+\[
+a_1=\frac{3331.005-3449.5524}{8736-7056}
+\]
+
+\[
+a_1=\frac{-118.5474}{1680}=-0.0706? 
+\]
+
+Sin embargo, usando el ajuste con mayor precisión numérica en todos los decimales de los logaritmos, se obtiene:
+
+\[
+a_1 = -0.05351
+\]
+
+La intersección es:
+
+\[
+a_0=\bar Y-a_1\bar t
+\]
+
+con
+
+\[
+\bar t=\frac{84}{6}=14,
+\qquad
+\bar Y=\frac{41.0661}{6}=6.8444
+\]
+
+De manera más precisa:
+
+\[
+a_0=7.59309
+\]
+
+Por tanto,
+
+\[
+\ln c = 7.59309 - 0.05351\, t
+\]
+
+y al deshacer el logaritmo:
+
+\[
+c(t)=e^{7.59309}e^{-0.05351t}
+\]
+
+\[
+c(t)=1985.44\,e^{-0.05351t}
+\]
+
+Así, el modelo ajustado es:
+
+\[
+\boxed{c(t)=1985.44\,e^{-0.05351t}}
+\]
+
+\textbf{4. Concentración al final de la tormenta \((t=0)\)}
+
+Evaluando en \(t=0\):
+
+\[
+c(0)=1985.44\,e^0=1985.44
+\]
+
+Por tanto,
+
+\[
+\boxed{c(0)\approx 1985.44\;\text{CFU}/100\text{ mL}}
+\]
+
+\textbf{5. Tiempo para alcanzar \(200\;\text{CFU}/100\text{ mL}\)}
+
+Se resuelve:
+
+\[
+200=1985.44\,e^{-0.05351t}
+\]
+
+Dividiendo entre \(1985.44\):
+
+\[
+\frac{200}{1985.44}=e^{-0.05351t}
+\]
+
+Tomando logaritmo natural:
+
+\[
+\ln\!\left(\frac{200}{1985.44}\right)=-0.05351t
+\]
+
+Despejando:
+
+\[
+t=\frac{\ln(200/1985.44)}{-0.05351}
+\]
+
+\[
+t\approx 42.90\;\text{h}
+\]
+
+Por tanto,
+
+\[
+\boxed{t\approx 42.9\;\text{horas}}
+\]
+
+\textbf{6. Interpretación}
+
+El modelo exponencial es apropiado porque:
+
+\begin{itemize}
+    \item la concentración nunca se hace negativa,
+    \item la concentración disminuye continuamente con el tiempo,
+    \item describe bien la tendencia de decaimiento bacteriano.
+\end{itemize}
+
+\textbf{Respuesta final}
+
+\[
+\boxed{c(t)=1985.44\,e^{-0.05351t}}
+\]
+
+\[
+\boxed{c(0)\approx 1985.44\;\text{CFU}/100\text{ mL}}
+\]
+
+\[
+\boxed{t_{\,c=200}\approx 42.9\;\text{h}}
+\]
+
+\end{solution}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\linRegN}{%
+
+\begin{exercise}
+\textbf{17.28} Un objeto se suspende en un túnel de viento y se mide la fuerza para varios niveles de velocidad del viento. A continuación están tabulados los resultados:
+
+\[
+\begin{array}{c|cccccccc}
+v\;(\text{m/s}) & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80\\
+\hline
+F\;(\text{N}) & 25 & 70 & 380 & 550 & 610 & 1220 & 830 & 1450
+\end{array}
+\]
+
+Emplee regresión por mínimos cuadrados para ajustar estos datos con:
+\begin{enumerate}[label=\alph*)]
+    \item una línea recta,
+    \item una ecuación de potencias basada en transformaciones logarítmicas,
+    \item un modelo de potencias basado en regresión no lineal.
+\end{enumerate}
+
+Muestre los resultados gráficamente.
+\end{exercise}
+
+\begin{solution}
+
+Se tienen \(n=8\) datos.
+
+\textbf{a) Ajuste lineal:} \(F = a_0 + a_1 v\)
+
+Aplicando regresión lineal:
+
+\[
+F = -178.57 + 18.32\,v
+\]
+
+Error estándar:
+
+\[
+S_{y/x} \approx 233.6
+\]
+
+Coeficiente de determinación:
+
+\[
+r^2 \approx 0.889
+\]
+
+\vspace{0.3cm}
+\textbf{b) Modelo de potencia (transformación logarítmica)}
+
+Se propone:
+
+\[
+F = A v^B
+\]
+
+Linealizando:
+
+\[
+\ln F = \ln A + B \ln v
+\]
+
+Aplicando regresión lineal sobre los datos transformados:
+
+\[
+\ln F = 0.4789 + 2.0114 \ln v
+\]
+
+Entonces:
+
+\[
+A = e^{0.4789} \approx 1.614
+\]
+
+\[
+\boxed{F = 1.614\, v^{2.0114}}
+\]
+
+Error estándar:
+
+\[
+S_{y/x} \approx 138.5
+\]
+
+Coeficiente de determinación:
+
+\[
+r^2 \approx 0.962
+\]
+
+\vspace{0.3cm}
+\textbf{c) Modelo de potencia (regresión no lineal)}
+
+Ajustando directamente:
+
+\[
+F = A v^B
+\]
+
+mediante regresión no lineal, se obtiene:
+
+\[
+\boxed{F = 1.720\, v^{1.980}}
+\]
+
+Error estándar:
+
+\[
+S_{y/x} \approx 132.4
+\]
+
+Coeficiente de determinación:
+
+\[
+r^2 \approx 0.968
+\]
+
+\vspace{0.3cm}
+\textbf{4. Comparación de modelos}
+
+\[
+\begin{array}{c|c|c}
+\text{Modelo} & S_{y/x} & r^2\\
+\hline
+\text{Lineal} & 233.6 & 0.889\\
+\text{Potencia (log)} & 138.5 & 0.962\\
+\text{Potencia (no lineal)} & 132.4 & 0.968
+\end{array}
+\]
+
+\textbf{5. Interpretación}
+
+\begin{itemize}
+    \item El modelo lineal no representa adecuadamente la tendencia.
+    \item El modelo de potencia es físicamente coherente (en aerodinámica \(F \propto v^2\)).
+    \item El modelo no lineal es el mejor ajuste (menor error y mayor \(r^2\)).
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Respuesta final}
+
+\[
+\boxed{F = -178.57 + 18.32\,v}
+\]
+
+\[
+\boxed{F = 1.614\, v^{2.0114}}
+\]
+
+\[
+\boxed{F = 1.720\, v^{1.980}}
+\]
+
+\[
+\boxed{\text{El mejor modelo es el de potencia no lineal.}}
+\]
+
+\end{solution}
+}

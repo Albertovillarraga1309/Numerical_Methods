@@ -1,0 +1,4790 @@
+%!TEX encoding = UTF-8
+% Banco de Errors para series de Taylor, Maclaurin y errores
+% Cada Error se guarda como un comando \ErrorX
+
+% 4.1: Serie de e^x y Maclaurin como caso particular de Taylor
+\newcommand{\ErrA}{%
+La serie infinita se utiliza para aproximar $e^{x}$:
+\[
+e^{x} = 1 + x + \frac{x^{2}}{2!} + \frac{x^{3}}{3!} + \cdots + \frac{x^{n}}{n!}
+\]
+\begin{enumerate}[a)]
+    \item Muestre que la expansión en serie de Maclaurin es un caso especial de la expansión en la serie de Taylor con $x_i = 0$ y $h = x$.
+    \item Use la serie de Taylor para estimar $f(x) = e^{-x}$ en $x_{i+1} = 1$ para $x_i = 0.2$. Emplee versiones de orden cero, primero, segundo y tercero, y calcule $|\varepsilon_t|$ para cada caso (error relativo porcentual verdadero).
+\end{enumerate}
+
+\begin{solution}
+\textbf{a) Demostración de que Maclaurin es un caso especial de Taylor}
+
+La expansión de Taylor de una función \(f(x)\) alrededor de un punto \(x_i\) es:
+
+\[
+f(x_{i+1})=f(x_i)+f'(x_i)h+\frac{f''(x_i)}{2!}h^2+\frac{f^{(3)}(x_i)}{3!}h^3+\cdots+\frac{f^{(n)}(x_i)}{n!}h^n
+\]
+
+donde \(h=x_{i+1}-x_i\).
+
+Si se toma \(x_i=0\), entonces \(h=x_{i+1}\). Si además se renombra \(x_{i+1}=x\), se obtiene \(h=x\). Por tanto:
+
+\[
+f(x)=f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\frac{f^{(3)}(0)}{3!}x^3+\cdots+\frac{f^{(n)}(0)}{n!}x^n
+\]
+
+que corresponde a la serie de Maclaurin.
+
+Para \(f(x)=e^x\), todas las derivadas son iguales a \(e^x\), y al evaluar en \(x=0\) todas valen 1. Así:
+
+\[
+e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}
+\]
+
+\textbf{b) Aproximación de \(f(x)=e^{-x}\) en \(x_{i+1}=1\), con \(x_i=0.2\)}
+
+Se tiene:
+
+\[
+h=x_{i+1}-x_i=1-0.2=0.8
+\]
+
+La función y sus derivadas son:
+
+\[
+f(x)=e^{-x}, \qquad f'(x)=-e^{-x}, \qquad f''(x)=e^{-x}, \qquad f^{(3)}(x)=-e^{-x}
+\]
+
+Evaluando en \(x_i=0.2\):
+
+\[
+e^{-0.2}\approx 0.818730753
+\]
+
+Por tanto:
+
+\[
+f(0.2)=0.818730753,\quad f'(0.2)=-0.818730753,\quad f''(0.2)=0.818730753,\quad f^{(3)}(0.2)=-0.818730753
+\]
+
+El valor verdadero es:
+
+\[
+f(1)=e^{-1}\approx 0.367879441
+\]
+
+\textbf{Orden cero:}
+
+\[
+f(1)\approx f(0.2)=0.818730753
+\]
+
+\[
+|\varepsilon_t|=\left|\frac{0.367879441-0.818730753}{0.367879441}\right|100 \approx 122.56\%
+\]
+
+\textbf{Primer orden:}
+
+\[
+f(1)\approx f(0.2)+f'(0.2)h
+\]
+
+\[
+f(1)\approx 0.818730753+(-0.818730753)(0.8)=0.163746151
+\]
+
+\[
+|\varepsilon_t|=\left|\frac{0.367879441-0.163746151}{0.367879441}\right|100 \approx 55.49\%
+\]
+
+\textbf{Segundo orden:}
+
+\[
+f(1)\approx f(0.2)+f'(0.2)h+\frac{f''(0.2)}{2!}h^2
+\]
+
+Como \(h^2=0.64\),
+
+\[
+f(1)\approx 0.818730753-0.654984602+\frac{0.818730753}{2}(0.64)
+\]
+
+\[
+f(1)\approx 0.818730753-0.654984602+0.261993841=0.425739992
+\]
+
+\[
+|\varepsilon_t|=\left|\frac{0.367879441-0.425739992}{0.367879441}\right|100 \approx 15.73\%
+\]
+
+\textbf{Tercer orden:}
+
+\[
+f(1)\approx f(0.2)+f'(0.2)h+\frac{f''(0.2)}{2!}h^2+\frac{f^{(3)}(0.2)}{3!}h^3
+\]
+
+Como \(h^3=0.512\),
+
+\[
+f(1)\approx 0.425739992+\frac{-0.818730753}{6}(0.512)
+\]
+
+\[
+f(1)\approx 0.425739992-0.069865024=0.355874968
+\]
+
+\[
+|\varepsilon_t|=\left|\frac{0.367879441-0.355874968}{0.367879441}\right|100 \approx 3.26\%
+\]
+
+\textbf{Resumen:}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Orden & Aproximación de \(f(1)\) & \( |\varepsilon_t| \) \\
+\hline
+0 & 0.818730753 & 122.56\% \\
+1 & 0.163746151 & 55.49\% \\
+2 & 0.425739992 & 15.73\% \\
+3 & 0.355874968 & 3.26\% \\
+\hline
+\end{tabular}
+\end{center}
+
+Se concluye que al aumentar el orden de la expansión de Taylor, la aproximación mejora y el error disminuye.
+\end{solution}
+}
+
+
+% 4.2: Maclaurin para cos(x)
+\newcommand{\ErrB}{%
+La expansión en serie de Maclaurin para $\cos x$ es
+\[
+\cos x = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} - \frac{x^{6}}{6!} + \frac{x^{8}}{8!} - \cdots
+\]
+Iniciando con el primer término $\cos x \approx 1$, agregue los términos uno a uno para estimar $\cos\left(\frac{\pi}{3}\right)$. Después de agregar cada término:
+\begin{itemize}
+    \item calcule el error relativo porcentual verdadero.
+    \item calcule el error relativo porcentual aproximado.
+\end{itemize}
+Use una calculadora para determinar el valor “exacto” de $\cos(\pi/3)$. 
+Agregue términos hasta que el valor absoluto del error aproximado se encuentre dentro de un criterio de error compatible con \textbf{dos cifras significativas}.%
+\begin{solution}
+Se desea aproximar:
+
+\[
+\cos\left(\frac{\pi}{3}\right)
+\]
+
+usando la serie de Maclaurin:
+
+\[
+\cos x = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} - \frac{x^{6}}{6!} + \frac{x^{8}}{8!} - \cdots
+\]
+
+\textbf{Valor exacto}
+
+Se sabe que:
+
+\[
+\cos\left(\frac{\pi}{3}\right)=\frac{1}{2}=0.5
+\]
+
+Este será el valor verdadero.
+
+\textbf{Criterio para dos cifras significativas}
+
+El criterio de error aproximado porcentual es:
+
+\[
+|\varepsilon_a| < 0.5\times 10^{2-n}\%
+\]
+
+Para \(n=2\):
+
+\[
+|\varepsilon_a| < 0.5\%
+\]
+
+\textbf{Errores a calcular}
+
+Error relativo porcentual verdadero:
+
+\[
+\varepsilon_t(\%)=\left|\frac{x_{\text{verdadero}}-x_{\text{aproximado}}}{x_{\text{verdadero}}}\right|100
+\]
+
+Error relativo porcentual aproximado:
+
+\[
+\varepsilon_a(\%)=\left|\frac{x_{\text{actual}}-x_{\text{anterior}}}{x_{\text{actual}}}\right|100
+\]
+
+Tomamos:
+
+\[
+x=\frac{\pi}{3}\approx 1.047197551
+\]
+
+Potencias necesarias:
+
+\[
+x^2\approx 1.096622711,\qquad
+x^4\approx 1.202581371,\qquad
+x^6\approx 1.318778509,\qquad
+x^8\approx 1.446689182
+\]
+
+\textbf{Primera aproximación}
+
+\[
+S_1=1
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.5-1}{0.5}\right|100=100\%
+\]
+
+No se calcula \(\varepsilon_a\) porque no hay aproximación anterior.
+
+\textbf{Segunda aproximación}
+
+\[
+S_2=1-\frac{x^2}{2!}=1-\frac{1.096622711}{2}=0.451688644
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.5-0.451688644}{0.5}\right|100\approx 9.6623\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.451688644-1}{0.451688644}\right|100\approx 121.3930\%
+\]
+
+\textbf{Tercera aproximación}
+
+\[
+S_3=1-\frac{x^2}{2!}+\frac{x^4}{4!}
+\]
+
+\[
+S_3=0.451688644+\frac{1.202581371}{24}=0.501796201
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.5-0.501796201}{0.5}\right|100\approx 0.3592\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.501796201-0.451688644}{0.501796201}\right|100\approx 9.9859\%
+\]
+
+\textbf{Cuarta aproximación}
+
+\[
+S_4=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}
+\]
+
+\[
+S_4=0.501796201-\frac{1.318778509}{720}=0.499964565
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.5-0.499964565}{0.5}\right|100\approx 0.0071\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.499964565-0.501796201}{0.499964565}\right|100\approx 0.3664\%
+\]
+
+Como:
+
+\[
+0.3664\% < 0.5\%
+\]
+
+se cumple el criterio para \textbf{dos cifras significativas}.
+
+\textbf{Quinta aproximación} (opcional)
+
+\[
+S_5=S_4+\frac{x^8}{8!}
+\]
+
+\[
+S_5=0.499964565+\frac{1.446689182}{40320}=0.500000445
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.5-0.500000445}{0.5}\right|100\approx 0.000089\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.500000445-0.499964565}{0.500000445}\right|100\approx 0.007176\%
+\]
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Aprox. & Valor aproximado & \(\varepsilon_t(\%)\) & \(\varepsilon_a(\%)\) \\
+\hline
+\(S_1\) & 1.000000000 & 100.0000 & --- \\
+\(S_2\) & 0.451688644 & 9.6623 & 121.3930 \\
+\(S_3\) & 0.501796201 & 0.3592 & 9.9859 \\
+\(S_4\) & 0.499964565 & 0.0071 & 0.3664 \\
+\(S_5\) & 0.500000445 & 0.000089 & 0.007176 \\
+\hline
+\end{tabular}
+\end{center}
+
+Se concluye que para obtener una aproximación con \textbf{dos cifras significativas} basta llegar hasta el término en \(x^6\), obteniendo:
+
+\[
+\cos\left(\frac{\pi}{3}\right)\approx 0.499964565
+\]
+\end{solution}
+}
+
+% 4.3: Maclaurin para sin(x)
+\newcommand{\ErrC}{%
+La expansión en serie de Maclaurin para $\sin x$ para evaluar $\sin\left(\frac{\pi}{3}\right)$:
+\[
+\sin x = x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} - \frac{x^{7}}{7!} + \cdots
+\]
+Iniciando con el primer término $\sin x \approx x$, agregue los términos uno a uno para estimar $\sin\left(\frac{\pi}{3}\right)$. Después de agregar cada término:
+\begin{itemize}
+    \item calcule el error relativo porcentual verdadero.
+    \item calcule el error relativo porcentual aproximado.
+\end{itemize}
+Use una calculadora para determinar el valor “exacto” de $\sin(\pi/3)$.
+Agregue términos hasta que el valor absoluto del error aproximado se encuentre dentro de un criterio de error compatible con \textbf{dos cifras significativas}.%
+\begin{solution}
+Se desea aproximar:
+
+\[
+\sin\left(\frac{\pi}{3}\right)
+\]
+
+mediante la serie de Maclaurin:
+
+\[
+\sin x = x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} - \frac{x^{7}}{7!} + \cdots
+\]
+
+\textbf{Valor exacto}
+
+Se sabe que:
+
+\[
+\sin\left(\frac{\pi}{3}\right)=\frac{\sqrt{3}}{2}\approx 0.866025404
+\]
+
+Este será el valor verdadero.
+
+\textbf{Criterio para dos cifras significativas}
+
+El criterio es:
+
+\[
+|\varepsilon_a| < 0.5\times 10^{2-n}\%
+\]
+
+Para \(n=2\):
+
+\[
+|\varepsilon_a| < 0.5\%
+\]
+
+\textbf{Errores a calcular}
+
+Error relativo porcentual verdadero:
+
+\[
+\varepsilon_t(\%)=\left|\frac{x_{\text{verdadero}}-x_{\text{aproximado}}}{x_{\text{verdadero}}}\right|100
+\]
+
+Error relativo porcentual aproximado:
+
+\[
+\varepsilon_a(\%)=\left|\frac{x_{\text{actual}}-x_{\text{anterior}}}{x_{\text{actual}}}\right|100
+\]
+
+Tomamos:
+
+\[
+x=\frac{\pi}{3}\approx 1.047197551
+\]
+
+Potencias necesarias:
+
+\[
+x^3\approx 1.148380617,\qquad
+x^5\approx 1.259245024,\qquad
+x^7\approx 1.380727646,\qquad
+x^9\approx 1.513926003
+\]
+
+\textbf{Primera aproximación}
+
+\[
+S_1=x=1.047197551
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.866025404-1.047197551}{0.866025404}\right|100\approx 20.9200\%
+\]
+
+No se calcula \(\varepsilon_a\) porque no hay aproximación anterior.
+
+\textbf{Segunda aproximación}
+
+\[
+S_2=x-\frac{x^3}{3!}=1.047197551-\frac{1.148380617}{6}=0.855800781
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.866025404-0.855800781}{0.866025404}\right|100\approx 1.1806\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.855800781-1.047197551}{0.855800781}\right|100\approx 22.3640\%
+\]
+
+\textbf{Tercera aproximación}
+
+\[
+S_3=x-\frac{x^3}{3!}+\frac{x^5}{5!}
+\]
+
+\[
+S_3=0.855800781+\frac{1.259245024}{120}=0.866294490
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.866025404-0.866294490}{0.866025404}\right|100\approx 0.0311\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.866294490-0.855800781}{0.866294490}\right|100\approx 1.2113\%
+\]
+
+\textbf{Cuarta aproximación}
+
+\[
+S_4=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}
+\]
+
+\[
+S_4=0.866294490-\frac{1.380727646}{5040}=0.866020536
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.866025404-0.866020536}{0.866025404}\right|100\approx 0.000562\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.866020536-0.866294490}{0.866020536}\right|100\approx 0.0316\%
+\]
+
+Como:
+
+\[
+0.0316\% < 0.5\%
+\]
+
+se cumple el criterio para \textbf{dos cifras significativas}.
+
+\textbf{Quinta aproximación} (opcional)
+
+\[
+S_5=S_4+\frac{x^9}{9!}
+\]
+
+\[
+S_5=0.866020536+\frac{1.513926003}{362880}=0.866024708
+\]
+
+Error verdadero:
+
+\[
+\varepsilon_t=\left|\frac{0.866025404-0.866024708}{0.866025404}\right|100\approx 0.000081\%
+\]
+
+Error aproximado:
+
+\[
+\varepsilon_a=\left|\frac{0.866024708-0.866020536}{0.866024708}\right|100\approx 0.000482\%
+\]
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Aprox. & Valor aproximado & \(\varepsilon_t(\%)\) & \(\varepsilon_a(\%)\) \\
+\hline
+\(S_1\) & 1.047197551 & 20.9200 & --- \\
+\(S_2\) & 0.855800781 & 1.1806 & 22.3640 \\
+\(S_3\) & 0.866294490 & 0.0311 & 1.2113 \\
+\(S_4\) & 0.866020536 & 0.000562 & 0.0316 \\
+\(S_5\) & 0.866024708 & 0.000081 & 0.000482 \\
+\hline
+\end{tabular}
+\end{center}
+
+Se concluye que para obtener una aproximación con \textbf{dos cifras significativas} basta llegar hasta el término en \(x^7\), obteniendo:
+
+\[
+\sin\left(\frac{\pi}{3}\right)\approx 0.866020536
+\]
+\end{solution}
+}
+
+
+% 4.4: Maclaurin para arctan(x)
+\newcommand{\ErrD}{%
+La expansión de la serie de Maclaurin para la arcotangente de $x$ se define para $|x|\leq 1$ como
+\[
+\arctan x = \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\,x^{2n+1}.
+\]
+\begin{enumerate}[a)]
+    \item Escriba los primeros cuatro términos (para $n=0,\dots,3$).
+    \item Comenzando con la versión más simple $\arctan x \approx x$, agregue términos, uno a la vez, para estimar $\arctan\left(\frac{\pi}{6}\right)$. Después de agregar cada nuevo término:
+    \begin{itemize}
+        \item calcule el error porcentual relativo verdadero,
+        \item calcule el error porcentual relativo aproximado.
+    \end{itemize}
+    Use su calculadora para determinar el valor “exacto”. Agregue términos hasta que el valor absoluto del error aproximado caiga por debajo de un criterio de error ajustado a dos cifras significativas.
+\end{enumerate}
+\begin{solution}
+\textbf{a) Primeros cuatro términos}
+
+La serie de Maclaurin para \(\arctan x\) es:
+
+\[
+\arctan x=\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1}
+\]
+
+Para \(n=0,1,2,3\):
+
+\[
+\arctan x \approx x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}
+\]
+
+\textbf{b) Aproximación de \(\arctan\left(\frac{\pi}{6}\right)\)}
+
+Tomamos:
+
+\[
+x=\frac{\pi}{6}\approx 0.523598776
+\]
+
+El valor exacto usando calculadora es:
+
+\[
+\arctan\left(\frac{\pi}{6}\right)\approx 0.482347907
+\]
+
+\textbf{Criterio para dos cifras significativas}
+
+\[
+|\varepsilon_a|<0.5\times 10^{2-n}\%
+\]
+
+Para \(n=2\):
+
+\[
+|\varepsilon_a|<0.5\%
+\]
+
+\textbf{Errores a calcular}
+
+Error relativo porcentual verdadero:
+
+\[
+\varepsilon_t(\%)=
+\left|
+\frac{x_{\text{verdadero}}-x_{\text{aproximado}}}{x_{\text{verdadero}}}
+\right|100
+\]
+
+Error relativo porcentual aproximado:
+
+\[
+\varepsilon_a(\%)=
+\left|
+\frac{x_{\text{actual}}-x_{\text{anterior}}}{x_{\text{actual}}}
+\right|100
+\]
+
+Potencias necesarias:
+
+\[
+x^3 \approx 0.143547577,\qquad
+x^5 \approx 0.039354383,\qquad
+x^7 \approx 0.010789227,\qquad
+x^9 \approx 0.002958190
+\]
+
+\textbf{Primera aproximación}
+
+\[
+S_1=x=0.523598776
+\]
+
+\[
+\varepsilon_t=
+\left|
+\frac{0.482347907-0.523598776}{0.482347907}
+\right|100
+\approx 8.5511\%
+\]
+
+No se calcula \(\varepsilon_a\) porque no hay aproximación anterior.
+
+\textbf{Segunda aproximación}
+
+\[
+S_2=x-\frac{x^3}{3}
+\]
+
+\[
+S_2=0.523598776-\frac{0.143547577}{3}=0.475749584
+\]
+
+\[
+\varepsilon_t=
+\left|
+\frac{0.482347907-0.475749584}{0.482347907}
+\right|100
+\approx 1.3682\%
+\]
+
+\[
+\varepsilon_a=
+\left|
+\frac{0.475749584-0.523598776}{0.475749584}
+\right|100
+\approx 10.0599\%
+\]
+
+\textbf{Tercera aproximación}
+
+\[
+S_3=x-\frac{x^3}{3}+\frac{x^5}{5}
+\]
+
+\[
+S_3=0.475749584+\frac{0.039354383}{5}=0.483620461
+\]
+
+\[
+\varepsilon_t=
+\left|
+\frac{0.482347907-0.483620461}{0.482347907}
+\right|100
+\approx 0.2638\%
+\]
+
+\[
+\varepsilon_a=
+\left|
+\frac{0.483620461-0.475749584}{0.483620461}
+\right|100
+\approx 1.6277\%
+\]
+
+\textbf{Cuarta aproximación}
+
+\[
+S_4=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}
+\]
+
+\[
+S_4=0.483620461-\frac{0.010789227}{7}=0.482079143
+\]
+
+\[
+\varepsilon_t=
+\left|
+\frac{0.482347907-0.482079143}{0.482347907}
+\right|100
+\approx 0.0557\%
+\]
+
+\[
+\varepsilon_a=
+\left|
+\frac{0.482079143-0.483620461}{0.482079143}
+\right|100
+\approx 0.3197\%
+\]
+
+Como:
+
+\[
+0.3197\%<0.5\%
+\]
+
+se cumple el criterio para \textbf{dos cifras significativas}.
+
+\textbf{Quinta aproximación} (opcional)
+
+\[
+S_5=S_4+\frac{x^9}{9}
+\]
+
+\[
+S_5=0.482079143+\frac{0.002958190}{9}=0.482407831
+\]
+
+\[
+\varepsilon_t=
+\left|
+\frac{0.482347907-0.482407831}{0.482347907}
+\right|100
+\approx 0.0124\%
+\]
+
+\[
+\varepsilon_a=
+\left|
+\frac{0.482407831-0.482079143}{0.482407831}
+\right|100
+\approx 0.0681\%
+\]
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Aprox. & Valor aproximado & \(\varepsilon_t(\%)\) & \(\varepsilon_a(\%)\) \\
+\hline
+\(S_1\) & 0.523598776 & 8.5511 & --- \\
+\(S_2\) & 0.475749584 & 1.3682 & 10.0599 \\
+\(S_3\) & 0.483620461 & 0.2638 & 1.6277 \\
+\(S_4\) & 0.482079143 & 0.0557 & 0.3197 \\
+\(S_5\) & 0.482407831 & 0.0124 & 0.0681 \\
+\hline
+\end{tabular}
+\end{center}
+
+Se concluye que para obtener una aproximación con \textbf{dos cifras significativas} basta llegar hasta el término en \(x^7\), obteniendo:
+
+\[
+\arctan\left(\frac{\pi}{6}\right)\approx 0.482079143
+\]
+\end{solution}
+}
+
+% 4.5: Taylor para polinomio cúbico
+\newcommand{\ErrE}{%
+Emplee la expansión de la serie de Taylor de orden cero hasta tercer orden para predecir $f(3)$ si
+\[
+f(x) = 25x^{3} - 6x^{2} + 7x - 88,
+\]
+usando como punto base $x=1$. 
+Calcule el error relativo porcentual verdadero $e_t$ para cada aproximación (orden 0, 1, 2 y 3).%
+\begin{solution}
+Se desea predecir \(f(3)\) usando la expansión de Taylor alrededor de \(x=1\), para la función:
+
+\[
+f(x)=25x^3-6x^2+7x-88
+\]
+
+\textbf{Fórmula de Taylor}
+
+\[
+f(x_{i+1})=f(x_i)+f'(x_i)h+\frac{f''(x_i)}{2!}h^2+\frac{f^{(3)}(x_i)}{3!}h^3+\cdots
+\]
+
+donde:
+
+\[
+h=x_{i+1}-x_i
+\]
+
+En este caso:
+
+\[
+x_i=1,\qquad x_{i+1}=3,\qquad h=3-1=2
+\]
+
+\textbf{Valor verdadero}
+
+\[
+f(3)=25(3)^3-6(3)^2+7(3)-88
+\]
+
+\[
+f(3)=25(27)-6(9)+21-88
+\]
+
+\[
+f(3)=675-54+21-88=554
+\]
+
+\textbf{Derivadas de la función}
+
+\[
+f(x)=25x^3-6x^2+7x-88
+\]
+
+\[
+f'(x)=75x^2-12x+7
+\]
+
+\[
+f''(x)=150x-12
+\]
+
+\[
+f^{(3)}(x)=150
+\]
+
+\[
+f^{(4)}(x)=0
+\]
+
+\textbf{Evaluando en \(x=1\)}
+
+\[
+f(1)=25(1)^3-6(1)^2+7(1)-88=25-6+7-88=-62
+\]
+
+\[
+f'(1)=75(1)^2-12(1)+7=75-12+7=70
+\]
+
+\[
+f''(1)=150(1)-12=138
+\]
+
+\[
+f^{(3)}(1)=150
+\]
+
+\textbf{Aproximación de orden cero}
+
+\[
+f(3)\approx f(1)=-62
+\]
+
+\[
+e_t=\left|\frac{554-(-62)}{554}\right|100
+=\left|\frac{616}{554}\right|100
+\approx 111.19\%
+\]
+
+\textbf{Aproximación de primer orden}
+
+\[
+f(3)\approx f(1)+f'(1)h
+\]
+
+\[
+f(3)\approx -62+70(2)=78
+\]
+
+\[
+e_t=\left|\frac{554-78}{554}\right|100
+=\left|\frac{476}{554}\right|100
+\approx 85.92\%
+\]
+
+\textbf{Aproximación de segundo orden}
+
+\[
+f(3)\approx f(1)+f'(1)h+\frac{f''(1)}{2!}h^2
+\]
+
+Como \(h=2\) y \(h^2=4\),
+
+\[
+f(3)\approx -62+70(2)+\frac{138}{2}(4)
+\]
+
+\[
+f(3)\approx -62+140+69(4)
+\]
+
+\[
+f(3)\approx -62+140+276=354
+\]
+
+\[
+e_t=\left|\frac{554-354}{554}\right|100
+=\left|\frac{200}{554}\right|100
+\approx 36.10\%
+\]
+
+\textbf{Aproximación de tercer orden}
+
+\[
+f(3)\approx f(1)+f'(1)h+\frac{f''(1)}{2!}h^2+\frac{f^{(3)}(1)}{3!}h^3
+\]
+
+Como \(h^3=8\),
+
+\[
+f(3)\approx -62+70(2)+\frac{138}{2}(4)+\frac{150}{6}(8)
+\]
+
+\[
+f(3)\approx -62+140+276+25(8)
+\]
+
+\[
+f(3)\approx -62+140+276+200=554
+\]
+
+\[
+e_t=\left|\frac{554-554}{554}\right|100=0\%
+\]
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Orden & Aproximación de \(f(3)\) & \(e_t\) \\
+\hline
+0 & -62 & 111.19\% \\
+1 & 78 & 85.92\% \\
+2 & 354 & 36.10\% \\
+3 & 554 & 0\% \\
+\hline
+\end{tabular}
+\end{center}
+
+Se concluye que al aumentar el orden de la serie de Taylor, la aproximación mejora. Como la función es un polinomio de grado 3, la expansión de Taylor de tercer orden reproduce exactamente la función, por lo que el error es cero.
+\end{solution}
+}
+
+% 4.6: Taylor para ln(x)
+\newcommand{\ErrF}{%
+Use la expansión de la serie de Taylor de orden cero al cuarto orden para estimar $f(2.5)$ si $f(x) = \ln x$, utilizando $x=1$ como punto base. 
+Para cada orden (0, 1, 2, 3 y 4):
+\begin{itemize}
+    \item escriba la aproximación de Taylor,
+    \item evalúe la aproximación en $x=2.5$,
+    \item calcule el error relativo porcentual verdadero $e_t$.
+\end{itemize}
+Analice los resultados: ¿cómo cambia el error al aumentar el orden?%
+\begin{solution}
+Se desea estimar:
+
+\[
+f(2.5)=\ln(2.5)
+\]
+
+usando la expansión de Taylor de orden 0 hasta orden 4 alrededor del punto base \(x=1\).
+
+\textbf{Serie de Taylor alrededor de \(x=1\)}
+
+\[
+f(x)=f(1)+f'(1)(x-1)+\frac{f''(1)}{2!}(x-1)^2+\frac{f^{(3)}(1)}{3!}(x-1)^3+\frac{f^{(4)}(1)}{4!}(x-1)^4+\cdots
+\]
+
+Aquí:
+
+\[
+f(x)=\ln x
+\]
+
+Sus derivadas son:
+
+\[
+f'(x)=\frac{1}{x}, \qquad
+f''(x)=-\frac{1}{x^2}, \qquad
+f^{(3)}(x)=\frac{2}{x^3}, \qquad
+f^{(4)}(x)=-\frac{6}{x^4}
+\]
+
+Evaluando en \(x=1\):
+
+\[
+f(1)=\ln(1)=0
+\]
+
+\[
+f'(1)=1,\qquad f''(1)=-1,\qquad f^{(3)}(1)=2,\qquad f^{(4)}(1)=-6
+\]
+
+Como se desea evaluar en \(x=2.5\), se tiene:
+
+\[
+h=x-1=2.5-1=1.5
+\]
+
+El valor verdadero es:
+
+\[
+\ln(2.5)\approx 0.916290732
+\]
+
+El error relativo porcentual verdadero se calcula con:
+
+\[
+e_t=\left|\frac{\text{valor verdadero}-\text{valor aproximado}}{\text{valor verdadero}}\right|100
+\]
+
+\textbf{Orden 0}
+
+\[
+T_0(x)=f(1)=0
+\]
+
+\[
+T_0(2.5)=0
+\]
+
+\[
+e_t=\left|\frac{0.916290732-0}{0.916290732}\right|100=100\%
+\]
+
+\textbf{Orden 1}
+
+\[
+T_1(x)=f(1)+f'(1)(x-1)=x-1
+\]
+
+\[
+T_1(2.5)=2.5-1=1.5
+\]
+
+\[
+e_t=\left|\frac{0.916290732-1.5}{0.916290732}\right|100\approx 63.70\%
+\]
+
+\textbf{Orden 2}
+
+\[
+T_2(x)=f(1)+f'(1)(x-1)+\frac{f''(1)}{2!}(x-1)^2
+\]
+
+\[
+T_2(x)=(x-1)-\frac{1}{2}(x-1)^2
+\]
+
+\[
+T_2(2.5)=1.5-\frac{1}{2}(1.5)^2
+\]
+
+\[
+T_2(2.5)=1.5-\frac{1}{2}(2.25)=1.5-1.125=0.375
+\]
+
+\[
+e_t=\left|\frac{0.916290732-0.375}{0.916290732}\right|100\approx 59.08\%
+\]
+
+\textbf{Orden 3}
+
+\[
+T_3(x)=f(1)+f'(1)(x-1)+\frac{f''(1)}{2!}(x-1)^2+\frac{f^{(3)}(1)}{3!}(x-1)^3
+\]
+
+\[
+T_3(x)=(x-1)-\frac{1}{2}(x-1)^2+\frac{1}{3}(x-1)^3
+\]
+
+\[
+T_3(2.5)=1.5-\frac{1}{2}(2.25)+\frac{1}{3}(3.375)
+\]
+
+\[
+T_3(2.5)=1.5-1.125+1.125=1.5
+\]
+
+\[
+e_t=\left|\frac{0.916290732-1.5}{0.916290732}\right|100\approx 63.70\%
+\]
+
+\textbf{Orden 4}
+
+\[
+T_4(x)=T_3(x)+\frac{f^{(4)}(1)}{4!}(x-1)^4
+\]
+
+Como:
+
+\[
+\frac{f^{(4)}(1)}{4!}=\frac{-6}{24}=-\frac{1}{4}
+\]
+
+se obtiene:
+
+\[
+T_4(x)=(x-1)-\frac{1}{2}(x-1)^2+\frac{1}{3}(x-1)^3-\frac{1}{4}(x-1)^4
+\]
+
+\[
+T_4(2.5)=1.5-\frac{1}{2}(2.25)+\frac{1}{3}(3.375)-\frac{1}{4}(5.0625)
+\]
+
+\[
+T_4(2.5)=1.5-1.125+1.125-1.265625=0.234375
+\]
+
+\[
+e_t=\left|\frac{0.916290732-0.234375}{0.916290732}\right|100\approx 74.42\%
+\]
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Orden & Aproximación & Valor en \(x=2.5\) & \(e_t\) \\
+\hline
+0 & \(T_0(x)=0\) & 0.000000 & 100.00\% \\
+1 & \(T_1(x)=x-1\) & 1.500000 & 63.70\% \\
+2 & \(T_2(x)=(x-1)-\frac{1}{2}(x-1)^2\) & 0.375000 & 59.08\% \\
+3 & \(T_3(x)=(x-1)-\frac{1}{2}(x-1)^2+\frac{1}{3}(x-1)^3\) & 1.500000 & 63.70\% \\
+4 & \(T_4(x)=(x-1)-\frac{1}{2}(x-1)^2+\frac{1}{3}(x-1)^3-\frac{1}{4}(x-1)^4\) & 0.234375 & 74.42\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Análisis}
+
+En este caso, el error no disminuye de forma monotónica al aumentar el orden. Esto ocurre porque la expansión está centrada en \(x=1\) y se está evaluando en \(x=2.5\), de modo que:
+
+\[
+h=2.5-1=1.5
+\]
+
+es relativamente grande. Además, la serie de Taylor de \(\ln x\) alrededor de \(x=1\) está asociada a la serie de \(\ln(1+u)\), que converge mejor cuando \(|u|<1\). Aquí \(u=1.5\), por lo cual las aproximaciones truncadas no mejoran de manera estable.
+
+Se concluye que aumentar el orden no siempre garantiza una mejor aproximación si el punto de evaluación está lejos del punto base.
+\end{solution}
+}
+
+% 4.7: Diferencias finitas 1a derivada
+\newcommand{\ErrG}{%
+Utilice aproximaciones en diferencias hacia adelante y hacia atrás de $O(h)$, y una aproximación de diferencia central de $O(h^{2})$ para estimar la primera derivada de la función:
+\[
+f(x) = 25x^{3} - 6x^{2} + 7x - 88.
+\]
+Evalúe la derivada en $x = 2$ usando un tamaño de incremento $h = 0.2$. 
+Compare los resultados con el valor exacto de la derivada $f'(x)$ y comente los errores. 
+Interprete los resultados considerando el término residual de la expansión en la serie de Taylor.%
+\begin{solution}
+Se desea estimar la primera derivada de la función
+
+\[
+f(x)=25x^3-6x^2+7x-88
+\]
+
+en \(x=2\), usando \(h=0.2\).
+
+\textbf{1. Derivada exacta}
+
+La derivada exacta es:
+
+\[
+f'(x)=75x^2-12x+7
+\]
+
+Evaluando en \(x=2\):
+
+\[
+f'(2)=75(2)^2-12(2)+7=75(4)-24+7=300-24+7=283
+\]
+
+\[
+f'(2)=283
+\]
+
+\textbf{2. Valores de la función necesarios}
+
+\[
+f(2)=25(2)^3-6(2)^2+7(2)-88
+\]
+
+\[
+f(2)=25(8)-6(4)+14-88=200-24+14-88=102
+\]
+
+\[
+f(2.2)=25(2.2)^3-6(2.2)^2+7(2.2)-88
+\]
+
+Como:
+
+\[
+(2.2)^2=4.84,\qquad (2.2)^3=10.648
+\]
+
+entonces:
+
+\[
+f(2.2)=25(10.648)-6(4.84)+15.4-88
+\]
+
+\[
+f(2.2)=266.2-29.04+15.4-88=164.56
+\]
+
+\[
+f(1.8)=25(1.8)^3-6(1.8)^2+7(1.8)-88
+\]
+
+Como:
+
+\[
+(1.8)^2=3.24,\qquad (1.8)^3=5.832
+\]
+
+entonces:
+
+\[
+f(1.8)=25(5.832)-6(3.24)+12.6-88
+\]
+
+\[
+f(1.8)=145.8-19.44+12.6-88=50.96
+\]
+
+\textbf{3. Diferencia hacia adelante de \(O(h)\)}
+
+\[
+f'(x)\approx \frac{f(x+h)-f(x)}{h}
+\]
+
+\[
+f'(2)\approx \frac{f(2.2)-f(2)}{0.2}
+=\frac{164.56-102}{0.2}
+=\frac{62.56}{0.2}=312.8
+\]
+
+Error absoluto:
+
+\[
+E_a=|283-312.8|=29.8
+\]
+
+Error relativo porcentual verdadero:
+
+\[
+e_t=\left|\frac{283-312.8}{283}\right|100\approx 10.53\%
+\]
+
+\textbf{4. Diferencia hacia atrás de \(O(h)\)}
+
+\[
+f'(x)\approx \frac{f(x)-f(x-h)}{h}
+\]
+
+\[
+f'(2)\approx \frac{f(2)-f(1.8)}{0.2}
+=\frac{102-50.96}{0.2}
+=\frac{51.04}{0.2}=255.2
+\]
+
+Error absoluto:
+
+\[
+E_a=|283-255.2|=27.8
+\]
+
+Error relativo porcentual verdadero:
+
+\[
+e_t=\left|\frac{283-255.2}{283}\right|100\approx 9.82\%
+\]
+
+\textbf{5. Diferencia central de \(O(h^2)\)}
+
+\[
+f'(x)\approx \frac{f(x+h)-f(x-h)}{2h}
+\]
+
+\[
+f'(2)\approx \frac{f(2.2)-f(1.8)}{2(0.2)}
+=\frac{164.56-50.96}{0.4}
+=\frac{113.6}{0.4}=284
+\]
+
+Error absoluto:
+
+\[
+E_a=|283-284|=1
+\]
+
+Error relativo porcentual verdadero:
+
+\[
+e_t=\left|\frac{283-284}{283}\right|100\approx 0.353\%
+\]
+
+\textbf{6. Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Método & Aproximación de \(f'(2)\) & Error absoluto & Error relativo porcentual \\
+\hline
+Diferencia hacia adelante \(O(h)\) & 312.8 & 29.8 & 10.53\% \\
+Diferencia hacia atrás \(O(h)\) & 255.2 & 27.8 & 9.82\% \\
+Diferencia central \(O(h^2)\) & 284.0 & 1.0 & 0.353\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{7. Interpretación usando el término residual de Taylor}
+
+La expansión de Taylor de \(f(x+h)\) alrededor de \(x\) es:
+
+\[
+f(x+h)=f(x)+f'(x)h+\frac{f''(x)}{2}h^2+\frac{f^{(3)}(x)}{6}h^3+\cdots
+\]
+
+De aquí se obtiene la fórmula de diferencia hacia adelante:
+
+\[
+f'(x)=\frac{f(x+h)-f(x)}{h}-\frac{f''(x)}{2}h-\frac{f^{(3)}(x)}{6}h^2-\cdots
+\]
+
+por lo que su error dominante es de orden \(O(h)\).
+
+De manera similar, la diferencia hacia atrás también tiene error dominante de orden \(O(h)\).
+
+En cambio, para la diferencia central:
+
+\[
+f'(x)=\frac{f(x+h)-f(x-h)}{2h}-\frac{f^{(3)}(x)}{6}h^2-\cdots
+\]
+
+por lo que el error dominante es de orden \(O(h^2)\).
+
+Esto explica por qué la diferencia central es mucho más precisa que las diferencias hacia adelante y hacia atrás para el mismo valor de \(h\).
+
+\textbf{Conclusión}
+
+La diferencia hacia adelante sobreestima la derivada y la diferencia hacia atrás la subestima. La diferencia central produce una aproximación mucho más cercana al valor exacto, porque su error de truncamiento es de orden superior.
+\end{solution}
+}
+
+% 4.8: Diferencias centrales 2a derivada
+\newcommand{\ErrH}{%
+Con la aproximación en diferencias centrales de $O(h^{2})$ estime la segunda derivada de la función :
+\[
+f(x) = 25x^{3} - 6x^{2} + 7x - 88.
+\]
+Realice la evaluación para $x = 2$ usando tamaños de incremento $h = 0.25$ y $h = 0.125$. 
+Compare lo estimado con el valor exacto de la segunda derivada $f''(x)$ y comente los resultados. 
+Interprete sus hallazgos considerando el término residual de la expansión en la serie de Taylor.%
+\begin{solution}
+Se desea estimar la segunda derivada de la función
+
+\[
+f(x)=25x^3-6x^2+7x-88
+\]
+
+en \(x=2\), usando la aproximación en diferencias centrales de orden \(O(h^2)\) con \(h=0.25\) y \(h=0.125\).
+
+\textbf{1. Fórmula de diferencia central para la segunda derivada}
+
+\[
+f''(x)\approx \frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+\]
+
+\textbf{2. Valor exacto de la segunda derivada}
+
+La función es:
+
+\[
+f(x)=25x^3-6x^2+7x-88
+\]
+
+Su primera derivada es:
+
+\[
+f'(x)=75x^2-12x+7
+\]
+
+y su segunda derivada es:
+
+\[
+f''(x)=150x-12
+\]
+
+Evaluando en \(x=2\):
+
+\[
+f''(2)=150(2)-12=300-12=288
+\]
+
+\[
+f''(2)=288
+\]
+
+\textbf{3. Evaluación con \(h=0.25\)}
+
+Se necesita:
+
+\[
+f(2.25),\qquad f(2),\qquad f(1.75)
+\]
+
+Ya se tiene:
+
+\[
+f(2)=25(2)^3-6(2)^2+7(2)-88=102
+\]
+
+Para \(x=2.25\):
+
+\[
+(2.25)^2=5.0625,\qquad (2.25)^3=11.390625
+\]
+
+\[
+f(2.25)=25(11.390625)-6(5.0625)+15.75-88
+\]
+
+\[
+f(2.25)=284.765625-30.375+15.75-88=182.140625
+\]
+
+Para \(x=1.75\):
+
+\[
+(1.75)^2=3.0625,\qquad (1.75)^3=5.359375
+\]
+
+\[
+f(1.75)=25(5.359375)-6(3.0625)+12.25-88
+\]
+
+\[
+f(1.75)=133.984375-18.375+12.25-88=39.859375
+\]
+
+Aplicando la fórmula:
+
+\[
+f''(2)\approx \frac{182.140625-2(102)+39.859375}{(0.25)^2}
+\]
+
+\[
+f''(2)\approx \frac{182.140625-204+39.859375}{0.0625}
+\]
+
+\[
+f''(2)\approx \frac{18}{0.0625}=288
+\]
+
+Error absoluto:
+
+\[
+E_a=|288-288|=0
+\]
+
+Error relativo porcentual verdadero:
+
+\[
+e_t=\left|\frac{288-288}{288}\right|100=0\%
+\]
+
+\textbf{4. Evaluación con \(h=0.125\)}
+
+Se necesita:
+
+\[
+f(2.125),\qquad f(2),\qquad f(1.875)
+\]
+
+Para \(x=2.125\):
+
+\[
+(2.125)^2=4.515625,\qquad (2.125)^3=9.595703125
+\]
+
+\[
+f(2.125)=25(9.595703125)-6(4.515625)+14.875-88
+\]
+
+\[
+f(2.125)=239.892578125-27.09375+14.875-88=139.673828125
+\]
+
+Para \(x=1.875\):
+
+\[
+(1.875)^2=3.515625,\qquad (1.875)^3=6.591796875
+\]
+
+\[
+f(1.875)=25(6.591796875)-6(3.515625)+13.125-88
+\]
+
+\[
+f(1.875)=164.794921875-21.09375+13.125-88=68.826171875
+\]
+
+Aplicando la fórmula:
+
+\[
+f''(2)\approx \frac{139.673828125-2(102)+68.826171875}{(0.125)^2}
+\]
+
+\[
+f''(2)\approx \frac{139.673828125-204+68.826171875}{0.015625}
+\]
+
+\[
+f''(2)\approx \frac{4.5}{0.015625}=288
+\]
+
+Error absoluto:
+
+\[
+E_a=|288-288|=0
+\]
+
+Error relativo porcentual verdadero:
+
+\[
+e_t=\left|\frac{288-288}{288}\right|100=0\%
+\]
+
+\textbf{5. Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\(h\) & Aproximación de \(f''(2)\) & Valor exacto & Error absoluto & Error relativo porcentual \\
+\hline
+0.25 & 288 & 288 & 0 & 0\% \\
+0.125 & 288 & 288 & 0 & 0\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{6. Interpretación del término residual}
+
+La aproximación central para la segunda derivada tiene un término residual del tipo:
+
+\[
+\text{Error} = -\frac{h^2}{12}f^{(4)}(\xi)
+\]
+
+para algún valor \(\xi\) del intervalo.
+
+Como la función dada es un polinomio cúbico, se tiene:
+
+\[
+f^{(4)}(x)=0
+\]
+
+Por ello, el término residual desaparece completamente y la fórmula produce el valor exacto de la segunda derivada, incluso para distintos valores de \(h\).
+
+\textbf{Conclusión}
+
+La aproximación en diferencias centrales de orden \(O(h^2)\) entrega exactamente:
+
+\[
+f''(2)=288
+\]
+
+para \(h=0.25\) y \(h=0.125\). Esto ocurre porque la cuarta derivada de la función es cero, por lo que no existe error de truncamiento.
+\end{solution}
+}
+
+% 4.9: Ley de Stefan-Boltzmann, análisis de error
+\newcommand{\ErrI}{%
+La ley de Stefan-Boltzmann se utiliza para estimar la tasa de radiación de energía $H$ desde una superficie, esto es,
+\[
+H = A \, \varepsilon \, \sigma \, T^{4},
+\]
+donde $H$ está en watts, $A$ es el área de la superficie (m$^{2}$), $\varepsilon$ es la emisividad que caracteriza la propiedad de emisión de la superficie (adimensional), $\sigma$ es una constante universal llamada constante de Stefan-Boltzmann ($\sigma = 5.67 \times 10^{-8}\,\text{W}\,\text{m}^{-2}\,\text{K}^{-4}$) y $T$ es la temperatura absoluta (K).\\[4pt]
+Determine el error de $H$ para una placa de acero con $A = 0.15\ \text{m}^{2}$, $\varepsilon = 0.90$ y $T = 650 \pm 20\ \text{K}$. Compare los resultados con el error exacto.\\[4pt]
+Repita los cálculos pero con $T = 650 \pm 40\ \text{K}$. Interprete los resultados.%
+\begin{solution}
+La ley de Stefan-Boltzmann es:
+
+\[
+H=A\,\varepsilon\,\sigma\,T^4
+\]
+
+donde:
+
+\[
+A=0.15\ \text{m}^2,\qquad \varepsilon=0.90,\qquad \sigma=5.67\times 10^{-8}\ \text{W}\,\text{m}^{-2}\,\text{K}^{-4}
+\]
+
+\textbf{1. Valor nominal de \(H\)}
+
+Primero se agrupan las constantes:
+
+\[
+C=A\,\varepsilon\,\sigma
+\]
+
+\[
+C=(0.15)(0.90)(5.67\times 10^{-8})=7.6545\times 10^{-9}
+\]
+
+Así:
+
+\[
+H=CT^4
+\]
+
+Para \(T=650\ \text{K}\):
+
+\[
+H(650)=7.6545\times 10^{-9}(650)^4
+\]
+
+Como:
+
+\[
+650^4=178506250000
+\]
+
+entonces:
+
+\[
+H(650)=7.6545\times 10^{-9}(178506250000)\approx 1366.19\ \text{W}
+\]
+
+\textbf{2. Error aproximado usando diferenciales}
+
+Como:
+
+\[
+H=CT^4
+\]
+
+entonces:
+
+\[
+dH=\frac{dH}{dT}dT
+\]
+
+Derivando respecto a \(T\):
+
+\[
+\frac{dH}{dT}=4CT^3
+\]
+
+Por tanto:
+
+\[
+dH=4CT^3\,dT
+\]
+
+Como \(H=CT^4\), se puede escribir:
+
+\[
+\frac{dH}{H}=4\frac{dT}{T}
+\]
+
+es decir:
+
+\[
+\Delta H \approx dH = 4H\frac{\Delta T}{T}
+\]
+
+\textbf{Caso 1: \(T=650\pm 20\ \text{K}\)}
+
+Error relativo aproximado:
+
+\[
+\frac{\Delta H}{H}\approx 4\frac{20}{650}=\frac{80}{650}=0.123076923
+\]
+
+\[
+\frac{\Delta H}{H}\approx 12.31\%
+\]
+
+Error absoluto aproximado:
+
+\[
+\Delta H \approx 1366.19(0.123076923)\approx 168.15\ \text{W}
+\]
+
+Entonces:
+
+\[
+H \approx 1366.19 \pm 168.15\ \text{W}
+\]
+
+\textbf{Error exacto para \(T=650\pm 20\)}
+
+Para \(T=670\ \text{K}\):
+
+\[
+H(670)=7.6545\times 10^{-9}(670)^4
+\]
+
+Como:
+
+\[
+670^4=201511210000
+\]
+
+entonces:
+
+\[
+H(670)\approx 1542.24\ \text{W}
+\]
+
+Error exacto superior:
+
+\[
+E_{+}=1542.24-1366.19=176.05\ \text{W}
+\]
+
+Para \(T=630\ \text{K}\):
+
+\[
+H(630)=7.6545\times 10^{-9}(630)^4
+\]
+
+Como:
+
+\[
+630^4=157529610000
+\]
+
+entonces:
+
+\[
+H(630)\approx 1205.79\ \text{W}
+\]
+
+Error exacto inferior:
+
+\[
+E_{-}=1366.19-1205.79=160.40\ \text{W}
+\]
+
+Por tanto, para \(\pm 20\ \text{K}\):
+
+\[
+\Delta H_{\text{aprox}}\approx \pm 168.15\ \text{W}
+\]
+
+y los errores exactos son:
+
+\[
++176.05\ \text{W},\qquad -160.40\ \text{W}
+\]
+
+\textbf{Caso 2: \(T=650\pm 40\ \text{K}\)}
+
+Error relativo aproximado:
+
+\[
+\frac{\Delta H}{H}\approx 4\frac{40}{650}=\frac{160}{650}=0.246153846
+\]
+
+\[
+\frac{\Delta H}{H}\approx 24.62\%
+\]
+
+Error absoluto aproximado:
+
+\[
+\Delta H \approx 1366.19(0.246153846)\approx 336.29\ \text{W}
+\]
+
+Entonces:
+
+\[
+H \approx 1366.19 \pm 336.29\ \text{W}
+\]
+
+\textbf{Error exacto para \(T=650\pm 40\)}
+
+Para \(T=690\ \text{K}\):
+
+\[
+H(690)=7.6545\times 10^{-9}(690)^4
+\]
+
+Como:
+
+\[
+690^4=226671210000
+\]
+
+entonces:
+
+\[
+H(690)\approx 1734.79\ \text{W}
+\]
+
+Error exacto superior:
+
+\[
+E_{+}=1734.79-1366.19=368.60\ \text{W}
+\]
+
+Para \(T=610\ \text{K}\):
+
+\[
+H(610)=7.6545\times 10^{-9}(610)^4
+\]
+
+Como:
+
+\[
+610^4=138458410000
+\]
+
+entonces:
+
+\[
+H(610)\approx 1059.88\ \text{W}
+\]
+
+Error exacto inferior:
+
+\[
+E_{-}=1366.19-1059.88=306.31\ \text{W}
+\]
+
+Por tanto, para \(\pm 40\ \text{K}\):
+
+\[
+\Delta H_{\text{aprox}}\approx \pm 336.29\ \text{W}
+\]
+
+y los errores exactos son:
+
+\[
++368.60\ \text{W},\qquad -306.31\ \text{W}
+\]
+
+\textbf{Interpretación}
+
+Como:
+
+\[
+H=CT^4
+\]
+
+la radiación depende de la cuarta potencia de la temperatura. Por eso, un pequeño error en \(T\) produce un error mucho mayor en \(H\).
+
+De hecho:
+
+\[
+\frac{\Delta H}{H}\approx 4\frac{\Delta T}{T}
+\]
+
+por lo que el error relativo en \(H\) es aproximadamente cuatro veces el error relativo en \(T\).
+
+Se observa además que, cuando el cambio en temperatura aumenta de \(\pm 20\) a \(\pm 40\ \text{K}\), la aproximación diferencial pierde precisión frente al error exacto, porque el método diferencial es una linealización local.
+
+También los errores exactos no son simétricos, debido a la no linealidad de la función \(T^4\): el aumento de temperatura produce un incremento de \(H\) algo mayor que la disminución correspondiente.
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Caso & \(H(650)\) & Error aproximado & Error exacto \\
+\hline
+\(650\pm 20\) & 1366.19 W & \(\pm 168.15\) W & \(+176.05,\ -160.40\) W \\
+\(650\pm 40\) & 1366.19 W & \(\pm 336.29\) W & \(+368.60,\ -306.31\) W \\
+\hline
+\end{tabular}
+\end{center}
+\end{solution}
+}
+
+% 4.10: Stefan-Boltzmann para esfera con incertidumbre en radio, emisividad y T
+\newcommand{\ErrJ}{%
+La ley de Stefan-Boltzmann se utiliza para estimar la tasa de radiación de energía $H$ desde una superficie, esto es,
+\[
+H = A \, \varepsilon \, \sigma \, T^{4},
+\]
+donde $H$ está en watts, $A$ es el área de la superficie (m$^{2}$), $\varepsilon$ es la emisividad que caracteriza la propiedad de emisión de la superficie (adimensional), $\sigma$ es una constante universal llamada constante de Stefan-Boltzmann ($\sigma = 5.67 \times 10^{-8}\,\text{W}\,\text{m}^{-2}\,\text{K}^{-4}$) y $T$ es la temperatura absoluta (K).\\[4pt]
+Determine el error de $H$ para una esfera de cobre con radio $r = 0.15 \pm 0.01\ \text{m}$, $\varepsilon = 0.90 \pm 0.05$ y $T = 550 \pm 20\ \text{K}$.\\[4pt]
+Considere que el área de la esfera es $A = 4\pi r^{2}$ y use un análisis de error de primer orden para estimar la incertidumbre de $H$. Compare los resultados con el error exacto.\\[4pt]
+\begin{solution}
+Se tiene la ley de Stefan-Boltzmann:
+
+\[
+H=A\,\varepsilon\,\sigma\,T^4
+\]
+
+y para una esfera:
+
+\[
+A=4\pi r^2
+\]
+
+Por tanto, la función puede escribirse como:
+
+\[
+H(r,\varepsilon,T)=4\pi r^2\,\varepsilon\,\sigma\,T^4
+\]
+
+con los datos nominales:
+
+\[
+r=0.15\pm 0.01\ \text{m},\qquad
+\varepsilon=0.90\pm 0.05,\qquad
+T=550\pm 20\ \text{K}
+\]
+
+y
+
+\[
+\sigma=5.67\times 10^{-8}\ \text{W}\,\text{m}^{-2}\,\text{K}^{-4}
+\]
+
+\textbf{1. Valor nominal de \(H\)}
+
+Primero se calcula el área nominal de la esfera:
+
+\[
+A=4\pi r^2=4\pi(0.15)^2
+\]
+
+\[
+A=4\pi(0.0225)=0.282743\ \text{m}^2
+\]
+
+Ahora:
+
+\[
+H=A\,\varepsilon\,\sigma\,T^4
+\]
+
+\[
+H=(0.282743)(0.90)(5.67\times 10^{-8})(550)^4
+\]
+
+Se calcula:
+
+\[
+550^4=91506250000
+\]
+
+Entonces:
+
+\[
+H=(0.282743)(0.90)(5.67\times 10^{-8})(91506250000)
+\]
+
+\[
+H\approx 1322.21\ \text{W}
+\]
+
+Así, el valor nominal es:
+
+\[
+H_{\text{nom}}\approx 1322.21\ \text{W}
+\]
+
+\textbf{2. Análisis de error de primer orden}
+
+Como \(H\) depende de varias variables, usamos diferenciales:
+
+\[
+dH=\frac{\partial H}{\partial r}dr+\frac{\partial H}{\partial \varepsilon}d\varepsilon+\frac{\partial H}{\partial T}dT
+\]
+
+Dividiendo entre \(H\), resulta más cómodo trabajar con errores relativos. Como
+
+\[
+H=4\pi\sigma\,r^2\,\varepsilon\,T^4
+\]
+
+se obtiene:
+
+\[
+\frac{dH}{H}=2\frac{dr}{r}+\frac{d\varepsilon}{\varepsilon}+4\frac{dT}{T}
+\]
+
+Por tanto, el error relativo aproximado de primer orden es:
+
+\[
+\frac{\Delta H}{H}\approx
+2\frac{\Delta r}{r}+
+\frac{\Delta \varepsilon}{\varepsilon}+
+4\frac{\Delta T}{T}
+\]
+
+Sustituyendo los datos:
+
+\[
+\frac{\Delta r}{r}=\frac{0.01}{0.15}=0.0666667
+\]
+
+\[
+\frac{\Delta \varepsilon}{\varepsilon}=\frac{0.05}{0.90}=0.0555556
+\]
+
+\[
+\frac{\Delta T}{T}=\frac{20}{550}=0.0363636
+\]
+
+Entonces:
+
+\[
+\frac{\Delta H}{H}\approx
+2(0.0666667)+0.0555556+4(0.0363636)
+\]
+
+\[
+\frac{\Delta H}{H}\approx
+0.1333334+0.0555556+0.1454544
+\]
+
+\[
+\frac{\Delta H}{H}\approx 0.3343434
+\]
+
+o en porcentaje:
+
+\[
+\frac{\Delta H}{H}\approx 33.43\%
+\]
+
+Ahora el error absoluto aproximado es:
+
+\[
+\Delta H\approx H_{\text{nom}}\left(\frac{\Delta H}{H}\right)
+\]
+
+\[
+\Delta H\approx 1322.21(0.3343434)
+\]
+
+\[
+\Delta H\approx 442.03\ \text{W}
+\]
+
+Por tanto, la estimación por análisis de primer orden es:
+
+\[
+H\approx 1322.21\pm 442.03\ \text{W}
+\]
+
+\textbf{3. Comparación con el error exacto}
+
+Para obtener el error exacto máximo, se evalúa la función en los extremos.
+
+\textbf{Caso máximo:}
+
+\[
+r_{\max}=0.16,\qquad
+\varepsilon_{\max}=0.95,\qquad
+T_{\max}=570
+\]
+
+Entonces:
+
+\[
+A_{\max}=4\pi(0.16)^2=0.321699\ \text{m}^2
+\]
+
+\[
+H_{\max}=A_{\max}\,\varepsilon_{\max}\,\sigma\,T_{\max}^4
+\]
+
+Como
+
+\[
+570^4=105560010000
+\]
+
+se obtiene:
+
+\[
+H_{\max}=(0.321699)(0.95)(5.67\times 10^{-8})(105560010000)
+\]
+
+\[
+H_{\max}\approx 1828.18\ \text{W}
+\]
+
+Luego el error superior exacto es:
+
+\[
+E_+=H_{\max}-H_{\text{nom}}
+\]
+
+\[
+E_+=1828.18-1322.21=505.97\ \text{W}
+\]
+
+\textbf{Caso mínimo:}
+
+\[
+r_{\min}=0.14,\qquad
+\varepsilon_{\min}=0.85,\qquad
+T_{\min}=530
+\]
+
+Entonces:
+
+\[
+A_{\min}=4\pi(0.14)^2=0.246301\ \text{m}^2
+\]
+
+\[
+H_{\min}=A_{\min}\,\varepsilon_{\min}\,\sigma\,T_{\min}^4
+\]
+
+Como
+
+\[
+530^4=78904810000
+\]
+
+se obtiene:
+
+\[
+H_{\min}=(0.246301)(0.85)(5.67\times 10^{-8})(78904810000)
+\]
+
+\[
+H_{\min}\approx 937.04\ \text{W}
+\]
+
+Luego el error inferior exacto es:
+
+\[
+E_-=H_{\text{nom}}-H_{\min}
+\]
+
+\[
+E_-=1322.21-937.04=385.17\ \text{W}
+\]
+
+\textbf{4. Comparación de resultados}
+
+Error aproximado de primer orden:
+
+\[
+\Delta H_{\text{aprox}}\approx \pm 442.03\ \text{W}
+\]
+
+Errores exactos:
+
+\[
+E_+\approx 505.97\ \text{W},\qquad
+E_-\approx 385.17\ \text{W}
+\]
+
+Se observa que la aproximación de primer orden produce un valor intermedio razonable entre ambos errores exactos.
+
+En forma porcentual:
+
+\[
+\frac{E_+}{H_{\text{nom}}}\times 100
+=
+\frac{505.97}{1322.21}\times 100
+\approx 38.27\%
+\]
+
+\[
+\frac{E_-}{H_{\text{nom}}}\times 100
+=
+\frac{385.17}{1322.21}\times 100
+\approx 29.13\%
+\]
+
+mientras que el análisis lineal dio:
+
+\[
+33.43\%
+\]
+
+\textbf{5. Interpretación}
+
+La magnitud \(H\) depende de:
+
+\[
+H\propto r^2\,\varepsilon\,T^4
+\]
+
+Esto permite interpretar la sensibilidad de la radiación respecto a cada variable:
+
+\begin{itemize}
+    \item el radio afecta con potencia 2,
+    \item la emisividad afecta linealmente,
+    \item la temperatura afecta con potencia 4.
+\end{itemize}
+
+Por ello, la variable que más influye en la incertidumbre es la temperatura, seguida por el radio, y luego la emisividad.
+
+Además, el error exacto no es simétrico, porque la función es no lineal. El incremento simultáneo de \(r\), \(\varepsilon\) y \(T\) produce una subida de \(H\) mayor que la disminución correspondiente al bajar esas variables.
+
+\textbf{6. Resumen final}
+
+Valor nominal:
+
+\[
+H_{\text{nom}}\approx 1322.21\ \text{W}
+\]
+
+Error aproximado de primer orden:
+
+\[
+\Delta H_{\text{aprox}}\approx \pm 442.03\ \text{W}
+\]
+
+Error relativo aproximado:
+
+\[
+\frac{\Delta H}{H}\approx 33.43\%
+\]
+
+Errores exactos:
+
+\[
+E_+\approx 505.97\ \text{W}
+\]
+
+\[
+E_-\approx 385.17\ \text{W}
+\]
+
+Por tanto, una forma adecuada de reportar el resultado es:
+
+\[
+H \approx 1322.21 \pm 442.03\ \text{W}
+\]
+
+como estimación de primer orden, sabiendo que el error exacto real está entre:
+
+\[
+-385.17\ \text{W}\quad \text{y}\quad +505.97\ \text{W}
+\]
+
+\end{solution}
+}
+
+% 4.11: Error en la velocidad de un paracaidista (incertidumbre en c)
+\newcommand{\ErrK}{%
+Recuerde que la velocidad de caída de un paracaidista se puede calcular con
+\[
+v(t) = \frac{g m}{c}\,\bigl(1 - e^{-(c/m)t}\bigr),
+\]
+donde $g$ es la aceleración de la gravedad, $m$ la masa del paracaidista y $c$ el coeficiente de arrastre.\\[4pt]
+Use un análisis de error de primer orden para estimar el error de $v$ para $t = 6\ \text{s}$, si $g = 9.81\ \text{m/s}^{2}$, $m = 50\ \text{kg}$ y $c = 12.5 \pm 1.5\ \text{kg/s}$.%
+\begin{solution}
+Se tiene la velocidad del paracaidista dada por:
+
+\[
+v(t)=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)
+\]
+
+y se desea estimar el error de \(v\) en \(t=6\ \text{s}\) mediante un análisis de error de primer orden, con:
+
+\[
+g=9.81\ \text{m/s}^2,\qquad m=50\ \text{kg},\qquad c=12.5\pm 1.5\ \text{kg/s}
+\]
+
+Como solo \(c\) tiene incertidumbre, el análisis de primer orden se hace con:
+
+\[
+\Delta v \approx \left|\frac{\partial v}{\partial c}\right|\Delta c
+\]
+
+\textbf{1. Valor nominal de la velocidad}
+
+Primero se evalúa \(v\) en el valor nominal \(c=12.5\).
+
+\[
+v(6)=\frac{(9.81)(50)}{12.5}\left(1-e^{-(12.5/50)(6)}\right)
+\]
+
+Calculamos primero:
+
+\[
+\frac{(9.81)(50)}{12.5}=\frac{490.5}{12.5}=39.24
+\]
+
+y
+
+\[
+\left(\frac{12.5}{50}\right)(6)=0.25(6)=1.5
+\]
+
+Por tanto:
+
+\[
+v(6)=39.24\left(1-e^{-1.5}\right)
+\]
+
+Como
+
+\[
+e^{-1.5}\approx 0.223130
+\]
+
+entonces:
+
+\[
+v(6)=39.24(1-0.223130)=39.24(0.776870)
+\]
+
+\[
+v(6)\approx 30.48\ \text{m/s}
+\]
+
+\textbf{2. Derivada parcial de \(v\) respecto a \(c\)}
+
+Sea
+
+\[
+v(c)=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)
+\]
+
+Definimos:
+
+\[
+A=gm
+\]
+
+entonces
+
+\[
+v(c)=\frac{A}{c}\left(1-e^{-(c/m)t}\right)
+\]
+
+Aplicando regla del producto:
+
+\[
+\frac{\partial v}{\partial c}
+=
+A\left[
+-\frac{1}{c^2}\left(1-e^{-(c/m)t}\right)
++
+\frac{1}{c}\left(\frac{t}{m}e^{-(c/m)t}\right)
+\right]
+\]
+
+Ahora sustituimos los valores:
+
+\[
+A=gm=(9.81)(50)=490.5
+\]
+
+\[
+c=12.5,\qquad t=6,\qquad m=50,\qquad e^{-1.5}\approx 0.223130
+\]
+
+Entonces:
+
+\[
+\frac{\partial v}{\partial c}
+=
+490.5\left[
+-\frac{1}{(12.5)^2}(1-0.223130)
++
+\frac{1}{12.5}\left(\frac{6}{50}\right)(0.223130)
+\right]
+\]
+
+Calculamos término a término.
+
+Primero:
+
+\[
+(12.5)^2=156.25
+\]
+
+\[
+1-0.223130=0.776870
+\]
+
+\[
+-\frac{0.776870}{156.25}\approx -0.004972
+\]
+
+Segundo término:
+
+\[
+\frac{6}{50}=0.12
+\]
+
+\[
+\frac{1}{12.5}(0.12)(0.223130)=0.08(0.12)(0.223130)
+\]
+
+\[
+=0.0096(0.223130)\approx 0.002142
+\]
+
+Entonces:
+
+\[
+\frac{\partial v}{\partial c}
+=
+490.5(-0.004972+0.002142)
+\]
+
+\[
+\frac{\partial v}{\partial c}
+=
+490.5(-0.002830)
+\]
+
+\[
+\frac{\partial v}{\partial c}\approx -1.388\ \frac{\text{m/s}}{\text{kg/s}}
+\]
+
+\textbf{3. Error aproximado de primer orden}
+
+Como:
+
+\[
+\Delta c=1.5\ \text{kg/s}
+\]
+
+entonces:
+
+\[
+\Delta v \approx \left|\frac{\partial v}{\partial c}\right|\Delta c
+\]
+
+\[
+\Delta v \approx (1.388)(1.5)
+\]
+
+\[
+\Delta v \approx 2.08\ \text{m/s}
+\]
+
+\textbf{4. Resultado final}
+
+La velocidad nominal es aproximadamente:
+
+\[
+v(6)\approx 30.48\ \text{m/s}
+\]
+
+y el error estimado de primer orden es:
+
+\[
+\Delta v \approx \pm 2.08\ \text{m/s}
+\]
+
+Por tanto, la velocidad puede reportarse como:
+
+\[
+v(6)\approx 30.48 \pm 2.08\ \text{m/s}
+\]
+
+\textbf{5. Interpretación}
+
+La derivada parcial resultó negativa:
+
+\[
+\frac{\partial v}{\partial c}<0
+\]
+
+lo cual indica que, si el coeficiente de arrastre \(c\) aumenta, la velocidad \(v\) disminuye. Esto tiene sentido físico, porque un mayor arrastre se opone más al movimiento del paracaidista.
+
+Además, el error relativo aproximado en la velocidad es:
+
+\[
+\frac{\Delta v}{v}\times 100
+=
+\frac{2.08}{30.48}\times 100
+\approx 6.82\%
+\]
+
+Esto significa que una incertidumbre de \(\pm 1.5\ \text{kg/s}\) en \(c\) produce una incertidumbre aproximada de \(\pm 6.82\%\) en la velocidad calculada a los 6 segundos.
+
+\end{solution}
+}
+
+% 4.12: Error en la velocidad del paracaidista con incertidumbre en c y m
+\newcommand{\ErrL}{%
+Recuerde que la velocidad de caída de un paracaidista se puede calcular con
+\[
+v(t) = \frac{g m}{c}\,\bigl(1 - e^{-(c/m)t}\bigr),
+\]
+donde $g$ es la aceleración de la gravedad, $m$ la masa del paracaidista y $c$ el coeficiente de arrastre.\\[4pt]
+Use un análisis de error de primer orden para estimar el error de $v$ para $t = 6\ \text{s}$, si $g = 9.8\ \text{m/s}^{2}$, $t = 6\ \text{s}$, $c = 12.5 \pm 1.5\ \text{kg/s}$ y $m = 50 \pm 2\ \text{kg}$.\\[4pt]
+Use el análisis de error de primer orden para estimar la incertidumbre de $v(t)$.%
+\begin{solution}
+Se tiene la velocidad del paracaidista dada por:
+
+\[
+v(t)=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)
+\]
+
+y se desea estimar la incertidumbre de \(v\) en \(t=6\ \text{s}\), usando análisis de error de primer orden, con los datos:
+
+\[
+g=9.8\ \text{m/s}^2,\qquad t=6\ \text{s},\qquad c=12.5\pm 1.5\ \text{kg/s},\qquad m=50\pm 2\ \text{kg}
+\]
+
+Como las variables con incertidumbre son \(c\) y \(m\), el análisis de primer orden se hace con:
+
+\[
+\Delta v \approx \left|\frac{\partial v}{\partial c}\right|\Delta c+\left|\frac{\partial v}{\partial m}\right|\Delta m
+\]
+
+\textbf{1. Valor nominal de la velocidad}
+
+Primero se evalúa \(v\) con los valores nominales:
+
+\[
+v(6)=\frac{(9.8)(50)}{12.5}\left(1-e^{-(12.5/50)(6)}\right)
+\]
+
+Calculamos:
+
+\[
+\frac{(9.8)(50)}{12.5}=\frac{490}{12.5}=39.2
+\]
+
+y
+
+\[
+\left(\frac{12.5}{50}\right)(6)=0.25(6)=1.5
+\]
+
+Entonces:
+
+\[
+v(6)=39.2\left(1-e^{-1.5}\right)
+\]
+
+Como
+
+\[
+e^{-1.5}\approx 0.223130
+\]
+
+se obtiene:
+
+\[
+v(6)=39.2(1-0.223130)=39.2(0.776870)
+\]
+
+\[
+v(6)\approx 30.45\ \text{m/s}
+\]
+
+\textbf{2. Derivada parcial respecto a \(c\)}
+
+La función es:
+
+\[
+v(c,m)=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)
+\]
+
+Derivando respecto a \(c\):
+
+\[
+\frac{\partial v}{\partial c}
+=
+gm\left[
+-\frac{1}{c^2}\left(1-e^{-(c/m)t}\right)
++\frac{1}{c}\left(\frac{t}{m}e^{-(c/m)t}\right)
+\right]
+\]
+
+Sustituyendo los valores nominales:
+
+\[
+gm=(9.8)(50)=490
+\]
+
+\[
+c=12.5,\qquad m=50,\qquad t=6,\qquad e^{-1.5}\approx 0.223130
+\]
+
+Entonces:
+
+\[
+\frac{\partial v}{\partial c}
+=
+490\left[
+-\frac{1}{(12.5)^2}(1-0.223130)
++\frac{1}{12.5}\left(\frac{6}{50}\right)(0.223130)
+\right]
+\]
+
+Como:
+
+\[
+(12.5)^2=156.25,\qquad 1-0.223130=0.776870
+\]
+
+el primer término es:
+
+\[
+-\frac{0.776870}{156.25}\approx -0.004972
+\]
+
+y el segundo término es:
+
+\[
+\frac{1}{12.5}\left(\frac{6}{50}\right)(0.223130)=0.08(0.12)(0.223130)\approx 0.002142
+\]
+
+Por tanto:
+
+\[
+\frac{\partial v}{\partial c}
+=
+490(-0.004972+0.002142)
+\]
+
+\[
+\frac{\partial v}{\partial c}=490(-0.002830)
+\]
+
+\[
+\frac{\partial v}{\partial c}\approx -1.387\ \frac{\text{m/s}}{\text{kg/s}}
+\]
+
+Entonces, la contribución del error en \(c\) es:
+
+\[
+\left|\frac{\partial v}{\partial c}\right|\Delta c=(1.387)(1.5)\approx 2.08\ \text{m/s}
+\]
+
+\textbf{3. Derivada parcial respecto a \(m\)}
+
+Ahora derivamos respecto a \(m\):
+
+\[
+v=\frac{gm}{c}\left(1-e^{-(c/m)t}\right)
+\]
+
+Aplicando regla del producto:
+
+\[
+\frac{\partial v}{\partial m}
+=
+\frac{g}{c}\left(1-e^{-(c/m)t}\right)
++\frac{gm}{c}\left[-e^{-(c/m)t}\right]\left(\frac{ct}{m^2}\right)
+\]
+
+Simplificando:
+
+\[
+\frac{\partial v}{\partial m}
+=
+\frac{g}{c}\left(1-e^{-(c/m)t}\right)-\frac{gt}{m}e^{-(c/m)t}
+\]
+
+Sustituyendo los valores nominales:
+
+\[
+\frac{g}{c}=\frac{9.8}{12.5}=0.784
+\]
+
+\[
+1-e^{-1.5}=0.776870
+\]
+
+\[
+\frac{gt}{m}=\frac{(9.8)(6)}{50}=1.176
+\]
+
+Entonces:
+
+\[
+\frac{\partial v}{\partial m}
+=
+0.784(0.776870)-1.176(0.223130)
+\]
+
+\[
+\frac{\partial v}{\partial m}\approx 0.609066-0.262400
+\]
+
+\[
+\frac{\partial v}{\partial m}\approx 0.346666\ \frac{\text{m/s}}{\text{kg}}
+\]
+
+Luego, la contribución del error en \(m\) es:
+
+\[
+\left|\frac{\partial v}{\partial m}\right|\Delta m=(0.346666)(2)\approx 0.693\ \text{m/s}
+\]
+
+\textbf{4. Error total aproximado de primer orden}
+
+Sumando los aportes absolutos:
+
+\[
+\Delta v \approx \left|\frac{\partial v}{\partial c}\right|\Delta c+\left|\frac{\partial v}{\partial m}\right|\Delta m
+\]
+
+\[
+\Delta v \approx 2.08+0.693
+\]
+
+\[
+\Delta v \approx 2.77\ \text{m/s}
+\]
+
+\textbf{5. Resultado final}
+
+La velocidad nominal es:
+
+\[
+v(6)\approx 30.45\ \text{m/s}
+\]
+
+y la incertidumbre aproximada de primer orden es:
+
+\[
+\Delta v \approx \pm 2.77\ \text{m/s}
+\]
+
+Por tanto, la velocidad puede reportarse como:
+
+\[
+v(6)\approx 30.45 \pm 2.77\ \text{m/s}
+\]
+
+\textbf{6. Error relativo porcentual aproximado}
+
+\[
+\frac{\Delta v}{v}\times 100
+=
+\frac{2.77}{30.45}\times 100
+\approx 9.10\%
+\]
+
+\textbf{7. Interpretación}
+
+La contribución dominante al error proviene del coeficiente de arrastre \(c\), ya que:
+
+\[
+2.08\ \text{m/s} > 0.693\ \text{m/s}
+\]
+
+Esto indica que la velocidad es más sensible a cambios en \(c\) que a cambios en \(m\), para los valores dados.
+
+Además:
+
+\begin{itemize}
+    \item \(\dfrac{\partial v}{\partial c}<0\), lo cual significa que si \(c\) aumenta, la velocidad disminuye.
+    \item \(\dfrac{\partial v}{\partial m}>0\), lo cual significa que si \(m\) aumenta, la velocidad aumenta.
+\end{itemize}
+
+Físicamente esto tiene sentido: un mayor arrastre reduce la velocidad de caída, mientras que una mayor masa favorece una velocidad más alta.
+
+\end{solution}
+}
+
+% 4.13: Números de condición
+\newcommand{\ErrM}{%
+Evalúe e interprete los números de condición para las siguientes funciones:
+\begin{enumerate}[a)]
+    \item $f(x) = x^{-1} + 1$ para $x = 1.00001$.
+    \item $f(x) = e^{-x}$ para $x = 10$.
+    \item $f(x) = x^{2} + 1 - x$ para $x = 300$.
+    \item $f(x) = \dfrac{e^{x} - 1}{x}$ para $x = 0.001$.
+    \item $f(x) = \dfrac{\sin x}{1 + \cos x}$ para $x = 1.0001\pi$.
+\end{enumerate}
+Comente cuáles de estas funciones presentan un peor condicionamiento numérico en los puntos dados y por qué.%
+\begin{solution}
+Para estudiar el condicionamiento numérico de una función \(f(x)\), se usa el número de condición relativo:
+
+\[
+\kappa(x)=\left|\frac{x\,f'(x)}{f(x)}\right|
+\]
+
+Este valor mide cuánto se amplifica un pequeño error relativo en la entrada \(x\) al calcular la salida \(f(x)\).
+
+En general:
+
+\begin{itemize}
+    \item si \(\kappa(x)\) es pequeño, la función está bien condicionada en ese punto;
+    \item si \(\kappa(x)\) es grande, la función está mal condicionada;
+    \item si \(\kappa(x)\gg 1\), pequeños errores en \(x\) pueden producir grandes errores relativos en \(f(x)\).
+\end{itemize}
+
+\textbf{a) \(f(x)=x^{-1}+1\) en \(x=1.00001\)}
+
+La función es:
+
+\[
+f(x)=\frac{1}{x}+1
+\]
+
+Su derivada es:
+
+\[
+f'(x)=-\frac{1}{x^2}
+\]
+
+Entonces, el número de condición es:
+
+\[
+\kappa(x)=\left|\frac{x(-1/x^2)}{1/x+1}\right|
+\]
+
+\[
+\kappa(x)=\left|\frac{-1/x}{(1+x)/x}\right|
+\]
+
+\[
+\kappa(x)=\left|-\frac{1}{1+x}\right|=\frac{1}{1+x}
+\]
+
+Evaluando en \(x=1.00001\):
+
+\[
+\kappa(1.00001)=\frac{1}{2.00001}\approx 0.4999975
+\]
+
+\textbf{Interpretación:} la función está \textbf{bien condicionada} en este punto, porque el número de condición es menor que 1.
+
+\bigskip
+
+\textbf{b) \(f(x)=e^{-x}\) en \(x=10\)}
+
+La función es:
+
+\[
+f(x)=e^{-x}
+\]
+
+Su derivada es:
+
+\[
+f'(x)=-e^{-x}
+\]
+
+Entonces:
+
+\[
+\kappa(x)=\left|\frac{x(-e^{-x})}{e^{-x}}\right|=| -x |=x
+\]
+
+Evaluando en \(x=10\):
+
+\[
+\kappa(10)=10
+\]
+
+\textbf{Interpretación:} la función presenta \textbf{condicionamiento moderadamente malo} en este punto, porque un error relativo en \(x\) puede amplificarse aproximadamente 10 veces en la salida.
+
+\bigskip
+
+\textbf{c) \(f(x)=x^2+1-x\) en \(x=300\)}
+
+La función es:
+
+\[
+f(x)=x^2+1-x
+\]
+
+Su derivada es:
+
+\[
+f'(x)=2x-1
+\]
+
+Entonces:
+
+\[
+\kappa(x)=\left|\frac{x(2x-1)}{x^2+1-x}\right|
+\]
+
+Evaluando en \(x=300\):
+
+Primero calculamos el numerador:
+
+\[
+x(2x-1)=300(599)=179700
+\]
+
+Ahora el denominador:
+
+\[
+x^2+1-x=300^2+1-300=90000+1-300=89701
+\]
+
+Entonces:
+
+\[
+\kappa(300)=\frac{179700}{89701}\approx 2.0033
+\]
+
+\textbf{Interpretación:} la función está \textbf{razonablemente bien condicionada}. Aunque el número de condición es mayor que 1, no es grande.
+
+\bigskip
+
+\textbf{d) \(f(x)=\dfrac{e^x-1}{x}\) en \(x=0.001\)}
+
+La función es:
+
+\[
+f(x)=\frac{e^x-1}{x}
+\]
+
+Para derivar, usamos la regla del cociente:
+
+\[
+f'(x)=\frac{x e^x-(e^x-1)}{x^2}
+\]
+
+Entonces:
+
+\[
+\kappa(x)=\left|\frac{x}{(e^x-1)/x}\cdot \frac{x e^x-(e^x-1)}{x^2}\right|
+\]
+
+\[
+\kappa(x)=\left|\frac{x e^x-(e^x-1)}{e^x-1}\right|
+\]
+
+Ahora evaluamos en \(x=0.001\).
+
+Usamos:
+
+\[
+e^{0.001}\approx 1.001000500167
+\]
+
+Entonces:
+
+\[
+e^{0.001}-1\approx 0.001000500167
+\]
+
+y
+
+\[
+x e^x=0.001(1.001000500167)\approx 0.001001000500
+\]
+
+Por tanto:
+
+\[
+x e^x-(e^x-1)\approx 0.001001000500-0.001000500167
+\]
+
+\[
+\approx 0.000000500333
+\]
+
+Así:
+
+\[
+\kappa(0.001)\approx \frac{0.000000500333}{0.001000500167}\approx 0.00050008
+\]
+
+\textbf{Interpretación:} la función está \textbf{muy bien condicionada} en este punto. El número de condición es extremadamente pequeño.
+
+\bigskip
+
+\textbf{e) \(f(x)=\dfrac{\sin x}{1+\cos x}\) en \(x=1.0001\pi\)}
+
+Primero observamos que esta función puede escribirse como:
+
+\[
+\frac{\sin x}{1+\cos x}=\tan\left(\frac{x}{2}\right)
+\]
+
+Entonces:
+
+\[
+f(x)=\tan\left(\frac{x}{2}\right)
+\]
+
+Su derivada es:
+
+\[
+f'(x)=\frac{1}{2}\sec^2\left(\frac{x}{2}\right)
+\]
+
+El número de condición es:
+
+\[
+\kappa(x)=\left|\frac{x f'(x)}{f(x)}\right|
+=
+\left|
+\frac{x\left(\frac{1}{2}\sec^2(x/2)\right)}{\tan(x/2)}
+\right|
+\]
+
+Usando
+
+\[
+\frac{\sec^2 u}{\tan u}=\frac{1}{\sin u\cos u}
+\]
+
+también puede escribirse como:
+
+\[
+\kappa(x)=\left|\frac{x}{2\sin(x/2)\cos(x/2)}\right|
+\]
+
+pero es más práctico evaluarlo numéricamente.
+
+Como:
+
+\[
+x=1.0001\pi
+\]
+
+entonces:
+
+\[
+\frac{x}{2}=0.50005\pi=\frac{\pi}{2}+0.00005\pi
+\]
+
+Sabemos que cerca de \(\pi/2\), la tangente crece mucho. Tomamos:
+
+\[
+0.00005\pi \approx 0.00015708
+\]
+
+Entonces:
+
+\[
+\tan\left(\frac{x}{2}\right)\approx -\cot(0.00015708)\approx -\frac{1}{0.00015708}\approx -6366.2
+\]
+
+Además:
+
+\[
+\sec^2\left(\frac{x}{2}\right)\approx 1+\tan^2\left(\frac{x}{2}\right)\approx (6366.2)^2
+\]
+
+\[
+\sec^2\left(\frac{x}{2}\right)\approx 4.053\times 10^7
+\]
+
+Por tanto:
+
+\[
+f'(x)\approx \frac{1}{2}(4.053\times 10^7)\approx 2.0265\times 10^7
+\]
+
+y así:
+
+\[
+\kappa(x)\approx \left|\frac{(1.0001\pi)(2.0265\times 10^7)}{-6366.2}\right|
+\]
+
+\[
+\kappa(x)\approx 10005
+\]
+
+\textbf{Interpretación:} la función está \textbf{muy mal condicionada} en este punto. Esto ocurre porque \(x=1.0001\pi\) está muy cerca de \(x=\pi\), donde:
+
+\[
+1+\cos x \approx 0
+\]
+
+y por tanto la expresión
+
+\[
+\frac{\sin x}{1+\cos x}
+\]
+
+se vuelve extremadamente sensible a pequeñas perturbaciones.
+
+\bigskip
+
+\textbf{Resumen de números de condición}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Inciso & Función y punto & \(\kappa(x)\) aproximado \\
+\hline
+a) & \(x^{-1}+1\), \(x=1.00001\) & \(0.4999975\) \\
+b) & \(e^{-x}\), \(x=10\) & \(10\) \\
+c) & \(x^2+1-x\), \(x=300\) & \(2.0033\) \\
+d) & \(\dfrac{e^x-1}{x}\), \(x=0.001\) & \(0.00050008\) \\
+e) & \(\dfrac{\sin x}{1+\cos x}\), \(x=1.0001\pi\) & \(\approx 10005\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Conclusión final}
+
+Entre todas las funciones dadas, la que presenta el \textbf{peor condicionamiento numérico} en el punto indicado es:
+
+\[
+f(x)=\frac{\sin x}{1+\cos x}\quad \text{en}\quad x=1.0001\pi
+\]
+
+porque el denominador \(1+\cos x\) está muy cerca de cero, lo que hace que la función sea extremadamente sensible a pequeños cambios en \(x\).
+
+La segunda función con peor condicionamiento es:
+
+\[
+f(x)=e^{-x}\quad \text{en}\quad x=10
+\]
+
+ya que su número de condición es 10, lo que significa una amplificación apreciable del error relativo.
+
+Las funciones mejor condicionadas son:
+
+\[
+f(x)=\frac{e^x-1}{x}\quad \text{en}\quad x=0.001
+\]
+
+y
+
+\[
+f(x)=x^{-1}+1\quad \text{en}\quad x=1.00001
+\]
+
+porque sus números de condición son muy pequeños, indicando baja sensibilidad a perturbaciones en la entrada.
+
+\end{solution}
+}
+
+
+\newcommand{\ErrN}{%
+La fórmula de Manning para un canal rectangular se escribe como
+\[
+Q = \frac{\left(BH\right)^{\frac{5}{3}}}{n\left(B+2H\right)^{\frac{2}{3}}}\sqrt{S}
+\]
+donde $Q$ es el flujo (m$^{3}$/s), $n$ el coeficiente de rugosidad, $B$ el ancho (m), $H$ profundidad (m) y $S$ la pendiente.\\[4pt]
+Aplique la fórmula para un arroyo donde se conoce que el ancho es $B = 20\,\text{m}$ y la profundidad $H = 0.3\,\text{m}$. 
+Por desgracia, se conocen el coeficiente de rugosidad y la pendiente con una precisión de solo $\pm 10\%$. 
+Es decir, la rugosidad tiene un valor nominal de $n = 0.03$ con un rango de $0.027$ a $0.033$, 
+y la pendiente es $S = 0.0003$ con un rango de $0.00027$ a $0.00033$.\\[4pt]
+
+Use un análisis de error de primer orden para determinar la sensibilidad en la predicción del flujo $Q$ para cada uno de esos dos factores ($n$ y $S$). ¿Cuál variable se debería intentar medir con mayor precisión? Justifique su respuesta.%
+\begin{solution}
+Se tiene la fórmula de Manning para un canal rectangular:
+
+\[
+Q=\frac{(BH)^{5/3}}{n(B+2H)^{2/3}}\sqrt{S}
+\]
+
+donde:
+
+\[
+B=20\ \text{m},\qquad H=0.3\ \text{m},\qquad n=0.03,\qquad S=0.0003
+\]
+
+Se sabe además que:
+
+\[
+\Delta n=\pm 10\%\ \text{de}\ 0.03=\pm 0.003
+\]
+
+\[
+\Delta S=\pm 10\%\ \text{de}\ 0.0003=\pm 0.00003
+\]
+
+Se desea usar un análisis de error de primer orden para determinar la sensibilidad de \(Q\) respecto a \(n\) y \(S\).
+
+\textbf{1. Valor nominal del flujo}
+
+Primero calculamos el valor nominal de \(Q\).
+
+Como:
+
+\[
+BH=(20)(0.3)=6
+\]
+
+y
+
+\[
+B+2H=20+2(0.3)=20.6
+\]
+
+entonces:
+
+\[
+Q=\frac{6^{5/3}}{0.03(20.6)^{2/3}}\sqrt{0.0003}
+\]
+
+Calculamos por partes:
+
+\[
+6^{5/3}\approx 19.8116
+\]
+
+\[
+(20.6)^{2/3}\approx 7.5122
+\]
+
+\[
+\sqrt{0.0003}\approx 0.0173205
+\]
+
+Así,
+
+\[
+Q\approx \frac{19.8116}{0.03(7.5122)}(0.0173205)
+\]
+
+\[
+Q\approx \frac{19.8116}{0.225366}(0.0173205)
+\]
+
+\[
+Q\approx 87.9096(0.0173205)
+\]
+
+\[
+Q\approx 1.5227\ \text{m}^3/\text{s}
+\]
+
+Por tanto, el flujo nominal es:
+
+\[
+Q_{\text{nom}}\approx 1.5227\ \text{m}^3/\text{s}
+\]
+
+\textbf{2. Sensibilidad respecto a \(n\)}
+
+La fórmula puede escribirse como:
+
+\[
+Q=C\,n^{-1}S^{1/2}
+\]
+
+donde
+
+\[
+C=\frac{(BH)^{5/3}}{(B+2H)^{2/3}}
+\]
+
+Para el análisis de primer orden:
+
+\[
+\Delta Q_n \approx \left|\frac{\partial Q}{\partial n}\right|\Delta n
+\]
+
+Derivando respecto a \(n\):
+
+\[
+\frac{\partial Q}{\partial n}
+=
+-\frac{(BH)^{5/3}}{n^2(B+2H)^{2/3}}\sqrt{S}
+\]
+
+Como \(Q=\dfrac{(BH)^{5/3}}{n(B+2H)^{2/3}}\sqrt{S}\), también se puede escribir:
+
+\[
+\frac{\partial Q}{\partial n}=-\frac{Q}{n}
+\]
+
+Entonces:
+
+\[
+\Delta Q_n \approx \left|\frac{Q}{n}\right|\Delta n
+\]
+
+Sustituyendo:
+
+\[
+\Delta Q_n \approx \frac{1.5227}{0.03}(0.003)
+\]
+
+\[
+\Delta Q_n \approx 50.7567(0.003)
+\]
+
+\[
+\Delta Q_n \approx 0.1523\ \text{m}^3/\text{s}
+\]
+
+El error relativo asociado es:
+
+\[
+\frac{\Delta Q_n}{Q}\approx \frac{0.1523}{1.5227}\approx 0.10
+\]
+
+es decir,
+
+\[
+\frac{\Delta Q_n}{Q}\approx 10\%
+\]
+
+\textbf{3. Sensibilidad respecto a \(S\)}
+
+Ahora usamos:
+
+\[
+\Delta Q_S \approx \left|\frac{\partial Q}{\partial S}\right|\Delta S
+\]
+
+Derivando respecto a \(S\):
+
+\[
+Q=C\,n^{-1}S^{1/2}
+\]
+
+\[
+\frac{\partial Q}{\partial S}=C\,n^{-1}\frac{1}{2}S^{-1/2}
+\]
+
+Como \(Q=C\,n^{-1}S^{1/2}\), esto equivale a:
+
+\[
+\frac{\partial Q}{\partial S}=\frac{Q}{2S}
+\]
+
+Entonces:
+
+\[
+\Delta Q_S \approx \left|\frac{Q}{2S}\right|\Delta S
+\]
+
+Sustituyendo:
+
+\[
+\Delta Q_S \approx \frac{1.5227}{2(0.0003)}(0.00003)
+\]
+
+\[
+\Delta Q_S \approx \frac{1.5227}{0.0006}(0.00003)
+\]
+
+\[
+\Delta Q_S \approx 2537.83(0.00003)
+\]
+
+\[
+\Delta Q_S \approx 0.0761\ \text{m}^3/\text{s}
+\]
+
+El error relativo asociado es:
+
+\[
+\frac{\Delta Q_S}{Q}\approx \frac{0.0761}{1.5227}\approx 0.05
+\]
+
+es decir,
+
+\[
+\frac{\Delta Q_S}{Q}\approx 5\%
+\]
+
+\textbf{4. Comparación de sensibilidades}
+
+Los resultados obtenidos son:
+
+\[
+\Delta Q_n \approx 0.1523\ \text{m}^3/\text{s}
+\]
+
+\[
+\Delta Q_S \approx 0.0761\ \text{m}^3/\text{s}
+\]
+
+En términos relativos:
+
+\[
+\text{Sensibilidad relativa a }n \approx 10\%
+\]
+
+\[
+\text{Sensibilidad relativa a }S \approx 5\%
+\]
+
+Por tanto, para una incertidumbre del mismo \(10\%\) en ambas variables:
+
+\begin{itemize}
+    \item el efecto de la incertidumbre en \(n\) sobre el flujo \(Q\) es el doble del efecto de la incertidumbre en \(S\),
+    \item el flujo es más sensible a errores en \(n\) que a errores en \(S\).
+\end{itemize}
+
+\textbf{5. Justificación analítica}
+
+Esto también puede verse directamente con diferenciales logarítmicos. A partir de:
+
+\[
+Q=\frac{(BH)^{5/3}}{n(B+2H)^{2/3}}S^{1/2}
+\]
+
+si \(B\) y \(H\) son constantes, entonces:
+
+\[
+\frac{dQ}{Q}=-\frac{dn}{n}+\frac{1}{2}\frac{dS}{S}
+\]
+
+Esto significa que:
+
+\begin{itemize}
+    \item un error relativo del \(1\%\) en \(n\) produce aproximadamente un error relativo del \(1\%\) en \(Q\),
+    \item un error relativo del \(1\%\) en \(S\) produce aproximadamente un error relativo del \(0.5\%\) en \(Q\).
+\end{itemize}
+
+Por eso \(Q\) es el doble de sensible a \(n\) que a \(S\).
+
+\textbf{6. Conclusión}
+
+El flujo nominal es:
+
+\[
+Q_{\text{nom}}\approx 1.5227\ \text{m}^3/\text{s}
+\]
+
+Las incertidumbres de primer orden son:
+
+\[
+\Delta Q_n \approx \pm 0.1523\ \text{m}^3/\text{s}
+\]
+
+\[
+\Delta Q_S \approx \pm 0.0761\ \text{m}^3/\text{s}
+\]
+
+Por lo tanto, la variable que se debería medir con mayor precisión es:
+
+\[
+\boxed{n}
+\]
+
+porque una incertidumbre relativa dada en \(n\) tiene mayor impacto sobre la predicción del flujo que la misma incertidumbre relativa en \(S\).
+
+\end{solution}
+}
+
+% 4.18: Rango de ángulos para lanzamiento de misil
+\newcommand{\ErrO}{%
+Un misil sale de la Tierra con una velocidad inicial $v_{0}$ formando con la vertical un ángulo $\phi_{0}$ como se muestra en la figura. La altitud máxima deseada es $\alpha R$, donde $R$ es el radio de la Tierra. Usando las leyes de la mecánica se demuestra que
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.2\linewidth]{img/figura1.png}
+    \caption{figura 1}
+    \label{fig:placeholder}
+\end{figure}
+
+\[
+\sin(\phi_{0}) =(1 + \alpha)\sqrt{1 -\frac{\alpha}{1+\alpha} \left(\frac{v_{e}}{v_{0}}\right)^2 }
+\]
+donde $v_{e}$ es la velocidad de escape del misil.\\[4pt]
+Se quiere disparar el misil y alcanzar la altitud máxima proyectada con una exactitud de $\pm 2\%$. Determine el rango de valores de $\phi_{0}$ si $v_{e}/v_{0} = 2$ y $\alpha = 0.25$.%
+\begin{solution}
+Se tiene la relación:
+
+\[
+\sin(\phi_{0}) =(1 + \alpha)\sqrt{1 -\frac{\alpha}{1+\alpha} \left(\frac{v_{e}}{v_{0}}\right)^2 }
+\]
+
+y se desea determinar el rango de valores de \(\phi_0\) para alcanzar una altitud máxima con una exactitud de \(\pm 2\%\), cuando:
+
+\[
+\frac{v_e}{v_0}=2,\qquad \alpha=0.25
+\]
+
+\textbf{1. Valor nominal de \(\sin(\phi_0)\)}
+
+Sustituimos los datos en la ecuación:
+
+\[
+\sin(\phi_0)=(1+0.25)\sqrt{1-\frac{0.25}{1+0.25}(2)^2}
+\]
+
+\[
+\sin(\phi_0)=1.25\sqrt{1-\frac{0.25}{1.25}\cdot 4}
+\]
+
+Como:
+
+\[
+\frac{0.25}{1.25}=0.2
+\]
+
+entonces:
+
+\[
+\sin(\phi_0)=1.25\sqrt{1-0.2(4)}
+\]
+
+\[
+\sin(\phi_0)=1.25\sqrt{1-0.8}
+\]
+
+\[
+\sin(\phi_0)=1.25\sqrt{0.2}
+\]
+
+Como:
+
+\[
+\sqrt{0.2}\approx 0.4472136
+\]
+
+resulta:
+
+\[
+\sin(\phi_0)\approx 1.25(0.4472136)=0.559017
+\]
+
+Por tanto:
+
+\[
+\phi_0=\arcsin(0.559017)
+\]
+
+\[
+\phi_0\approx 34.00^\circ
+\]
+
+\textbf{2. Exactitud de \(\pm 2\%\) en la altitud}
+
+Como la altitud deseada es \(\alpha R\), una exactitud de \(\pm 2\%\) significa que \(\alpha\) puede variar en:
+
+\[
+\alpha_{\min}=0.25(1-0.02)=0.245
+\]
+
+\[
+\alpha_{\max}=0.25(1+0.02)=0.255
+\]
+
+Ahora evaluamos \(\phi_0\) para esos dos extremos.
+
+\textbf{3. Cálculo para \(\alpha_{\min}=0.245\)}
+
+\[
+\sin(\phi_0)=(1+0.245)\sqrt{1-\frac{0.245}{1.245}(2)^2}
+\]
+
+\[
+\sin(\phi_0)=1.245\sqrt{1-\frac{0.245}{1.245}\cdot 4}
+\]
+
+Como:
+
+\[
+\frac{0.245}{1.245}\approx 0.196787
+\]
+
+entonces:
+
+\[
+\sin(\phi_0)=1.245\sqrt{1-0.787149}
+\]
+
+\[
+\sin(\phi_0)=1.245\sqrt{0.212851}
+\]
+
+Como:
+
+\[
+\sqrt{0.212851}\approx 0.461358
+\]
+
+resulta:
+
+\[
+\sin(\phi_0)\approx 1.245(0.461358)\approx 0.574391
+\]
+
+Por tanto:
+
+\[
+\phi_{0,\max}=\arcsin(0.574391)\approx 35.05^\circ
+\]
+
+\textbf{4. Cálculo para \(\alpha_{\max}=0.255\)}
+
+\[
+\sin(\phi_0)=(1+0.255)\sqrt{1-\frac{0.255}{1.255}(2)^2}
+\]
+
+\[
+\sin(\phi_0)=1.255\sqrt{1-\frac{0.255}{1.255}\cdot 4}
+\]
+
+Como:
+
+\[
+\frac{0.255}{1.255}\approx 0.203187
+\]
+
+entonces:
+
+\[
+\sin(\phi_0)=1.255\sqrt{1-0.812749}
+\]
+
+\[
+\sin(\phi_0)=1.255\sqrt{0.187251}
+\]
+
+Como:
+
+\[
+\sqrt{0.187251}\approx 0.432725
+\]
+
+resulta:
+
+\[
+\sin(\phi_0)\approx 1.255(0.432725)\approx 0.543070
+\]
+
+Por tanto:
+
+\[
+\phi_{0,\min}=\arcsin(0.543070)\approx 32.89^\circ
+\]
+
+\textbf{5. Rango de valores de \(\phi_0\)}
+
+Por lo tanto, para lograr la altitud proyectada con una tolerancia de \(\pm 2\%\), el ángulo inicial debe estar aproximadamente en el intervalo:
+
+\[
+32.89^\circ \le \phi_0 \le 35.05^\circ
+\]
+
+o de forma redondeada:
+
+\[
+\boxed{32.9^\circ \le \phi_0 \le 35.1^\circ}
+\]
+
+\textbf{6. Interpretación}
+
+El valor nominal del ángulo es:
+
+\[
+\phi_0\approx 34.00^\circ
+\]
+
+y el rango permitido alrededor de ese valor es aproximadamente:
+
+\[
+\phi_0 \approx 34.00^\circ \pm 1.1^\circ
+\]
+
+Esto significa que pequeñas variaciones en la altitud deseada del orden de \(\pm 2\%\) producen variaciones de aproximadamente \(\pm 1.1^\circ\) en el ángulo de lanzamiento.
+
+\end{solution}
+}
+
+% 4.19: Taylor de orden superior con cota de error
+\newcommand{\ErrP}{%
+Para calcular las coordenadas espaciales de un planeta debemos resolver la función
+\[
+f(x) = x - 1 - 0.5\sin(x).
+\]
+Sea $a = x_{i} = \frac{\pi}{2}$ el punto base en el intervalo $[0,\pi]$.\\[4pt]
+Determine la expansión de la serie de Taylor de orden superior que garantice un error máximo de $0.015$ en el intervalo dado. El error se define como el valor absoluto de la diferencia entre la función original y la expansión de Taylor.\\[4pt]
+\textbf{Sugerencia:} Use gráficos para evaluar el error y decidir el orden adecuado.%
+```latex
+\begin{solution}
+Se desea aproximar la función
+
+\[
+f(x)=x-1-0.5\sin(x)
+\]
+
+mediante una expansión de Taylor alrededor del punto base
+
+\[
+a=x_i=\frac{\pi}{2}
+\]
+
+en el intervalo
+
+\[
+[0,\pi]
+\]
+
+de manera que el error máximo cumpla:
+
+\[
+|f(x)-T_n(x)|<0.015
+\]
+
+para todo \(x\in[0,\pi]\).
+
+\textbf{1. Derivadas de la función}
+
+La función es:
+
+\[
+f(x)=x-1-\frac{1}{2}\sin x
+\]
+
+Sus derivadas son:
+
+\[
+f'(x)=1-\frac{1}{2}\cos x
+\]
+
+\[
+f''(x)=\frac{1}{2}\sin x
+\]
+
+\[
+f^{(3)}(x)=\frac{1}{2}\cos x
+\]
+
+\[
+f^{(4)}(x)=-\frac{1}{2}\sin x
+\]
+
+\[
+f^{(5)}(x)=-\frac{1}{2}\cos x
+\]
+
+y así sucesivamente.
+
+\textbf{2. Evaluación en el punto base \(a=\dfrac{\pi}{2}\)}
+
+Como:
+
+\[
+\sin\left(\frac{\pi}{2}\right)=1,\qquad \cos\left(\frac{\pi}{2}\right)=0
+\]
+
+se obtiene:
+
+\[
+f\left(\frac{\pi}{2}\right)=\frac{\pi}{2}-1-\frac{1}{2}
+=\frac{\pi}{2}-\frac{3}{2}
+\]
+
+\[
+f'\left(\frac{\pi}{2}\right)=1-\frac{1}{2}(0)=1
+\]
+
+\[
+f''\left(\frac{\pi}{2}\right)=\frac{1}{2}(1)=\frac{1}{2}
+\]
+
+\[
+f^{(3)}\left(\frac{\pi}{2}\right)=\frac{1}{2}(0)=0
+\]
+
+\[
+f^{(4)}\left(\frac{\pi}{2}\right)=-\frac{1}{2}(1)=-\frac{1}{2}
+\]
+
+\[
+f^{(5)}\left(\frac{\pi}{2}\right)=-\frac{1}{2}(0)=0
+\]
+
+\textbf{3. Serie de Taylor alrededor de \(a=\dfrac{\pi}{2}\)}
+
+La serie de Taylor es:
+
+\[
+T_n(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\frac{f^{(3)}(a)}{3!}(x-a)^3+\cdots
+\]
+
+Sustituyendo los valores calculados:
+
+\[
+T_n(x)=\left(\frac{\pi}{2}-\frac{3}{2}\right)+(x-\tfrac{\pi}{2})+\frac{1/2}{2!}(x-\tfrac{\pi}{2})^2+0
++\frac{-1/2}{4!}(x-\tfrac{\pi}{2})^4+\cdots
+\]
+
+Por tanto, los primeros polinomios son:
+
+\textbf{Orden 0:}
+
+\[
+T_0(x)=\frac{\pi}{2}-\frac{3}{2}
+\]
+
+\textbf{Orden 1:}
+
+\[
+T_1(x)=\frac{\pi}{2}-\frac{3}{2}+(x-\tfrac{\pi}{2})
+\]
+
+\textbf{Orden 2:}
+
+\[
+T_2(x)=\frac{\pi}{2}-\frac{3}{2}+(x-\tfrac{\pi}{2})+\frac{1}{4}(x-\tfrac{\pi}{2})^2
+\]
+
+\textbf{Orden 3:}
+
+Como el coeficiente cúbico es cero,
+
+\[
+T_3(x)=T_2(x)
+\]
+
+\textbf{Orden 4:}
+
+\[
+T_4(x)=\frac{\pi}{2}-\frac{3}{2}+(x-\tfrac{\pi}{2})+\frac{1}{4}(x-\tfrac{\pi}{2})^2-\frac{1}{48}(x-\tfrac{\pi}{2})^4
+\]
+
+\textbf{4. Evaluación del error en el intervalo \([0,\pi]\)}
+
+Como el desarrollo está centrado en \(a=\dfrac{\pi}{2}\), la mayor distancia al centro dentro del intervalo es:
+
+\[
+\left|x-\frac{\pi}{2}\right|\le \frac{\pi}{2}
+\]
+
+Para decidir el orden adecuado, se evalúa el error máximo de cada aproximación.
+
+\bigskip
+
+\textbf{Error con \(T_1(x)\)}
+
+\[
+E_1(x)=|f(x)-T_1(x)|
+\]
+
+Como falta principalmente el término cuadrático y siguientes, el error es demasiado grande en los extremos \(x=0\) y \(x=\pi\). Por ejemplo, en \(x=0\):
+
+\[
+f(0)=0-1-0=-1
+\]
+
+\[
+T_1(0)=\frac{\pi}{2}-\frac{3}{2}-\frac{\pi}{2}=-\frac{3}{2}
+\]
+
+\[
+|f(0)-T_1(0)|=|-1+1.5|=0.5
+\]
+
+Luego \(T_1\) no sirve.
+
+\bigskip
+
+\textbf{Error con \(T_2(x)\)}
+
+En \(x=0\):
+
+\[
+T_2(0)=-\frac{3}{2}+\frac{1}{4}\left(\frac{\pi}{2}\right)^2
+\]
+
+\[
+T_2(0)\approx -1.5+0.61685=-0.88315
+\]
+
+Entonces:
+
+\[
+|f(0)-T_2(0)|=|-1-(-0.88315)|\approx 0.11685
+\]
+
+Todavía es mayor que \(0.015\). Por tanto, \(T_2\) no garantiza la tolerancia.
+
+\bigskip
+
+\textbf{Error con \(T_4(x)\)}
+
+Evaluamos en \(x=0\), uno de los extremos del intervalo:
+
+\[
+x-\frac{\pi}{2}=-\frac{\pi}{2}
+\]
+
+Entonces:
+
+\[
+T_4(0)=\frac{\pi}{2}-\frac{3}{2}-\frac{\pi}{2}+\frac{1}{4}\left(\frac{\pi}{2}\right)^2-\frac{1}{48}\left(\frac{\pi}{2}\right)^4
+\]
+
+\[
+T_4(0)=-\frac{3}{2}+\frac{\pi^2}{16}-\frac{\pi^4}{768}
+\]
+
+Numéricamente:
+
+\[
+T_4(0)\approx -1.5+0.61685-0.12688=-1.01003
+\]
+
+Como:
+
+\[
+f(0)=-1
+\]
+
+se tiene:
+
+\[
+|f(0)-T_4(0)|\approx 0.01003
+\]
+
+En \(x=\pi\), por simetría del desplazamiento respecto al centro, se obtiene el mismo error máximo aproximado:
+
+\[
+|f(\pi)-T_4(\pi)|\approx 0.01003
+\]
+
+Así:
+
+\[
+\max_{x\in[0,\pi]} |f(x)-T_4(x)| \approx 0.01003<0.015
+\]
+
+Por tanto, la expansión de cuarto orden sí cumple la tolerancia requerida.
+
+\textbf{5. Verificación con el resto de Taylor}
+
+El siguiente término no nulo después del cuarto orden es de grado 6, porque los términos impares alternos se anulan en \(a=\frac{\pi}{2}\). La sexta derivada de \(f\) es:
+
+\[
+f^{(6)}(x)=\frac{1}{2}\sin x
+\]
+
+y en el intervalo \([0,\pi]\) se cumple:
+
+\[
+|f^{(6)}(x)|\le \frac{1}{2}
+\]
+
+Entonces el resto de orden 4 satisface aproximadamente:
+
+\[
+|R_4(x)|\le \frac{M}{6!}\left|x-\frac{\pi}{2}\right|^6
+\]
+
+con
+
+\[
+M=\frac{1}{2}
+\]
+
+Por tanto:
+
+\[
+|R_4(x)|\le \frac{1/2}{720}\left(\frac{\pi}{2}\right)^6
+\]
+
+\[
+|R_4(x)|\le \frac{1}{1440}\left(\frac{\pi}{2}\right)^6
+\]
+
+Numéricamente:
+
+\[
+|R_4(x)|\le 0.01044
+\]
+
+que también confirma que el error es menor que \(0.015\).
+
+\textbf{6. Conclusión}
+
+La expansión de Taylor de menor orden que garantiza un error máximo menor que \(0.015\) en el intervalo \([0,\pi]\) es la de \textbf{cuarto orden}:
+
+\[
+\boxed{
+T_4(x)=\frac{\pi}{2}-\frac{3}{2}+(x-\tfrac{\pi}{2})+\frac{1}{4}(x-\tfrac{\pi}{2})^2-\frac{1}{48}(x-\tfrac{\pi}{2})^4
+}
+\]
+
+Esta aproximación satisface:
+
+\[
+|f(x)-T_4(x)|<0.015,\qquad \forall x\in[0,\pi]
+\]
+
+y el error máximo es aproximadamente:
+
+\[
+\max |f(x)-T_4(x)|\approx 0.01003
+\]
+
+\textbf{7. Comentario sobre la sugerencia gráfica}
+
+Si se grafican en el mismo plano \(f(x)\), \(T_2(x)\) y \(T_4(x)\), junto con la función error:
+
+\[
+E_n(x)=|f(x)-T_n(x)|
+\]
+
+se observa que:
+
+\begin{itemize}
+    \item \(T_2(x)\) no cumple la tolerancia porque el error en los extremos es cercano a \(0.117\),
+    \item \(T_4(x)\) sí cumple la tolerancia, pues el error máximo en el intervalo permanece por debajo de \(0.015\).
+\end{itemize}
+
+Por ello, el orden adecuado es el cuarto.
+\end{solution}
+```
+
+}
+
+
+% 4.20: Aproximaciones en diferencias finitas (1a y 2a derivadas)
+\newcommand{\ErrQ}{%
+Considere la función
+\[
+f(x) = x^{3} - 2x + 4
+\]
+en el intervalo $[-2, 2]$ con $h = 0.25$.\\[4pt]
+Use las aproximaciones en diferencias finitas hacia adelante, hacia atrás y centrada para:
+\begin{itemize}
+    \item la primera derivada $f'(x)$,
+    \item la segunda derivada $f''(x)$.
+\end{itemize}
+Luego:
+\begin{enumerate}
+    \item Grafique las tres aproximaciones para la primera derivada junto con la derivada exacta.
+    \item Grafique las tres aproximaciones para la segunda derivada junto con la derivada exacta.
+    \item Analice qué método es más exacto en cada caso.
+\end{enumerate}
+Puede emplear Python para generar los valores y los gráficos.%
+```latex
+\begin{solution}
+Se considera la función
+
+\[
+f(x)=x^3-2x+4
+\]
+
+en el intervalo \([-2,2]\) con paso
+
+\[
+h=0.25
+\]
+
+Se pide aproximar numéricamente:
+
+\[
+f'(x)\qquad \text{y}\qquad f''(x)
+\]
+
+usando diferencias finitas hacia adelante, hacia atrás y centradas, y comparar con las derivadas exactas.
+
+\textbf{1. Derivadas exactas}
+
+La función es:
+
+\[
+f(x)=x^3-2x+4
+\]
+
+Por tanto:
+
+\[
+f'(x)=3x^2-2
+\]
+
+\[
+f''(x)=6x
+\]
+
+Estas expresiones se usarán como referencia exacta.
+
+\textbf{2. Fórmulas de diferencias finitas}
+
+Para la primera derivada:
+
+\begin{itemize}
+    \item Diferencia hacia adelante:
+\[
+f'(x)\approx \frac{f(x+h)-f(x)}{h}
+\]
+
+    \item Diferencia hacia atrás:
+\[
+f'(x)\approx \frac{f(x)-f(x-h)}{h}
+\]
+
+    \item Diferencia centrada:
+\[
+f'(x)\approx \frac{f(x+h)-f(x-h)}{2h}
+\]
+\end{itemize}
+
+Para la segunda derivada:
+
+\begin{itemize}
+    \item Diferencia hacia adelante:
+\[
+f''(x)\approx \frac{f(x+2h)-2f(x+h)+f(x)}{h^2}
+\]
+
+    \item Diferencia hacia atrás:
+\[
+f''(x)\approx \frac{f(x)-2f(x-h)+f(x-2h)}{h^2}
+\]
+
+    \item Diferencia centrada:
+\[
+f''(x)\approx \frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+\]
+\end{itemize}
+
+\textbf{3. Expresiones analíticas de las aproximaciones para \(f'(x)\)}
+
+Como \(f(x)=x^3-2x+4\), calculamos primero:
+
+\[
+f(x+h)=(x+h)^3-2(x+h)+4
+\]
+
+\[
+f(x+h)=x^3+3x^2h+3xh^2+h^3-2x-2h+4
+\]
+
+Entonces, la diferencia hacia adelante para la primera derivada es:
+
+\[
+\frac{f(x+h)-f(x)}{h}
+=
+\frac{3x^2h+3xh^2+h^3-2h}{h}
+\]
+
+\[
+f'_F(x)=3x^2+3xh+h^2-2
+\]
+
+Con \(h=0.25\):
+
+\[
+f'_F(x)=3x^2+0.75x+0.0625-2
+\]
+
+\[
+f'_F(x)=3x^2+0.75x-1.9375
+\]
+
+Ahora, para la diferencia hacia atrás:
+
+\[
+f(x-h)=(x-h)^3-2(x-h)+4
+\]
+
+\[
+f(x-h)=x^3-3x^2h+3xh^2-h^3-2x+2h+4
+\]
+
+Así,
+
+\[
+\frac{f(x)-f(x-h)}{h}
+=
+\frac{3x^2h-3xh^2+h^3-2h}{h}
+\]
+
+\[
+f'_B(x)=3x^2-3xh+h^2-2
+\]
+
+Con \(h=0.25\):
+
+\[
+f'_B(x)=3x^2-0.75x-1.9375
+\]
+
+Para la diferencia centrada:
+
+\[
+f'_C(x)=\frac{f(x+h)-f(x-h)}{2h}
+\]
+
+Al simplificar:
+
+\[
+f'_C(x)=3x^2+h^2-2
+\]
+
+Con \(h=0.25\):
+
+\[
+f'_C(x)=3x^2+0.0625-2
+\]
+
+\[
+f'_C(x)=3x^2-1.9375
+\]
+
+\textbf{4. Comparación con la derivada exacta \(f'(x)=3x^2-2\)}
+
+Entonces:
+
+\[
+f'_F(x)-f'(x)=0.75x+0.0625
+\]
+
+\[
+f'_B(x)-f'(x)=-0.75x+0.0625
+\]
+
+\[
+f'_C(x)-f'(x)=0.0625
+\]
+
+Se observa que:
+
+\begin{itemize}
+    \item la aproximación centrada tiene error constante igual a \(0.0625\),
+    \item las aproximaciones hacia adelante y hacia atrás tienen error dependiente de \(x\), y en general mayor.
+\end{itemize}
+
+\textbf{5. Expresiones analíticas de las aproximaciones para \(f''(x)\)}
+
+Para la segunda derivada centrada:
+
+\[
+f''_C(x)=\frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+\]
+
+Para un polinomio cúbico, al sustituir y simplificar se obtiene exactamente:
+
+\[
+f''_C(x)=6x
+\]
+
+es decir, coincide con la derivada exacta.
+
+Ahora, para la segunda derivada hacia adelante:
+
+\[
+f''_F(x)=\frac{f(x+2h)-2f(x+h)+f(x)}{h^2}
+\]
+
+Al simplificar para esta función cúbica:
+
+\[
+f''_F(x)=6x+6h
+\]
+
+Con \(h=0.25\):
+
+\[
+f''_F(x)=6x+1.5
+\]
+
+Para la segunda derivada hacia atrás:
+
+\[
+f''_B(x)=\frac{f(x)-2f(x-h)+f(x-2h)}{h^2}
+\]
+
+Al simplificar:
+
+\[
+f''_B(x)=6x-6h
+\]
+
+Con \(h=0.25\):
+
+\[
+f''_B(x)=6x-1.5
+\]
+
+\textbf{6. Comparación con la derivada exacta \(f''(x)=6x\)}
+
+Entonces:
+
+\[
+f''_F(x)-f''(x)=1.5
+\]
+
+\[
+f''_B(x)-f''(x)=-1.5
+\]
+
+\[
+f''_C(x)-f''(x)=0
+\]
+
+Por tanto:
+
+\begin{itemize}
+    \item la fórmula centrada reproduce exactamente la segunda derivada,
+    \item la fórmula hacia adelante sobreestima en \(1.5\),
+    \item la fórmula hacia atrás subestima en \(1.5\).
+\end{itemize}
+
+\textbf{7. Dominio de aplicación de las fórmulas}
+
+En el intervalo \([-2,2]\) con \(h=0.25\), los nodos son:
+
+\[
+x_i=-2,-1.75,-1.5,\dots,1.75,2
+\]
+
+Para las fórmulas:
+
+\begin{itemize}
+    \item hacia adelante en \(f'(x)\): se pueden usar hasta \(x=1.75\),
+    \item hacia atrás en \(f'(x)\): se pueden usar desde \(x=-1.75\),
+    \item centrada en \(f'(x)\): se pueden usar desde \(x=-1.75\) hasta \(x=1.75\),
+    \item hacia adelante en \(f''(x)\): se pueden usar hasta \(x=1.5\),
+    \item hacia atrás en \(f''(x)\): se pueden usar desde \(x=-1.5\),
+    \item centrada en \(f''(x)\): se pueden usar desde \(x=-1.75\) hasta \(x=1.75\).
+\end{itemize}
+
+\textbf{8. Análisis de exactitud}
+
+Para la primera derivada:
+
+\begin{itemize}
+    \item la aproximación centrada es la más exacta, porque su error es de orden \(O(h^2)\),
+    \item las aproximaciones hacia adelante y hacia atrás son menos exactas, porque su error es de orden \(O(h)\).
+\end{itemize}
+
+Para la segunda derivada:
+
+\begin{itemize}
+    \item la aproximación centrada resulta exacta para esta función,
+    \item las aproximaciones hacia adelante y hacia atrás presentan errores constantes de magnitud \(1.5\).
+\end{itemize}
+
+\textbf{9. Conclusión}
+
+La mejor aproximación en este ejercicio es la centrada, tanto para la primera como para la segunda derivada. En particular:
+
+\begin{itemize}
+    \item para \(f'(x)\), la diferencia centrada es la más precisa,
+    \item para \(f''(x)\), la diferencia centrada coincide exactamente con la derivada exacta.
+\end{itemize}
+
+Esto concuerda con la teoría, ya que los esquemas centrados poseen un error de truncamiento menor.
+
+\textbf{10. Código en Python para generar valores y gráficos}
+
+El siguiente código genera las aproximaciones y las gráficas solicitadas:
+
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U1-errores-taylor/codigo/U1-codigo-1.py}
+
+\end{solution}
+
+}
+
+% 4.24: Programa para series de Maclaurin de cos(x)
+\newcommand{\ErrR}{%
+Desarrolle un programa bien estructurado para calcular la expansión de la serie de Maclaurin para la función coseno:
+\begin{equation*}
+\cos(x) = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} - \frac{x^{6}}{6!} + \cdots
+\end{equation*}
+El programa debe:
+\begin{itemize}
+    \item Iterar hasta que el error relativo aproximado caiga por debajo de un criterio de detención $e_{s}$ o se exceda un número máximo de iteraciones \texttt{maxit}.
+    \item Permitir que el usuario especifique $e_{s}$ y \texttt{maxit}.
+    \item Incluir valores predeterminados: $e_{s} = 0.000001$ y \texttt{maxit} = 100.
+    \item Retornar el valor aproximado de $\cos(x)$, el error relativo aproximado, el número total de iteraciones y el error relativo verdadero (comparando con la función $\cos(x)$ incorporada).
+\end{itemize}
+El programa puede implementarse en Python.%
+\begin{solution}
+Se desea desarrollar un programa para aproximar \(\cos(x)\) mediante la serie de Maclaurin:
+
+\[
+\cos(x)=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots
+\]
+
+El programa debe detenerse cuando el error relativo aproximado sea menor que un criterio de paro \(e_s\), o cuando se alcance un número máximo de iteraciones \texttt{maxit}.
+
+\textbf{1. Idea del algoritmo}
+
+La serie de Maclaurin del coseno puede escribirse como:
+
+\[
+\cos(x)=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}
+\]
+
+Por tanto, en cada iteración se agrega un nuevo término:
+
+\[
+\text{término}_n=\frac{(-1)^n x^{2n}}{(2n)!}
+\]
+
+y se actualiza la suma parcial:
+
+\[
+S_n=S_{n-1}+\text{término}_n
+\]
+
+El error relativo aproximado se calcula como:
+
+\[
+\varepsilon_a=\left|\frac{S_n-S_{n-1}}{S_n}\right|100
+\]
+
+y el error relativo verdadero como:
+
+\[
+\varepsilon_t=\left|\frac{\cos(x)-S_n}{\cos(x)}\right|100
+\]
+
+\textbf{2. Criterio de parada}
+
+El proceso iterativo se detiene cuando:
+
+\[
+\varepsilon_a<e_s
+\]
+
+o cuando:
+
+\[
+n>\texttt{maxit}
+\]
+
+\textbf{3. Valores predeterminados}
+
+Se usarán como valores por defecto:
+
+\[
+e_s=0.000001
+\]
+
+\[
+\texttt{maxit}=100
+\]
+
+\textbf{4. Programa en Python}
+
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U1-errores-taylor/codigo/U1-codigo-2.py}
+
+\textbf{5. Explicación del programa}
+
+El programa define una función llamada \texttt{maclaurin\_cos(x, es, maxit)} que:
+
+\begin{itemize}
+    \item calcula los términos de la serie uno a uno,
+    \item acumula cada término en una suma parcial,
+    \item calcula el error relativo aproximado entre dos sumas consecutivas,
+    \item detiene el proceso si el error es menor que \(e_s\) o si se alcanza \texttt{maxit},
+    \item calcula finalmente el error relativo verdadero comparando con \texttt{math.cos(x)}.
+\end{itemize}
+
+\textbf{6. Ejemplo conceptual}
+
+Si el usuario ingresa, por ejemplo,
+
+\[
+x=\frac{\pi}{3}
+\]
+
+el programa irá generando aproximaciones sucesivas como:
+
+\[
+S_1=1
+\]
+
+\[
+S_2=1-\frac{x^2}{2!}
+\]
+
+\[
+S_3=1-\frac{x^2}{2!}+\frac{x^4}{4!}
+\]
+
+y así sucesivamente, hasta cumplir el criterio de paro.
+
+\textbf{7. Resultado esperado}
+
+El programa retorna:
+
+\begin{itemize}
+    \item el valor aproximado de \(\cos(x)\),
+    \item el error relativo aproximado final,
+    \item el número total de iteraciones realizadas,
+    \item el error relativo verdadero usando la función incorporada \texttt{math.cos(x)}.
+\end{itemize}
+
+\textbf{8. Conclusión}
+
+La implementación propuesta es adecuada porque:
+
+\begin{itemize}
+    \item usa una estructura iterativa clara,
+    \item permite al usuario fijar el criterio de parada y el número máximo de iteraciones,
+    \item incluye valores predeterminados,
+    \item compara el resultado con la función exacta incorporada en Python.
+\end{itemize}
+
+Por lo tanto, el programa cumple con todos los requerimientos del enunciado.
+\end{solution}
+}
+
+% =====================================================================
+% EJERCICIOS AGREGADOS (diciembre de 2026). Fuente: Chapra y Canale,
+% Métodos numéricos para ingenieros, 7.ª ed., McGraw-Hill, 2015.
+% Las soluciones se verificaron en Python (verificacion/U1.py).
+% =====================================================================
+
+% 3.1: conversión de base 2 a base 10
+\newcommand{\ErrS}{%
+Convierta los siguientes números de base 2 a base 10:
+a) $101101$; b) $110.011$; c) $0.01101$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.1, p. 62.}
+\begin{solution}
+Cada dígito se multiplica por la potencia de 2 que corresponde a su posición.
+
+a) $101101_2 = 1\cdot 2^5 + 0\cdot 2^4 + 1\cdot 2^3 + 1\cdot 2^2 + 0\cdot 2^1 + 1\cdot 2^0 = 32+8+4+1 = 45$.
+
+b) $110.011_2 = 1\cdot 2^2 + 1\cdot 2^1 + 0\cdot 2^0 + 0\cdot 2^{-1} + 1\cdot 2^{-2} + 1\cdot 2^{-3} = 4+2+0.25+0.125 = 6.375$.
+
+c) $0.01101_2 = 0\cdot 2^{-1} + 1\cdot 2^{-2} + 1\cdot 2^{-3} + 0\cdot 2^{-4} + 1\cdot 2^{-5} = 0.25+0.125+0.03125 = 0.40625$.
+\end{solution}
+}
+
+% 3.2: conversión de base 8 a base 10
+\newcommand{\ErrT}{%
+Convierta los siguientes números de base 8 a base 10: a) $71263$; b) $3.147$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.2, p. 62.}
+\begin{solution}
+a) $71263_8 = 7\cdot 8^4 + 1\cdot 8^3 + 2\cdot 8^2 + 6\cdot 8 + 3 = 28672+512+128+48+3 = 29363$.
+
+b) $3.147_8 = 3 + 1\cdot 8^{-1} + 4\cdot 8^{-2} + 7\cdot 8^{-3} = 3 + 0.125 + 0.0625 + 0.013671875 = 3.201171875$.
+\end{solution}
+}
+
+% 3.6: e^{-5} con dos series
+\newcommand{\ErrU}{%
+Evalúe $e^{-5}$ con dos métodos:
+\[
+e^{-x} = 1 - x + \frac{x^2}{2} - \frac{x^3}{3!} + \cdots
+\qquad\text{y}\qquad
+e^{-x} = \frac{1}{e^{x}} = \frac{1}{1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{3!} + \cdots}
+\]
+Compare con el valor verdadero $6.737947\times 10^{-3}$. Use 20 términos en cada serie y calcule los errores relativos porcentuales verdadero y aproximado a medida que agrega términos. ¿Cuál método es mejor y por qué?
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.6, p. 62.}
+\begin{solution}
+Para $n$ términos, $\varepsilon_t = |(v-\tilde v)/v|\cdot 100\%$ y $\varepsilon_a = |(\tilde v_n-\tilde v_{n-1})/\tilde v_n|\cdot 100\%$.
+
+\begin{center}\footnotesize
+\begin{tabular}{rrrr|rrr}
+\toprule
+ & \multicolumn{3}{c|}{Serie de $e^{-x}$} & \multicolumn{3}{c}{$1/e^{x}$} \\
+$n$ & aproximación & $\varepsilon_t$ (\%) & $\varepsilon_a$ (\%) & aproximación & $\varepsilon_t$ (\%) & $\varepsilon_a$ (\%)\\
+\midrule
+1 & $1.000000$ & $1.47\times10^{4}$ & -- & $1.000000$ & $1.47\times10^{4}$ & -- \\
+2 & $-4.000000$ & $5.95\times10^{4}$ & 125 & $0.166667$ & 2374 & 500 \\
+3 & $8.500000$ & $1.26\times10^{5}$ & 147 & $0.054054$ & 702 & 208 \\
+5 & $13.708333$ & $2.03\times10^{5}$ & 190 & $0.015296$ & 127 & 66.2 \\
+10 & $-1.827105$ & $2.72\times10^{4}$ & 295 & $6.959453\times10^{-3}$ & 3.29 & 3.89 \\
+15 & $2.445667\times10^{-2}$ & 263 & 286 & $6.739472\times10^{-3}$ & 0.0226 & 0.0472 \\
+20 & $6.706341\times10^{-3}$ & 0.469 & 2.34 & $6.737949\times10^{-3}$ & $3.5\times10^{-5}$ & $1.1\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La primera serie alterna signos con términos que crecen hasta $5^5/5!\approx 26$ antes de decrecer; las restas entre números grandes producen cancelación y oscilación, y con 20 términos el error sigue en $0.47\%$. En la segunda todos los términos son positivos, no hay cancelación por resta, y con 20 términos el error es $3.5\times 10^{-5}\%$. Es mejor la segunda.
+\end{solution}
+}
+
+% 3.8: evaluación de un polinomio con aritmética de 3 dígitos
+\newcommand{\ErrV}{%
+\begin{enumerate}[a)]
+\item Evalúe el polinomio $y = x^3 - 5x^2 + 6x + 0.55$ en $x = 1.37$ con aritmética de 3 dígitos con corte (truncamiento). Calcule el error relativo porcentual.
+\item Repita el inciso a) escribiendo $y = ((x-5)x + 6)x + 0.55$. Calcule el error y compárelo con el del inciso a).
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.8, p. 62.}
+\begin{solution}
+Valor verdadero: $y(1.37) = 1.956853$.
+
+a) Cada operación se corta a 3 dígitos: $x^2 = 1.8769 \to 1.87$; $x^3 = 1.87(1.37)=2.5619 \to 2.56$; $5x^2 = 9.35$; $6x = 8.22$.
+Entonces $2.56 - 9.35 = -6.79$; $-6.79 + 8.22 = 1.43$; $1.43 + 0.55 = 1.98$.
+\[
+\varepsilon_t = \left|\frac{1.956853 - 1.98}{1.956853}\right| 100\% = 1.18\%.
+\]
+
+b) Forma anidada (de Horner): $x-5 = -3.63$; $(-3.63)(1.37) = -4.9731 \to -4.97$; $-4.97+6 = 1.03$; $1.03(1.37) = 1.4111\to 1.41$; $1.41+0.55 = 1.96$.
+\[
+\varepsilon_t = \left|\frac{1.956853 - 1.96}{1.956853}\right| 100\% = 0.161\%.
+\]
+La forma anidada usa menos operaciones (3 multiplicaciones y 3 sumas, sin potencias), por lo que acumula menos error de redondeo: el error baja de $1.18\%$ a $0.161\%$.
+\end{solution}
+}
+
+% 4.17 adaptado: serie geométrica
+\newcommand{\ErrW}{%
+Si $|x|<1$, se cumple que
+\[
+\frac{1}{1-x} = 1 + x + x^2 + x^3 + \cdots
+\]
+Para $x = 0.1$, agregue los términos uno a uno (de 1 a 5 términos). Después de cada término calcule el error relativo porcentual verdadero $\varepsilon_t$ y el aproximado $\varepsilon_a$. ¿Cuántos términos se necesitan para garantizar 3 cifras significativas según el criterio de Scarborough?
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problema 4.17, p. 85.}
+\begin{solution}
+Valor verdadero: $1/(1-0.1) = 1.111111\ldots$ El criterio para 3 cifras es $\varepsilon_s = 0.5\times 10^{2-3} = 0.05\%$.
+
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+Términos & Aproximación & $\varepsilon_t$ (\%) & $\varepsilon_a$ (\%)\\
+\midrule
+1 & 1 & 10 & -- \\
+2 & 1.1 & 1 & 9.09 \\
+3 & 1.11 & 0.1 & 0.901 \\
+4 & 1.111 & 0.01 & 0.0900 \\
+5 & 1.1111 & 0.001 & 0.00900 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Con 4 términos $\varepsilon_a = 0.0900\% > 0.05\%$; con 5 términos $\varepsilon_a = 0.009\% < 0.05\%$. Se necesitan 5 términos. Cada término agregado reduce el error verdadero en un factor $x = 0.1$.
+\end{solution}
+}
+
+% 3.7: derivada mal condicionada con 3 y 4 dígitos
+\newcommand{\ErrX}{%
+La derivada de $f(x) = 1/(1-3x^2)$ es
+\[
+f'(x) = \frac{6x}{(1-3x^2)^2}.
+\]
+¿Esperaría dificultades para evaluar esta función en $x = 0.577$? Evalúela con aritmética de 3 y de 4 dígitos con corte, y calcule el error relativo porcentual de cada resultado.
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.7, p. 62.}
+\begin{solution}
+Sí: $x = 0.577$ está muy cerca de $1/\sqrt{3}\approx 0.57735$, donde $1-3x^2 = 0$. El denominador es la resta de dos números casi iguales (cancelación por resta) y además se eleva al cuadrado. Valor verdadero: $f'(0.577) = 2.352911\times 10^{6}$.
+
+\textbf{3 dígitos:} $x^2 = 0.332929 \to 0.332$; $3x^2 = 0.996$; $1-0.996 = 0.004$; $(0.004)^2 = 1.60\times10^{-5}$; $6x = 3.462 \to 3.46$.
+\[
+f'(0.577) \approx \frac{3.46}{1.60\times10^{-5}} = 2.16\times 10^{5}, \qquad \varepsilon_t = 90.8\%.
+\]
+
+\textbf{4 dígitos:} $x^2 \to 0.3329$; $3x^2 = 0.9987$; $1 - 0.9987 = 0.001300$; $(0.0013)^2 = 1.690\times10^{-6}$; $6x = 3.462$.
+\[
+f'(0.577) \approx \frac{3.462}{1.690\times10^{-6}} = 2.048\times 10^{6}, \qquad \varepsilon_t = 13.0\%.
+\]
+Un dígito más reduce el error de $90.8\%$ a $13.0\%$, pero sigue siendo grande: el problema está mal condicionado cerca de $x = 1/\sqrt{3}$.
+\end{solution}
+}
+
+% 3.11: raíces de una cuadrática con cancelación por resta
+\newcommand{\ErrY}{%
+Use aritmética de 5 dígitos con corte para determinar las raíces de
+\[
+x^2 - 5000.002\,x + 10 = 0
+\]
+con la fórmula cuadrática usual y con la fórmula alternativa
+\[
+x_{1,2} = \frac{-b \pm \sqrt{b^2-4ac}}{2a}
+\qquad\text{y}\qquad
+x_{1,2} = \frac{-2c}{b \pm \sqrt{b^2-4ac}}.
+\]
+Las raíces exactas son $5000$ y $0.002$. Calcule los errores relativos porcentuales y explique qué fórmula conviene para cada raíz.
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.11 y ecuaciones (3.12)--(3.13), pp. 59 y 62.}
+\begin{solution}
+Con 5 dígitos: $b = -5000.002 \to -5000.0$; $b^2 = 2.5000\times10^{7}$; $4ac = 40.000$; $b^2-4ac = 24\,999\,960 \to 2.4999\times10^{7}$; $\sqrt{\;} = 4999.89\ldots \to 4999.8$.
+
+\textbf{Fórmula usual:}
+$x_1 = (5000.0 + 4999.8)/2 = 4999.9$, $\varepsilon_t = 0.002\%$.
+$x_2 = (5000.0 - 4999.8)/2 = 0.10000$, $\varepsilon_t = 4900\%$.
+
+\textbf{Fórmula alternativa:}
+$x = -2c/(b+\sqrt{\;}) = -20/(-0.2) = 100.00$, $\varepsilon_t = 98\%$ respecto a 5000.
+$x = -2c/(b-\sqrt{\;}) = -20/(-9999.8) = 0.0020000$, $\varepsilon_t \approx 0\%$.
+
+Cada fórmula falla cuando su denominador o numerador resta dos números casi iguales ($5000.0$ y $4999.8$). Conviene la fórmula usual para la raíz grande y la alternativa para la raíz pequeña, de modo que nunca se reste $|b|$ con $\sqrt{b^2-4ac}$.
+\end{solution}
+}
+
+% 4.15: la aproximación de segundo orden es exacta para una cuadrática
+\newcommand{\ErrZ}{%
+La aproximación de Taylor de segundo orden es
+\[
+f(x_{i+1}) \approx f(x_i) + f'(x_i)(x_{i+1}-x_i) + \frac{f''(x_i)}{2!}(x_{i+1}-x_i)^2.
+\]
+Demuestre que esta aproximación es exacta para todo $x_i$ y $x_{i+1}$ si $f(x) = ax^2 + bx + c$. ¿Qué dice esto sobre el término residual $R_2$?
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problema 4.15, p. 84.}
+\begin{solution}
+Sea $h = x_{i+1}-x_i$. Para $f(x) = ax^2+bx+c$: $f'(x) = 2ax + b$, $f''(x) = 2a$ y $f^{(n)}(x) = 0$ para $n\geq 3$.
+\[
+f(x_i) + f'(x_i)h + \frac{2a}{2}h^2 = ax_i^2 + bx_i + c + (2ax_i + b)h + ah^2 .
+\]
+Por otro lado,
+\[
+f(x_i+h) = a(x_i+h)^2 + b(x_i+h) + c = ax_i^2 + 2ax_ih + ah^2 + bx_i + bh + c,
+\]
+que es la misma expresión. Por tanto la aproximación es exacta. El residuo es $R_2 = \dfrac{f'''(\xi)}{3!}h^3 = 0$ porque la tercera derivada de un polinomio de grado 2 es cero.
+\end{solution}
+}
+
+% 3.3 y 3.4: épsilon de máquina y número más pequeño
+\newcommand{\ErrAA}{%
+Escriba un programa en Python que:
+\begin{enumerate}[a)]
+\item Determine el épsilon de máquina: empiece con $\varepsilon = 1$ y divídalo entre 2 mientras $1 + \varepsilon > 1$.
+\item Determine el número positivo más pequeño $x_{\min}$ que distingue de cero: empiece con $x = 1$ y divídalo entre 2 mientras $x/2 > 0$.
+\end{enumerate}
+Compare con \texttt{numpy.finfo(float).eps} y \texttt{numpy.finfo(float).tiny} y explique la diferencia en el inciso b).
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problemas 3.3 y 3.4, p. 62.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U1-errores-taylor/codigo/U1-epsilon.py}
+Resultado: $\varepsilon = 2.220446\times10^{-16} = 2^{-52}$, igual a \texttt{numpy.finfo(float).eps}. El ciclo b) termina en $4.94\times10^{-324}$, menor que \texttt{tiny} $=2.23\times10^{-308}$: el ciclo llega a los números \emph{subnormales}, que pierden precisión pero siguen siendo distintos de cero; \texttt{tiny} es el menor número normalizado.
+\end{solution}
+}
+
+% 3.5: suma hacia adelante y hacia atrás en precisión sencilla
+\newcommand{\ErrAB}{%
+La serie
+\[
+f(n) = \sum_{i=1}^{n} \frac{1}{i^4}
+\]
+converge a $\pi^4/90$ cuando $n\to\infty$. Escriba un programa en Python en precisión sencilla (\texttt{numpy.float32}) que calcule $f(10\,000)$ sumando desde $i=1$ hasta $10\,000$, y luego en orden inverso, desde $i = 10\,000$ hasta 1. Calcule el error relativo porcentual verdadero en cada caso y explique los resultados.
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.5, p. 62.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U1-errores-taylor/codigo/U1-suma-inversa.py}
+Valor verdadero $1.0823232337$. Hacia adelante: $1.0823221207$, $\varepsilon_t = 1.03\times10^{-4}\%$. Hacia atrás: $1.0823231936$, $\varepsilon_t = 3.71\times10^{-6}\%$.
+
+Al sumar hacia adelante, la suma se acerca a 1.08 muy pronto y los términos pequeños ($1/i^4$ con $i$ grande) se pierden porque están por debajo de la precisión de float32 ($\approx 10^{-7}$) respecto a la suma. Hacia atrás se suman primero los términos pequeños entre sí, y su aporte se conserva.
+\end{solution}
+}
+
+% 3.10: términos de la serie de cos x para 8 cifras significativas
+\newcommand{\ErrAC}{%
+Escriba un programa en Python que determine cuántos términos de la serie de Maclaurin
+\[
+\cos x = 1 - \frac{x^2}{2} + \frac{x^4}{4!} - \frac{x^6}{6!} + \frac{x^8}{8!} - \cdots
+\]
+se necesitan para aproximar $\cos(0.3\pi)$ con 8 cifras significativas, usando el error aproximado $\varepsilon_a$ y el criterio de Scarborough.
+\Fuente{Chapra y Canale, 7.ª ed., problema 3.10, p. 62.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U1-errores-taylor/codigo/U1-coseno-terminos.py}
+Criterio: $\varepsilon_s = 0.5\times10^{2-8} = 5\times10^{-7}\%$. Con 6 términos $\varepsilon_a = 2.59\times10^{-5}\%$ (no cumple); con 7 términos $\varepsilon_a = 1.74\times10^{-7}\%$ (cumple). Se necesitan 7 términos: $\cos(0.3\pi) \approx 0.5877852523$, que coincide con el valor verdadero en las cifras mostradas.
+\end{solution}
+}
+
+% 3.9: memoria de un arreglo
+\newcommand{\ErrAD}{%
+Un programa de simulación almacena un arreglo de $20\times 40\times 120$ valores en doble precisión (cada valor ocupa una palabra de 64 bits $=8$ bytes). ¿Cuánta memoria RAM, en megabytes, necesita el arreglo? Use $1\ \text{kB} = 2^{10}$ bytes y $1\ \text{MB} = 2^{20}$ bytes. ¿Cuánto ocuparía en precisión sencilla?
+\Fuente{Adaptado de Chapra y Canale, 7.ª ed., problema 3.9, p. 62.}
+\begin{solution}
+Número de valores: $20\cdot 40\cdot 120 = 96\,000$. Bytes: $96\,000 \cdot 8 = 768\,000$.
+\[
+\frac{768\,000}{2^{20}} = \frac{768\,000}{1\,048\,576} = 0.732\ \text{MB}.
+\]
+En precisión sencilla (4 bytes por valor) se necesita la mitad: $384\,000$ bytes $= 0.366$ MB.
+\end{solution}
+}

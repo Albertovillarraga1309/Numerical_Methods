@@ -1,0 +1,18 @@
+%!TEX encoding = UTF-8
+% EJEMPLO de preparcial (solo USTA) que combina varias temáticas del corte.
+% Cada \Sortear toma ejercicios de un banco; puntos-... cambia el valor solo en esa línea.
+% Use una semilla distinta a la del taller y a la del parcial.
+\providecommand{\TipoActividad}{preparcial}
+\providecommand{\TituloActividad}{Errores y raíces de ecuaciones}
+\providecommand{\SemillaActividad}{2027201}
+\renewcommand{\PuntosBasico}{10}
+\renewcommand{\PuntosIntermedio}{15}
+\renewcommand{\PuntosAvanzado}{25}
+\renewcommand{\PuntosAplicacion}{25}
+\renewcommand{\PuntosCodigo}{25}
+\newcommand{\ContenidoActividad}{%
+  \Sortear{U1-errores-taylor}{basico=1, puntos-basico=20}%
+  \Sortear{U2-metodos-cerrados}{intermedio=1}%
+  \Sortear{U2-metodos-abiertos}{intermedio=1, aplicacion=1}%
+  \Sortear{U2-raices-polinomios}{aplicacion=1}%
+}
