@@ -1,0 +1,3194 @@
+\newcommand{\closedRootsA}{%
+Determine las raíces reales de \( f(x) = -0.5x^2 + 2.5x + 4.5 \):
+\begin{enumerate}[a)]
+\item Gráficamente.
+\item Empleando la fórmula cuadrática.
+\item Usando el método de bisección con tres iteraciones para determinar la raíz más grande. Use \(x_l=5\) y \(x_u=10\).
+\end{enumerate}
+
+\begin{solution}
+
+\textbf{a) Método gráfico}
+
+La función es una parábola:
+
+\[
+f(x) = -0.5x^2 + 2.5x + 4.5
+\]
+
+Al evaluar algunos puntos:
+
+\[
+f(0)=4.5, \quad f(5)=4.5, \quad f(10)=-20.5
+\]
+
+Se observa que hay intersecciones con el eje \(x\) (raíces reales).
+
+\textbf{b) Fórmula cuadrática}
+
+La ecuación es:
+
+\[
+-0.5x^2 + 2.5x + 4.5 = 0
+\]
+
+Multiplicamos por -2:
+
+\[
+x^2 - 5x - 9 = 0
+\]
+
+Aplicamos:
+
+\[
+x = \frac{5 \pm \sqrt{25 + 36}}{2}
+= \frac{5 \pm \sqrt{61}}{2}
+\]
+
+\[
+\sqrt{61} \approx 7.81
+\]
+
+\[
+x_1 \approx \frac{5 + 7.81}{2} = 6.405
+\quad
+x_2 \approx \frac{5 - 7.81}{2} = -1.405
+\]
+
+\textbf{c) Método de bisección}
+
+Intervalo: \([5,10]\)
+
+\[
+f(5)=4.5 > 0, \quad f(10)=-20.5 < 0
+\]
+
+\textbf{Iteración 1}
+
+\[
+x_r = \frac{5+10}{2}=7.5
+\]
+
+\[
+f(7.5) = -0.5(7.5)^2 +2.5(7.5)+4.5 = -4.125
+\]
+
+Nuevo intervalo: \([5,7.5]\)
+
+\textbf{Iteración 2}
+
+\[
+x_r = 6.25
+\]
+
+\[
+f(6.25)=1.53125
+\]
+
+Nuevo intervalo: \([6.25,7.5]\)
+
+\textbf{Iteración 3}
+
+\[
+x_r = 6.875
+\]
+
+\[
+f(6.875)=-1.1328
+\]
+
+\textbf{Resultado aproximado:}
+
+\[
+x \approx 6.875
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsB}{%
+Determine las raíces reales de \( f(x) = 5x^3 - 5x^2 + 6x - 2 \):
+\begin{enumerate}[a)]
+\item Gráficamente.
+\item Usando bisección con \(x_l=0\), \(x_u=1\).
+\end{enumerate}
+
+\begin{solution}
+
+\textbf{a) Método gráfico}
+
+Evaluamos:
+
+\[
+f(0)=-2, \quad f(1)=4
+\]
+
+Existe una raíz en \([0,1]\).
+
+\textbf{b) Método de bisección}
+
+\textbf{Iteración 1}
+
+\[
+x_r = 0.5
+\]
+
+\[
+f(0.5)=5(0.125)-5(0.25)+3-2=0.375
+\]
+
+Nuevo intervalo: \([0,0.5]\)
+
+\textbf{Iteración 2}
+
+\[
+x_r = 0.25
+\]
+
+\[
+f(0.25)= -0.7031
+\]
+
+Nuevo intervalo: \([0.25,0.5]\)
+
+\textbf{Iteración 3}
+
+\[
+x_r = 0.375
+\]
+
+\[
+f(0.375)=-0.199
+\]
+
+Nuevo intervalo: \([0.375,0.5]\)
+
+\textbf{Iteración 4}
+
+\[
+x_r = 0.4375
+\]
+
+\[
+f(0.4375)=0.075
+\]
+
+\textbf{Resultado aproximado:}
+
+\[
+x \approx 0.43
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsC}{%
+Determine las raíces reales de 
+\[
+f(x)=-25+82x-90x^2+44x^3-8x^4+0.7x^5
+\]
+\begin{enumerate}[a)]
+\item Gráficamente.
+\item Usando el método de bisección para localizar la raíz más grande con \(\varepsilon_s=10\%\). Use \(x_l=0.5\) y \(x_u=1.0\).
+\item Realice el mismo cálculo que en b), pero con el método de la falsa posición y \(\varepsilon_s=0.2\%\).
+\end{enumerate}
+
+\begin{solution}
+\textbf{a) Método gráfico}
+
+Se analiza la función:
+\[
+f(x)=-25+82x-90x^2+44x^3-8x^4+0.7x^5
+\]
+
+Evaluamos en los extremos dados:
+
+\[
+f(0.5)=-25+41-22.5+5.5-0.5+0.021875=-1.478125
+\]
+
+\[
+f(1)= -25+82-90+44-8+0.7=3.7
+\]
+
+Como:
+\[
+f(0.5)<0,\qquad f(1)>0
+\]
+entonces existe al menos una raíz real en el intervalo \([0.5,1]\).
+
+\textbf{b) Método de bisección}
+
+Criterio de paro:
+\[
+\varepsilon_a<10\%
+\]
+
+\textbf{Iteración 1}
+
+\[
+x_r=\frac{0.5+1.0}{2}=0.75
+\]
+
+\[
+f(0.75)=2.07236
+\]
+
+Como
+\[
+f(0.5)\,f(0.75)<0
+\]
+la raíz está en:
+\[
+[0.5,\,0.75]
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_r=\frac{0.5+0.75}{2}=0.625
+\]
+
+\[
+f(0.625)=0.68199
+\]
+
+La raíz está en:
+\[
+[0.5,\,0.625]
+\]
+
+El error aproximado relativo es:
+\[
+\varepsilon_a=\left|\frac{0.625-0.75}{0.625}\right|100=20\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_r=\frac{0.5+0.625}{2}=0.5625
+\]
+
+\[
+f(0.5625)=-0.28199
+\]
+
+La raíz está en:
+\[
+[0.5625,\,0.625]
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.5625-0.625}{0.5625}\right|100=11.11\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+x_r=\frac{0.5625+0.625}{2}=0.59375
+\]
+
+\[
+f(0.59375)=0.22645
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.59375-0.5625}{0.59375}\right|100=5.26\%
+\]
+
+Como:
+\[
+5.26\%<10\%
+\]
+se detiene el procedimiento.
+
+\textbf{Resultado por bisección:}
+\[
+x\approx 0.59375
+\]
+
+\textbf{c) Método de falsa posición}
+
+Usamos:
+\[
+x_r=x_u-\frac{f(x_u)(x_l-x_u)}{f(x_l)-f(x_u)}
+\]
+
+Con \(x_l=0.5\), \(x_u=1.0\), \(f(0.5)=-1.478125\), \(f(1)=3.7\).
+
+\textbf{Iteración 1}
+
+\[
+x_r=1-\frac{3.7(0.5-1)}{-1.478125-3.7}=0.64273
+\]
+
+\[
+f(0.64273)\approx 0.91879
+\]
+
+Nuevo intervalo:
+\[
+[0.5,\,0.64273]
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_r\approx 0.58802
+\]
+
+\[
+f(0.58802)\approx 0.13729
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.58802-0.64273}{0.58802}\right|100\approx 9.30\%
+\]
+
+Nuevo intervalo:
+\[
+[0.5,\,0.58802]
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_r\approx 0.58054
+\]
+
+\[
+f(0.58054)\approx 0.01822
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.58054-0.58802}{0.58054}\right|100\approx 1.29\%
+\]
+
+Nuevo intervalo:
+\[
+[0.5,\,0.58054]
+\]
+
+\textbf{Iteración 4}
+
+\[
+x_r\approx 0.57956
+\]
+
+\[
+f(0.57956)\approx 0.00238
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.57956-0.58054}{0.57956}\right|100\approx 0.169\%
+\]
+
+Como:
+\[
+0.169\%<0.2\%
+\]
+se detiene el procedimiento.
+
+\textbf{Resultado por falsa posición:}
+\[
+x\approx 0.57956
+\]
+
+La raíz real es aproximadamente:
+\[
+x\approx 0.57941
+\]
+por lo que el método de falsa posición resultó más preciso en este caso.
+
+\end{solution}
+}
+\newcommand{\closedRootsD}{%
+Determine gráficamente las raíces de 
+\[
+f(x)=-12-21x+18x^2-2.75x^3
+\]
+Además, determine la primera raíz de la función con:
+\begin{enumerate}[a)]
+\item bisección,
+\item posición falsa.
+\end{enumerate}
+Use en ambos casos \(x_l=-1\) y \(x_u=0\), con criterio \(\varepsilon_a<1\%\).
+
+\begin{solution}
+\textbf{Análisis gráfico}
+
+La función es:
+\[
+f(x)=-12-21x+18x^2-2.75x^3
+\]
+
+Sus raíces reales son aproximadamente:
+\[
+x_1\approx -0.41469,\qquad x_2\approx 2.21982,\qquad x_3\approx 4.74033
+\]
+
+Con el intervalo dado:
+
+\[
+f(-1)= -12+21+18+2.75=29.75
+\]
+\[
+f(0)=-12
+\]
+
+Como:
+\[
+f(-1)>0,\qquad f(0)<0
+\]
+existe una raíz en \([-1,0]\), que corresponde a la primera raíz.
+
+\textbf{a) Bisección}
+
+\textbf{Iteración 1}
+\[
+x_r=\frac{-1+0}{2}=-0.5
+\]
+\[
+f(-0.5)=3.34375
+\]
+
+Nuevo intervalo:
+\[
+[-0.5,0]
+\]
+
+\textbf{Iteración 2}
+\[
+x_r=\frac{-0.5+0}{2}=-0.25
+\]
+\[
+f(-0.25)=-4.51953
+\]
+
+Nuevo intervalo:
+\[
+[-0.5,-0.25]
+\]
+
+\textbf{Iteración 3}
+\[
+x_r=-0.375
+\]
+\[
+f(-0.375)=-1.30811
+\]
+
+Nuevo intervalo:
+\[
+[-0.5,-0.375]
+\]
+
+\textbf{Iteración 4}
+\[
+x_r=-0.4375
+\]
+\[
+f(-0.4375)=0.86310
+\]
+
+\[
+\varepsilon_a=\left|\frac{-0.4375-(-0.375)}{-0.4375}\right|100\approx 14.29\%
+\]
+
+Nuevo intervalo:
+\[
+[-0.4375,-0.375]
+\]
+
+\textbf{Iteración 5}
+\[
+x_r=-0.40625
+\]
+\[
+f(-0.40625)=-0.31367
+\]
+
+\[
+\varepsilon_a\approx 7.69\%
+\]
+
+Nuevo intervalo:
+\[
+[-0.4375,-0.40625]
+\]
+
+\textbf{Iteración 6}
+\[
+x_r=-0.421875
+\]
+\[
+f(-0.421875)=0.26947
+\]
+
+\[
+\varepsilon_a\approx 3.70\%
+\]
+
+Nuevo intervalo:
+\[
+[-0.421875,-0.40625]
+\]
+
+\textbf{Iteración 7}
+\[
+x_r=-0.4140625
+\]
+\[
+f(-0.4140625)=-0.02341
+\]
+
+\[
+\varepsilon_a\approx 1.89\%
+\]
+
+Nuevo intervalo:
+\[
+[-0.421875,-0.4140625]
+\]
+
+\textbf{Iteración 8}
+\[
+x_r=-0.41796875
+\]
+\[
+f(-0.41796875)=0.12271
+\]
+
+\[
+\varepsilon_a\approx 0.935\%
+\]
+
+Como:
+\[
+0.935\%<1\%
+\]
+se detiene.
+
+\textbf{Resultado por bisección:}
+\[
+x\approx -0.41797
+\]
+
+\textbf{b) Posición falsa}
+
+\textbf{Iteración 1}
+\[
+x_r\approx -0.28743
+\]
+\[
+f(x_r)\approx -4.41173
+\]
+
+\textbf{Iteración 2}
+\[
+x_r\approx -0.37945
+\]
+\[
+f(x_r)\approx -1.28966
+\]
+\[
+\varepsilon_a\approx 24.25\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_r\approx -0.40523
+\]
+\[
+f(x_r)\approx -0.35129
+\]
+\[
+\varepsilon_a\approx 6.36\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_r\approx -0.41217
+\]
+\[
+f(x_r)\approx -0.09384
+\]
+\[
+\varepsilon_a\approx 1.684\%
+\]
+
+\textbf{Iteración 5}
+\[
+x_r\approx -0.41402
+\]
+\[
+f(x_r)\approx -0.02493
+\]
+\[
+\varepsilon_a\approx 0.446\%
+\]
+
+Como:
+\[
+0.446\%<1\%
+\]
+se detiene.
+
+\textbf{Resultado por posición falsa:}
+\[
+x\approx -0.41402
+\]
+
+El método de falsa posición se acerca mejor a la raíz real:
+\[
+x\approx -0.41469
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsE}{%
+Calcule la primera raíz positiva de
+\[
+\sin x = x^3
+\]
+donde \(x\) está en radianes. Use una técnica gráfica y bisección con intervalo inicial \(0.5\le x \le 1\). Detenga el cálculo cuando \(\varepsilon_a<2\%\). Realice también una prueba sustituyendo la respuesta final en la ecuación original.
+
+\begin{solution}
+Llevamos la ecuación a la forma:
+\[
+f(x)=\sin x-x^3
+\]
+
+\textbf{Análisis gráfico}
+
+Evaluamos:
+\[
+f(0.5)=\sin(0.5)-0.5^3\approx 0.47943-0.125=0.35443
+\]
+\[
+f(1)=\sin(1)-1\approx 0.84147-1=-0.15853
+\]
+
+Como:
+\[
+f(0.5)>0,\qquad f(1)<0
+\]
+hay una raíz en \([0.5,1]\).
+
+\textbf{Método de bisección}
+
+\textbf{Iteración 1}
+\[
+x_r=\frac{0.5+1}{2}=0.75
+\]
+\[
+f(0.75)=\sin(0.75)-0.75^3\approx 0.68164-0.42188=0.25976
+\]
+
+Nuevo intervalo:
+\[
+[0.75,1]
+\]
+
+\textbf{Iteración 2}
+\[
+x_r=0.875
+\]
+\[
+f(0.875)\approx 0.76754-0.66992=0.09762
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.875-0.75}{0.875}\right|100=14.29\%
+\]
+
+Nuevo intervalo:
+\[
+[0.875,1]
+\]
+
+\textbf{Iteración 3}
+\[
+x_r=0.9375
+\]
+\[
+f(0.9375)\approx 0.80608-0.82397=-0.01789
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.9375-0.875}{0.9375}\right|100=6.67\%
+\]
+
+Nuevo intervalo:
+\[
+[0.875,0.9375]
+\]
+
+\textbf{Iteración 4}
+\[
+x_r=0.90625
+\]
+\[
+f(0.90625)\approx 0.78741-0.74451=0.04290
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.90625-0.9375}{0.90625}\right|100=3.45\%
+\]
+
+Nuevo intervalo:
+\[
+[0.90625,0.9375]
+\]
+
+\textbf{Iteración 5}
+\[
+x_r=0.921875
+\]
+\[
+f(0.921875)\approx 0.79690-0.78362=0.01328
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.921875-0.90625}{0.921875}\right|100=1.695\%
+\]
+
+Como:
+\[
+1.695\%<2\%
+\]
+se detiene.
+
+\textbf{Resultado:}
+\[
+x\approx 0.921875
+\]
+
+\textbf{Prueba por sustitución}
+
+Sustituyendo en la ecuación original:
+
+\[
+\sin(0.921875)\approx 0.79690
+\]
+\[
+(0.921875)^3\approx 0.78362
+\]
+
+La diferencia es:
+\[
+0.79690-0.78362=0.01328
+\]
+
+Como la diferencia es pequeña, la aproximación es aceptable.
+
+La raíz más precisa es aproximadamente:
+\[
+x\approx 0.92863
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsF}{%
+Determine la raíz real de
+\[
+\ln(x)=0.7
+\]
+\begin{enumerate}[a)]
+\item Gráficamente.
+\item Empleando tres iteraciones en el método de bisección con los valores iniciales \(x_l=0.5\) y \(x_u=2\).
+\item Usando tres iteraciones del método de la falsa posición con los mismos valores iniciales.
+\end{enumerate}
+
+\begin{solution}
+Reescribimos la ecuación como:
+\[
+f(x)=\ln(x)-0.7
+\]
+
+\textbf{a) Solución analítica y gráfica}
+
+Despejando:
+\[
+x=e^{0.7}\approx 2.01375
+\]
+
+Por tanto, la raíz real es:
+\[
+x\approx 2.01375
+\]
+
+\textbf{Observación importante}
+
+Con los valores dados en el enunciado:
+\[
+x_l=0.5,\qquad x_u=2
+\]
+se tiene:
+\[
+f(0.5)=\ln(0.5)-0.7\approx -1.39315
+\]
+\[
+f(2)=\ln(2)-0.7\approx -0.00685
+\]
+
+Ambos son negativos, por lo que \([0.5,2]\) \textbf{no encierra la raíz}.  
+Para poder aplicar bisección y falsa posición correctamente, es necesario tomar un valor superior mayor que la raíz, por ejemplo:
+\[
+x_u=2.5
+\]
+
+A continuación se desarrolla el procedimiento corrigiendo el extremo superior a \(2.5\).
+
+\textbf{b) Bisección con \(x_l=0.5\), \(x_u=2.5\)}
+
+\textbf{Iteración 1}
+\[
+x_r=\frac{0.5+2.5}{2}=1.5
+\]
+\[
+f(1.5)=\ln(1.5)-0.7\approx -0.29453
+\]
+
+Nuevo intervalo:
+\[
+[1.5,2.5]
+\]
+
+\textbf{Iteración 2}
+\[
+x_r=2.0
+\]
+\[
+f(2.0)\approx -0.00685
+\]
+
+Nuevo intervalo:
+\[
+[2.0,2.5]
+\]
+
+\[
+\varepsilon_a=\left|\frac{2.0-1.5}{2.0}\right|100=25\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_r=2.25
+\]
+\[
+f(2.25)=\ln(2.25)-0.7\approx 0.11093
+\]
+
+Nuevo intervalo:
+\[
+[2.0,2.25]
+\]
+
+\[
+\varepsilon_a=\left|\frac{2.25-2.0}{2.25}\right|100=11.11\%
+\]
+
+\textbf{Resultado tras tres iteraciones:}
+\[
+x\approx 2.25
+\]
+
+\textbf{c) Falsa posición con \(x_l=0.5\), \(x_u=2.5\)}
+
+\textbf{Iteración 1}
+\[
+x_r\approx 2.23122
+\]
+\[
+f(2.23122)\approx 0.10255
+\]
+
+\textbf{Iteración 2}
+\[
+x_r\approx 2.11252
+\]
+\[
+f(2.11252)\approx 0.04788
+\]
+
+\[
+\varepsilon_a\approx 5.62\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_r\approx 2.05894
+\]
+\[
+f(2.05894)\approx 0.02219
+\]
+
+\[
+\varepsilon_a\approx 2.60\%
+\]
+
+\textbf{Resultado tras tres iteraciones:}
+\[
+x\approx 2.05894
+\]
+
+Comparando con la solución exacta:
+\[
+x=e^{0.7}\approx 2.01375
+\]
+la falsa posición ofrece una mejor aproximación en tres iteraciones.
+
+\end{solution}
+}
+\newcommand{\closedRootsG}{%
+Determine la raíz real de
+\[
+f(x)=\frac{0.8-0.3x}{x}
+\]
+\begin{enumerate}[a)]
+\item Analíticamente.
+\item Gráficamente.
+\item Empleando tres iteraciones del método de la falsa posición, con valores iniciales \(x_l=1\) y \(x_u=3\). Calcule el error aproximado \(\varepsilon_a\) y el error verdadero \(\varepsilon_t\) en cada iteración. ¿Hay algún problema con el resultado?
+\end{enumerate}
+
+\begin{solution}
+\textbf{a) Solución analítica}
+
+Para hallar la raíz:
+\[
+\frac{0.8-0.3x}{x}=0
+\]
+
+Una fracción es cero cuando su numerador es cero, entonces:
+\[
+0.8-0.3x=0
+\]
+\[
+0.3x=0.8
+\]
+\[
+x=\frac{0.8}{0.3}=\frac{8}{3}\approx 2.66667
+\]
+
+\textbf{b) Método gráfico}
+
+La función presenta una intersección con el eje \(x\) en:
+\[
+x\approx 2.66667
+\]
+
+\textbf{c) Método de falsa posición}
+
+Tomamos:
+\[
+f(1)=\frac{0.8-0.3(1)}{1}=0.5
+\]
+\[
+f(3)=\frac{0.8-0.9}{3}=-0.03333
+\]
+
+Como hay cambio de signo, existe raíz en \([1,3]\).
+
+\textbf{Iteración 1}
+
+\[
+x_r=3-\frac{-0.03333(1-3)}{0.5-(-0.03333)}=2.875
+\]
+
+\[
+f(2.875)\approx -0.02174
+\]
+
+Error verdadero:
+\[
+\varepsilon_t=\left|\frac{2.66667-2.875}{2.66667}\right|100\approx 7.81\%
+\]
+
+\textbf{Iteración 2}
+
+Ahora el intervalo es \([1,\,2.875]\).
+
+\[
+x_r\approx 2.796875
+\]
+
+\[
+f(2.796875)\approx -0.01397
+\]
+
+\[
+\varepsilon_a=\left|\frac{2.796875-2.875}{2.796875}\right|100\approx 2.793\%
+\]
+
+\[
+\varepsilon_t=\left|\frac{2.66667-2.796875}{2.66667}\right|100\approx 4.88\%
+\]
+
+\textbf{Iteración 3}
+
+Intervalo:
+\[
+[1,\,2.796875]
+\]
+
+\[
+x_r\approx 2.748046875
+\]
+
+\[
+f(2.748046875)\approx -0.00888
+\]
+
+\[
+\varepsilon_a=\left|\frac{2.748046875-2.796875}{2.748046875}\right|100\approx 1.777\%
+\]
+
+\[
+\varepsilon_t=\left|\frac{2.66667-2.748046875}{2.66667}\right|100\approx 3.05\%
+\]
+
+\textbf{Conclusión}
+
+La raíz exacta es:
+\[
+x=\frac{8}{3}\approx 2.66667
+\]
+
+\textbf{Problema observado:} el método converge lentamente porque la función tiene la variable \(x\) en el denominador, lo que genera una forma no lineal que sesga la recta secante del método de falsa posición. En este caso, la solución analítica es inmediata y más conveniente.
+
+\end{solution}
+}
+\newcommand{\closedRootsH}{%
+Calcule la raíz cuadrada positiva de \(18\) usando el método de la falsa posición con \(\varepsilon_s=0.5\%\). Emplee como valores iniciales \(x_l=4\) y \(x_u=5\).
+
+\begin{solution}
+La raíz buscada satisface:
+\[
+x^2=18
+\]
+
+Definimos:
+\[
+f(x)=x^2-18
+\]
+
+Con los extremos:
+\[
+f(4)=16-18=-2
+\]
+\[
+f(5)=25-18=7
+\]
+
+Como:
+\[
+f(4)<0,\qquad f(5)>0
+\]
+la raíz está en \([4,5]\).
+
+\textbf{Iteración 1}
+
+\[
+x_r=5-\frac{7(4-5)}{-2-7}
+=5-\frac{-7}{-9}
+=5-0.77778
+=4.22222
+\]
+
+\[
+f(4.22222)=4.22222^2-18\approx -0.17284
+\]
+
+Nuevo intervalo:
+\[
+[4.22222,5]
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_r=5-\frac{7(4.22222-5)}{-0.17284-7}
+\approx 4.24096
+\]
+
+\[
+f(4.24096)\approx -0.01423
+\]
+
+\[
+\varepsilon_a=\left|\frac{4.24096-4.22222}{4.24096}\right|100\approx 0.442\%
+\]
+
+Como:
+\[
+0.442\%<0.5\%
+\]
+se detiene el procedimiento.
+
+\textbf{Resultado:}
+\[
+\sqrt{18}\approx 4.24096
+\]
+
+Valor verdadero:
+\[
+\sqrt{18}\approx 4.24264
+\]
+
+La aproximación obtenida es bastante buena.
+
+\end{solution}
+}
+\newcommand{\closedRootsI}{%
+Encuentre la raíz positiva más pequeña de la función
+\[
+x^2\cos(\sqrt{x})=5
+\]
+usando el método de la falsa posición. Para localizar el intervalo en donde se encuentra la raíz, grafique primero esta función para valores de \(x\) entre \(0\) y \(5\). Realice el cálculo hasta que \(\varepsilon_a<1\%\). Compruebe su respuesta final sustituyéndola en la función original.
+
+\begin{solution}
+Llevamos el problema a la forma:
+\[
+f(x)=x^2\cos(\sqrt{x})-5
+\]
+
+\textbf{Observación importante}
+
+Al analizar la función en el intervalo pedido \(0\le x\le 5\), se obtiene:
+
+\[
+f(0)=-5
+\]
+
+y además, en ese intervalo, la expresión \(x^2\cos(\sqrt{x})\) no alcanza el valor \(5\). Por tanto, \textbf{no se observa una raíz positiva en el intervalo \(0\le x\le 5\)}.
+
+De hecho, en ese intervalo:
+\[
+x^2\cos(\sqrt{x})<5
+\]
+por lo que:
+\[
+f(x)<0
+\]
+
+\textbf{Conclusión}
+
+Con el enunciado tal como aparece en la imagen, \textbf{hay una inconsistencia}: la gráfica en \(0\le x\le 5\) no permite localizar una raíz positiva de esa ecuación.
+
+Por ello, antes de aplicar falsa posición, se debe verificar el enunciado original. Es posible que exista un error de impresión en la función, por ejemplo en alguno de estos elementos:
+
+\begin{itemize}
+\item el término \(x^2\),
+\item el argumento del coseno,
+\item el valor del lado derecho,
+\item o la presencia de un valor absoluto.
+\end{itemize}
+
+\textbf{Recomendación docente}
+
+No conviene resolver numéricamente este ejercicio hasta confirmar el enunciado original, porque el intervalo pedido no encierra ninguna raíz real positiva de la función mostrada en la imagen.
+
+\end{solution}
+}
+\newcommand{\closedRootsJ}{%
+Encuentre la raíz positiva de
+\[
+f(x)=x^4-8x^3-35x^2+450x-1001
+\]
+utilizando el método de la falsa posición. Tome \(x_l=4\) y \(x_u=6\), y ejecute cinco iteraciones. Calcule los errores aproximado y verdadero en cada iteración, con base en que la raíz verdadera es \(x_t=5.60979\). Emplee una gráfica para explicar sus resultados.
+
+\begin{solution}
+Se tiene:
+\[
+f(x)=x^4-8x^3-35x^2+450x-1001
+\]
+
+Evaluamos extremos:
+\[
+f(4)=256-512-560+1800-1001=-17
+\]
+\[
+f(6)=1296-1728-1260+2700-1001=7
+\]
+
+Como:
+\[
+f(4)<0,\qquad f(6)>0
+\]
+la raíz está en \([4,6]\).
+
+\textbf{Iteración 1}
+
+\[
+x_r=6-\frac{7(4-6)}{-17-7}
+=6-\frac{-14}{-24}
+=6-0.58333
+=5.41667
+\]
+
+\[
+f(5.41667)\approx -0.96986
+\]
+
+\[
+\varepsilon_t=\left|\frac{5.60979-5.41667}{5.60979}\right|100\approx 3.443\%
+\]
+
+\textbf{Iteración 2}
+
+Nuevo intervalo:
+\[
+[5.41667,6]
+\]
+
+\[
+x_r\approx 5.48765
+\]
+
+\[
+f(5.48765)\approx -0.74088
+\]
+
+\[
+\varepsilon_a=\left|\frac{5.48765-5.41667}{5.48765}\right|100\approx 1.294\%
+\]
+
+\[
+\varepsilon_t=\left|\frac{5.60979-5.48765}{5.60979}\right|100\approx 2.177\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_r\approx 5.53669
+\]
+
+\[
+f(5.53669)\approx -0.50218
+\]
+
+\[
+\varepsilon_a\approx 0.886\%
+\]
+
+\[
+\varepsilon_t\approx 1.303\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+x_r\approx 5.56770
+\]
+
+\[
+f(5.56770)\approx -0.31201
+\]
+
+\[
+\varepsilon_a\approx 0.557\%
+\]
+
+\[
+\varepsilon_t\approx 0.750\%
+\]
+
+\textbf{Iteración 5}
+
+\[
+x_r\approx 5.58615
+\]
+
+\[
+f(5.58615)\approx -0.18321
+\]
+
+\[
+\varepsilon_a\approx 0.330\%
+\]
+
+\[
+\varepsilon_t\approx 0.421\%
+\]
+
+\textbf{Resumen}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Iteración & \(x_r\) & \(\varepsilon_a(\%)\) & \(\varepsilon_t(\%)\) \\
+\hline
+1 & 5.41667 & --- & 3.443 \\
+2 & 5.48765 & 1.294 & 2.177 \\
+3 & 5.53669 & 0.886 & 1.303 \\
+4 & 5.56770 & 0.557 & 0.750 \\
+5 & 5.58615 & 0.330 & 0.421 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Conclusión}
+
+Después de cinco iteraciones:
+\[
+x\approx 5.58615
+\]
+
+y se observa convergencia hacia la raíz verdadera:
+\[
+x_t=5.60979
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsK}{%
+Determine la raíz real de
+\[
+x^5=80
+\]
+
+\begin{solution}
+Llevamos la ecuación a la forma:
+\[
+f(x)=x^5-80
+\]
+
+La raíz real es:
+\[
+x=\sqrt[5]{80}
+\]
+
+Calculando:
+\[
+x\approx 2.40225
+\]
+
+Verificación:
+\[
+(2.40225)^5 \approx 80
+\]
+
+Por tanto, la raíz real de la ecuación es:
+\[
+\boxed{x\approx 2.40225}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsL}{%
+Dada la función
+\[
+f(x)=-2x^5-1.5x^4+10x+2
+\]
+use el método de la bisección para determinar el máximo de esta función. Haga elecciones iniciales de \(x_l=0\) y \(x_u=1\), y realice iteraciones hasta que el error relativo aproximado sea menor que \(5\%\).
+
+\begin{solution}
+Para localizar un máximo, se debe resolver:
+\[
+f'(x)=0
+\]
+
+La derivada es:
+\[
+f'(x)=-10x^4-6x^3+10
+\]
+
+Definimos:
+\[
+g(x)=-10x^4-6x^3+10
+\]
+
+Evaluamos en los extremos:
+
+\[
+g(0)=10>0
+\]
+\[
+g(1)=-10-6+10=-6<0
+\]
+
+Como hay cambio de signo en \([0,1]\), existe una raíz de \(g(x)\) en ese intervalo, que corresponde al punto crítico buscado.
+
+\textbf{Iteración 1}
+\[
+x_r=\frac{0+1}{2}=0.5
+\]
+\[
+g(0.5)=-10(0.5)^4-6(0.5)^3+10=8.625
+\]
+
+Nuevo intervalo:
+\[
+[0.5,1]
+\]
+
+\textbf{Iteración 2}
+\[
+x_r=\frac{0.5+1}{2}=0.75
+\]
+\[
+g(0.75)=4.30469
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.75-0.5}{0.75}\right|100=33.33\%
+\]
+
+Nuevo intervalo:
+\[
+[0.75,1]
+\]
+
+\textbf{Iteración 3}
+\[
+x_r=\frac{0.75+1}{2}=0.875
+\]
+\[
+g(0.875)=0.11865
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.875-0.75}{0.875}\right|100=14.29\%
+\]
+
+Nuevo intervalo:
+\[
+[0.875,1]
+\]
+
+\textbf{Iteración 4}
+\[
+x_r=\frac{0.875+1}{2}=0.9375
+\]
+\[
+g(0.9375)=-2.66861
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.9375-0.875}{0.9375}\right|100=6.67\%
+\]
+
+Nuevo intervalo:
+\[
+[0.875,0.9375]
+\]
+
+\textbf{Iteración 5}
+\[
+x_r=\frac{0.875+0.9375}{2}=0.90625
+\]
+\[
+g(0.90625)=-1.21092
+\]
+
+\[
+\varepsilon_a=\left|\frac{0.90625-0.9375}{0.90625}\right|100=3.45\%
+\]
+
+Como:
+\[
+3.45\%<5\%
+\]
+se detiene el proceso.
+
+\textbf{Resultado:}
+\[
+x_{\max}\approx 0.90625
+\]
+
+El valor más preciso del punto crítico es aproximadamente:
+\[
+x_{\max}\approx 0.87791
+\]
+
+Como \(f'(x)\) cambia de positivo a negativo, ese punto corresponde a un \textbf{máximo}.
+
+\end{solution}
+}
+\newcommand{\closedRootsM}{%
+La velocidad de un paracaidista que cae está dada por
+\[
+v=\frac{gm}{c}\left(1-e^{-ct/m}\right)
+\]
+donde \(g=9.81\ \mathrm{m/s^2}\). Para un paracaidista con coeficiente de resistencia \(c=15\ \mathrm{kg/s}\), calcule la masa \(m\) de modo que la velocidad sea \(v=36\ \mathrm{m/s}\) en \(t=10\ \mathrm{s}\). Utilice el método de la falsa posición para determinar \(m\) a un nivel de \( \varepsilon_s=0.1\%\).
+
+\begin{solution}
+Se desea resolver:
+\[
+36=\frac{9.81m}{15}\left(1-e^{-150/m}\right)
+\]
+
+Definimos:
+\[
+f(m)=\frac{9.81m}{15}\left(1-e^{-150/m}\right)-36
+\]
+
+Se escoge un intervalo razonable:
+\[
+m_l=50,\qquad m_u=60
+\]
+
+Evaluamos:
+\[
+f(50)\approx -4.92804
+\]
+\[
+f(60)\approx 0.01898
+\]
+
+Como hay cambio de signo, existe una raíz en \([50,60]\).
+
+\textbf{Iteración 1}
+
+\[
+m_r=m_u-\frac{f(m_u)(m_l-m_u)}{f(m_l)-f(m_u)}
+\]
+
+\[
+m_r\approx 59.96162
+\]
+
+\[
+f(59.96162)\approx 0.00109
+\]
+
+Nuevo intervalo:
+\[
+[50,\ 59.96162]
+\]
+
+\textbf{Iteración 2}
+
+\[
+m_r\approx 59.95941
+\]
+
+\[
+f(59.95941)\approx 0.000063
+\]
+
+\[
+\varepsilon_a=\left|\frac{59.95941-59.96162}{59.95941}\right|100\approx 0.00368\%
+\]
+
+Como:
+\[
+0.00368\%<0.1\%
+\]
+se detiene el proceso.
+
+\textbf{Resultado:}
+\[
+\boxed{m\approx 59.96\ \mathrm{kg}}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsN}{%
+Use bisección para determinar el coeficiente de resistencia necesario para que un paracaidista de \(82\ \mathrm{kg}\) tenga una velocidad de \(36\ \mathrm{m/s}\) después de \(4\ \mathrm{s}\) de caída libre. Use \(g=9.81\ \mathrm{m/s^2}\). Comience con valores iniciales \(c_l=3\) y \(c_u=5\), e itere hasta que el error relativo aproximado sea menor que \(2\%\).
+
+\begin{solution}
+La ecuación a resolver es:
+\[
+36=\frac{gm}{c}\left(1-e^{-ct/m}\right)
+\]
+
+Sustituyendo \(g=9.81\), \(m=82\), \(t=4\):
+
+\[
+36=\frac{9.81(82)}{c}\left(1-e^{-4c/82}\right)
+\]
+
+Definimos:
+\[
+f(c)=\frac{9.81(82)}{c}\left(1-e^{-4c/82}\right)-36
+\]
+
+Evaluamos extremos:
+\[
+f(3)\approx 0.50386
+\]
+\[
+f(5)\approx -1.17892
+\]
+
+Como:
+\[
+f(3)>0,\qquad f(5)<0
+\]
+hay una raíz en \([3,5]\).
+
+\textbf{Iteración 1}
+\[
+c_r=\frac{3+5}{2}=4
+\]
+\[
+f(4)\approx -0.35099
+\]
+
+Nuevo intervalo:
+\[
+[3,4]
+\]
+
+\textbf{Iteración 2}
+\[
+c_r=\frac{3+4}{2}=3.5
+\]
+\[
+f(3.5)\approx 0.07301
+\]
+
+\[
+\varepsilon_a=\left|\frac{3.5-4}{3.5}\right|100=14.29\%
+\]
+
+Nuevo intervalo:
+\[
+[3.5,4]
+\]
+
+\textbf{Iteración 3}
+\[
+c_r=3.75
+\]
+\[
+f(3.75)\approx -0.13983
+\]
+
+\[
+\varepsilon_a=\left|\frac{3.75-3.5}{3.75}\right|100=6.67\%
+\]
+
+Nuevo intervalo:
+\[
+[3.5,3.75]
+\]
+
+\textbf{Iteración 4}
+\[
+c_r=3.625
+\]
+\[
+f(3.625)\approx -0.03362
+\]
+
+\[
+\varepsilon_a=\left|\frac{3.625-3.75}{3.625}\right|100=3.45\%
+\]
+
+Nuevo intervalo:
+\[
+[3.5,3.625]
+\]
+
+\textbf{Iteración 5}
+\[
+c_r=3.5625
+\]
+\[
+f(3.5625)\approx 0.01964
+\]
+
+\[
+\varepsilon_a=\left|\frac{3.5625-3.625}{3.5625}\right|100=1.75\%
+\]
+
+Como:
+\[
+1.75\%<2\%
+\]
+se detiene.
+
+\textbf{Resultado:}
+\[
+\boxed{c\approx 3.5625\ \mathrm{kg/s}}
+\]
+
+El valor más preciso es aproximadamente:
+\[
+c\approx 3.58553\ \mathrm{kg/s}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsO}{%
+La velocidad del agua descargada desde un tanque cilíndrico a través de un tubo largo se calcula como
+\[
+v=\sqrt{2gH}\tanh\left(\frac{\sqrt{2gH}}{2L}\,t\right)
+\]
+donde \(g=9.81\ \mathrm{m/s^2}\), \(H=\) carga hidrostática inicial, \(L=\) longitud del tubo y \(t=\) tiempo transcurrido. Determine la carga hidrostática necesaria para obtener \(v=5\ \mathrm{m/s}\) en un tubo de longitud \(L=4\ \mathrm{m}\), usando \(t=2.5\ \mathrm{s}\):
+\begin{enumerate}[a)]
+\item Gráficamente.
+\item Por bisección.
+\item Por falsa posición.
+\end{enumerate}
+Use \(x_l=0\), \(x_u=2\) y \(\varepsilon_s=1\%\).
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/P5_15.png}
+ %   \caption{Enter Caption}
+  %  \label{fig:placeholder}
+\end{figure}
+\begin{solution}
+Se define la función:
+\[
+f(H)=\sqrt{2(9.81)H}\tanh\left(\frac{\sqrt{2(9.81)H}}{2(4)}(2.5)\right)-5
+\]
+
+\textbf{a) Método gráfico}
+
+Evaluando:
+\[
+f(0)=-5
+\]
+\[
+f(2)\approx 0.338
+\]
+
+Por tanto, la raíz está entre \(0\) y \(2\). Gráficamente se observa cerca de:
+\[
+H\approx 1.4\ \mathrm{m}
+\]
+
+\textbf{b) Método de bisección}
+
+\textbf{Iteración 1}
+\[
+H_r=\frac{0+2}{2}=1
+\]
+\[
+f(1)\approx -0.873
+\]
+
+Nuevo intervalo:
+\[
+[1,2]
+\]
+
+\textbf{Iteración 2}
+\[
+H_r=1.5
+\]
+\[
+f(1.5)\approx 0.052
+\]
+
+\[
+\varepsilon_a=\left|\frac{1.5-1}{1.5}\right|100=33.33\%
+\]
+
+Nuevo intervalo:
+\[
+[1,1.5]
+\]
+
+\textbf{Iteración 3}
+\[
+H_r=1.25
+\]
+\[
+f(1.25)\approx -0.390
+\]
+
+\[
+\varepsilon_a=20.00\%
+\]
+
+Nuevo intervalo:
+\[
+[1.25,1.5]
+\]
+
+\textbf{Iteración 4}
+\[
+H_r=1.375
+\]
+\[
+f(1.375)\approx -0.165
+\]
+
+\[
+\varepsilon_a=9.09\%
+\]
+
+Nuevo intervalo:
+\[
+[1.375,1.5]
+\]
+
+\textbf{Iteración 5}
+\[
+H_r=1.4375
+\]
+\[
+f(1.4375)\approx -0.055
+\]
+
+\[
+\varepsilon_a=4.35\%
+\]
+
+Nuevo intervalo:
+\[
+[1.4375,1.5]
+\]
+
+\textbf{Iteración 6}
+\[
+H_r=1.46875
+\]
+\[
+f(1.46875)\approx -0.0014
+\]
+
+\[
+\varepsilon_a=2.13\%
+\]
+
+Nuevo intervalo:
+\[
+[1.46875,1.5]
+\]
+
+\textbf{Iteración 7}
+\[
+H_r=1.484375
+\]
+\[
+f(1.484375)\approx 0.0254
+\]
+
+\[
+\varepsilon_a=1.05\%
+\]
+
+Nuevo intervalo:
+\[
+[1.46875,1.484375]
+\]
+
+\textbf{Iteración 8}
+\[
+H_r=1.4765625
+\]
+\[
+f(1.4765625)\approx 0.0120
+\]
+
+\[
+\varepsilon_a=0.529\%
+\]
+
+Como:
+\[
+0.529\%<1\%
+\]
+se detiene.
+
+\textbf{Resultado por bisección:}
+\[
+\boxed{H\approx 1.47656\ \mathrm{m}}
+\]
+
+\textbf{c) Método de falsa posición}
+
+Con \(H_l=0\) y \(H_u=2\):
+
+\textbf{Iteración 1}
+\[
+H_r\approx 1.8734
+\]
+
+\textbf{Iteración 2}
+\[
+H_r\approx 1.5264,\qquad \varepsilon_a\approx 22.74\%
+\]
+
+\textbf{Iteración 3}
+\[
+H_r\approx 1.4776,\qquad \varepsilon_a\approx 3.30\%
+\]
+
+\textbf{Iteración 4}
+\[
+H_r\approx 1.4749,\qquad \varepsilon_a\approx 0.183\%
+\]
+
+Como:
+\[
+0.183\%<1\%
+\]
+se detiene.
+
+\textbf{Resultado por falsa posición:}
+\[
+\boxed{H\approx 1.4749\ \mathrm{m}}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsP}{%
+Por un canal trapezoidal fluye agua a una tasa de
+\[
+Q=20\ \mathrm{m^3/s}
+\]
+La profundidad crítica \(y\) satisface:
+\[
+0=1-\frac{Q^2}{gA_c^3}B
+\]
+donde \(g=9.81\ \mathrm{m/s^2}\), \(A_c\) es el área de la sección transversal y \(B\) es el ancho del canal en la superficie. Para este caso:
+\[
+B=3+y
+\]
+\[
+A_c=3y+\frac{y^2}{2}
+\]
+
+Resuelva para la profundidad crítica con:
+\begin{enumerate}[a)]
+\item método gráfico,
+\item bisección,
+\item falsa posición.
+\end{enumerate}
+Use \(y_l=0.5\), \(y_u=2.5\), y detenga cuando \(\varepsilon_a<1\%\) o cuando el número de iteraciones supere 10.
+
+\begin{solution}
+La función es:
+\[
+f(y)=1-\frac{20^2}{9.81\left(3y+\frac{y^2}{2}\right)^3}(3+y)
+\]
+
+\textbf{a) Método gráfico}
+
+Evaluando:
+\[
+f(0.5)\approx -32.258
+\]
+\[
+f(2.5)\approx 0.813
+\]
+
+Existe una raíz en \([0.5,2.5]\). Gráficamente:
+\[
+y\approx 1.5\ \mathrm{m}
+\]
+
+\textbf{b) Bisección}
+
+\textbf{Iteración 1}
+\[
+y_r=1.5,\qquad f(1.5)\approx -0.03095
+\]
+
+Nuevo intervalo:
+\[
+[1.5,2.5]
+\]
+
+\textbf{Iteración 2}
+\[
+y_r=2.0,\qquad f(2.0)\approx 0.60181
+\]
+\[
+\varepsilon_a=25.0\%
+\]
+
+Nuevo intervalo:
+\[
+[1.5,2.0]
+\]
+
+\textbf{Iteración 3}
+\[
+y_r=1.75,\qquad f(1.75)\approx 0.37891
+\]
+\[
+\varepsilon_a=14.29\%
+\]
+
+Nuevo intervalo:
+\[
+[1.5,1.75]
+\]
+
+\textbf{Iteración 4}
+\[
+y_r=1.625,\qquad f(1.625)\approx 0.20693
+\]
+\[
+\varepsilon_a=7.69\%
+\]
+
+Nuevo intervalo:
+\[
+[1.5,1.625]
+\]
+
+\textbf{Iteración 5}
+\[
+y_r=1.5625,\qquad f(1.5625)\approx 0.09796
+\]
+\[
+\varepsilon_a=4.00\%
+\]
+
+Nuevo intervalo:
+\[
+[1.5,1.5625]
+\]
+
+\textbf{Iteración 6}
+\[
+y_r=1.53125,\qquad f(1.53125)\approx 0.03626
+\]
+\[
+\varepsilon_a=2.04\%
+\]
+
+Nuevo intervalo:
+\[
+[1.5,1.53125]
+\]
+
+\textbf{Iteración 7}
+\[
+y_r=1.515625,\qquad f(1.515625)\approx 0.00338
+\]
+\[
+\varepsilon_a=1.03\%
+\]
+
+Nuevo intervalo:
+\[
+[1.5,1.515625]
+\]
+
+\textbf{Iteración 8}
+\[
+y_r=1.5078125,\qquad f(1.5078125)\approx -0.01360
+\]
+\[
+\varepsilon_a=0.518\%
+\]
+
+Como:
+\[
+0.518\%<1\%
+\]
+se detiene.
+
+\textbf{Resultado por bisección:}
+\[
+\boxed{y\approx 1.50781\ \mathrm{m}}
+\]
+
+\textbf{c) Falsa posición}
+
+Con \(y_l=0.5\), \(y_u=2.5\), las iteraciones resultan:
+
+\[
+y_1\approx 2.45083
+\]
+\[
+y_2\approx 2.40363,\qquad \varepsilon_a\approx 1.964\%
+\]
+\[
+y_3\approx 2.35834,\qquad \varepsilon_a\approx 1.920\%
+\]
+\[
+y_4\approx 2.31492,\qquad \varepsilon_a\approx 1.876\%
+\]
+\[
+y_5\approx 2.27331,\qquad \varepsilon_a\approx 1.830\%
+\]
+\[
+y_6\approx 2.23347,\qquad \varepsilon_a\approx 1.784\%
+\]
+\[
+y_7\approx 2.19534,\qquad \varepsilon_a\approx 1.737\%
+\]
+\[
+y_8\approx 2.15888,\qquad \varepsilon_a\approx 1.689\%
+\]
+\[
+y_9\approx 2.12404,\qquad \varepsilon_a\approx 1.640\%
+\]
+\[
+y_{10}\approx 2.09077,\qquad \varepsilon_a\approx 1.591\%
+\]
+
+Después de 10 iteraciones, el criterio no se cumple todavía.
+
+\textbf{Comentario:} la falsa posición converge muy lentamente en este problema debido al fuerte desbalance de magnitudes entre los valores de la función en los extremos del intervalo.
+
+\end{solution}
+}
+\newcommand{\closedRootsQ}{%
+Suponga que está diseñando un tanque esférico para almacenar agua. El volumen de líquido que puede contener se calcula con:
+\[
+V=\pi h^2\frac{(3R-h)}{3}
+\]
+donde \(V=\) volumen \((\mathrm{m^3})\), \(h=\) profundidad del agua en el tanque \((\mathrm{m})\), y \(R=\) radio del tanque \((\mathrm{m})\).
+
+Si \(R=3\ \mathrm{m}\), ¿a qué profundidad debe llenarse el tanque para que contenga \(30\ \mathrm{m^3}\)? Haga tres iteraciones con el método de la falsa posición. Use valores iniciales \(0\) y \(R\), y determine el error relativo aproximado después de cada iteración.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/P5_17.png}
+    %\caption{Enter Caption}
+    %\label{fig:placeholder}
+\end{figure}
+\begin{solution}
+Se desea resolver:
+\[
+30=\pi h^2\frac{(9-h)}{3}
+\]
+
+Definimos:
+\[
+f(h)=\pi h^2\frac{(9-h)}{3}-30
+\]
+
+Evaluamos extremos:
+\[
+f(0)=-30
+\]
+\[
+f(3)=\pi(9)\frac{6}{3}-30=18\pi-30\approx 26.55
+\]
+
+Existe una raíz en \([0,3]\).
+
+\textbf{Iteración 1}
+
+\[
+h_r=3-\frac{26.55(0-3)}{-30-26.55}\approx 1.59155
+\]
+
+\[
+f(1.59155)\approx -10.3485
+\]
+
+\textbf{Iteración 2}
+
+Nuevo intervalo:
+\[
+[1.59155,3]
+\]
+
+\[
+h_r\approx 1.98658
+\]
+
+\[
+f(1.98658)\approx -1.01531
+\]
+
+\[
+\varepsilon_a=\left|\frac{1.98658-1.59155}{1.98658}\right|100\approx 19.88\%
+\]
+
+\textbf{Iteración 3}
+
+Nuevo intervalo:
+\[
+[1.98658,3]
+\]
+
+\[
+h_r\approx 2.02390
+\]
+
+\[
+f(2.02390)\approx -0.07591
+\]
+
+\[
+\varepsilon_a=\left|\frac{2.02390-1.98658}{2.02390}\right|100\approx 1.84\%
+\]
+
+\textbf{Resultado después de tres iteraciones:}
+\[
+\boxed{h\approx 2.02390\ \mathrm{m}}
+\]
+
+La solución más precisa es:
+\[
+h\approx 2.02691\ \mathrm{m}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsR}{%
+La concentración de saturación de oxígeno disuelto en agua dulce se calcula mediante:
+\[
+\ln o_f=-139.34411+\frac{1.575701\times 10^5}{T_a}
+-\frac{6.642308\times 10^7}{T_a^2}
++\frac{1.243800\times 10^{10}}{T_a^3}
+-\frac{8.621949\times 10^{11}}{T_a^4}
+\]
+donde \(o_f\) está en \(\mathrm{mg/L}\) y \(T_a=T+273.15\), con \(T\) en \(^\circ\mathrm{C}\).
+
+\begin{enumerate}[a)]
+\item Si los valores iniciales son \(0^\circ\mathrm{C}\) y \(40^\circ\mathrm{C}\), ¿cuántas iteraciones de bisección se requieren para determinar la temperatura con error absoluto de \(0.05^\circ\mathrm{C}\)?
+\item Determine \(T\) para \(o_f=8,\ 10,\ 12\ \mathrm{mg/L}\), usando bisección con error absoluto de \(0.05^\circ\mathrm{C}\).
+\end{enumerate}
+
+\begin{solution}
+\textbf{a) Número de iteraciones}
+
+El intervalo inicial es:
+\[
+[0,40]
+\]
+
+Para bisección:
+\[
+\frac{x_u-x_l}{2^n}<0.05
+\]
+
+Entonces:
+\[
+\frac{40}{2^n}<0.05
+\]
+\[
+2^n>800
+\]
+\[
+n>\log_2(800)\approx 9.64
+\]
+
+Por tanto, se requieren:
+\[
+\boxed{10\ \text{iteraciones}}
+\]
+
+\textbf{b) Cálculo de la temperatura}
+
+Se define:
+\[
+f(T)=o_f(T)-o_{f,\text{dado}}
+\]
+
+usando:
+\[
+o_f(T)=\exp\left(
+-139.34411+\frac{1.575701\times 10^5}{T_a}
+-\frac{6.642308\times 10^7}{T_a^2}
++\frac{1.243800\times 10^{10}}{T_a^3}
+-\frac{8.621949\times 10^{11}}{T_a^4}
+\right)
+\]
+
+con \(T_a=T+273.15\).
+
+Aplicando bisección en \([0,40]\), con error absoluto menor que \(0.05^\circ\mathrm{C}\), se obtiene:
+
+\[
+o_f=8\ \mathrm{mg/L}\quad \Longrightarrow \quad T\approx 26.7578^\circ\mathrm{C}
+\]
+
+\[
+o_f=10\ \mathrm{mg/L}\quad \Longrightarrow \quad T\approx 15.3516^\circ\mathrm{C}
+\]
+
+\[
+o_f=12\ \mathrm{mg/L}\quad \Longrightarrow \quad T\approx 7.4609^\circ\mathrm{C}
+\]
+
+\textbf{Resultados finales}
+
+\[
+\boxed{T\approx 26.76^\circ\mathrm{C}\quad \text{para}\quad o_f=8}
+\]
+
+\[
+\boxed{T\approx 15.35^\circ\mathrm{C}\quad \text{para}\quad o_f=10}
+\]
+
+\[
+\boxed{T\approx 7.46^\circ\mathrm{C}\quad \text{para}\quad o_f=12}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsS}{%
+De acuerdo con el principio de Arquímedes, la fuerza de flotación es igual al peso del volumen desplazado por un cuerpo sumergido en un líquido. Para la esfera de la figura, use bisección para determinar la altura de la porción superior que queda por encima del agua.
+
+Use:
+\[
+r=1\ \mathrm{m},\qquad \rho_s=200\ \mathrm{kg/m^3},\qquad \rho_w=1000\ \mathrm{kg/m^3}
+\]
+
+El volumen de la porción de la esfera por encima del agua está dado por:
+\[
+V=\frac{\pi h^2}{3}(3r-h)
+\]
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/P5_19.png}
+    %\caption{Enter Caption}
+    %\label{fig:placeholder}
+\end{figure}
+\begin{solution}
+El volumen total de la esfera es:
+\[
+V_T=\frac{4}{3}\pi r^3=\frac{4}{3}\pi(1)^3=\frac{4\pi}{3}
+\]
+
+Como la esfera flota:
+\[
+\rho_w V_{\text{sub}}=\rho_s V_T
+\]
+
+Entonces:
+\[
+V_{\text{sub}}=\frac{\rho_s}{\rho_w}V_T=0.2V_T
+\]
+
+Por tanto, el volumen fuera del agua es:
+\[
+V_{\text{sup}}=V_T-V_{\text{sub}}=0.8V_T
+\]
+
+\[
+V_{\text{sup}}=0.8\left(\frac{4\pi}{3}\right)=\frac{3.2\pi}{3}\approx 3.35103
+\]
+
+Debemos resolver:
+\[
+\frac{\pi h^2}{3}(3-h)=3.35103
+\]
+
+Definimos:
+\[
+f(h)=\frac{\pi h^2}{3}(3-h)-3.35103
+\]
+
+Evaluamos:
+\[
+f(1)=-1.25664
+\]
+\[
+f(1.5)=0.18326
+\]
+
+Existe una raíz en \([1,1.5]\).
+
+\textbf{Bisección}
+
+\textbf{Iteración 1}
+\[
+h_r=1.25,\qquad f(1.25)\approx -0.48760
+\]
+
+\textbf{Iteración 2}
+\[
+h_r=1.375,\qquad f(1.375)\approx -0.13376
+\]
+\[
+\varepsilon_a=9.09\%
+\]
+
+\textbf{Iteración 3}
+\[
+h_r=1.4375,\qquad f(1.4375)\approx 0.03012
+\]
+\[
+\varepsilon_a=4.35\%
+\]
+
+\textbf{Iteración 4}
+\[
+h_r=1.40625,\qquad f(1.40625)\approx -0.05058
+\]
+\[
+\varepsilon_a=2.22\%
+\]
+
+\textbf{Iteración 5}
+\[
+h_r=1.421875,\qquad f(1.421875)\approx -0.00991
+\]
+\[
+\varepsilon_a=1.10\%
+\]
+
+\textbf{Iteración 6}
+\[
+h_r=1.4296875,\qquad f(1.4296875)\approx 0.01019
+\]
+\[
+\varepsilon_a=0.546\%
+\]
+
+\textbf{Resultado:}
+\[
+\boxed{h\approx 1.43\ \mathrm{m}}
+\]
+
+El valor más preciso es aproximadamente:
+\[
+h\approx 1.42572\ \mathrm{m}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsT}{%
+
+De acuerdo con el principio de Arquímedes, la fuerza de flotación es igual al peso del volumen desplazado por un cuerpo sumergido en un líquido. pero para el \textit{frustum} de un cono mostrado en la figura, use bisección para determinar la altura de la porción superior que queda por encima del agua, Use:
+\[
+r_1=0.5\ \mathrm{m},\qquad r_2=1\ \mathrm{m},\qquad h=1\ \mathrm{m},
+\]
+\[
+\rho_f=200\ \mathrm{kg/m^3},\qquad \rho_w=1000\ \mathrm{kg/m^3}
+\]
+
+El volumen total del \textit{frustum} es:
+\[
+V=\frac{\pi h}{3}\left(r_1^2+r_2^2+r_1r_2\right)
+\]
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/P5_20.png}
+   % \caption{Enter Caption}
+   % \label{fig:placeholder}
+\end{figure}
+\begin{solution}
+El volumen total del frustum es:
+\[
+V_T=\frac{\pi(1)}{3}\left(0.5^2+1^2+0.5(1)\right)
+\]
+\[
+V_T=\frac{\pi}{3}(0.25+1+0.5)=\frac{1.75\pi}{3}\approx 1.83260\ \mathrm{m^3}
+\]
+
+Como el sólido flota:
+\[
+V_{\text{sub}}=\frac{\rho_f}{\rho_w}V_T=0.2V_T
+\]
+
+Entonces el volumen fuera del agua es:
+\[
+V_{\text{sup}}=0.8V_T\approx 1.46608\ \mathrm{m^3}
+\]
+
+Si \(h_1\) es la altura de la porción superior fuera del agua, por semejanza de triángulos el radio en la línea de agua es:
+\[
+r(h_1)=r_1+\frac{r_2-r_1}{h}h_1
+\]
+
+Como \(r_1=0.5\), \(r_2=1\), \(h=1\):
+\[
+r(h_1)=0.5+0.5h_1
+\]
+
+El volumen del frustum superior es:
+\[
+V(h_1)=\frac{\pi h_1}{3}\left(r_1^2+r(h_1)^2+r_1r(h_1)\right)
+\]
+
+Debemos resolver:
+\[
+V(h_1)=1.46608
+\]
+
+Definimos:
+\[
+f(h_1)=\frac{\pi h_1}{3}\left(0.5^2+(0.5+0.5h_1)^2+0.5(0.5+0.5h_1)\right)-1.46608
+\]
+
+Evaluamos:
+\[
+f(0.875)\approx -0.00215
+\]
+\[
+f(0.9375)\approx 0.17624
+\]
+
+La raíz está cerca de \(0.88\).
+
+\textbf{Bisección}
+
+\textbf{Iteración 1}
+\[
+h_1=0.5,\qquad f(0.5)\approx -0.84430
+\]
+
+\textbf{Iteración 2}
+\[
+h_1=0.75,\qquad f(0.75)\approx -0.32479
+\]
+\[
+\varepsilon_a=33.33\%
+\]
+
+\textbf{Iteración 3}
+\[
+h_1=0.875,\qquad f(0.875)\approx -0.00215
+\]
+\[
+\varepsilon_a=14.29\%
+\]
+
+\textbf{Iteración 4}
+\[
+h_1=0.9375,\qquad f(0.9375)\approx 0.17624
+\]
+\[
+\varepsilon_a=6.67\%
+\]
+
+\textbf{Iteración 5}
+\[
+h_1=0.90625,\qquad f(0.90625)\approx 0.08558
+\]
+\[
+\varepsilon_a=3.45\%
+\]
+
+\textbf{Iteración 6}
+\[
+h_1=0.890625,\qquad f(0.890625)\approx 0.04136
+\]
+\[
+\varepsilon_a=1.75\%
+\]
+
+\textbf{Iteración 7}
+\[
+h_1=0.8828125,\qquad f(0.8828125)\approx 0.01951
+\]
+\[
+\varepsilon_a=0.885\%
+\]
+
+\textbf{Resultado:}
+\[
+\boxed{h_1\approx 0.883\ \mathrm{m}}
+\]
+
+El valor más preciso es:
+\[
+h_1\approx 0.87578\ \mathrm{m}
+\]
+
+\end{solution}
+}
+\newcommand{\closedRootsU}{%
+Integre el algoritmo que se bosquejó en la figura 5.10 en forma de subprograma completo para el método de bisección amigable para el usuario. Entre otras cosas:
+\begin{enumerate}[a)]
+\item Construya enunciados de documentación en el subprograma a fin de identificar lo que se pretende que realice cada sección.
+\item Etiquete la entrada y la salida.
+\item Agregue una comprobación de la respuesta, en la que se sustituya la estimación de la raíz en la función original para verificar si el resultado final se acerca a cero.
+\item Pruebe el subprograma por medio de repetir los cálculos de los ejemplos 5.3 y 5.4.
+\end{enumerate}
+
+\begin{solution}
+Se desea construir un subprograma amigable para el usuario del método de bisección. La idea principal del método consiste en:
+
+\begin{enumerate}[1.]
+\item Verificar que el intervalo inicial \([x_l,x_u]\) encierre una raíz.
+\item Calcular el punto medio:
+\[
+x_r=\frac{x_l+x_u}{2}
+\]
+\item Evaluar el signo de \(f(x_l)f(x_r)\) para decidir el nuevo intervalo.
+\item Repetir hasta que el error relativo aproximado sea menor que una tolerancia o se alcance un número máximo de iteraciones.
+\end{enumerate}
+
+\textbf{Estructura recomendada del subprograma}
+
+El subprograma debe incluir:
+
+\begin{itemize}
+\item nombre del método,
+\item entradas claramente identificadas,
+\item salidas claramente identificadas,
+\item validación del intervalo inicial,
+\item cálculo iterativo,
+\item comprobación final sustituyendo la raíz aproximada en la función original.
+\end{itemize}
+
+\textbf{Ejemplo de implementación en Python}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\ttfamily\small\obeylines\obeyspaces
+def biseccion\_usuario(f, xl, xu, es=0.0001, imax=50):
+    """
+    Metodo de biseccion amigable para el usuario.
+
+    Entradas:
+        f    : funcion a evaluar
+        xl   : limite inferior
+        xu   : limite superior
+        es   : error relativo aproximado permitido (\%)
+        imax : numero maximo de iteraciones
+
+    Salidas:
+        xr   : raiz aproximada
+        ea   : error relativo aproximado final (\%)
+        it   : numero de iteraciones realizadas
+        prueba : valor de f(xr) para comprobar cercania a cero
+    """
+
+    fl = f(xl)
+    fu = f(xu)
+
+    if fl * fu > 0:
+        raise ValueError("El intervalo inicial no encierra una raiz.")
+
+    xr = xl
+    ea = 100.0
+    it = 0
+
+    while True:
+        xrold = xr
+        xr = (xl + xu) / 2.0
+        it += 1
+
+        fr = f(xr)
+
+        if xr != 0:
+            ea = abs((xr - xrold) / xr) * 100
+
+        prueba\_signo = fl * fr
+
+        if prueba\_signo < 0:
+            xu = xr
+            fu = fr
+        elif prueba\_signo > 0:
+            xl = xr
+            fl = fr
+        else:
+            ea = 0
+
+        if ea < es or it >= imax:
+            break
+
+    prueba = f(xr)
+    return xr, ea, it, prueba
+\end{minipage}}
+\end{center}
+
+\textbf{Comprobación de la respuesta}
+
+Una vez obtenida la estimación \(x_r\), se sustituye en la función original:
+\[
+f(x_r)
+\]
+
+Si el método ha convergido correctamente, entonces:
+\[
+f(x_r)\approx 0
+\]
+
+\textbf{Interpretación}
+
+Este tipo de comprobación es importante porque no solo confirma que hubo convergencia numérica, sino que además valida que la raíz aproximada satisface la ecuación original.
+
+\textbf{Prueba con los ejemplos 5.3 y 5.4}
+
+Para comprobar el subprograma, se deben ingresar las funciones y los intervalos de los ejemplos 5.3 y 5.4 del libro. El resultado esperado es que el programa entregue:
+
+\begin{itemize}
+\item una raíz aproximada,
+\item el error final,
+\item el número de iteraciones,
+\item y el valor \(f(x_r)\) cercano a cero.
+\end{itemize}
+
+Con esto se verifica que el subprograma es reutilizable y amigable para el usuario.
+
+\end{solution}
+}
+\newcommand{\closedRootsV}{%
+Desarrolle un subprograma para el método de bisección que minimice las evaluaciones de la función, con base en el pseudocódigo que se presenta en la figura 5.11. Determine el número de evaluaciones de la función \(n\) para el total de iteraciones. Pruebe el programa con la repetición del ejemplo 5.6.
+
+\begin{solution}
+La idea de optimizar el método de bisección consiste en evitar recalcular valores de la función que ya fueron obtenidos en iteraciones anteriores.
+
+En el algoritmo clásico, en varias ocasiones se vuelve a evaluar \(f(x_l)\) o \(f(x_u)\), aunque esos valores ya se conocían. Para reducir el costo computacional, se almacenan:
+
+\[
+f_l=f(x_l), \qquad f_u=f(x_u), \qquad f_r=f(x_r)
+\]
+
+y solo se calcula una nueva evaluación por iteración.
+
+\textbf{Ventaja principal}
+
+Si se reducen las evaluaciones de la función, entonces el algoritmo es más eficiente, especialmente cuando \(f(x)\) es costosa de evaluar.
+
+\textbf{Subprograma optimizado en Python}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\ttfamily\small\obeylines\obeyspaces
+def biseccion\_optima(f, xl, xu, es=0.0001, imax=50):
+    """
+    Metodo de biseccion con minimo numero de evaluaciones de la funcion.
+    """
+
+    fl = f(xl)
+    fu = f(xu)
+    n = 2
+
+    if fl * fu > 0:
+        raise ValueError("El intervalo inicial no encierra una raiz.")
+
+    xr = xl
+    ea = 100.0
+    it = 0
+
+    while True:
+        xrold = xr
+        xr = (xl + xu) / 2.0
+        fr = f(xr)
+        n += 1
+        it += 1
+
+        if xr != 0:
+            ea = abs((xr - xrold) / xr) * 100
+
+        test = fl * fr
+
+        if test < 0:
+            xu = xr
+            fu = fr
+        elif test > 0:
+            xl = xr
+            fl = fr
+        else:
+            ea = 0
+
+        if ea < es or it >= imax:
+            break
+
+    return xr, ea, it, n
+\end{minipage}}
+\end{center}
+
+\textbf{Número de evaluaciones de la función}
+
+En este algoritmo:
+
+\begin{itemize}
+\item al inicio se realizan dos evaluaciones:
+\[
+f(x_l),\qquad f(x_u)
+\]
+\item luego, en cada iteración, solo se evalúa:
+\[
+f(x_r)
+\]
+\end{itemize}
+
+Por tanto, si se realizan \(i\) iteraciones, el número total de evaluaciones es:
+\[
+n=2+i
+\]
+
+\textbf{Aplicación al ejemplo 5.6}
+
+Al repetir el ejemplo 5.6, si el proceso tarda \(i\) iteraciones, entonces el número total de evaluaciones es:
+\[
+n=2+i
+\]
+
+\textbf{Conclusión}
+
+El algoritmo optimizado conserva la lógica del método de bisección, pero reduce trabajo repetitivo. Esto mejora la eficiencia sin alterar la convergencia.
+
+\end{solution}
+}
+\newcommand{\closedRootsW}{%
+Desarrolle un programa amigable para el usuario para el método de la falsa posición. La estructura del programa debe ser similar al algoritmo de la bisección que se bosquejó en la figura 5.10. Pruebe el programa con la repetición del ejemplo 5.5.
+
+\begin{solution}
+El método de la falsa posición usa una recta secante entre los extremos del intervalo para estimar la raíz. La fórmula principal es:
+
+\[
+x_r=x_u-\frac{f(x_u)(x_l-x_u)}{f(x_l)-f(x_u)}
+\]
+
+Al igual que en bisección, el algoritmo debe:
+
+\begin{enumerate}[1.]
+\item verificar que el intervalo encierre una raíz,
+\item calcular una nueva aproximación \(x_r\),
+\item decidir el nuevo intervalo según el signo de \(f(x_l)f(x_r)\),
+\item repetir hasta satisfacer el criterio de convergencia.
+\end{enumerate}
+
+\textbf{Subprograma amigable para el usuario}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\ttfamily\small\obeylines\obeyspaces
+def falsa\_posicion\_usuario(f, xl, xu, es=0.0001, imax=50):
+    """
+    Metodo de la falsa posicion amigable para el usuario.
+
+    Entradas:
+        f    : funcion
+        xl   : limite inferior
+        xu   : limite superior
+        es   : error relativo aproximado permitido (\%)
+        imax : numero maximo de iteraciones
+
+    Salidas:
+        xr   : raiz aproximada
+        ea   : error relativo aproximado final
+        it   : numero de iteraciones
+        prueba : valor de f(xr)
+    """
+
+    fl = f(xl)
+    fu = f(xu)
+
+    if fl * fu > 0:
+        raise ValueError("El intervalo inicial no encierra una raiz.")
+
+    xr = xl
+    ea = 100.0
+    it = 0
+
+    while True:
+        xrold = xr
+        xr = xu - (fu * (xl - xu)) / (fl - fu)
+        it += 1
+        fr = f(xr)
+
+        if xr != 0 and it > 1:
+            ea = abs((xr - xrold) / xr) * 100
+
+        test = fl * fr
+
+        if test < 0:
+            xu = xr
+            fu = fr
+        elif test > 0:
+            xl = xr
+            fl = fr
+        else:
+            ea = 0
+
+        if ea < es or it >= imax:
+            break
+
+    prueba = f(xr)
+    return xr, ea, it, prueba
+\end{minipage}}
+\end{center}
+
+\textbf{Comprobación final}
+
+La raíz aproximada se valida sustituyendo:
+\[
+f(x_r)
+\]
+
+Si:
+\[
+f(x_r)\approx 0
+\]
+entonces el resultado es consistente.
+
+\textbf{Prueba con el ejemplo 5.5}
+
+Para validar el programa, se debe usar la ecuación y el intervalo del ejemplo 5.5. El programa debe devolver una raíz aproximada coherente con el resultado obtenido manualmente.
+
+\textbf{Conclusión}
+
+La estructura del programa es análoga a la del método de bisección, pero reemplazando el punto medio por la fórmula de falsa posición.
+
+\end{solution}
+}
+\newcommand{\closedRootsX}{%
+Desarrolle un subprograma para el método de la falsa posición que minimice las evaluaciones de la función en forma similar a la figura 5.11. Determine el número de evaluaciones de la función \(n\) para el total de iteraciones. Pruebe el programa por medio de la duplicación del ejemplo 5.6.
+
+\begin{solution}
+En el método clásico de falsa posición, es frecuente recalcular varias veces \(f(x_l)\) y \(f(x_u)\). Para optimizar el algoritmo, se almacenan estos valores y solo se calcula una nueva evaluación por iteración, la correspondiente a \(f(x_r)\).
+
+\textbf{Algoritmo optimizado}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\ttfamily\small\obeylines\obeyspaces
+def falsa\_posicion\_optima(f, xl, xu, es=0.0001, imax=50):
+    """
+    Metodo de falsa posicion minimizando evaluaciones de la funcion.
+    """
+
+    fl = f(xl)
+    fu = f(xu)
+    n = 2
+
+    if fl * fu > 0:
+        raise ValueError("El intervalo inicial no encierra una raiz.")
+
+    xr = xl
+    ea = 100.0
+    it = 0
+
+    while True:
+        xrold = xr
+        xr = xu - (fu * (xl - xu)) / (fl - fu)
+        fr = f(xr)
+        n += 1
+        it += 1
+
+        if xr != 0 and it > 1:
+            ea = abs((xr - xrold) / xr) * 100
+
+        test = fl * fr
+
+        if test < 0:
+            xu = xr
+            fu = fr
+        elif test > 0:
+            xl = xr
+            fl = fr
+        else:
+            ea = 0
+
+        if ea < es or it >= imax:
+            break
+
+    return xr, ea, it, n
+\end{minipage}}
+\end{center}
+
+\textbf{Número total de evaluaciones}
+
+Al inicio:
+\[
+f(x_l),\qquad f(x_u)
+\]
+aportan dos evaluaciones.
+
+En cada iteración se agrega una nueva:
+\[
+f(x_r)
+\]
+
+Por tanto, si el algoritmo realiza \(i\) iteraciones:
+\[
+n=2+i
+\]
+
+\textbf{Prueba con el ejemplo 5.6}
+
+Repitiendo el ejemplo 5.6, si se requieren \(i\) iteraciones, el número total de evaluaciones será:
+\[
+n=2+i
+\]
+
+\textbf{Conclusión}
+
+Este subprograma es más eficiente que una versión no optimizada, ya que evita evaluaciones redundantes. Esto resulta especialmente útil cuando la función es complicada o costosa de calcular.
+
+\end{solution}
+}
+\newcommand{\closedRootsY}{%
+Desarrolle un subprograma amigable para el usuario para el método de la falsa posición modificada, con base en la figura 5.15. Pruebe el programa con la determinación de la raíz de la función del ejemplo 5.6. Ejecute corridas hasta que el error relativo porcentual verdadero esté por debajo de \(0.01\%\). Elabore una gráfica en un entorno semilogarítmico de los errores relativo porcentual aproximado y verdadero versus el número de iteraciones. Interprete los resultados.
+
+\begin{solution}
+La falsa posición modificada se diseñó para reducir el problema de convergencia lenta que presenta la falsa posición clásica cuando uno de los extremos del intervalo permanece fijo durante muchas iteraciones.
+
+La modificación consiste en ajustar el valor funcional del extremo que no cambia repetidamente. De esta manera, se obliga a la recta secante a girar y mejorar la convergencia.
+
+\textbf{Idea del algoritmo}
+
+Si un extremo permanece sin cambiar dos veces consecutivas, entonces su valor de función se divide entre 2. Esto modifica la pendiente de la recta secante y acelera el proceso.
+
+\textbf{Subprograma en Python}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\ttfamily\small\obeylines\obeyspaces
+def falsa\_posicion\_modificada(f, xl, xu, es=0.01, imax=100, xr\_verdadera=None):
+    """
+    Metodo de falsa posicion modificada.
+    """
+
+    fl = f(xl)
+    fu = f(xu)
+
+    if fl * fu > 0:
+        raise ValueError("El intervalo inicial no encierra una raiz.")
+
+    il = 0
+    iu = 0
+    xr = xl
+    ea = 100.0
+    it = 0
+
+    errores\_aprox = []
+    errores\_verd = []
+
+    while True:
+        xrold = xr
+        xr = xu - (fu * (xl - xu)) / (fl - fu)
+        fr = f(xr)
+        it += 1
+
+        if it > 1 and xr != 0:
+            ea = abs((xr - xrold) / xr) * 100
+        errores\_aprox.append(ea)
+
+        if xr\_verdadera is not None:
+            et = abs((xr\_verdadera - xr) / xr\_verdadera) * 100
+            errores\_verd.append(et)
+
+        test = fl * fr
+
+        if test < 0:
+            xu = xr
+            fu = fr
+            iu = 0
+            il += 1
+            if il >= 2:
+                fl = fl / 2.0
+        elif test > 0:
+            xl = xr
+            fl = fr
+            il = 0
+            iu += 1
+            if iu >= 2:
+                fu = fu / 2.0
+        else:
+            ea = 0
+
+        if xr\_verdadera is not None and et < es:
+            break
+
+        if it >= imax:
+            break
+
+    return xr, ea, it, errores\_aprox, errores\_verd
+\end{minipage}}
+\end{center}
+
+\textbf{Criterio de detención}
+
+En este ejercicio se pide continuar hasta que el error relativo porcentual verdadero cumpla:
+\[
+\varepsilon_t<0.01\%
+\]
+
+donde:
+\[
+\varepsilon_t=\left|\frac{x_t-x_r}{x_t}\right|100
+\]
+
+\textbf{Gráfica semilogarítmica}
+
+Se deben graficar:
+
+\begin{itemize}
+\item error relativo porcentual aproximado \(\varepsilon_a\),
+\item error relativo porcentual verdadero \(\varepsilon_t\),
+\end{itemize}
+
+contra el número de iteración, usando escala semilogarítmica en el eje del error.
+
+\textbf{Interpretación esperada}
+
+La gráfica suele mostrar que:
+
+\begin{enumerate}[1.]
+\item al inicio, ambos errores disminuyen rápidamente,
+\item la falsa posición modificada converge más rápido que la falsa posición clásica,
+\item el error verdadero cae de forma más uniforme cuando se activa la corrección sobre el extremo repetido.
+\end{enumerate}
+
+\textbf{Conclusión}
+
+La falsa posición modificada mejora notablemente la convergencia en problemas donde la falsa posición clásica se estanca. La gráfica semilogarítmica permite visualizar claramente esta ventaja.
+
+\end{solution}
+}
+\newcommand{\closedRootsZ}{%
+Desarrolle una función para bisección de modo similar a la figura 5.10. Sin embargo, en vez de usar iteraciones máximas y la ecuación (5.2), utilice la ecuación (5.5) como criterio de detención. Asegúrese de redondear el resultado de la ecuación (5.5) al máximo entero siguiente. Pruebe su función resolviendo el ejemplo 5.3 usando \(E_{a,d}=0.0001\).
+
+\begin{solution}
+En este ejercicio, el método de bisección no debe detenerse con base en un número máximo de iteraciones fijado arbitrariamente, sino usando directamente la fórmula teórica del número mínimo de iteraciones necesarias.
+
+Para bisección, si se desea un error absoluto máximo \(E_{a,d}\), se usa:
+
+\[
+n \ge \log_2\left(\frac{x_u-x_l}{E_{a,d}}\right)
+\]
+
+Como el número de iteraciones debe ser entero, se redondea hacia arriba:
+
+\[
+n=\left\lceil \log_2\left(\frac{x_u-x_l}{E_{a,d}}\right)\right\rceil
+\]
+
+\textbf{Función en Python}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\ttfamily\small\obeylines\obeyspaces
+import math
+
+def biseccion\_con\_n\_teorico(f, xl, xu, Ead):
+    """
+    Metodo de biseccion usando como criterio de paro
+    el numero teorico de iteraciones.
+    """
+
+    fl = f(xl)
+    fu = f(xu)
+
+    if fl * fu > 0:
+        raise ValueError("El intervalo inicial no encierra una raiz.")
+
+    n = math.ceil(math.log((xu - xl) / Ead, 2))
+
+    xr = xl
+
+    for \_ in range(n):
+        xr = (xl + xu) / 2.0
+        fr = f(xr)
+
+        if fl * fr < 0:
+            xu = xr
+            fu = fr
+        elif fl * fr > 0:
+            xl = xr
+            fl = fr
+        else:
+            break
+
+    return xr, n, f(xr)
+\end{minipage}}
+\end{center}
+
+\textbf{Interpretación del criterio}
+
+Este enfoque garantiza que, después de \(n\) iteraciones, el error absoluto máximo será menor o igual a \(E_{a,d}\).
+
+\textbf{Aplicación al ejemplo 5.3}
+
+Si el intervalo inicial del ejemplo 5.3 es \([x_l,x_u]\), entonces se calcula:
+
+\[
+n=\left\lceil \log_2\left(\frac{x_u-x_l}{0.0001}\right)\right\rceil
+\]
+
+y luego se ejecutan exactamente \(n\) iteraciones.
+
+\textbf{Ventaja del método}
+
+La principal ventaja es que el criterio de parada está fundamentado teóricamente y no depende de una suposición arbitraria sobre el número máximo de iteraciones.
+
+\textbf{Conclusión}
+
+Este algoritmo es especialmente útil cuando se desea garantizar una precisión absoluta predeterminada antes de iniciar el proceso iterativo.
+
+\end{solution}
+}

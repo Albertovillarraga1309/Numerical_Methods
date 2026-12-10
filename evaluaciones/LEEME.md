@@ -1,0 +1,62 @@
+# Banco de ejercicios y sorteo por temática y dificultad
+
+Un solo archivo principal (`actividad.tex`) produce talleres, preparciales y parciales para la USTA o para Unillanos, en versión de enunciado o de solucionario. Los ejercicios se sortean al azar dentro de cada nivel de dificultad.
+
+## Carpetas
+
+- `bancos/<temática>/ejercicios.tex`: los ejercicios con su solución (`\begin{solution}`).
+- `bancos/<temática>/niveles.tex`: el número de cada ejercicio y su nivel. Hay cinco categorías excluyentes: `basico`, `intermedio`, `avanzado`, `codigo` y `aplicacion`. También están los ejercicios excluidos del sorteo.
+- `actividades/*.tex`: una actividad por archivo. Define el tipo, el título, la semilla, los puntos por nivel y cuántos ejercicios sortear de cada banco.
+- `motor/sorteo.tex`: el motor de sorteo, común a todas las temáticas.
+- `motor/encabezado.tex`: el encabezado, el logo y las instrucciones según la universidad y el tipo de actividad.
+- `generar.py`: genera los PDF de varios grupos de una vez.
+
+## Uso en Overleaf
+
+1. Abra `actividad.tex` y cambie los interruptores: `\Universidad` (USTA o UNILLANOS), `\ArchivoActividad`, `\Grupo` y `\Solucionario` (0 = enunciado, 1 = solucionario).
+2. Compile con pdflatex.
+3. Para otro grupo, cambie `\Grupo` y vuelva a compilar.
+
+Con la misma semilla y el mismo grupo, el enunciado y el solucionario tienen los mismos ejercicios. Al final del solucionario aparece el control del sorteo: el banco, el número y el nivel de cada ejercicio.
+
+## Uso en el computador (TeX Live o MiKTeX)
+
+```
+python3 generar.py actividades/taller-U2-metodos-cerrados.tex --universidad USTA --grupos 6
+```
+
+El comando deja en `salida/` un enunciado y un solucionario por grupo.
+
+## Crear una actividad
+
+Selección aleatoria por categoría:
+
+```
+\Sortear{U2-metodos-abiertos}{basico=2, intermedio=2, avanzado=1, codigo=1, aplicacion=1}
+```
+
+Selección manual (los números están en `niveles.tex`):
+
+```
+\Seleccionar{U2-metodos-abiertos}{3,7,12}
+\Seleccionar[puntos-codigo=30]{U1-errores-taylor}{27}
+```
+
+Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercicio ya elegido en el mismo documento.
+
+- Cada línea `\Sortear` toma ejercicios de un banco. Un parcial puede combinar varios bancos.
+- `puntos-basico=20` (y equivalentes para los otros niveles) cambia el valor solo en esa línea. Los puntos van sobre 100 y la nota es puntos / 20. Los puntos deben ser enteros, porque la clase exam no acepta decimales.
+- `excluir={3,7}` impide que salgan esos ejercicios. Úselo, por ejemplo, para que el parcial no repita los del taller (ver el control del sorteo del solucionario del taller).
+- `incluir={5}` obliga a que salga ese ejercicio.
+- `permitir-excluidos` deja entrar al sorteo los ejercicios excluidos del banco.
+- Use una semilla distinta para el taller, el preparcial y el parcial.
+
+## Agregar un banco nuevo
+
+1. Cree `bancos/<temática>/ejercicios.tex` con un `\newcommand` por ejercicio. Use nombres únicos, por ejemplo `\gaussA`.
+2. Cree `niveles.tex` con `\TituloBanco`, `\EjerciciosBanco`, los cuatro `\NivelBanco` y `\ExcluidosBanco`. Cada ejercicio va en un solo nivel.
+3. No use `verbatim` dentro de un ejercicio. Guarde el código en un archivo `.py` e insértelo con `\VerbatimInput{...}`.
+
+## Fuentes y verificación
+
+Cada ejercicio nuevo indica su fuente con `\Fuente{...}` (libro, problema y página verificada en el PDF). La fuente aparece solo en el solucionario. Los cálculos de las soluciones se verificaron con los scripts de la carpeta `verificacion/`.

@@ -64,3 +64,14 @@ python unidades/U2-raices/codigo/biseccion.py
 ```
 
 Algunos programas de la unidad 1 piden datos con `input()`. `extra-optimizacion/codigo/estudio_caso.py` es un esquema y no se ejecuta solo.
+
+## Talleres, preparciales y parciales (`evaluaciones/`)
+Banco de ejercicios por temática con sorteo aleatorio o selección manual por categoría (básico, intermedio,
+avanzado, código, aplicación), para USTA o Unillanos, en versión de enunciado o de solucionario.
+Se compila con **pdflatex** (no XeLaTeX). En Overleaf: Main document = `evaluaciones/actividad.tex`,
+Compiler = pdfLaTeX; los interruptores están al inicio de ese archivo. En el computador:
+```bash
+cd evaluaciones
+python3 generar.py actividades/taller-U2-metodos-cerrados.tex --universidad USTA --grupos 6
+```
+Instrucciones completas en `evaluaciones/LEEME.md`.

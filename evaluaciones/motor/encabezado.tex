@@ -1,0 +1,51 @@
+%!TEX encoding = UTF-8
+% =====================================================================
+% ENCABEZADO E INSTRUCCIONES SEGÚN UNIVERSIDAD Y TIPO DE ACTIVIDAD
+% =====================================================================
+\newcommand{\EsUSTA}{\ifnum\pdfstrcmp{\Universidad}{USTA}=0 }
+
+\ifnum\pdfstrcmp{\Universidad}{USTA}=0
+  \newcommand{\UnidadAcademica}{Dirección de Ciencias Básicas}
+  \newcommand{\NombreUniversidad}{Universidad Santo Tomás}
+  \newcommand{\LogoUniversidad}{\RaizBanco logos/USTA_small.png}
+\else
+  \newcommand{\UnidadAcademica}{Facultad de Ciencias Básicas e Ingeniería}
+  \newcommand{\NombreUniversidad}{Universidad de los Llanos}
+  \newcommand{\LogoUniversidad}{\RaizBanco logos/UNILLANOS_small.png}
+\fi
+
+\ifnum\pdfstrcmp{\TipoActividad}{parcial}=0
+  \newcommand{\NombreTipo}{Parcial}
+  \newcommand{\ReglasActividad}{Se presenta en parejas, en clase, con una duración de 1~h 40~min. Recursos permitidos: calculadora, Python y hoja de fórmulas.}
+\else\ifnum\pdfstrcmp{\TipoActividad}{preparcial}=0
+  \newcommand{\NombreTipo}{Preparcial}
+  \newcommand{\ReglasActividad}{Se presenta en horario de clase, en grupos de máximo 3 personas.}
+\else
+  \newcommand{\NombreTipo}{Taller}
+  \newcommand{\ReglasActividad}{Se desarrolla en grupos de máximo 3 personas.}
+\fi\fi
+
+\pagestyle{head}
+\lhead{\footnotesize
+    Profesor: Alberto Villarraga Baquero\\
+    \ifprintanswers Solucionario\else Estudiantes: \underline{\hspace{4cm}}\fi\\
+    Versión: grupo \Grupo\quad Fecha: \FechaActividad\\
+    Página \thepage\ de \numpages}
+\chead{\footnotesize
+    \UnidadAcademica\\
+    Programa: Ingeniería \underline{\hspace{3cm}}\\
+    \textbf{Curso: Métodos Numéricos}}
+\rhead{\includegraphics[height=1.35cm]{\LogoUniversidad}}
+
+\newcommand{\BloqueInstrucciones}{%
+  \begin{center}
+    {\large\bfseries \NombreTipo\ifprintanswers\ (solucionario)\fi: \TituloActividad}
+  \end{center}
+  \ifprintanswers
+    \noindent\textbf{Ejercicios sorteados para el grupo \Grupo.} Cada ejercicio indica su nivel.
+  \else
+    \noindent\textbf{Instrucciones.} \ReglasActividad\ Resuelva los ejercicios mostrando el procedimiento, las iteraciones, las aproximaciones, el error, el criterio de parada y las conclusiones cuando aplique.
+
+    \noindent\textbf{Entrega:} en Moodle, con el procedimiento escaneado en un solo archivo PDF y, cuando haya código, los archivos \texttt{.py}.
+  \fi
+  \par\medskip}

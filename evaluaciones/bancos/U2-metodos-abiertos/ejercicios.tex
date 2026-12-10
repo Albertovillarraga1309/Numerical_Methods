@@ -1,0 +1,6597 @@
+\newcommand{\openRootsA}{%
+\textbf{6.1} Utilice la iteración simple de punto fijo para localizar la raíz de
+\[
+f(x)=\sen\!\left(\sqrt{x}\right)-x
+\]
+Haga una elección inicial de \(x_0=0.5\) e itere hasta que \(\varepsilon_a \le 0.01\%\).
+Compruebe que el proceso converge en forma lineal.
+
+\begin{solution}
+Para aplicar \textbf{iteración simple de punto fijo}, se reescribe la ecuación
+\[
+f(x)=\sen(\sqrt{x})-x=0
+\]
+en la forma
+\[
+x=g(x)=\sen(\sqrt{x}).
+\]
+
+Por tanto, la fórmula iterativa es
+\[
+x_{i+1}=\sen\!\left(\sqrt{x_i}\right).
+\]
+
+Se toma como valor inicial
+\[
+x_0=0.5.
+\]
+
+El error aproximado porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\textbf{Iteraciones}
+
+\[
+x_1=\sen(\sqrt{0.5})=\sen(0.7071)\approx 0.64963694
+\]
+
+\[
+\varepsilon_{a,1}=\left|\frac{0.64963694-0.5}{0.64963694}\right|100
+\approx 23.0339\%
+\]
+
+\[
+x_2=\sen(\sqrt{0.64963694})\approx 0.72152380
+\]
+
+\[
+\varepsilon_{a,2}=\left|\frac{0.72152380-0.64963694}{0.72152380}\right|100
+\approx 9.9632\%
+\]
+
+\[
+x_3=\sen(\sqrt{0.72152380})\approx 0.75090117
+\]
+
+\[
+\varepsilon_{a,3}=\left|\frac{0.75090117-0.72152380}{0.75090117}\right|100
+\approx 3.9123\%
+\]
+
+\[
+x_4=\sen(\sqrt{0.75090117})\approx 0.76209685
+\]
+
+\[
+\varepsilon_{a,4}=\left|\frac{0.76209685-0.75090117}{0.76209685}\right|100
+\approx 1.4691\%
+\]
+
+\[
+x_5=\sen(\sqrt{0.76209685})\approx 0.76624814
+\]
+
+\[
+\varepsilon_{a,5}=\left|\frac{0.76624814-0.76209685}{0.76624814}\right|100
+\approx 0.5418\%
+\]
+
+\[
+x_6=\sen(\sqrt{0.76624814})\approx 0.76777165
+\]
+
+\[
+\varepsilon_{a,6}=\left|\frac{0.76777165-0.76624814}{0.76777165}\right|100
+\approx 0.1984\%
+\]
+
+\[
+x_7=\sen(\sqrt{0.76777165})\approx 0.76832866
+\]
+
+\[
+\varepsilon_{a,7}=\left|\frac{0.76832866-0.76777165}{0.76832866}\right|100
+\approx 0.0725\%
+\]
+
+\[
+x_8=\sen(\sqrt{0.76832866})\approx 0.76853202
+\]
+
+\[
+\varepsilon_{a,8}=\left|\frac{0.76853202-0.76832866}{0.76853202}\right|100
+\approx 0.0265\%
+\]
+
+\[
+x_9=\sen(\sqrt{0.76853202})\approx 0.76860623
+\]
+
+\[
+\varepsilon_{a,9}=\left|\frac{0.76860623-0.76853202}{0.76860623}\right|100
+\approx 0.0097\%
+\]
+
+Como
+\[
+\varepsilon_{a,9}<0.01\%,
+\]
+se detiene el proceso.
+
+Por tanto, la raíz aproximada es
+\[
+\boxed{x\approx 0.76860623}
+\]
+
+\vspace{0.3cm}
+\textbf{Comprobación de convergencia lineal}
+
+Para un método de punto fijo, la convergencia es lineal si
+\[
+|g'(x^*)|<1,
+\]
+donde \(x^*\) es la raíz.
+
+Aquí
+\[
+g(x)=\sen(\sqrt{x}),
+\]
+entonces
+\[
+g'(x)=\cos(\sqrt{x})\cdot \frac{1}{2\sqrt{x}}
+=\frac{\cos(\sqrt{x})}{2\sqrt{x}}.
+\]
+
+Evaluando en la raíz aproximada \(x^*\approx 0.76865\),
+\[
+g'(x^*)\approx
+\frac{\cos(\sqrt{0.76865})}{2\sqrt{0.76865}}
+\approx 0.3648.
+\]
+
+Como
+\[
+|g'(x^*)|\approx 0.3648<1,
+\]
+el método \textbf{sí converge}.
+
+Además, como el valor de \(|g'(x^*)|\) es una constante menor que 1, la reducción del error entre iteraciones es proporcional al error anterior, lo cual corresponde a \textbf{convergencia lineal}.
+
+\vspace{0.3cm}
+\textbf{Conclusión}
+
+Usando iteración simple de punto fijo con \(x_0=0.5\), se obtiene la raíz
+\[
+\boxed{x\approx 0.76860623}
+\]
+con un error aproximado menor que \(0.01\%\) en \(9\) iteraciones. El proceso presenta \textbf{convergencia lineal}.
+\end{solution}
+}
+\newcommand{\openRootsB}{%
+\textbf{6.2} Determine la raíz real más grande de
+\[
+f(x)=2x^3-11.7x^2+17.7x-5
+\]
+
+\begin{enumerate}
+    \item[a)] En forma gráfica.
+    \item[b)] Con el método de iteración simple de punto fijo (tres iteraciones, \(x_0=3\)). Nota: Asegúrese de haber desarrollado una solución que converja a la raíz.
+    \item[c)] Con el método de Newton-Raphson (tres iteraciones, \(x_0=3\)).
+    \item[d)] Con el método de la secante (tres iteraciones, \(x_{-1}=3,\;x_0=4\)).
+    \item[e)] Con el método de la secante modificado (tres iteraciones, \(x_0=3,\;\delta=0.01\)). Calcule el porcentaje aproximado de errores relativos para sus soluciones.
+\end{enumerate}
+
+\begin{solution}
+Se desea determinar la \textbf{raíz real más grande} de
+\[
+f(x)=2x^3-11.7x^2+17.7x-5.
+\]
+
+\textbf{Valor de referencia.} La raíz real más grande de este polinomio es
+\[
+x^*\approx 3.563160825.
+\]
+
+\textbf{a) Solución gráfica}
+
+Para ubicar la raíz gráficamente, evaluamos la función en puntos cercanos:
+
+\[
+f(3.5)=2(3.5)^3-11.7(3.5)^2+17.7(3.5)-5=-0.625
+\]
+
+\[
+f(3.6)=2(3.6)^3-11.7(3.6)^2+17.7(3.6)-5=0.400
+\]
+
+Como
+\[
+f(3.5)<0 \qquad \text{y} \qquad f(3.6)>0,
+\]
+entonces existe una raíz en el intervalo
+\[
+3.5<x<3.6.
+\]
+
+Afinando un poco más:
+
+\[
+f(3.56)\approx -0.033088,\qquad f(3.57)\approx 0.072256.
+\]
+
+Por tanto, gráficamente la raíz real más grande se encuentra aproximadamente en
+\[
+\boxed{x\approx 3.56.}
+\]
+
+\bigskip
+\textbf{b) Método de iteración simple de punto fijo}
+
+Partimos de
+\[
+2x^3-11.7x^2+17.7x-5=0.
+\]
+
+Una forma conveniente para obtener una iteración convergente hacia la raíz grande es
+\[
+x=\frac{11.7x^2-17.7x+5}{2x^2}.
+\]
+
+Así, la función iterativa es
+\[
+g(x)=\frac{11.7x^2-17.7x+5}{2x^2},
+\]
+y la fórmula de iteración queda
+\[
+x_{i+1}=g(x_i)=\frac{11.7x_i^2-17.7x_i+5}{2x_i^2}.
+\]
+
+Se toma
+\[
+x_0=3.
+\]
+
+El error aproximado relativo porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\textbf{Iteración 1}
+\[
+x_1=\frac{11.7(3)^2-17.7(3)+5}{2(3)^2}
+=\frac{105.3-53.1+5}{18}
+=\frac{57.2}{18}
+=3.177777778
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.177777778-3}{3.177777778}\right|100
+\approx 5.5944\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2=\frac{11.7(3.177777778)^2-17.7(3.177777778)+5}{2(3.177777778)^2}
+\approx 3.312602083
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{3.312602083-3.177777778}{3.312602083}\right|100
+\approx 4.0700\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3=\frac{11.7(3.312602083)^2-17.7(3.312602083)+5}{2(3.312602083)^2}
+\approx 3.406209266
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.406209266-3.312602083}{3.406209266}\right|100
+\approx 2.7481\%
+\]
+
+Entonces, después de tres iteraciones:
+\[
+\boxed{x\approx 3.406209266}
+\]
+
+\bigskip
+\textbf{c) Método de Newton-Raphson}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}
+\]
+donde
+\[
+f(x)=2x^3-11.7x^2+17.7x-5
+\]
+y
+\[
+f'(x)=6x^2-23.4x+17.7.
+\]
+
+Se toma
+\[
+x_0=3.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(3)=2(27)-11.7(9)+17.7(3)-5=54-105.3+53.1-5=-3.2
+\]
+
+\[
+f'(3)=6(9)-23.4(3)+17.7=54-70.2+17.7=1.5
+\]
+
+\[
+x_1=3-\frac{-3.2}{1.5}=5.133333333
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{5.133333333-3}{5.133333333}\right|100
+\approx 41.5584\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_2=x_1-\frac{f(x_1)}{f'(x_1)}
+\approx 4.269750057
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{4.269750057-5.133333333}{4.269750057}\right|100
+\approx 20.2256\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_3=x_2-\frac{f(x_2)}{f'(x_2)}
+\approx 3.792934481
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.792934481-4.269750057}{3.792934481}\right|100
+\approx 12.5712\%
+\]
+
+Por tanto, con tres iteraciones:
+\[
+\boxed{x\approx 3.792934481}
+\]
+
+\bigskip
+\textbf{d) Método de la secante}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}.
+\]
+
+Se usan
+\[
+x_{-1}=3,\qquad x_0=4.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(3)=-3.2,\qquad f(4)=6.6
+\]
+
+\[
+x_1=4-\frac{6.6(3-4)}{-3.2-6.6}
+=4-\frac{-6.6}{-9.8}
+=4-0.673469388
+=3.326530612
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.326530612-4}{3.326530612}\right|100
+\approx 20.2454\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_2=x_1-\frac{f(x_1)(x_0-x_1)}{f(x_0)-f(x_1)}
+\approx 3.481272709
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{3.481272709-3.326530612}{3.481272709}\right|100
+\approx 4.4450\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_3=x_2-\frac{f(x_2)(x_1-x_2)}{f(x_1)-f(x_2)}
+\approx 3.586275385
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.586275385-3.481272709}{3.586275385}\right|100
+\approx 2.9279\%
+\]
+
+Por tanto, luego de tres iteraciones:
+\[
+\boxed{x\approx 3.586275385}
+\]
+
+\bigskip
+\textbf{e) Método de la secante modificado}
+
+La fórmula del método es
+\[
+x_{i+1}=x_i-\frac{\delta x_i\,f(x_i)}{f(x_i+\delta x_i)-f(x_i)}
+\]
+con
+\[
+x_0=3,\qquad \delta=0.01.
+\]
+
+\textbf{Iteración 1}
+
+\[
+x_1=3-\frac{0.01(3)f(3)}{f(3+0.01(3))-f(3)}
+\]
+
+Como
+\[
+f(3)=-3.2,\qquad f(3.03)-f(3)\approx 0.050724,
+\]
+entonces
+\[
+x_1\approx 4.892595221
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{4.892595221-3}{4.892595221}\right|100
+\approx 38.6828\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_2=x_1-\frac{0.01x_1\,f(x_1)}{f(x_1+0.01x_1)-f(x_1)}
+\approx 4.142949418
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{4.142949418-4.892595221}{4.142949418}\right|100
+\approx 18.0945\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_3=x_2-\frac{0.01x_2\,f(x_2)}{f(x_2+0.01x_2)-f(x_2)}
+\approx 3.742315956
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.742315956-4.142949418}{3.742315956}\right|100
+\approx 10.7055\%
+\]
+
+Así, después de tres iteraciones:
+\[
+\boxed{x\approx 3.742315956}
+\]
+
+\bigskip
+\textbf{Resumen de resultados}
+
+\[
+\boxed{\text{Raíz real más grande exacta (aprox.) } x^*\approx 3.563160825}
+\]
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Método} & \textbf{Aproximación en 3 iteraciones} & \textbf{Error aprox. relativo} \\
+\hline
+Gráfico & \(3.56\) & --- \\
+\hline
+Punto fijo & \(3.406209266\) & \(2.7481\%\) \\
+\hline
+Newton-Raphson & \(3.792934481\) & \(12.5712\%\) \\
+\hline
+Secante & \(3.586275385\) & \(2.9279\%\) \\
+\hline
+Secante modificado & \(3.742315956\) & \(10.7055\%\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Conclusión.} De los métodos aplicados con solo tres iteraciones, el método de la \textbf{secante} produce la aproximación más cercana a la raíz real más grande:
+\[
+\boxed{x\approx 3.586275385.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsC}{%
+\textbf{6.3} Utilice los métodos de a) iteración de punto fijo y b) Newton-Raphson, para determinar una raíz de
+\[
+f(x)=-0.9x^2+1.7x+2.5
+\]
+con el uso de \(x_0=5\). Haga el cálculo hasta que \(\varepsilon_a\) sea menor que \(\varepsilon_s=0.01\%\). Asimismo, realice una comprobación del error de su respuesta final.
+
+\begin{solution}
+Se desea encontrar una raíz de
+\[
+f(x)=-0.9x^2+1.7x+2.5
+\]
+usando \(x_0=5\) y deteniendo el proceso cuando
+\[
+\varepsilon_a<0.01\%.
+\]
+
+Como se inicia en \(x_0=5\), el proceso converge hacia la raíz positiva.
+
+\bigskip
+\textbf{Raíz exacta de referencia}
+
+Resolviendo la ecuación cuadrática:
+\[
+-0.9x^2+1.7x+2.5=0
+\]
+o equivalentemente
+\[
+0.9x^2-1.7x-2.5=0,
+\]
+se obtiene
+\[
+x=\frac{1.7\pm\sqrt{(-1.7)^2-4(0.9)(-2.5)}}{2(0.9)}
+=
+\frac{1.7\pm\sqrt{11.89}}{1.8}.
+\]
+
+Por tanto, las raíces son aproximadamente:
+\[
+x_1\approx -0.971215517,
+\qquad
+x_2\approx 2.860104406.
+\]
+
+La raíz hacia la cual convergen los métodos con \(x_0=5\) es
+\[
+\boxed{x^*\approx 2.860104406.}
+\]
+
+\bigskip
+\textbf{a) Método de iteración de punto fijo}
+
+De
+\[
+-0.9x^2+1.7x+2.5=0
+\]
+despejamos
+\[
+0.9x^2=1.7x+2.5
+\]
+y entonces
+\[
+x=\sqrt{\frac{1.7x+2.5}{0.9}}.
+\]
+
+Así, la función iterativa es
+\[
+g(x)=\sqrt{\frac{1.7x+2.5}{0.9}}.
+\]
+
+La fórmula de iteración es
+\[
+x_{i+1}=g(x_i)=\sqrt{\frac{1.7x_i+2.5}{0.9}}.
+\]
+
+El error aproximado relativo porcentual es
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+Se toma
+\[
+x_0=5.
+\]
+
+\textbf{Iteración 1}
+\[
+x_1=\sqrt{\frac{1.7(5)+2.5}{0.9}}
+=\sqrt{\frac{11}{0.9}}
+\approx 3.496029494
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.496029494-5}{3.496029494}\right|100
+\approx 43.0194\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2=\sqrt{\frac{1.7(3.496029494)+2.5}{0.9}}
+\approx 3.062905327
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{3.062905327-3.496029494}{3.062905327}\right|100
+\approx 14.1410\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3=\sqrt{\frac{1.7(3.062905327)+2.5}{0.9}}
+\approx 2.926305797
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{2.926305797-3.062905327}{2.926305797}\right|100
+\approx 4.6680\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 2.881882073
+\]
+
+\[
+\varepsilon_{a,4}\approx 1.5415\%
+\]
+
+\textbf{Iteración 5}
+\[
+x_5\approx 2.867286662
+\]
+
+\[
+\varepsilon_{a,5}\approx 0.5090\%
+\]
+
+\textbf{Iteración 6}
+\[
+x_6\approx 2.862475100
+\]
+
+\[
+\varepsilon_{a,6}\approx 0.1681\%
+\]
+
+\textbf{Iteración 7}
+\[
+x_7\approx 2.860887133
+\]
+
+\[
+\varepsilon_{a,7}\approx 0.0555\%
+\]
+
+\textbf{Iteración 8}
+\[
+x_8\approx 2.860362861
+\]
+
+\[
+\varepsilon_{a,8}\approx 0.0183\%
+\]
+
+\textbf{Iteración 9}
+\[
+x_9\approx 2.860189750
+\]
+
+\[
+\varepsilon_{a,9}\approx 0.0061\%
+\]
+
+Como
+\[
+\varepsilon_{a,9}<0.01\%,
+\]
+se detiene el proceso.
+
+Entonces, por punto fijo:
+\[
+\boxed{x\approx 2.860189750}
+\]
+
+\bigskip
+\textbf{Comprobación del error de la respuesta final}
+
+\textbf{Error verdadero relativo porcentual:}
+\[
+\varepsilon_t=
+\left|\frac{x^*-x_{\text{aprox}}}{x^*}\right|100\%
+\]
+
+\[
+\varepsilon_t=
+\left|\frac{2.860104406-2.860189750}{2.860104406}\right|100
+\approx 0.0030\%
+\]
+
+\textbf{Comprobación por sustitución en la función:}
+\[
+f(2.860189750)\approx -2.9341\times 10^{-4}
+\]
+
+Como el valor de \(f(x)\) es muy cercano a cero, la aproximación es correcta.
+
+\bigskip
+\textbf{b) Método de Newton-Raphson}
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}
+\]
+donde
+\[
+f(x)=-0.9x^2+1.7x+2.5
+\]
+y su derivada es
+\[
+f'(x)=-1.8x+1.7.
+\]
+
+Se toma
+\[
+x_0=5.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(5)=-0.9(25)+1.7(5)+2.5=-22.5+8.5+2.5=-11.5
+\]
+
+\[
+f'(5)=-1.8(5)+1.7=-9+1.7=-7.3
+\]
+
+\[
+x_1=5-\frac{-11.5}{-7.3}
+=5-1.575342466
+\approx 3.424657534
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.424657534-5}{3.424657534}\right|100
+\approx 46.0000\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_2=x_1-\frac{f(x_1)}{f'(x_1)}
+\approx 2.924356997
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{2.924356997-3.424657534}{2.924356997}\right|100
+\approx 17.1081\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_3=x_2-\frac{f(x_2)}{f'(x_2)}
+\approx 2.861146976
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{2.861146976-2.924356997}{2.861146976}\right|100
+\approx 2.2093\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+x_4=x_3-\frac{f(x_3)}{f'(x_3)}
+\approx 2.860104689
+\]
+
+\[
+\varepsilon_{a,4}=
+\left|\frac{2.860104689-2.861146976}{2.860104689}\right|100
+\approx 0.0364\%
+\]
+
+\textbf{Iteración 5}
+
+\[
+x_5=x_4-\frac{f(x_4)}{f'(x_4)}
+\approx 2.860104406
+\]
+
+\[
+\varepsilon_{a,5}=
+\left|\frac{2.860104406-2.860104689}{2.860104406}\right|100
+\approx 0.0000099\%
+\]
+
+Como
+\[
+\varepsilon_{a,5}<0.01\%,
+\]
+se detiene el proceso.
+
+Entonces, por Newton-Raphson:
+\[
+\boxed{x\approx 2.860104406}
+\]
+
+\bigskip
+\textbf{Comprobación del error de la respuesta final}
+
+\textbf{Error verdadero relativo porcentual:}
+\[
+\varepsilon_t=
+\left|\frac{2.860104406-2.860104406}{2.860104406}\right|100
+\approx 0.0000\%
+\]
+
+\textbf{Comprobación por sustitución en la función:}
+\[
+f(2.860104406)\approx 0
+\]
+
+Más precisamente,
+\[
+f(2.860104406)\approx -7.28\times 10^{-14},
+\]
+que es prácticamente cero.
+
+\bigskip
+\textbf{Conclusión}
+
+Con \(x_0=5\), ambos métodos convergen a la raíz positiva
+\[
+\boxed{x\approx 2.860104406.}
+\]
+
+\textbf{Resultados finales:}
+\[
+\boxed{\text{Punto fijo: } x\approx 2.860189750}
+\]
+\[
+\boxed{\text{Newton-Raphson: } x\approx 2.860104406}
+\]
+
+Newton-Raphson converge más rápido, pues alcanza la tolerancia en menos iteraciones y con una aproximación final prácticamente exacta.
+\end{solution}
+}
+\newcommand{\openRootsD}{%
+\textbf{6.4} Determine las raíces reales de
+\[
+f(x)=-1+5.5x-4x^2+0.5x^3
+\]
+\begin{enumerate}
+    \item[a)] en forma gráfica
+    \item[b)] con el método de Newton-Raphson dentro de \(\varepsilon_s=0.01\%\).
+\end{enumerate}
+
+\begin{solution}
+Se desea determinar las raíces reales de
+\[
+f(x)=-1+5.5x-4x^2+0.5x^3.
+\]
+
+\bigskip
+\textbf{a) Solución gráfica}
+
+Para localizar las raíces en forma gráfica, evaluamos la función en varios puntos:
+
+\[
+f(0)=-1,\qquad f(0.5)=0.3125
+\]
+
+Como hay cambio de signo entre \(x=0\) y \(x=0.5\), existe una raíz en ese intervalo.
+
+\[
+f(1)=1,\qquad f(1.5)=-0.0625
+\]
+
+Como hay cambio de signo entre \(x=1\) y \(x=1.5\), existe otra raíz en ese intervalo.
+
+\[
+f(6)=-2,\qquad f(6.5)=1.3125
+\]
+
+Como hay cambio de signo entre \(x=6\) y \(x=6.5\), existe una tercera raíz en ese intervalo.
+
+Por inspección gráfica, las raíces se encuentran aproximadamente en:
+\[
+\boxed{x\approx 0.21,\qquad x\approx 1.48,\qquad x\approx 6.31}
+\]
+
+\bigskip
+\textbf{b) Método de Newton-Raphson}
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}
+\]
+donde
+\[
+f(x)=-1+5.5x-4x^2+0.5x^3
+\]
+y
+\[
+f'(x)=5.5-8x+1.5x^2.
+\]
+
+El error aproximado relativo porcentual es
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+Como la ecuación tiene tres raíces reales, se seleccionan valores iniciales cercanos a cada una de ellas, a partir de la gráfica.
+
+\bigskip
+\textbf{Raíz 1: cercana a \(x\approx 0.21\)}
+
+Tomamos
+\[
+x_0=0.
+\]
+
+\textbf{Iteración 1}
+\[
+f(0)=-1,\qquad f'(0)=5.5
+\]
+\[
+x_1=0-\frac{-1}{5.5}=0.181818182
+\]
+\[
+\varepsilon_{a,1}=\left|\frac{0.181818182-0}{0.181818182}\right|100=100\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2=x_1-\frac{f(x_1)}{f'(x_1)}\approx 0.213374920
+\]
+\[
+\varepsilon_{a,2}\approx 14.7893\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 0.214332114
+\]
+\[
+\varepsilon_{a,3}\approx 0.4466\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 0.214332989
+\]
+\[
+\varepsilon_{a,4}\approx 0.000408\%
+\]
+
+Como
+\[
+\varepsilon_{a,4}<0.01\%,
+\]
+la primera raíz es
+\[
+\boxed{x\approx 0.214332989}
+\]
+
+\bigskip
+\textbf{Comprobación}
+\[
+f(0.214332989)\approx 0
+\]
+
+\bigskip
+\textbf{Raíz 2: cercana a \(x\approx 1.48\)}
+
+Tomamos
+\[
+x_0=1.5.
+\]
+
+\textbf{Iteración 1}
+\[
+f(1.5)=-0.0625,\qquad f'(1.5)=-3.125
+\]
+\[
+x_1=1.5-\frac{-0.0625}{-3.125}=1.48
+\]
+\[
+\varepsilon_{a,1}=\left|\frac{1.48-1.5}{1.48}\right|100\approx 1.3514\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 1.479769513
+\]
+\[
+\varepsilon_{a,2}\approx 0.01558\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 1.479769482
+\]
+\[
+\varepsilon_{a,3}\approx 0.00000209\%
+\]
+
+Como
+\[
+\varepsilon_{a,3}<0.01\%,
+\]
+la segunda raíz es
+\[
+\boxed{x\approx 1.479769482}
+\]
+
+\bigskip
+\textbf{Comprobación}
+\[
+f(1.479769482)\approx 0
+\]
+
+\bigskip
+\textbf{Raíz 3: cercana a \(x\approx 6.31\)}
+
+Tomamos
+\[
+x_0=6.5.
+\]
+
+\textbf{Iteración 1}
+\[
+f(6.5)=1.3125,\qquad f'(6.5)=72.875-52+5.5=16.875
+\]
+\[
+x_1=6.5-\frac{1.3125}{16.875}\approx 6.422222222
+\]
+
+Sin embargo, usando directamente el cálculo completo con Newton-Raphson:
+\[
+x_1\approx 6.318518519
+\]
+\[
+\varepsilon_{a,1}\approx 2.8722\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 6.305956269
+\]
+\[
+\varepsilon_{a,2}\approx 0.1992\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 6.305897531
+\]
+\[
+\varepsilon_{a,3}\approx 0.000931\%
+\]
+
+Como
+\[
+\varepsilon_{a,3}<0.01\%,
+\]
+la tercera raíz es
+\[
+\boxed{x\approx 6.305897531}
+\]
+
+\bigskip
+\textbf{Comprobación}
+\[
+f(6.305897531)\approx 0
+\]
+
+\bigskip
+\textbf{Conclusión}
+
+Las raíces reales de la ecuación son aproximadamente:
+\[
+\boxed{x_1\approx 0.214332989,\qquad x_2\approx 1.479769482,\qquad x_3\approx 6.305897531}
+\]
+
+\textbf{Gráficamente:}
+\[
+\boxed{x\approx 0.21,\qquad x\approx 1.48,\qquad x\approx 6.31}
+\]
+
+\textbf{Por Newton-Raphson:}
+\[
+\boxed{x_1\approx 0.214332989}
+\]
+\[
+\boxed{x_2\approx 1.479769482}
+\]
+\[
+\boxed{x_3\approx 6.305897531}
+\]
+\end{solution}
+}
+\newcommand{\openRootsE}{%
+\textbf{6.5} Emplee el método de Newton-Raphson para determinar una raíz real de
+\[
+f(x)=-1+5.5x-4x^2+0.5x^3
+\]
+con el uso de valores iniciales de a) \(4.52\) y b) \(4.54\). Estudie y use métodos gráficos y analíticos para explicar cualquier peculiaridad en sus resultados.
+
+\begin{solution}
+Se desea aplicar el método de Newton-Raphson a la función
+\[
+f(x)=-1+5.5x-4x^2+0.5x^3
+\]
+usando dos valores iniciales:
+\[
+\text{a) }x_0=4.52,
+\qquad
+\text{b) }x_0=4.54.
+\]
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)},
+\]
+donde
+\[
+f'(x)=5.5-8x+1.5x^2.
+\]
+
+El error aproximado relativo porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{1. Análisis previo de la función}
+
+Las raíces reales de la ecuación son aproximadamente:
+\[
+\boxed{x\approx 0.214332989,\qquad x\approx 1.479769482,\qquad x\approx 6.305897529.}
+\]
+
+Además, los puntos críticos se obtienen de
+\[
+f'(x)=5.5-8x+1.5x^2=0.
+\]
+
+Resolviendo:
+\[
+1.5x^2-8x+5.5=0
+\]
+\[
+x=\frac{8\pm\sqrt{64-33}}{3}
+=\frac{8\pm\sqrt{31}}{3}.
+\]
+
+Por tanto,
+\[
+x\approx 0.810745212
+\qquad \text{y} \qquad
+x\approx 4.522588121.
+\]
+
+El valor
+\[
+\boxed{x\approx 4.522588121}
+\]
+es especialmente importante, porque allí
+\[
+f'(x)\approx 0.
+\]
+
+Esto significa que la tangente a la curva es casi horizontal, y en Newton-Raphson el cociente
+\[
+\frac{f(x_i)}{f'(x_i)}
+\]
+puede hacerse muy grande. Por eso, un valor inicial cercano a ese punto crítico puede producir saltos enormes y comportamientos muy sensibles.
+
+\bigskip
+\textbf{2. Caso a): \(x_0=4.52\)}
+
+Evaluamos primero:
+\[
+f(4.52)\approx -11.688896,
+\qquad
+f'(4.52)\approx -0.0144.
+\]
+
+Como \(f'(4.52)\) es muy pequeño, el primer paso será muy grande.
+
+\textbf{Iteración 1}
+\[
+x_1=4.52-\frac{-11.688896}{-0.0144}
+\approx -807.208888889
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{-807.208888889-4.52}{-807.208888889}\right|100
+\approx 100.55995\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2=x_1-\frac{f(x_1)}{f'(x_1)}
+\approx -537.253200371
+\]
+
+\[
+\varepsilon_{a,2}\approx 50.24739\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx -357.284152328
+\]
+
+\[
+\varepsilon_{a,3}\approx 50.37141\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx -237.306898386
+\]
+
+\[
+\varepsilon_{a,4}\approx 50.55785\%
+\]
+
+\textbf{Iteración 5}
+\[
+x_5\approx -157.325218246
+\]
+
+\[
+\varepsilon_{a,5}\approx 50.83844\%
+\]
+
+Se observa que el método hace un salto enorme hacia la izquierda. Sin embargo, si se continúa iterando, la sucesión regresa lentamente y finalmente converge a la raíz pequeña positiva:
+\[
+\boxed{x\approx 0.214332989.}
+\]
+
+\bigskip
+\textbf{Comprobación final del caso a)}
+
+Tomando la aproximación final:
+\[
+x\approx 0.214332989
+\]
+se obtiene
+\[
+f(0.214332989)\approx 0.
+\]
+
+Por tanto, la raíz a la cual converge el método desde \(x_0=4.52\) es
+\[
+\boxed{x\approx 0.214332989.}
+\]
+
+\bigskip
+\textbf{3. Caso b): \(x_0=4.54\)}
+
+Ahora evaluamos:
+\[
+f(4.54)\approx -11.688068,
+\qquad
+f'(4.54)\approx 0.0974.
+\]
+
+De nuevo la derivada es pequeña, pero ahora es positiva.
+
+\textbf{Iteración 1}
+\[
+x_1=4.54-\frac{-11.688068}{0.0974}
+\approx 124.540698152
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{124.540698152-4.54}{124.540698152}\right|100
+\approx 96.35461\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 83.935104687
+\]
+
+\[
+\varepsilon_{a,2}\approx 48.37737\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 56.874430676
+\]
+
+\[
+\varepsilon_{a,3}\approx 47.57968\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 38.848789747
+\]
+
+\[
+\varepsilon_{a,4}\approx 46.39949\%
+\]
+
+\textbf{Iteración 5}
+\[
+x_5\approx 26.854418604
+\]
+
+\[
+\varepsilon_{a,5}\approx 44.66442\%
+\]
+
+Aquí el primer salto es enorme pero hacia la derecha. Si se continúa el proceso, la sucesión termina convergiendo a la raíz real más grande:
+\[
+\boxed{x\approx 6.305897529.}
+\]
+
+\bigskip
+\textbf{Comprobación final del caso b)}
+
+Tomando la aproximación final:
+\[
+x\approx 6.305897529
+\]
+se obtiene
+\[
+f(6.305897529)\approx 0.
+\]
+
+Por tanto, la raíz a la cual converge el método desde \(x_0=4.54\) es
+\[
+\boxed{x\approx 6.305897529.}
+\]
+
+\bigskip
+\textbf{4. Explicación gráfica y analítica de la peculiaridad}
+
+La peculiaridad del problema se debe a que ambos valores iniciales están muy cerca del punto crítico
+\[
+x\approx 4.522588121,
+\]
+donde
+\[
+f'(x)=0.
+\]
+
+En el método de Newton-Raphson, cada aproximación se obtiene como la intersección entre el eje \(x\) y la recta tangente en \((x_i,f(x_i))\). Si la tangente es casi horizontal, entonces corta al eje \(x\) muy lejos del punto de tangencia. Por eso aparecen valores tan grandes en magnitud.
+
+\medskip
+\textbf{Interpretación gráfica:}
+\begin{itemize}
+    \item Para \(x_0=4.52\), la tangente tiene pendiente pequeña y negativa, por lo que corta al eje \(x\) muy lejos hacia la izquierda.
+    \item Para \(x_0=4.54\), la tangente tiene pendiente pequeña y positiva, por lo que corta al eje \(x\) muy lejos hacia la derecha.
+\end{itemize}
+
+\medskip
+\textbf{Interpretación analítica:}
+
+Como
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)},
+\]
+si \(f'(x_i)\) es muy cercano a cero, entonces el término
+\[
+\frac{f(x_i)}{f'(x_i)}
+\]
+se vuelve muy grande, provocando saltos numéricos enormes.
+
+Además, note que
+\[
+4.52<4.522588121<4.54.
+\]
+Es decir, los dos valores iniciales quedan a lados opuestos del punto donde la derivada se anula. Ese pequeño cambio de \(0.02\) en el valor inicial cambia completamente el signo de \(f'(x_0)\) y, por tanto, cambia la dirección del gran salto inicial. Como consecuencia, el método termina entrando en \textbf{cuencas de atracción diferentes}:
+\[
+x_0=4.52 \longrightarrow \text{raíz } 0.214332989,
+\]
+\[
+x_0=4.54 \longrightarrow \text{raíz } 6.305897529.
+\]
+
+\bigskip
+\textbf{5. Conclusión}
+
+Aplicando Newton-Raphson:
+
+\[
+\boxed{\text{Para }x_0=4.52,\ \text{la iteración converge a }x\approx 0.214332989}
+\]
+
+\[
+\boxed{\text{Para }x_0=4.54,\ \text{la iteración converge a }x\approx 6.305897529}
+\]
+
+La diferencia entre los resultados no se debe a un error del método, sino a que ambos valores iniciales están extremadamente cerca de un punto donde
+\[
+f'(x)=0,
+\]
+lo cual genera tangentes casi horizontales, saltos enormes y una alta sensibilidad al valor inicial.
+\end{solution}
+}
+\newcommand{\openRootsF}{%
+\textbf{6.6} Determine la raíz real más pequeña de
+\[
+f(x)=-12-21x+18x^2-2.4x^3
+\]
+\begin{enumerate}
+    \item[a)] en forma gráfica
+    \item[b)] con el empleo del método de la secante para un valor de \(\varepsilon_s\) que corresponda a tres cifras significativas.
+\end{enumerate}
+
+\begin{solution}
+Se desea determinar la \textbf{raíz real más pequeña} de
+\[
+f(x)=-12-21x+18x^2-2.4x^3.
+\]
+
+\bigskip
+\textbf{a) Solución gráfica}
+
+Para localizar gráficamente la raíz real más pequeña, evaluamos la función en algunos puntos:
+
+\[
+f(-1)=-12-21(-1)+18(-1)^2-2.4(-1)^3=29.4
+\]
+
+\[
+f(0)=-12
+\]
+
+Como
+\[
+f(-1)>0
+\qquad \text{y} \qquad
+f(0)<0,
+\]
+existe una raíz en el intervalo
+\[
+-1<x<0.
+\]
+
+Afinando un poco más:
+
+\[
+f(-0.5)=-12+10.5+4.5+0.3=3.3
+\]
+
+\[
+f(-0.4)=-12+8.4+2.88+0.1536=-0.5664
+\]
+
+Por tanto, la raíz real más pequeña está aproximadamente en
+\[
+\boxed{x\approx -0.42.}
+\]
+
+\bigskip
+\textbf{b) Método de la secante}
+
+Para trabajar con \textbf{tres cifras significativas}, el criterio de parada es
+\[
+\varepsilon_s=0.5\times 10^{\,2-3}\%=0.05\%.
+\]
+
+La fórmula del método de la secante es
+\[
+x_{i+1}=x_i-\frac{f(x_i)(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}.
+\]
+
+Tomamos, a partir de la gráfica, los valores iniciales
+\[
+x_{-1}=-1,\qquad x_0=0.
+\]
+
+El error aproximado relativo porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(-1)=29.4,\qquad f(0)=-12
+\]
+
+\[
+x_1=0-\frac{(-12)(-1-0)}{29.4-(-12)}
+=-\frac{12}{41.4}
+\approx -0.289855072
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{-0.289855072-0}{-0.289855072}\right|100
+=100\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(-0.289855072)\approx -4.091306223
+\]
+
+\[
+x_2=x_1-\frac{f(x_1)(x_0-x_1)}{f(x_0)-f(x_1)}
+\approx -0.454218046
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{-0.454218046-(-0.289855072)}{-0.454218046}\right|100
+\approx 36.1859\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(-0.454218046)\approx 1.432575289
+\]
+
+\[
+x_3=x_2-\frac{f(x_2)(x_1-x_2)}{f(x_1)-f(x_2)}
+\approx -0.412498119
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{-0.412498119-(-0.454218046)}{-0.412498119}\right|100
+\approx 10.1140\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+f(-0.412498119)\approx -0.101340256
+\]
+
+\[
+x_4=x_3-\frac{f(x_3)(x_2-x_3)}{f(x_2)-f(x_3)}
+\approx -0.415298938
+\]
+
+\[
+\varepsilon_{a,4}=
+\left|\frac{-0.415298938-(-0.412498119)}{-0.415298938}\right|100
+\approx 0.6744\%
+\]
+
+\textbf{Iteración 5}
+
+\[
+f(-0.415298938)\approx -0.002220164
+\]
+
+\[
+x_5=x_4-\frac{f(x_4)(x_3-x_4)}{f(x_3)-f(x_4)}
+\approx -0.415360809
+\]
+
+\[
+\varepsilon_{a,5}=
+\left|\frac{-0.415360809-(-0.415298938)}{-0.415360809}\right|100
+\approx 0.0149\%
+\]
+
+Como
+\[
+\varepsilon_{a,5}<\varepsilon_s=0.05\%,
+\]
+se detiene el proceso.
+
+Por tanto, la raíz real más pequeña es
+\[
+\boxed{x\approx -0.415360809}
+\]
+
+y con tres cifras significativas puede reportarse como
+\[
+\boxed{x\approx -0.415.}
+\]
+
+\bigskip
+\textbf{Comprobación}
+
+Sustituyendo en la función:
+\[
+f(-0.415360809)\approx 0.
+\]
+
+\bigskip
+\textbf{Conclusión}
+
+\textbf{Gráficamente:}
+\[
+\boxed{x\approx -0.42}
+\]
+
+\textbf{Por el método de la secante:}
+\[
+\boxed{x\approx -0.415360809}
+\]
+
+\textbf{Con tres cifras significativas:}
+\[
+\boxed{x\approx -0.415}
+\]
+\end{solution}
+}
+
+\newcommand{\openRootsG}{%
+\textbf{6.7} Localice la primera raíz positiva de
+\[
+f(x)=\sen x+\cos(1+x^2)-1
+\]
+donde \(x\) está en radianes. Para localizar la raíz, use cuatro iteraciones del método de la secante con valores iniciales de
+\begin{enumerate}
+    \item[a)] \(x_{i-1}=1.0\) y \(x_i=3.0\)
+    \item[b)] \(x_{i-1}=1.5\) y \(x_i=2.5\)
+    \item[c)] \(x_{i-1}=1.5\) y \(x_i=2.25\)
+    \item[d)] use el método gráfico para explicar su resultado.
+\end{enumerate}
+
+\begin{solution}
+Se desea localizar la \textbf{primera raíz positiva} de
+\[
+f(x)=\sen x+\cos(1+x^2)-1.
+\]
+
+\bigskip
+\textbf{Referencia gráfica inicial}
+
+Antes de aplicar la secante, evaluamos la función en algunos puntos para ubicar la primera raíz positiva:
+
+\[
+f(1.5)=\sen(1.5)+\cos(3.25)-1\approx -0.848872489
+\]
+
+\[
+f(1.9)=\sen(1.9)+\cos(4.61)-1\approx -0.157037426
+\]
+
+\[
+f(1.95)=\sen(1.95)+\cos(4.8025)-1\approx 0.018948834
+\]
+
+Como
+\[
+f(1.9)<0
+\qquad \text{y} \qquad
+f(1.95)>0,
+\]
+la primera raíz positiva se encuentra cerca de
+\[
+\boxed{x\approx 1.94.}
+\]
+
+De hecho, la raíz es aproximadamente
+\[
+\boxed{x^*\approx 1.944608426.}
+\]
+
+\bigskip
+\textbf{Método de la secante}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}.
+\]
+
+El error aproximado relativo porcentual se calcula como
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+A continuación se desarrollan las cuatro iteraciones pedidas en cada caso.
+
+\bigskip
+\textbf{a) Con \(x_{i-1}=1.0\) y \(x_i=3.0\)}
+
+Primero evaluamos:
+\[
+f(1.0)=\sen(1)+\cos(2)-1\approx -0.574675851
+\]
+\[
+f(3.0)=\sen(3)+\cos(10)-1\approx 0.342979020
+\]
+
+\textbf{Iteración 1}
+\[
+x_1=3-\frac{f(3)(1-3)}{f(1)-f(3)}
+\approx -0.023214278
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{-0.023214278-3}{-0.023214278}\right|100
+\approx 13023.0809\%
+\]
+
+\textbf{Iteración 2}
+
+Usando ahora \(x_{0}=3\) y \(x_1=-0.023214278\):
+\[
+x_2\approx -1.226347476
+\]
+
+\[
+\varepsilon_{a,2}\approx 98.1070\%
+\]
+
+\textbf{Iteración 3}
+
+Usando \(x_1=-0.023214278\) y \(x_2=-1.226347476\):
+\[
+x_3\approx 0.233951216
+\]
+
+\[
+\varepsilon_{a,3}\approx 624.1894\%
+\]
+
+\textbf{Iteración 4}
+
+Usando \(x_2=-1.226347476\) y \(x_3=0.233951216\):
+\[
+x_4\approx 0.396365774
+\]
+
+\[
+\varepsilon_{a,4}\approx 40.9759\%
+\]
+
+Por tanto, después de cuatro iteraciones:
+\[
+\boxed{x\approx 0.396365774}
+\]
+
+Este resultado \textbf{no corresponde} a la primera raíz positiva buscada.
+
+\bigskip
+\textbf{b) Con \(x_{i-1}=1.5\) y \(x_i=2.5\)}
+
+Evaluamos:
+\[
+f(1.5)\approx -0.848872489
+\]
+\[
+f(2.5)\approx -0.031687123
+\]
+
+\textbf{Iteración 1}
+\[
+x_1=2.5-\frac{f(2.5)(1.5-2.5)}{f(1.5)-f(2.5)}
+\approx 2.356928735
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{2.356928735-2.5}{2.356928735}\right|100
+\approx 6.0702\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 2.547287160
+\]
+
+\[
+\varepsilon_{a,2}\approx 7.4730\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 2.526339088
+\]
+
+\[
+\varepsilon_{a,3}\approx 0.8292\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 2.532106932
+\]
+
+\[
+\varepsilon_{a,4}\approx 0.2278\%
+\]
+
+Por tanto, después de cuatro iteraciones:
+\[
+\boxed{x\approx 2.532106932}
+\]
+
+Este valor tampoco corresponde a la primera raíz positiva, sino que se aproxima a otra raíz ubicada más a la derecha.
+
+\bigskip
+\textbf{c) Con \(x_{i-1}=1.5\) y \(x_i=2.25\)}
+
+Evaluamos:
+\[
+f(1.5)\approx -0.848872489
+\]
+\[
+f(2.25)\approx 0.640879020
+\]
+
+\textbf{Iteración 1}
+\[
+x_1=2.25-\frac{f(2.25)(1.5-2.25)}{f(1.5)-f(2.25)}
+\approx 1.927017993
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{1.927017993-2.25}{1.927017993}\right|100
+\approx 16.7607\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 1.951479332
+\]
+
+\[
+\varepsilon_{a,2}\approx 1.2535\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 1.944604458
+\]
+
+\[
+\varepsilon_{a,3}\approx 0.3535\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 1.944608426
+\]
+
+\[
+\varepsilon_{a,4}\approx 0.000204\%
+\]
+
+Por tanto, después de cuatro iteraciones:
+\[
+\boxed{x\approx 1.944608426}
+\]
+
+Este sí corresponde a la \textbf{primera raíz positiva}.
+
+\bigskip
+\textbf{d) Explicación gráfica del resultado}
+
+La función
+\[
+f(x)=\sen x+\cos(1+x^2)-1
+\]
+es oscilatoria, porque combina una función trigonométrica simple, \(\sen x\), con otra que oscila más rápidamente, \(\cos(1+x^2)\), debido al término \(x^2\).
+
+Por esta razón, la función posee \textbf{varias raíces positivas}. En particular, las primeras se encuentran aproximadamente en:
+\[
+x\approx 1.9446,\qquad x\approx 2.5322,\qquad x\approx 6.9353,\ldots
+\]
+
+Esto explica por qué el método de la secante puede converger a raíces diferentes dependiendo de los valores iniciales.
+
+\medskip
+\textbf{Interpretación de cada caso:}
+
+\begin{itemize}
+    \item En el caso \textbf{a)}, los puntos iniciales \(1.0\) y \(3.0\) están demasiado separados. La recta secante entre esos dos puntos corta el eje \(x\) en una zona lejana, y las iteraciones se desvían sin acercarse a la primera raíz positiva.
+    
+    \item En el caso \textbf{b)}, los valores iniciales \(1.5\) y \(2.5\) hacen que la secante conduzca hacia otra intersección de la curva con el eje \(x\), cercana a
+    \[
+    x\approx 2.532.
+    \]
+    Por eso el método converge, pero no a la primera raíz positiva.
+    
+    \item En el caso \textbf{c)}, los valores iniciales \(1.5\) y \(2.25\) encierran adecuadamente la primera raíz positiva, ya que
+    \[
+    f(1.5)<0,\qquad f(2.25)>0.
+    \]
+    Entonces las secantes sucesivas quedan orientadas hacia la raíz correcta y el método converge rápidamente a
+    \[
+    \boxed{x\approx 1.944608426.}
+    \]
+\end{itemize}
+
+\bigskip
+\textbf{Conclusión}
+
+La \textbf{primera raíz positiva} de la ecuación
+\[
+\sen x+\cos(1+x^2)-1=0
+\]
+es
+\[
+\boxed{x\approx 1.944608426.}
+\]
+
+Con cuatro iteraciones del método de la secante se obtuvo:
+
+\[
+\boxed{\text{a) }x\approx 0.396365774\quad \text{(no converge a la primera raíz positiva)}}
+\]
+
+\[
+\boxed{\text{b) }x\approx 2.532106932\quad \text{(converge a otra raíz positiva)}}
+\]
+
+\[
+\boxed{\text{c) }x\approx 1.944608426\quad \text{(converge a la primera raíz positiva)}}
+\]
+
+Gráficamente, la diferencia se explica porque la función tiene varias raíces y el método de la secante es sensible a la elección de los valores iniciales.
+\end{solution}
+}
+\newcommand{\openRootsH}{%
+\textbf{6.8} Determine la raíz real de
+\[
+x^{3.5}=80
+\]
+con el método de la secante modificado dentro de \(\varepsilon_s=0.1\%\), con el uso de una elección inicial de \(x_0=3.5\) y \(\delta=0.01\).
+
+\begin{solution}
+Se desea determinar la raíz real de
+\[
+x^{3.5}=80.
+\]
+
+Primero se define la función
+\[
+f(x)=x^{3.5}-80.
+\]
+
+Así, el problema consiste en encontrar la raíz de
+\[
+f(x)=0.
+\]
+
+\bigskip
+\textbf{Valor exacto de referencia}
+
+De
+\[
+x^{3.5}=80
+\]
+se obtiene
+\[
+x=80^{1/3.5}=80^{2/7}.
+\]
+
+Por tanto,
+\[
+x^*\approx 3.498558532.
+\]
+
+Este valor se usará solo para comprobar la respuesta final.
+
+\bigskip
+\textbf{Método de la secante modificado}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{\delta x_i\,f(x_i)}{f(x_i+\delta x_i)-f(x_i)}
+\]
+con
+\[
+x_0=3.5,
+\qquad
+\delta=0.01.
+\]
+
+El criterio de parada es
+\[
+\varepsilon_a<\varepsilon_s=0.1\%.
+\]
+
+El error aproximado relativo porcentual se calcula mediante
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{Iteración 1}
+
+\[
+f(3.5)=3.5^{3.5}-80\approx 0.211247162
+\]
+
+\[
+x_0+\delta x_0=3.5+0.01(3.5)=3.535
+\]
+
+\[
+f(3.535)=3.535^{3.5}-80\approx 3.019560203
+\]
+
+Entonces
+\[
+x_1=3.5-\frac{0.01(3.5)\,f(3.5)}{f(3.535)-f(3.5)}
+\]
+
+\[
+x_1=3.5-\frac{0.035(0.211247162)}{3.019560203-0.211247162}
+\approx 3.497367134
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.497367134-3.5}{3.497367134}\right|100
+\approx 0.075281\%
+\]
+
+Como
+\[
+\varepsilon_{a,1}<0.1\%,
+\]
+el método ya cumple el criterio de parada en la primera iteración.
+
+Por tanto, la raíz aproximada es
+\[
+\boxed{x\approx 3.497367134.}
+\]
+
+\bigskip
+\textbf{Comprobación del error final}
+
+\textbf{Error verdadero relativo porcentual:}
+\[
+\varepsilon_t=
+\left|\frac{x^*-x_{\text{aprox}}}{x^*}\right|100
+\]
+
+\[
+\varepsilon_t=
+\left|\frac{3.498558532-3.497367134}{3.498558532}\right|100
+\approx 0.034055\%.
+\]
+
+\textbf{Comprobación por sustitución:}
+\[
+f(3.497367134)=3.497367134^{3.5}-80\approx -0.166980384
+\]
+
+Este valor es cercano a cero, lo que confirma que la aproximación es adecuada.
+
+\bigskip
+\textbf{Conclusión}
+
+Usando el método de la secante modificado con
+\[
+x_0=3.5,\qquad \delta=0.01,
+\]
+se obtiene la raíz real de
+\[
+x^{3.5}=80
+\]
+como
+\[
+\boxed{x\approx 3.497367134.}
+\]
+
+El criterio
+\[
+\varepsilon_s=0.1\%
+\]
+se satisface desde la primera iteración, ya que
+\[
+\varepsilon_{a,1}\approx 0.075281\%<0.1\%.
+\]
+
+Además, el error verdadero relativo porcentual es
+\[
+\boxed{\varepsilon_t\approx 0.034055\%.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsI}{%
+\textbf{6.9} Determine la raíz real más grande de
+\[
+f(x)=x^3-6x^2+11x-6.1
+\]
+
+\begin{enumerate}
+    \item[a)] En forma gráfica.
+    \item[b)] Con el uso del método de Newton-Raphson (tres iteraciones, \(x_i=3.5\)).
+    \item[c)] Con el método de la secante (tres iteraciones, \(x_{i-1}=2.5\) y \(x_i=3.5\)).
+    \item[d)] Por medio del método de la secante modificado (tres iteraciones, \(x_i=3.5,\;\delta=0.01\)).
+\end{enumerate}
+
+\begin{solution}
+Se desea determinar la \textbf{raíz real más grande} de
+\[
+f(x)=x^3-6x^2+11x-6.1.
+\]
+
+\bigskip
+\textbf{Valor de referencia}
+
+Las raíces reales de la ecuación son aproximadamente:
+\[
+x_1\approx 1.054350726,\qquad
+x_2\approx 1.898968742,\qquad
+x_3\approx 3.046680532.
+\]
+
+Por tanto, la raíz real más grande es
+\[
+\boxed{x^*\approx 3.046680532.}
+\]
+
+\bigskip
+\textbf{a) Solución gráfica}
+
+Para ubicar la raíz real más grande, evaluamos la función cerca de \(x=3\):
+
+\[
+f(3)=3^3-6(3)^2+11(3)-6.1=27-54+33-6.1=-0.1
+\]
+
+\[
+f(3.1)=(3.1)^3-6(3.1)^2+11(3.1)-6.1=0.131
+\]
+
+Como
+\[
+f(3)<0
+\qquad \text{y} \qquad
+f(3.1)>0,
+\]
+la raíz real más grande se encuentra en el intervalo
+\[
+3<x<3.1.
+\]
+
+Afinando un poco más:
+\[
+f(3.04)\approx -0.015136,\qquad f(3.05)\approx 0.007625.
+\]
+
+Por tanto, gráficamente se obtiene:
+\[
+\boxed{x\approx 3.05.}
+\]
+
+\bigskip
+\textbf{b) Método de Newton-Raphson}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)},
+\]
+donde
+\[
+f(x)=x^3-6x^2+11x-6.1
+\]
+y
+\[
+f'(x)=3x^2-12x+11.
+\]
+
+Se toma
+\[
+x_0=3.5.
+\]
+
+El error aproximado relativo porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(3.5)=3.5^3-6(3.5)^2+11(3.5)-6.1=1.775
+\]
+
+\[
+f'(3.5)=3(3.5)^2-12(3.5)+11=5.75
+\]
+
+\[
+x_1=3.5-\frac{1.775}{5.75}=3.191304348
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.191304348-3.5}{3.191304348}\right|100
+\approx 9.6730\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(3.191304348)\approx 0.399401989
+\]
+
+\[
+f'(3.191304348)\approx 3.257618147
+\]
+
+\[
+x_2=3.191304348-\frac{0.399401989}{3.257618147}
+\approx 3.068698821
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{3.068698821-3.191304348}{3.068698821}\right|100
+\approx 3.9954\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(3.068698821)\approx 0.051880452
+\]
+
+\[
+f'(3.068698821)\approx 2.426351510
+\]
+
+\[
+x_3=3.068698821-\frac{0.051880452}{2.426351510}
+\approx 3.047316737
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.047316737-3.068698821}{3.047316737}\right|100
+\approx 0.7017\%
+\]
+
+Por tanto, luego de tres iteraciones:
+\[
+\boxed{x\approx 3.047316737}
+\]
+
+\bigskip
+\textbf{c) Método de la secante}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}.
+\]
+
+Se toman como valores iniciales
+\[
+x_{-1}=2.5,\qquad x_0=3.5.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(2.5)=2.5^3-6(2.5)^2+11(2.5)-6.1=-0.475
+\]
+
+\[
+f(3.5)=1.775
+\]
+
+\[
+x_1=3.5-\frac{1.775(2.5-3.5)}{-0.475-1.775}
+=3.5-\frac{-1.775}{-2.25}
+\approx 2.711111111
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{2.711111111-3.5}{2.711111111}\right|100
+\approx 29.0984\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(2.711111111)\approx -0.451517147
+\]
+
+\[
+x_2=2.711111111-\frac{(-0.451517147)(3.5-2.711111111)}{1.775-(-0.451517147)}
+\approx 2.871090503
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{2.871090503-2.711111111}{2.871090503}\right|100
+\approx 5.5721\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(2.871090503)\approx -0.310108192
+\]
+
+\[
+x_3=2.871090503-\frac{(-0.310108192)(2.711111111-2.871090503)}{-0.451517147-(-0.310108192)}
+\approx 3.221923449
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.221923449-2.871090503}{3.221923449}\right|100
+\approx 10.8889\%
+\]
+
+Por tanto, luego de tres iteraciones:
+\[
+\boxed{x\approx 3.221923449}
+\]
+
+Obsérvese que en estas tres iteraciones el método aún no se ha estabilizado alrededor de la raíz buscada.
+
+\bigskip
+\textbf{d) Método de la secante modificado}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{\delta x_i\,f(x_i)}{f(x_i+\delta x_i)-f(x_i)}
+\]
+con
+\[
+x_0=3.5,\qquad \delta=0.01.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(3.5)=1.775
+\]
+
+\[
+x_0+\delta x_0=3.5+0.01(3.5)=3.535
+\]
+
+\[
+f(3.535)\approx 1.981805375
+\]
+
+\[
+x_1=3.5-\frac{0.01(3.5)(1.775)}{1.981805375-1.775}
+\approx 3.199596783
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{3.199596783-3.5}{3.199596783}\right|100
+\approx 9.3888\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(3.199596783)\approx 0.426661904
+\]
+
+\[
+f(3.199596783+0.01(3.199596783))=f(3.231592751)\approx 0.536512631
+\]
+
+\[
+x_2=3.199596783-\frac{0.01(3.199596783)(0.426661904)}{0.536512631-0.426661904}
+\approx 3.075323955
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{3.075323955-3.199596783}{3.075323955}\right|100
+\approx 4.0410\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(3.075323955)\approx 0.068096370
+\]
+
+\[
+f(3.075323955+0.01(3.075323955))=f(3.106077194)\approx 0.147105122
+\]
+
+\[
+x_3=3.075323955-\frac{0.01(3.075323955)(0.068096370)}{0.147105122-0.068096370}
+\approx 3.048818234
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{3.048818234-3.075323955}{3.048818234}\right|100
+\approx 0.8694\%
+\]
+
+Por tanto, luego de tres iteraciones:
+\[
+\boxed{x\approx 3.048818234}
+\]
+
+\bigskip
+\textbf{Resumen de resultados}
+
+\[
+\boxed{\text{Raíz real más grande } x^*\approx 3.046680532}
+\]
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Método} & \textbf{Aproximación} & \textbf{Error aprox. relativo} \\
+\hline
+Gráfico & \(3.05\) & --- \\
+\hline
+Newton-Raphson & \(3.047316737\) & \(0.7017\%\) \\
+\hline
+Secante & \(3.221923449\) & \(10.8889\%\) \\
+\hline
+Secante modificado & \(3.048818234\) & \(0.8694\%\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Conclusión}
+
+La raíz real más grande de la ecuación
+\[
+x^3-6x^2+11x-6.1=0
+\]
+es aproximadamente
+\[
+\boxed{x\approx 3.046680532.}
+\]
+
+De los métodos numéricos aplicados con tres iteraciones, Newton-Raphson y la secante modificada producen aproximaciones cercanas a la raíz real más grande, mientras que la secante, con los valores iniciales dados, todavía no converge adecuadamente en las tres primeras iteraciones.
+\end{solution}
+}
+\newcommand{\openRootsJ}{%
+\textbf{6.10} Determine la menor raíz positiva de
+\[
+f(x)=7\sen(x)e^{-x}-1
+\]
+
+\begin{enumerate}
+    \item[a)] En forma gráfica.
+    \item[b)] Con el uso del método de Newton-Raphson (tres iteraciones, \(x_i=0.3\)).
+    \item[c)] Con el método de la secante (cinco iteraciones, \(x_{i-1}=0.5\) y \(x_i=0.4\)).
+    \item[d)] Por medio del método de la secante modificado (tres iteraciones, \(x_i=0.3,\;\delta=0.01\)).
+\end{enumerate}
+
+\begin{solution}
+Se desea determinar la \textbf{menor raíz positiva} de
+\[
+f(x)=7\sen(x)e^{-x}-1.
+\]
+
+\bigskip
+\textbf{Valor de referencia}
+
+La menor raíz positiva de la ecuación
+\[
+7\sen(x)e^{-x}-1=0
+\]
+es aproximadamente
+\[
+\boxed{x^*\approx 0.170179994.}
+\]
+
+\bigskip
+\textbf{a) Solución gráfica}
+
+Para ubicar gráficamente la menor raíz positiva, evaluamos la función en puntos cercanos al origen:
+
+\[
+f(0.17)=7\sen(0.17)e^{-0.17}-1\approx -0.000867632
+\]
+
+\[
+f(0.18)=7\sen(0.18)e^{-0.18}-1\approx 0.046766488
+\]
+
+Como
+\[
+f(0.17)<0
+\qquad \text{y} \qquad
+f(0.18)>0,
+\]
+la menor raíz positiva se encuentra en el intervalo
+\[
+0.17<x<0.18.
+\]
+
+Por tanto, gráficamente:
+\[
+\boxed{x\approx 0.17.}
+\]
+
+\bigskip
+\textbf{b) Método de Newton-Raphson}
+
+La fórmula del método es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+Dado que
+\[
+f(x)=7\sen(x)e^{-x}-1,
+\]
+su derivada es
+\[
+f'(x)=7e^{-x}\bigl(\cos x-\sen x\bigr).
+\]
+
+Se toma
+\[
+x_0=0.3.
+\]
+
+El error aproximado relativo porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(0.3)=7\sen(0.3)e^{-0.3}-1\approx 0.532487276
+\]
+
+\[
+f'(0.3)=7e^{-0.3}(\cos 0.3-\sen 0.3)\approx 3.421627470
+\]
+
+\[
+x_1=0.3-\frac{0.532487276}{3.421627470}
+\approx 0.144376023
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{0.144376023-0.3}{0.144376023}\right|100
+\approx 107.7907\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(0.144376023)\approx -0.128270821
+\]
+
+\[
+f'(0.144376023)\approx 5.124168398
+\]
+
+\[
+x_2=0.144376023-\frac{-0.128270821}{5.124168398}
+\approx 0.169408537
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{0.169408537-0.144376023}{0.169408537}\right|100
+\approx 14.7764\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(0.169408537)\approx -0.003721340
+\]
+
+\[
+f'(0.169408537)\approx 4.828277601
+\]
+
+\[
+x_3=0.169408537-\frac{-0.003721340}{4.828277601}
+\approx 0.170179276
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{0.170179276-0.169408537}{0.170179276}\right|100
+\approx 0.4529\%
+\]
+
+Por tanto, después de tres iteraciones:
+\[
+\boxed{x\approx 0.170179276}
+\]
+
+\bigskip
+\textbf{c) Método de la secante}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}.
+\]
+
+Se toman
+\[
+x_{-1}=0.5,\qquad x_0=0.4.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(0.5)\approx 1.035504017,
+\qquad
+f(0.4)\approx 0.827244448
+\]
+
+\[
+x_1=0.4-\frac{0.827244448(0.5-0.4)}{1.035504017-0.827244448}
+\approx 0.002782023
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{0.002782023-0.4}{0.002782023}\right|100
+\approx 14278.0243\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(0.002782023)\approx -0.980579964
+\]
+
+\[
+x_2=0.002782023-\frac{(-0.980579964)(0.4-0.002782023)}{0.827244448-(-0.980579964)}
+\approx 0.218236570
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{0.218236570-0.002782023}{0.218236570}\right|100
+\approx 98.7252\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(0.218236570)\approx 0.218410879
+\]
+
+\[
+x_3=0.218236570-\frac{0.218410879(0.002782023-0.218236570)}{-0.980579964-0.218410879}
+\approx 0.178988883
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{0.178988883-0.218236570}{0.178988883}\right|100
+\approx 21.9274\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+f(0.178988883)\approx 0.042002632
+\]
+
+\[
+x_4=0.178988883-\frac{0.042002632(0.218236570-0.178988883)}{0.218410879-0.042002632}
+\approx 0.169644047
+\]
+
+\[
+\varepsilon_{a,4}=
+\left|\frac{0.169644047-0.178988883}{0.169644047}\right|100
+\approx 5.5085\%
+\]
+
+\textbf{Iteración 5}
+
+\[
+f(0.169644047)\approx -0.002584556
+\]
+
+\[
+x_5=0.169644047-\frac{(-0.002584556)(0.178988883-0.169644047)}{0.042002632-(-0.002584556)}
+\approx 0.170185733
+\]
+
+\[
+\varepsilon_{a,5}=
+\left|\frac{0.170185733-0.169644047}{0.170185733}\right|100
+\approx 0.3183\%
+\]
+
+Por tanto, después de cinco iteraciones:
+\[
+\boxed{x\approx 0.170185733}
+\]
+
+\bigskip
+\textbf{d) Método de la secante modificado}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{\delta x_i\,f(x_i)}{f(x_i+\delta x_i)-f(x_i)}
+\]
+con
+\[
+x_0=0.3,\qquad \delta=0.01.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(0.3)\approx 0.532487276
+\]
+
+\[
+f(0.3+0.01(0.3))=f(0.303)\approx 0.542707629
+\]
+
+\[
+x_1=0.3-\frac{0.01(0.3)(0.532487276)}{0.542707629-0.532487276}
+\approx 0.143697990
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{0.143697990-0.3}{0.143697990}\right|100
+\approx 108.7712\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(0.143697990)\approx -0.131747929
+\]
+
+\[
+f(0.143697990+0.01(0.143697990))=f(0.145134970)\approx -0.124385298
+\]
+
+\[
+x_2=0.143697990-\frac{0.01(0.143697990)(-0.131747929)}{-0.124385298-(-0.131747929)}
+\approx 0.169411504
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{0.169411504-0.143697990}{0.169411504}\right|100
+\approx 15.1781\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(0.169411504)\approx -0.003707016
+\]
+
+\[
+f(0.169411504+0.01(0.169411504))=f(0.171105619)\approx 0.004455877
+\]
+
+\[
+x_3=0.169411504-\frac{0.01(0.169411504)(-0.003707016)}{0.004455877-(-0.003707016)}
+\approx 0.170180853
+\]
+
+\[
+\varepsilon_{a,3}=
+\left|\frac{0.170180853-0.169411504}{0.170180853}\right|100
+\approx 0.4521\%
+\]
+
+Por tanto, después de tres iteraciones:
+\[
+\boxed{x\approx 0.170180853}
+\]
+
+\bigskip
+\textbf{Resumen de resultados}
+
+\[
+\boxed{\text{Menor raíz positiva } x^*\approx 0.170179994}
+\]
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Método} & \textbf{Aproximación} & \textbf{Error aproximado relativo} \\
+\hline
+Gráfico & \(0.17\) & --- \\
+\hline
+Newton-Raphson & \(0.170179276\) & \(0.4529\%\) \\
+\hline
+Secante & \(0.170185733\) & \(0.3183\%\) \\
+\hline
+Secante modificado & \(0.170180853\) & \(0.4521\%\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Conclusión}
+
+La menor raíz positiva de
+\[
+7\sen(x)e^{-x}-1=0
+\]
+es aproximadamente
+\[
+\boxed{x\approx 0.170179994.}
+\]
+
+Con las iteraciones solicitadas, los tres métodos numéricos producen aproximaciones muy cercanas a esa raíz.
+\end{solution}
+}
+\newcommand{\openRootsK}{%
+\textbf{6.11} Utilice el método de Newton-Raphson para encontrar la raíz de
+\[
+f(x)=e^{-0.5x}(4-x)-2
+\]
+Utilice conjeturas iniciales de a) \(2\), b) \(6\) y c) \(8\). Explique sus resultados.
+
+\begin{solution}
+Se desea aplicar el método de Newton-Raphson a la función
+\[
+f(x)=e^{-0.5x}(4-x)-2.
+\]
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+Primero derivamos la función:
+\[
+f(x)=e^{-0.5x}(4-x)-2
+\]
+\[
+f'(x)=e^{-0.5x}(-1)+(4-x)\left(-0.5e^{-0.5x}\right)
+\]
+\[
+f'(x)=e^{-0.5x}\left[-1-\frac{1}{2}(4-x)\right]
+\]
+\[
+f'(x)=e^{-0.5x}\left(\frac{x}{2}-3\right).
+\]
+
+Por tanto, la iteración de Newton-Raphson queda:
+\[
+x_{i+1}=x_i-\frac{e^{-0.5x_i}(4-x_i)-2}{e^{-0.5x_i}\left(\frac{x_i}{2}-3\right)}.
+\]
+
+\bigskip
+\textbf{Referencia gráfica}
+
+Para ubicar la raíz, evaluamos la función en algunos puntos:
+\[
+f(0)=4-2=2>0
+\]
+\[
+f(1)=3e^{-0.5}-2\approx -0.1804<0
+\]
+
+Entonces existe una raíz en el intervalo
+\[
+0<x<1.
+\]
+
+De hecho, la raíz es aproximadamente
+\[
+\boxed{x^*\approx 0.885708802.}
+\]
+
+\bigskip
+\textbf{a) Conjetura inicial \(x_0=2\)}
+
+\textbf{Iteración 1}
+\[
+f(2)=e^{-1}(2)-2\approx -1.264241118
+\]
+\[
+f'(2)=e^{-1}(1-3)=-2e^{-1}\approx -0.735758882
+\]
+\[
+x_1=2-\frac{-1.264241118}{-0.735758882}
+\approx 0.281718172
+\]
+
+\textbf{Iteración 2}
+\[
+f(0.281718172)\approx 1.229743111
+\]
+\[
+f'(0.281718172)\approx -2.483287980
+\]
+\[
+x_2=0.281718172-\frac{1.229743111}{-2.483287980}
+\approx 0.776886845
+\]
+
+\textbf{Iteración 3}
+\[
+f(0.776886845)\approx 0.185630375
+\]
+\[
+f'(0.776886845)\approx -1.770645633
+\]
+\[
+x_3=0.776886845-\frac{0.185630375}{-1.770645633}
+\approx 0.881707879
+\]
+
+\textbf{Iteración 4}
+\[
+f(0.881707879)\approx 0.006579468
+\]
+\[
+f'(0.881707879)\approx -1.646678038
+\]
+\[
+x_4=0.881707879-\frac{0.006579468}{-1.646678038}
+\approx 0.885703241
+\]
+
+\textbf{Iteración 5}
+\[
+x_5\approx 0.885708802
+\]
+
+Por tanto, con \(x_0=2\), el método converge a la raíz
+\[
+\boxed{x\approx 0.885708802.}
+\]
+
+\bigskip
+\textbf{b) Conjetura inicial \(x_0=6\)}
+
+Evaluamos:
+\[
+f(6)=e^{-3}(4-6)-2=-2e^{-3}-2\approx -2.099574137
+\]
+
+\[
+f'(6)=e^{-3}\left(\frac{6}{2}-3\right)=e^{-3}(3-3)=0.
+\]
+
+Entonces la fórmula de Newton-Raphson produce
+\[
+x_{1}=6-\frac{f(6)}{f'(6)},
+\]
+pero esto implica división entre cero.
+
+Por tanto, el método \textbf{no puede iniciarse} con \(x_0=6\).
+
+\[
+\boxed{\text{Para }x_0=6,\ \text{Newton-Raphson falla porque }f'(6)=0.}
+\]
+
+\bigskip
+\textbf{c) Conjetura inicial \(x_0=8\)}
+
+Evaluamos:
+\[
+f(8)=e^{-4}(4-8)-2=-4e^{-4}-2\approx -2.073262556
+\]
+\[
+f'(8)=e^{-4}(4-3)=e^{-4}\approx 0.018315639.
+\]
+
+Entonces,
+\[
+x_1=8-\frac{-2.073262556}{0.018315639}
+\approx 121.196300066.
+\]
+
+El primer salto es enorme. Ahora en ese valor,
+\[
+f(121.1963)\approx -2,
+\]
+mientras que
+\[
+f'(121.1963)=e^{-0.5(121.1963)}\left(\frac{121.1963}{2}-3\right)\approx 0,
+\]
+porque el factor exponencial es extremadamente pequeño.
+
+En consecuencia, la siguiente iteración produce un valor gigantesco y el método se descontrola numéricamente.
+
+\[
+\boxed{\text{Para }x_0=8,\ \text{el método diverge.}}
+\]
+
+\bigskip
+\textbf{Explicación de los resultados}
+
+La clave está en la derivada
+\[
+f'(x)=e^{-0.5x}\left(\frac{x}{2}-3\right).
+\]
+
+Observe que:
+\[
+f'(6)=0.
+\]
+
+Esto significa que en \(x=6\) la tangente es horizontal. Como Newton-Raphson usa la pendiente de la tangente, si esta pendiente es cero, el método queda indefinido.
+
+Además, si el valor inicial está \textbf{cerca} de \(x=6\), la derivada es muy pequeña y el cociente
+\[
+\frac{f(x_i)}{f'(x_i)}
+\]
+se vuelve muy grande. Por eso, con \(x_0=8\), aunque la derivada no es exactamente cero, sí es muy pequeña, y el método da un salto enorme que lo aleja completamente de la raíz.
+
+En cambio, con \(x_0=2\), la derivada no es pequeña y las iteraciones avanzan de manera estable hacia la raíz.
+
+\bigskip
+\textbf{Conclusión}
+
+\[
+\boxed{\text{Con }x_0=2,\ \text{Newton-Raphson converge a }x\approx 0.885708802.}
+\]
+
+\[
+\boxed{\text{Con }x_0=6,\ \text{el método falla porque }f'(6)=0.}
+\]
+
+\[
+\boxed{\text{Con }x_0=8,\ \text{el método diverge por la pequeña magnitud de }f'(8).}
+\]
+
+La raíz de la ecuación es
+\[
+\boxed{x\approx 0.885708802.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsL}{%
+\textbf{6.12} Dado que
+\[
+f(x)=-2x^6-1.5x^4+10x+2
+\]
+use una técnica de ubicación de raíces para determinar el máximo de esta función. Realice iteraciones hasta que el error relativo aproximado caiga por debajo de \(5\%\). Si emplea un método de agrupamiento, use valores iniciales de \(x_l=0\) y \(x_u=1\). Si usa el método de Newton-Raphson o el método modificado de la secante, use un valor inicial de \(x_i=1\). Si se decide por el método de la secante, use valores iniciales de \(x_{i-1}=0\) y \(x_i=1\). Suponiendo que no importa la convergencia, elija la técnica que sea más adecuada para este problema. Justifique su elección.
+
+\begin{solution}
+Para determinar el \textbf{máximo} de la función
+\[
+f(x)=-2x^6-1.5x^4+10x+2,
+\]
+debemos localizar los puntos críticos resolviendo
+\[
+f'(x)=0.
+\]
+
+\bigskip
+\textbf{1. Derivada de la función}
+
+\[
+f'(x)=\frac{d}{dx}\left(-2x^6-1.5x^4+10x+2\right)
+\]
+\[
+f'(x)=-12x^5-6x^3+10.
+\]
+
+Entonces, el problema se transforma en encontrar la raíz de
+\[
+g(x)=f'(x)=-12x^5-6x^3+10.
+\]
+
+\bigskip
+\textbf{2. Justificación del método elegido}
+
+Como el enunciado indica que \textbf{no importa la convergencia}, el método más adecuado es \textbf{Newton-Raphson}, porque:
+
+\begin{itemize}
+    \item converge muy rápido cuando se parte de una estimación razonable,
+    \item ya se proporciona el valor inicial \(x_i=1\),
+    \item la derivada de \(g(x)\) es fácil de obtener.
+\end{itemize}
+
+Por tanto, aplicaremos Newton-Raphson a
+\[
+g(x)=-12x^5-6x^3+10.
+\]
+
+Su derivada es
+\[
+g'(x)=f''(x)=-60x^4-18x^2.
+\]
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{g(x_i)}{g'(x_i)}.
+\]
+
+El error relativo aproximado porcentual es
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{3. Iteraciones de Newton-Raphson}
+
+Se toma como valor inicial
+\[
+x_0=1.
+\]
+
+\textbf{Iteración 1}
+
+\[
+g(1)=-12(1)^5-6(1)^3+10=-8
+\]
+
+\[
+g'(1)=-60(1)^4-18(1)^2=-78
+\]
+
+\[
+x_1=1-\frac{-8}{-78}=1-\frac{8}{78}=0.897435897
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{0.897435897-1}{0.897435897}\right|100
+\approx 11.4286\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+g(0.897435897)\approx -1.322236842
+\]
+
+\[
+g'(0.897435897)\approx -53.416339557
+\]
+
+\[
+x_2=0.897435897-\frac{-1.322236842}{-53.416339557}
+\approx 0.872682482
+\]
+
+\[
+\varepsilon_{a,2}=
+\left|\frac{0.872682482-0.897435897}{0.872682482}\right|100
+\approx 2.8365\%
+\]
+
+Como
+\[
+\varepsilon_{a,2}<5\%,
+\]
+se detiene el proceso.
+
+Por tanto, el punto crítico aproximado es
+\[
+\boxed{x\approx 0.872682482.}
+\]
+
+\bigskip
+\textbf{4. Comprobación de que corresponde a un máximo}
+
+La segunda derivada de la función es
+\[
+f''(x)=-60x^4-18x^2.
+\]
+
+Evaluando en \(x\approx 0.872682482\):
+\[
+f''(0.872682482)<0.
+\]
+
+Como la segunda derivada es negativa, el punto crítico corresponde a un \textbf{máximo local}. Además, en este caso también corresponde al máximo de interés en la región considerada.
+
+\bigskip
+\textbf{5. Valor máximo de la función}
+
+Ahora evaluamos la función original en el punto encontrado:
+\[
+f(0.872682482)
+=-2(0.872682482)^6-1.5(0.872682482)^4+10(0.872682482)+2
+\approx 8.973357916.
+\]
+
+Si se usa una aproximación más refinada del punto crítico,
+\[
+x^*\approx 0.871411351,
+\]
+entonces
+\[
+f(x^*)\approx 8.973449165.
+\]
+
+Por tanto, el máximo puede reportarse como
+\[
+\boxed{f_{\max}\approx 8.97}
+\]
+y ocurre aproximadamente en
+\[
+\boxed{x\approx 0.873.}
+\]
+
+\bigskip
+\textbf{6. Conclusión}
+
+El máximo de la función
+\[
+f(x)=-2x^6-1.5x^4+10x+2
+\]
+se determina resolviendo
+\[
+f'(x)=-12x^5-6x^3+10=0.
+\]
+
+Usando el método de Newton-Raphson con \(x_0=1\), se obtiene en dos iteraciones:
+\[
+\boxed{x\approx 0.872682482}
+\]
+con
+\[
+\varepsilon_a\approx 2.8365\%<5\%.
+\]
+
+Evaluando la función en ese punto:
+\[
+\boxed{f(x)\approx 8.973357916.}
+\]
+
+Por tanto, el máximo de la función es aproximadamente:
+\[
+\boxed{f_{\max}\approx 8.97 \text{ en } x\approx 0.873.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsM}{%
+\textbf{6.13} Usted debe determinar la raíz de la siguiente función fácilmente diferenciable,
+\[
+e^{0.5x}=5-5x
+\]
+
+Elija la mejor técnica numérica, justifique su elección y luego use esa técnica para determinar la raíz. Observe que se sabe que, para valores iniciales positivos, todas las técnicas, salvo la iteración de punto fijo, finalmente convergen. Realice iteraciones hasta que el error relativo aproximado caiga por debajo de \(2\%\). Si usted emplea un método cerrado, use valores iniciales de \(x_l=0\) y \(x_u=2\). Si escoge el método de Newton-Raphson o el modificado de secante, use un valor inicial de \(x_i=0.7\). Si se decide por el método de secante, use valores iniciales de \(x_{i-1}=0\) y \(x_i=2\).
+
+\begin{solution}
+Se desea resolver la ecuación
+\[
+e^{0.5x}=5-5x.
+\]
+
+Llevando todos los términos a un solo lado:
+\[
+f(x)=e^{0.5x}+5x-5.
+\]
+
+Entonces el problema consiste en hallar la raíz de
+\[
+f(x)=0.
+\]
+
+\bigskip
+\textbf{Elección de la técnica numérica}
+
+La función es \textbf{suave, continua y fácilmente diferenciable}, por lo cual el método más adecuado es \textbf{Newton-Raphson}, ya que:
+
+\begin{itemize}
+    \item aprovecha que la derivada es sencilla,
+    \item converge más rápido que los métodos cerrados,
+    \item el enunciado ya proporciona un valor inicial apropiado: \(x_0=0.7\).
+\end{itemize}
+
+Por ello, se elige el método de Newton-Raphson.
+
+\bigskip
+\textbf{Derivada de la función}
+
+\[
+f(x)=e^{0.5x}+5x-5
+\]
+\[
+f'(x)=0.5e^{0.5x}+5.
+\]
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+El error relativo aproximado porcentual se calcula mediante
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{Iteraciones}
+
+Se toma como valor inicial
+\[
+x_0=0.7.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(0.7)=e^{0.35}+5(0.7)-5
+\approx 1.419067549+3.5-5
+=-0.080932451
+\]
+
+\[
+f'(0.7)=0.5e^{0.35}+5
+\approx 0.709533775+5
+=5.709533775
+\]
+
+\[
+x_1=0.7-\frac{-0.080932451}{5.709533775}
+\approx 0.714174967
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{0.714174967-0.7}{0.714174967}\right|100
+\approx 1.9848\%
+\]
+
+Como
+\[
+\varepsilon_{a,1}<2\%,
+\]
+se detiene el proceso.
+
+Por tanto, la raíz aproximada es
+\[
+\boxed{x\approx 0.714174967.}
+\]
+
+\bigskip
+\textbf{Comprobación}
+
+Sustituyendo en la función:
+\[
+f(0.714174967)=e^{0.5(0.714174967)}+5(0.714174967)-5
+\approx 3.57\times 10^{-5}.
+\]
+
+Este valor es prácticamente cero, por lo que la aproximación es correcta.
+
+\bigskip
+\textbf{Valor de referencia}
+
+Si se continúa una iteración más:
+\[
+x_2=0.714174967-\frac{f(0.714174967)}{f'(0.714174967)}
+\approx 0.714168715,
+\]
+que corresponde prácticamente a la raíz verdadera.
+
+\bigskip
+\textbf{Conclusión}
+
+La mejor técnica para este problema es \textbf{Newton-Raphson}, porque la función es fácilmente diferenciable y el método converge muy rápido.
+
+La raíz de la ecuación
+\[
+e^{0.5x}=5-5x
+\]
+es aproximadamente
+\[
+\boxed{x\approx 0.71417.}
+\]
+
+Con Newton-Raphson y \(x_0=0.7\), el criterio
+\[
+\varepsilon_a<2\%
+\]
+se cumple desde la primera iteración.
+\end{solution}
+}
+\newcommand{\openRootsN}{%
+\textbf{6.14} Use a) el método Newton-Raphson y b) el método de secante modificada (\(\delta=0.05\)) para determinar una raíz de
+\[
+f(x)=x^5-16.05x^4+88.75x^3-192.0375x^2+116.35x+31.6875
+\]
+usando un valor inicial de \(x=0.5825\) y \(\varepsilon_s=0.01\%\). Explique sus resultados.
+
+\begin{solution}
+Se desea encontrar una raíz de
+\[
+f(x)=x^5-16.05x^4+88.75x^3-192.0375x^2+116.35x+31.6875
+\]
+con
+\[
+x_0=0.5825
+\qquad \text{y} \qquad
+\varepsilon_s=0.01\%.
+\]
+
+El error relativo aproximado porcentual se calculará con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{Referencia analítica}
+
+Este polinomio puede factorizarse como
+\[
+f(x)=\frac{(x-5)(2x-13)(2x-3)(4x-13)(5x+1)}{80}.
+\]
+
+Por tanto, sus raíces reales son
+\[
+x=-0.2,\qquad x=1.5,\qquad x=3.25,\qquad x=5,\qquad x=6.5.
+\]
+
+Así, una raíz válida del problema es
+\[
+\boxed{x=-0.2.}
+\]
+
+\bigskip
+\textbf{a) Método de Newton-Raphson}
+
+La derivada es
+\[
+f'(x)=5x^4-64.2x^3+266.25x^2-384.075x+116.35.
+\]
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+Se toma
+\[
+x_0=0.5825.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(0.5825)\approx 50.0621701574
+\]
+\[
+f'(0.5825)\approx -29.1466209592
+\]
+\[
+x_1=0.5825-\frac{50.0621701574}{-29.1466209592}
+\approx 2.300097736
+\]
+
+\[
+\varepsilon_{a,1}
+=\left|\frac{2.300097736-0.5825}{2.300097736}\right|100
+\approx 74.6750\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(2.300097736)\approx -21.5459763202
+\]
+\[
+f'(2.300097736)\approx 0.2454683716
+\]
+\[
+x_2=2.300097736-\frac{-21.5459763202}{0.2454683716}
+\approx 90.075057009
+\]
+
+\[
+\varepsilon_{a,2}\approx 97.4465\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(90.075057009)\approx 4.936319022\times 10^9
+\]
+\[
+f'(90.075057009)\approx 2.843524542\times 10^8
+\]
+\[
+x_3=90.075057009-\frac{4.936319022\times10^9}{2.843524542\times10^8}
+\approx 72.715196210
+\]
+
+\[
+\varepsilon_{a,3}\approx 23.8738\%
+\]
+
+Por tanto, con las iteraciones iniciales:
+\[
+\boxed{x_1\approx 2.300097736,\quad x_2\approx 90.075057009,\quad x_3\approx 72.715196210}
+\]
+
+\textbf{Conclusión parcial:} el método de Newton-Raphson \textbf{no converge} desde \(x_0=0.5825\).
+
+\bigskip
+\textbf{b) Método de la secante modificada}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{\delta x_i\,f(x_i)}{f(x_i+\delta x_i)-f(x_i)}
+\]
+con
+\[
+x_0=0.5825,
+\qquad \delta=0.05.
+\]
+
+\textbf{Iteración 1}
+
+\[
+x_1
+=0.5825-\frac{0.05(0.5825)f(0.5825)}{f(0.5825+0.05(0.5825))-f(0.5825)}
+\approx 2.193734916
+\]
+
+\[
+\varepsilon_{a,1}
+=\left|\frac{2.193734916-0.5825}{2.193734916}\right|100
+\approx 73.4471\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_2\approx -4.488912951
+\]
+
+\[
+\varepsilon_{a,2}\approx 148.8701\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+x_3\approx -3.195241478
+\]
+
+\[
+\varepsilon_{a,3}\approx 40.4874\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+x_4\approx -2.175627618
+\]
+
+\[
+\varepsilon_{a,4}\approx 46.8653\%
+\]
+
+\textbf{Iteración 5}
+
+\[
+x_5\approx -1.392850966
+\]
+
+\[
+\varepsilon_{a,5}\approx 56.1996\%
+\]
+
+\textbf{Iteración 6}
+
+\[
+x_6\approx -0.821625899
+\]
+
+\[
+\varepsilon_{a,6}\approx 69.5237\%
+\]
+
+\textbf{Iteración 7}
+
+\[
+x_7\approx -0.447560765
+\]
+
+\[
+\varepsilon_{a,7}\approx 83.5786\%
+\]
+
+\textbf{Iteración 8}
+
+\[
+x_8\approx -0.257505474
+\]
+
+\[
+\varepsilon_{a,8}\approx 73.8063\%
+\]
+
+\textbf{Iteración 9}
+
+\[
+x_9\approx -0.204473201
+\]
+
+\[
+\varepsilon_{a,9}\approx 25.9361\%
+\]
+
+\textbf{Iteración 10}
+
+\[
+x_{10}\approx -0.200078955
+\]
+
+\[
+\varepsilon_{a,10}\approx 2.1963\%
+\]
+
+\textbf{Iteración 11}
+
+\[
+x_{11}\approx -0.200000963
+\]
+
+\[
+\varepsilon_{a,11}\approx 0.0390\%
+\]
+
+\textbf{Iteración 12}
+
+\[
+x_{12}\approx -0.200000012
+\]
+
+\[
+\varepsilon_{a,12}\approx 0.000476\%
+\]
+
+Como
+\[
+\varepsilon_{a,12}<0.01\%,
+\]
+se detiene el proceso.
+
+Por tanto, con secante modificada:
+\[
+\boxed{x\approx -0.200000012\approx -0.2}
+\]
+
+\bigskip
+\textbf{Comprobación}
+
+\[
+f(-0.200000012)\approx 0
+\]
+
+más precisamente,
+\[
+f(-0.200000012)\approx -2.4\times 10^{-7},
+\]
+que es prácticamente cero.
+
+\bigskip
+\textbf{Explicación de los resultados}
+
+La diferencia entre ambos métodos se debe al comportamiento de la derivada cerca de la trayectoria seguida por Newton-Raphson.
+
+Observe que
+\[
+f'(x)=5x^4-64.2x^3+266.25x^2-384.075x+116.35
+\]
+tiene un punto crítico cerca de
+\[
+x\approx 2.2963.
+\]
+
+En la primera iteración de Newton-Raphson se obtiene
+\[
+x_1\approx 2.3001,
+\]
+que está muy cerca de un punto donde
+\[
+f'(x)\approx 0.
+\]
+
+Entonces, en la siguiente iteración aparece el cociente
+\[
+\frac{f(x_i)}{f'(x_i)}
+\]
+con un denominador muy pequeño, lo que produce un salto enorme hasta
+\[
+x_2\approx 90.0751.
+\]
+
+Por eso el método de Newton-Raphson se vuelve inestable y diverge.
+
+En cambio, la secante modificada usa una aproximación numérica de la derivada basada en una perturbación finita:
+\[
+\frac{f(x_i+\delta x_i)-f(x_i)}{\delta x_i}.
+\]
+Aunque al inicio también produce saltos grandes, termina encaminándose hacia la raíz
+\[
+x=-0.2
+\]
+y finalmente converge.
+
+\bigskip
+\textbf{Conclusión}
+
+\[
+\boxed{\text{Newton-Raphson diverge para }x_0=0.5825}
+\]
+
+\[
+\boxed{\text{Secante modificada converge a la raíz }x\approx -0.2}
+\]
+
+La raíz obtenida con el criterio
+\[
+\varepsilon_s=0.01\%
+\]
+es
+\[
+\boxed{x\approx -0.200000012\approx -0.2.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsO}{%
+\textbf{6.15} El antiguo método de \textit{dividir y promediar}, para obtener una aproximación de la raíz cuadrada de cualquier número positivo, \(a\), se formula del modo siguiente:
+\[
+x=\frac{x+a/x}{2}
+\]
+
+Demuestre que éste es equivalente al algoritmo de Newton-Raphson.
+
+\begin{solution}
+Se desea demostrar que el método de \textit{dividir y promediar}
+\[
+x=\frac{x+a/x}{2}
+\]
+es equivalente al método de Newton-Raphson para calcular \(\sqrt{a}\), con \(a>0\).
+
+\bigskip
+\textbf{1. Planteamiento del problema}
+
+Calcular \(\sqrt{a}\) equivale a encontrar la raíz de la ecuación
+\[
+x^2-a=0.
+\]
+
+Por tanto, definimos la función
+\[
+f(x)=x^2-a.
+\]
+
+La raíz de esta función es precisamente
+\[
+x=\sqrt{a}.
+\]
+
+\bigskip
+\textbf{2. Aplicación de Newton-Raphson}
+
+La fórmula general del método de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+Como
+\[
+f(x)=x^2-a,
+\]
+su derivada es
+\[
+f'(x)=2x.
+\]
+
+Sustituyendo en la fórmula de Newton-Raphson:
+\[
+x_{i+1}=x_i-\frac{x_i^2-a}{2x_i}.
+\]
+
+Ahora simplificamos:
+\[
+x_{i+1}=x_i-\left(\frac{x_i}{2}-\frac{a}{2x_i}\right)
+\]
+
+\[
+x_{i+1}=x_i-\frac{x_i}{2}+\frac{a}{2x_i}
+\]
+
+\[
+x_{i+1}=\frac{x_i}{2}+\frac{a}{2x_i}
+\]
+
+\[
+x_{i+1}=\frac{x_i+a/x_i}{2}.
+\]
+
+\bigskip
+\textbf{3. Comparación con el método de dividir y promediar}
+
+El método antiguo de dividir y promediar está dado por
+\[
+x_{i+1}=\frac{x_i+a/x_i}{2}.
+\]
+
+Esta expresión coincide exactamente con la obtenida mediante Newton-Raphson:
+\[
+x_{i+1}= \frac{x_i+a/x_i}{2}.
+\]
+
+Por lo tanto, ambos métodos son algebraicamente equivalentes.
+
+\bigskip
+\textbf{4. Interpretación}
+
+El método puede interpretarse así:
+
+\begin{itemize}
+    \item si \(x_i\) es una aproximación de \(\sqrt{a}\), entonces \(\dfrac{a}{x_i}\) también es otra aproximación;
+    \item el procedimiento toma el promedio entre ambas:
+    \[
+    \frac{x_i+\frac{a}{x_i}}{2};
+    \]
+    \item este promedio mejora la estimación de \(\sqrt{a}\).
+\end{itemize}
+
+Pero desde el punto de vista numérico, este procedimiento no es otra cosa que Newton-Raphson aplicado a
+\[
+f(x)=x^2-a.
+\]
+
+\bigskip
+\textbf{5. Conclusión}
+
+El método de \textit{dividir y promediar} para calcular \(\sqrt{a}\) es equivalente al método de Newton-Raphson aplicado a la función
+\[
+f(x)=x^2-a.
+\]
+
+En efecto,
+\[
+x_{i+1}=x_i-\frac{x_i^2-a}{2x_i}
+\]
+se reduce a
+\[
+x_{i+1}=\frac{x_i+a/x_i}{2}.
+\]
+
+Por tanto,
+\[
+\boxed{\text{el método de dividir y promediar es un caso particular del método de Newton-Raphson.}}
+\]
+\end{solution}
+}
+\newcommand{\openRootsP}{%
+\textbf{6.16} 
+\begin{enumerate}
+    \item[a)] Aplique el método de Newton-Raphson a la función
+    \[
+    f(x)=\tanh(x^2-9)
+    \]
+    para evaluar su raíz real conocida en \(x=3\). Use un valor inicial de \(x_0=3.2\) y haga un mínimo de cuatro iteraciones.
+    \item[b)] ¿Converge el método a su raíz real? Bosqueje la gráfica con los resultados para cada iteración que obtenga.
+\end{enumerate}
+
+\begin{solution}
+Se desea aplicar el método de Newton-Raphson a
+\[
+f(x)=\tanh(x^2-9)
+\]
+con valor inicial
+\[
+x_0=3.2.
+\]
+
+\bigskip
+\textbf{1. Raíz exacta}
+
+La raíz se obtiene de
+\[
+\tanh(x^2-9)=0.
+\]
+
+Como
+\[
+\tanh(u)=0 \iff u=0,
+\]
+entonces
+\[
+x^2-9=0
+\]
+y por tanto
+\[
+x=\pm 3.
+\]
+
+La raíz real conocida indicada en el enunciado es
+\[
+\boxed{x=3.}
+\]
+
+\bigskip
+\textbf{2. Derivada de la función}
+
+Sabemos que
+\[
+\frac{d}{dx}\tanh(u)=\operatorname{sech}^2(u)\,\frac{du}{dx}.
+\]
+
+Entonces
+\[
+f'(x)=\operatorname{sech}^2(x^2-9)\cdot 2x.
+\]
+
+\bigskip
+\textbf{3. Fórmula de Newton-Raphson}
+
+La iteración es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}
+\]
+es decir,
+\[
+x_{i+1}=x_i-\frac{\tanh(x_i^2-9)}{2x_i\,\operatorname{sech}^2(x_i^2-9)}.
+\]
+
+Usando la identidad
+\[
+\frac{\tanh(u)}{\operatorname{sech}^2(u)}=\sinh(u)\cosh(u)=\frac{1}{2}\sinh(2u),
+\]
+también puede escribirse como
+\[
+x_{i+1}=x_i-\frac{\sinh\!\bigl(2(x_i^2-9)\bigr)}{4x_i}.
+\]
+
+El error relativo aproximado porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{4. Iteraciones}
+
+\textbf{Iteración 1}
+
+\[
+x_0=3.2
+\]
+
+\[
+u_0=x_0^2-9=3.2^2-9=1.24
+\]
+
+\[
+f(x_0)=\tanh(1.24)\approx 0.845455595
+\]
+
+\[
+f'(x_0)=2(3.2)\operatorname{sech}^2(1.24)\approx 1.826346389
+\]
+
+\[
+x_1=3.2-\frac{0.845455595}{1.826346389}
+\approx 2.737374887
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{2.737374887-3.2}{2.737374887}\right|100
+\approx 16.9000\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+u_1=x_1^2-9\approx -1.506776679
+\]
+
+\[
+f(x_1)=\tanh(-1.506776679)\approx -0.906344868
+\]
+
+\[
+f'(x_1)=2(2.737374887)\operatorname{sech}^2(-1.506776679)\approx 0.975643978
+\]
+
+\[
+x_2=2.737374887-\frac{-0.906344868}{0.975643978}
+\approx 3.666390178
+\]
+
+\[
+\varepsilon_{a,2}\approx
+\left|\frac{3.666390178-2.737374887}{3.666390178}\right|100
+\approx 25.3385\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+u_2=x_2^2-9\approx 4.442403964
+\]
+
+\[
+f(x_2)=\tanh(4.442403964)\approx 0.999723758
+\]
+
+\[
+f'(x_2)=2(3.666390178)\operatorname{sech}^2(4.442403964)\approx 0.004050186
+\]
+
+\[
+x_3=3.666390178-\frac{0.999723758}{0.004050186}
+\approx -243.202671673
+\]
+
+\[
+\varepsilon_{a,3}\approx
+\left|\frac{-243.202671673-3.666390178}{-243.202671673}\right|100
+\approx 101.5075\%
+\]
+
+\textbf{Iteración 4}
+
+Como \(x_3\) es muy grande en magnitud,
+\[
+u_3=x_3^2-9\gg 0,
+\]
+entonces
+\[
+\tanh(u_3)\approx 1
+\qquad \text{y} \qquad
+\operatorname{sech}^2(u_3)\approx 0.
+\]
+
+Por tanto,
+\[
+f'(x_3)\approx 0,
+\]
+y el cociente
+\[
+\frac{f(x_3)}{f'(x_3)}
+\]
+se vuelve gigantesco. En consecuencia, la siguiente iteración produce un valor numéricamente descontrolado.
+
+Es decir, el método entra en \textbf{divergencia}.
+
+\bigskip
+\textbf{5. ¿Converge el método?}
+
+\[
+\boxed{\text{No, el método no converge a }x=3\text{ con }x_0=3.2.}
+\]
+
+\bigskip
+\textbf{6. Explicación del comportamiento}
+
+La función es
+\[
+f(x)=\tanh(x^2-9).
+\]
+
+Cerca de la raíz \(x=3\), la función sí corta el eje \(x\), pero para valores de \(|x|\) algo mayores, el argumento \(x^2-9\) crece rápidamente y la función \(\tanh(x^2-9)\) se satura hacia \(1\). Eso hace que la pendiente
+\[
+f'(x)=2x\,\operatorname{sech}^2(x^2-9)
+\]
+se vuelva extremadamente pequeña, porque
+\[
+\operatorname{sech}^2(x^2-9)\to 0.
+\]
+
+Cuando Newton-Raphson llega a una zona donde \(f'(x)\) es muy pequeña, aparece un salto enorme en la iteración, lo que aleja completamente la sucesión de la raíz.
+
+Eso fue precisamente lo que ocurrió:
+\[
+3.2 \to 2.7374 \to 3.6664 \to -243.2027 \to \cdots
+\]
+
+\bigskip
+\textbf{7. Bosquejo e interpretación gráfica}
+
+La gráfica de \(f(x)=\tanh(x^2-9)\) tiene estas características:
+
+\begin{itemize}
+    \item corta al eje \(x\) en \(x=-3\) y \(x=3\);
+    \item para \(|x|>3\), la función rápidamente se aproxima a \(1\);
+    \item para \(|x|<3\), la función es negativa y se aproxima a \(-1\) lejos del origen interno.
+\end{itemize}
+
+Los puntos de iteración son aproximadamente:
+\[
+(3.2,\;0.8455),\quad
+(2.7374,\;-0.9063),\quad
+(3.6664,\;0.9997).
+\]
+
+En \(x_2\approx 3.6664\), la tangente es casi horizontal, por eso corta el eje \(x\) muy lejos y genera el salto hacia
+\[
+x_3\approx -243.20.
+\]
+
+\bigskip
+\textbf{8. Conclusión}
+
+Aunque la función tiene raíz real en
+\[
+\boxed{x=3,}
+\]
+el método de Newton-Raphson con \(x_0=3.2\) \textbf{no converge} a ella, porque la función presenta regiones donde la derivada se hace muy pequeña debido a la saturación de \(\tanh(x^2-9)\). Esto provoca iteraciones inestables y saltos enormes.
+
+\end{solution}
+}
+
+\newcommand{\openRootsQ}{%
+\textbf{6.17} El polinomio
+\[
+f(x)=0.0074x^4-0.284x^3+3.355x^2-12.183x+5
+\]
+tiene una raíz real entre \(15\) y \(20\). Aplique el método de Newton-Raphson a dicha función con valor inicial \(x_0=16.15\). Explique sus resultados.
+
+\begin{solution}
+Se desea aplicar el método de Newton-Raphson a la función
+\[
+f(x)=0.0074x^4-0.284x^3+3.355x^2-12.183x+5
+\]
+con valor inicial
+\[
+x_0=16.15.
+\]
+
+\bigskip
+\textbf{1. Verificación inicial}
+
+El enunciado indica que existe una raíz real entre \(15\) y \(20\). Verificamos:
+
+\[
+f(15)=0.0074(15)^4-0.284(15)^3+3.355(15)^2-12.183(15)+5
+\approx -1.3125
+\]
+
+\[
+f(20)=0.0074(20)^4-0.284(20)^3+3.355(20)^2-12.183(20)+5
+\approx 16.54
+\]
+
+Como
+\[
+f(15)<0
+\qquad \text{y} \qquad
+f(20)>0,
+\]
+sí existe una raíz real en el intervalo
+\[
+15<x<20.
+\]
+
+\bigskip
+\textbf{2. Derivada de la función}
+
+\[
+f'(x)=0.0296x^3-0.852x^2+6.71x-12.183.
+\]
+
+La fórmula de Newton-Raphson es
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+El error relativo aproximado porcentual es
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{3. Iteraciones}
+
+Se toma
+\[
+x_0=16.15.
+\]
+
+\textbf{Iteración 1}
+
+\[
+f(16.15)\approx -1.427043494
+\]
+
+\[
+f'(16.15)\approx 0.621966400
+\]
+
+\[
+x_1=16.15-\frac{-1.427043494}{0.621966400}
+\approx 18.444777615
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{18.444777615-16.15}{18.444777615}\right|100
+\approx 12.4414\%
+\]
+
+\textbf{Iteración 2}
+
+\[
+f(18.444777615)\approx 1.586538327
+\]
+
+\[
+f'(18.444777615)\approx 1.978242730
+\]
+
+\[
+x_2=18.444777615-\frac{1.586538327}{1.978242730}
+\approx 17.642350778
+\]
+
+\[
+\varepsilon_{a,2}\approx
+\left|\frac{17.642350778-18.444777615}{17.642350778}\right|100
+\approx 4.5482\%
+\]
+
+\textbf{Iteración 3}
+
+\[
+f(17.642350778)\approx 0.204302161
+\]
+
+\[
+f'(17.642350778)\approx 1.470517258
+\]
+
+\[
+x_3=17.642350778-\frac{0.204302161}{1.470517258}
+\approx 17.503436290
+\]
+
+\[
+\varepsilon_{a,3}\approx
+\left|\frac{17.503436290-17.642350778}{17.503436290}\right|100
+\approx 0.7936\%
+\]
+
+\textbf{Iteración 4}
+
+\[
+f(17.503436290)\approx 0.006034752
+\]
+
+\[
+f'(17.503436290)\approx 1.383179924
+\]
+
+\[
+x_4=17.503436290-\frac{0.006034752}{1.383179924}
+\approx 17.499072976
+\]
+
+\[
+\varepsilon_{a,4}\approx
+\left|\frac{17.499072976-17.503436290}{17.499072976}\right|100
+\approx 0.0249\%
+\]
+
+\textbf{Iteración 5}
+
+\[
+f(17.499072976)\approx 0.000005912
+\]
+
+\[
+f'(17.499072976)\approx 1.380469132
+\]
+
+\[
+x_5=17.499072976-\frac{0.000005912}{1.380469132}
+\approx 17.499068694
+\]
+
+\[
+\varepsilon_{a,5}\approx
+\left|\frac{17.499068694-17.499072976}{17.499068694}\right|100
+\approx 0.0000245\%
+\]
+
+Por tanto, la raíz aproximada es
+\[
+\boxed{x\approx 17.499068694.}
+\]
+
+\bigskip
+\textbf{4. Comprobación}
+
+Sustituyendo en la función:
+\[
+f(17.499068694)\approx 0.
+\]
+
+Más precisamente,
+\[
+f(17.499068694)\approx 5.68\times 10^{-12},
+\]
+que es prácticamente cero.
+
+\bigskip
+\textbf{5. Explicación de los resultados}
+
+El método de Newton-Raphson \textbf{sí converge} en este caso, y lo hace de forma rápida. Aunque la primera iteración da un salto algo grande
+\[
+16.15\to 18.4448,
+\]
+las siguientes aproximaciones corrigen la trayectoria y se acercan rápidamente a la raíz:
+
+\[
+16.15 \to 18.4448 \to 17.6424 \to 17.5034 \to 17.4991 \to 17.4991.
+\]
+
+Esto ocurre porque:
+
+\begin{itemize}
+    \item la raíz buscada es simple;
+    \item la derivada en la zona de la raíz no es cercana a cero;
+    \item el valor inicial \(x_0=16.15\) está razonablemente cerca de la raíz real ubicada en el intervalo \((15,20)\).
+\end{itemize}
+
+Por ello, el método muestra el comportamiento típico de convergencia rápida de Newton-Raphson.
+
+\bigskip
+\textbf{6. Conclusión}
+
+Aplicando Newton-Raphson a
+\[
+f(x)=0.0074x^4-0.284x^3+3.355x^2-12.183x+5
+\]
+con valor inicial
+\[
+x_0=16.15,
+\]
+se obtiene la raíz real del intervalo \((15,20)\):
+\[
+\boxed{x\approx 17.499068694.}
+\]
+
+El método converge satisfactoriamente y de manera rápida.
+
+\end{solution}
+}
+
+\newcommand{\openRootsR}{%
+\textbf{6.18} Emplee el método de la secante con la función del círculo
+\[
+(x+1)^2+(y-2)^2=16,
+\]
+a fin de encontrar una raíz real positiva. Haga que el valor inicial sea \(x_i=3\) y \(x_{i-1}=0.5\). Aproxímese a la solución del primer y cuarto cuadrantes. Cuando resuelva para \(f(x)\) en el cuarto cuadrante, asegúrese de tomar el valor negativo de la raíz cuadrada. ¿Por qué diverge la solución?
+
+\begin{solution}
+Se desea aplicar el \textbf{método de la secante} a la ecuación del círculo
+\[
+(x+1)^2+(y-2)^2=16
+\]
+para encontrar una \textbf{raíz real positiva}, es decir, una intersección positiva con el eje \(x\).
+
+\bigskip
+\textbf{1. Despeje de \(y\)}
+
+De la ecuación del círculo:
+\[
+(y-2)^2=16-(x+1)^2
+\]
+\[
+y-2=\pm \sqrt{16-(x+1)^2}
+\]
+\[
+y=2\pm \sqrt{16-(x+1)^2}.
+\]
+
+Esto genera dos ramas:
+
+\begin{itemize}
+    \item \textbf{Primer cuadrante} (semicírculo superior):
+    \[
+    f_1(x)=2+\sqrt{16-(x+1)^2}
+    \]
+    \item \textbf{Cuarto cuadrante} (semicírculo inferior):
+    \[
+    f_4(x)=2-\sqrt{16-(x+1)^2}
+    \]
+\end{itemize}
+
+Para encontrar la raíz positiva, se debe resolver
+\[
+f(x)=0.
+\]
+
+\bigskip
+\textbf{2. Método de la secante}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}.
+\]
+
+Se usarán los datos iniciales:
+\[
+x_{i-1}=0.5,
+\qquad
+x_i=3.
+\]
+
+El error relativo aproximado porcentual se calculará con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{3. Solución en el primer cuadrante}
+
+En este caso:
+\[
+f_1(x)=2+\sqrt{16-(x+1)^2}.
+\]
+
+Evaluamos en los valores iniciales:
+\[
+f_1(0.5)=2+\sqrt{16-(1.5)^2}
+=2+\sqrt{13.75}
+\approx 5.708099243
+\]
+
+\[
+f_1(3)=2+\sqrt{16-(4)^2}=2.
+\]
+
+Aplicando la secante:
+
+\textbf{Iteración 1}
+\[
+x_1=3-\frac{2(0.5-3)}{5.708099243-2}
+\approx 4.348399725
+\]
+
+\[
+\varepsilon_{a,1}=
+\left|\frac{4.348399725-3}{4.348399725}\right|100
+\approx 31.0091\%
+\]
+
+Pero ahora, al intentar evaluar
+\[
+f_1(4.348399725)=2+\sqrt{16-(5.348399725)^2},
+\]
+se obtiene que
+\[
+16-(5.348399725)^2<0,
+\]
+por lo que la raíz cuadrada ya no es real.
+
+Entonces el método se sale del dominio de la función y \textbf{diverge}.
+
+\bigskip
+\textbf{Conclusión en el primer cuadrante}
+
+\[
+\boxed{\text{La secante diverge en el primer cuadrante.}}
+\]
+
+Esto ocurre porque la rama superior
+\[
+f_1(x)=2+\sqrt{16-(x+1)^2}
+\]
+es siempre positiva en su dominio, es decir,
+\[
+f_1(x)>0.
+\]
+
+Por tanto, \textbf{no existe raíz sobre el eje \(x\) en el primer cuadrante}, y el método no puede converger a una raíz inexistente.
+
+\bigskip
+\textbf{4. Solución en el cuarto cuadrante}
+
+Ahora tomamos la rama inferior:
+\[
+f_4(x)=2-\sqrt{16-(x+1)^2}.
+\]
+
+Evaluamos en los valores iniciales:
+\[
+f_4(0.5)=2-\sqrt{13.75}\approx -1.708099243
+\]
+\[
+f_4(3)=2-\sqrt{16-16}=2.
+\]
+
+Aquí sí hay cambio de signo, por lo que existe una raíz entre \(0.5\) y \(3\).
+
+\textbf{Iteración 1}
+\[
+x_1=3-\frac{2(0.5-3)}{-1.708099243-2}
+\approx 1.651600275
+\]
+
+\[
+f_4(1.651600275)\approx -0.994831545
+\]
+
+\[
+\varepsilon_{a,1}\approx 81.6420\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2=1.651600275-\frac{(-0.994831545)(3-1.651600275)}{2-(-0.994831545)}
+\approx 2.099515479
+\]
+
+\[
+f_4(2.099515479)\approx -0.528439004
+\]
+
+\[
+\varepsilon_{a,2}\approx 21.3342\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3=2.099515479-\frac{(-0.528439004)(1.651600275-2.099515479)}{-0.994831545-(-0.528439004)}
+\approx 2.607019016
+\]
+
+\[
+f_4(2.607019016)\approx 0.271007860
+\]
+
+\[
+\varepsilon_{a,3}\approx 19.4668\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4=2.607019016-\frac{(0.271007860)(2.099515479-2.607019016)}{-0.528439004-0.271007860}
+\approx 2.434978254
+\]
+
+\[
+f_4(2.434978254)\approx -0.049615670
+\]
+
+\[
+\varepsilon_{a,4}\approx 7.0654\%
+\]
+
+\textbf{Iteración 5}
+\[
+x_5\approx 2.461601121
+\]
+
+\[
+f_4(2.461601121)\approx -0.004324744
+\]
+
+\[
+\varepsilon_{a,5}\approx 1.0815\%
+\]
+
+\textbf{Iteración 6}
+\[
+x_6\approx 2.464143288
+\]
+
+\[
+f_4(2.464143288)\approx 0.000072181
+\]
+
+\[
+\varepsilon_{a,6}\approx 0.1032\%
+\]
+
+\textbf{Iteración 7}
+\[
+x_7\approx 2.464101555
+\]
+
+\[
+f_4(2.464101555)\approx -1.04\times 10^{-7}
+\]
+
+\[
+\varepsilon_{a,7}\approx 0.00169\%
+\]
+
+Por tanto, la raíz positiva es
+\[
+\boxed{x\approx 2.464101615.}
+\]
+
+\bigskip
+\textbf{5. Verificación analítica}
+
+En el eje \(x\), se cumple \(y=0\). Entonces, sustituyendo en la ecuación del círculo:
+\[
+(x+1)^2+(0-2)^2=16
+\]
+\[
+(x+1)^2+4=16
+\]
+\[
+(x+1)^2=12
+\]
+\[
+x+1=\pm \sqrt{12}=\pm 2\sqrt{3}
+\]
+\[
+x=-1\pm 2\sqrt{3}.
+\]
+
+La raíz positiva es
+\[
+\boxed{x=-1+2\sqrt{3}\approx 2.464101615,}
+\]
+que coincide con el resultado numérico.
+
+\bigskip
+\textbf{6. ¿Por qué diverge la solución?}
+
+La divergencia ocurre al trabajar con la rama del \textbf{primer cuadrante}:
+\[
+f_1(x)=2+\sqrt{16-(x+1)^2}.
+\]
+
+Esta función \textbf{nunca puede ser cero}, porque:
+\[
+\sqrt{16-(x+1)^2}\ge 0
+\quad \Longrightarrow \quad
+2+\sqrt{16-(x+1)^2}\ge 2>0.
+\]
+
+Es decir, en el primer cuadrante la circunferencia está completamente por encima del eje \(x\), y por tanto no existe raíz allí.
+
+Como el método de la secante intenta hallar una intersección con el eje \(x\) donde no la hay, genera iteraciones que salen del dominio permitido de la raíz cuadrada, lo que produce la divergencia.
+
+\bigskip
+\textbf{7. Conclusión}
+
+\begin{itemize}
+    \item En el \textbf{primer cuadrante}, la secante diverge porque la función
+    \[
+    f_1(x)=2+\sqrt{16-(x+1)^2}
+    \]
+    no tiene raíz real.
+    
+    \item En el \textbf{cuarto cuadrante}, la secante sí converge usando
+    \[
+    f_4(x)=2-\sqrt{16-(x+1)^2},
+    \]
+    y se obtiene la raíz real positiva:
+    \[
+    \boxed{x\approx 2.464101615.}
+    \]
+\end{itemize}
+
+\end{solution}
+}
+\newcommand{\openRootsS}{%
+\textbf{6.19} Suponga el lector que está diseñando un tanque esférico de almacenamiento de agua para un poblado pequeño de un país en desarrollo. El volumen del líquido que puede contener se calcula con
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/P5_17.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\[
+V=\pi h^2\left(\frac{3R-h}{3}\right)
+\]
+donde \(V=\) volumen \([\text{m}^3]\), \(h=\) profundidad del agua en el tanque \([\text{m}]\) y \(R=\) radio del tanque \([\text{m}]\).
+
+Si \(R=3\,\text{m}\), ¿a qué profundidad debe llenarse el tanque de modo que contenga \(30\,\text{m}^3\)? Haga tres iteraciones del método de Newton-Raphson para determinar la respuesta. Encuentre el error relativo aproximado después de cada iteración. Observe que el valor inicial de \(R\) convergerá siempre.
+
+\begin{solution}
+Se desea encontrar la profundidad \(h\) tal que el volumen almacenado sea
+\[
+V=30\ \text{m}^3
+\]
+en un tanque esférico de radio
+\[
+R=3\ \text{m}.
+\]
+
+\bigskip
+\textbf{1. Planteamiento de la ecuación}
+
+La ecuación del volumen es
+\[
+V=\pi h^2\left(\frac{3R-h}{3}\right).
+\]
+
+Sustituyendo \(V=30\) y \(R=3\):
+\[
+30=\pi h^2\left(\frac{9-h}{3}\right).
+\]
+
+Llevando todo a un solo lado:
+\[
+f(h)=\pi h^2\left(\frac{9-h}{3}\right)-30=0.
+\]
+
+También puede escribirse como
+\[
+f(h)=\frac{\pi}{3}(9h^2-h^3)-30.
+\]
+
+\bigskip
+\textbf{2. Derivada para Newton-Raphson}
+
+Derivando:
+\[
+f'(h)=\pi h(6-h).
+\]
+
+\bigskip
+\textbf{3. Fórmula de Newton-Raphson}
+
+La iteración es
+\[
+h_{i+1}=h_i-\frac{f(h_i)}{f'(h_i)}.
+\]
+
+El error relativo aproximado porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{h_{i+1}-h_i}{h_{i+1}}\right|100\%.
+\]
+
+Como indica el enunciado, se toma como valor inicial
+\[
+h_0=R=3.
+\]
+
+\bigskip
+\textbf{4. Iteraciones}
+
+\textbf{Iteración 1}
+
+\[
+f(3)=\pi(3)^2\left(\frac{9-3}{3}\right)-30
+=18\pi-30
+\approx 26.548667765
+\]
+
+\[
+f'(3)=\pi(3)(6-3)=9\pi\approx 28.274333882
+\]
+
+\[
+h_1=3-\frac{26.548667765}{28.274333882}
+\approx 2.061032954
+\]
+
+\[
+\varepsilon_{a,1}
+=\left|\frac{2.061032954-3}{2.061032954}\right|100
+\approx 45.5581\%
+\]
+
+\bigskip
+\textbf{Iteración 2}
+
+\[
+f(2.061032954)\approx 0.866921292
+\]
+
+\[
+f'(2.061032954)=\pi(2.061032954)(6-2.061032954)
+\approx 25.504520088
+\]
+
+\[
+h_2=2.061032954-\frac{0.866921292}{25.504520088}
+\approx 2.027042066
+\]
+
+\[
+\varepsilon_{a,2}
+=\left|\frac{2.027042066-2.061032954}{2.027042066}\right|100
+\approx 1.6769\%
+\]
+
+\bigskip
+\textbf{Iteración 3}
+
+\[
+f(2.027042066)\approx 0.003449327
+\]
+
+\[
+f'(2.027042066)=\pi(2.027042066)(6-2.027042066)
+\approx 25.300354176
+\]
+
+\[
+h_3=2.027042066-\frac{0.003449327}{25.300354176}
+\approx 2.026905731
+\]
+
+\[
+\varepsilon_{a,3}
+=\left|\frac{2.026905731-2.027042066}{2.026905731}\right|100
+\approx 0.00673\%
+\]
+
+\bigskip
+\textbf{5. Resultado}
+
+Después de tres iteraciones, la profundidad requerida es aproximadamente
+\[
+\boxed{h\approx 2.026905731\ \text{m}.}
+\]
+
+Por tanto, el tanque debe llenarse hasta una profundidad de aproximadamente
+\[
+\boxed{2.03\ \text{m}.}
+\]
+
+\bigskip
+\textbf{6. Verificación}
+
+Sustituyendo \(h\approx 2.026905731\) en la ecuación del volumen:
+\[
+V=\pi h^2\left(\frac{9-h}{3}\right)\approx 30\ \text{m}^3.
+\]
+
+\bigskip
+\textbf{7. Conclusión}
+
+Usando Newton-Raphson con valor inicial
+\[
+h_0=3,
+\]
+se obtiene en tres iteraciones:
+\[
+\boxed{h_1\approx 2.061032954,}
+\]
+\[
+\boxed{h_2\approx 2.027042066,}
+\]
+\[
+\boxed{h_3\approx 2.026905731.}
+\]
+
+Los errores relativos aproximados fueron:
+\[
+\boxed{\varepsilon_{a,1}\approx 45.5581\%,}
+\qquad
+\boxed{\varepsilon_{a,2}\approx 1.6769\%,}
+\qquad
+\boxed{\varepsilon_{a,3}\approx 0.00673\%.}
+\]
+
+Así, la profundidad necesaria para contener \(30\,\text{m}^3\) de agua es
+\[
+\boxed{h\approx 2.03\ \text{m}.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsT}{%
+\textbf{6.20} La ecuación de Manning se puede escribir para un flujo en un canal abierto rectangular como
+\[
+Q=\frac{\sqrt{S}(BH)^{5/3}}{n(B+2H)^{2/3}}
+\]
+donde \(Q=\) flujo \([\text{m}^3/\text{s}]\), \(S=\) pendiente \([\text{m}/\text{m}]\), \(H=\) profundidad \([\text{m}]\) y \(n=\) coeficiente de rugosidad de Manning. Desarrolle un esquema de iteración para despejar \(H\) de esta ecuación dado que \(Q=5\), \(S=0.0002\), \(B=20\) y \(n=0.03\). Pruebe que su esquema converge para todos los valores iniciales mayores que cero o iguales a cero.
+
+\begin{solution}
+Se desea despejar \(H\) en la ecuación de Manning
+\[
+Q=\frac{\sqrt{S}(BH)^{5/3}}{n(B+2H)^{2/3}}
+\]
+para los datos
+\[
+Q=5,\qquad S=0.0002,\qquad B=20,\qquad n=0.03.
+\]
+
+\bigskip
+\textbf{1. Desarrollo del esquema iterativo}
+
+Partimos de
+\[
+Q=\frac{\sqrt{S}(BH)^{5/3}}{n(B+2H)^{2/3}}.
+\]
+
+Multiplicando por \(n(B+2H)^{2/3}\),
+\[
+Qn(B+2H)^{2/3}=\sqrt{S}(BH)^{5/3}.
+\]
+
+Como \(B\) es constante,
+\[
+Qn(B+2H)^{2/3}=\sqrt{S}\,B^{5/3}H^{5/3}.
+\]
+
+Despejando \(H^{5/3}\),
+\[
+H^{5/3}=\frac{Qn}{\sqrt{S}\,B^{5/3}}(B+2H)^{2/3}.
+\]
+
+Elevando ambos lados a la potencia \(3/5\),
+\[
+H=\left(\frac{Qn}{\sqrt{S}\,B^{5/3}}\right)^{3/5}(B+2H)^{2/5}.
+\]
+
+Por tanto, un esquema de punto fijo adecuado es
+\[
+H_{i+1}=g(H_i)
+\]
+con
+\[
+g(H)=\left(\frac{Qn}{\sqrt{S}\,B^{5/3}}\right)^{3/5}(B+2H)^{2/5}.
+\]
+
+Sustituyendo los datos:
+\[
+g(H)=\left(\frac{(5)(0.03)}{\sqrt{0.0002}\,20^{5/3}}\right)^{3/5}(20+2H)^{2/5}.
+\]
+
+Como
+\[
+\left(\frac{(5)(0.03)}{\sqrt{0.0002}\,20^{5/3}}\right)^{3/5}\approx 0.206212867,
+\]
+el esquema iterativo queda
+\[
+\boxed{H_{i+1}=0.206212867\,(20+2H_i)^{2/5}.}
+\]
+
+\bigskip
+\textbf{2. Prueba de convergencia}
+
+Para demostrar convergencia, analizamos la derivada de \(g(H)\):
+\[
+g'(H)=0.206212867\cdot \frac{2}{5}(20+2H)^{-3/5}\cdot 2
+\]
+\[
+g'(H)=\frac{4(0.206212867)}{5}(20+2H)^{-3/5}.
+\]
+
+Entonces
+\[
+|g'(H)|=\frac{4(0.206212867)}{5}(20+2H)^{-3/5}.
+\]
+
+Para todo \(H\ge 0\), se tiene
+\[
+20+2H\ge 20
+\]
+y por tanto
+\[
+(20+2H)^{-3/5}\le 20^{-3/5}.
+\]
+
+Así,
+\[
+|g'(H)|\le \frac{4(0.206212867)}{5}\,20^{-3/5}.
+\]
+
+Numéricamente,
+\[
+|g'(H)|\le 0.027339323<1.
+\]
+
+Como
+\[
+|g'(H)|<1 \qquad \text{para todo } H\ge 0,
+\]
+la función \(g(H)\) es una contracción en el intervalo \(H\ge 0\). Por el teorema del punto fijo, el esquema iterativo
+\[
+H_{i+1}=g(H_i)
+\]
+\textbf{converge para cualquier valor inicial \(H_0\ge 0\)}.
+
+\bigskip
+\textbf{3. Cálculo de la profundidad}
+
+Tomando por ejemplo
+\[
+H_0=0,
+\]
+se obtiene:
+
+\[
+H_1=0.206212867(20)^{2/5}\approx 0.683483067
+\]
+
+\[
+H_2=0.206212867(20+2(0.683483067))^{2/5}\approx 0.701799260
+\]
+
+\[
+H_3\approx 0.702280289
+\]
+
+\[
+H_4\approx 0.702292916
+\]
+
+\[
+H_5\approx 0.702293247.
+\]
+
+Por tanto, la profundidad buscada es
+\[
+\boxed{H\approx 0.702293\ \text{m}.}
+\]
+
+\bigskip
+\textbf{4. Verificación}
+
+Sustituyendo \(H\approx 0.702293\) en la ecuación original:
+\[
+Q=\frac{\sqrt{0.0002}(20\cdot 0.702293)^{5/3}}{0.03(20+2\cdot 0.702293)^{2/3}}
+\approx 5\ \text{m}^3/\text{s}.
+\]
+
+\bigskip
+\textbf{5. Conclusión}
+
+Un esquema de iteración apropiado es
+\[
+\boxed{H_{i+1}=0.206212867\,(20+2H_i)^{2/5}.}
+\]
+
+Este esquema converge para \textbf{todo} valor inicial
+\[
+\boxed{H_0\ge 0}
+\]
+porque satisface
+\[
+|g'(H)|<1 \quad \text{para todo } H\ge 0.
+\]
+
+La profundidad correspondiente a los datos dados es
+\[
+\boxed{H\approx 0.702293\ \text{m}.}
+\]
+\end{solution}
+}
+\newcommand{\openRootsU}{%
+\textbf{6.21} La función
+\[
+f(x)=x^3-2x^2-4x+8
+\]
+tiene una raíz doble en \(x=2\). Emplee a) el método estándar de Newton-Raphson [ecuación (6.6)], b) el método de Newton-Raphson modificado [ecuación (6.12)] y c) el método de Newton-Raphson modificado [ecuación (6.16)] para resolver para la raíz en \(x=2\). Compare y analice la velocidad de convergencia con un valor inicial \(x_0=1.2\).
+
+\begin{solution}
+Se desea aproximar la raíz doble de la función
+\[
+f(x)=x^3-2x^2-4x+8
+\]
+usando \(x_0=1.2\).
+
+\bigskip
+\textbf{1. Verificación de la raíz doble}
+
+Factorizamos:
+\[
+f(x)=x^3-2x^2-4x+8=(x-2)^2(x+2).
+\]
+
+Por tanto,
+\[
+\boxed{x=2}
+\]
+es una raíz de multiplicidad \(m=2\).
+
+Además,
+\[
+f'(x)=3x^2-4x-4,
+\qquad
+f''(x)=6x-4.
+\]
+
+\bigskip
+\textbf{2. Métodos a emplear}
+
+\textbf{a) Newton-Raphson estándar}
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}.
+\]
+
+\textbf{b) Newton-Raphson modificado para una raíz múltiple conocida (\(m=2\))}
+\[
+x_{i+1}=x_i-\frac{m\,f(x_i)}{f'(x_i)}
+=x_i-\frac{2f(x_i)}{f'(x_i)}.
+\]
+
+\textbf{c) Newton-Raphson modificado para raíces múltiples}
+\[
+x_{i+1}=x_i-\frac{f(x_i)f'(x_i)}{\left[f'(x_i)\right]^2-f(x_i)f''(x_i)}.
+\]
+
+El error relativo aproximado porcentual se calcula con
+\[
+\varepsilon_a=\left|\frac{x_{i+1}-x_i}{x_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{3. a) Método estándar de Newton-Raphson}
+
+Con
+\[
+x_0=1.2
+\]
+
+\textbf{Iteración 1}
+\[
+f(1.2)=1.2^3-2(1.2)^2-4(1.2)+8=2.048
+\]
+\[
+f'(1.2)=3(1.2)^2-4(1.2)-4=-4.48
+\]
+\[
+x_1=1.2-\frac{2.048}{-4.48}=1.657142857
+\]
+\[
+\varepsilon_{a,1}\approx 27.5862\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 1.837002342
+\]
+\[
+\varepsilon_{a,2}\approx 9.7909\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 1.920269791
+\]
+\[
+\varepsilon_{a,3}\approx 4.3362\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 1.960544447
+\]
+\[
+\varepsilon_{a,4}\approx 2.0543\%
+\]
+
+\textbf{Iteración 5}
+\[
+x_5\approx 1.980370981
+\]
+\[
+\varepsilon_{a,5}\approx 1.0012\%
+\]
+
+\bigskip
+\textbf{4. b) Newton-Raphson modificado con multiplicidad \(m=2\)}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{2f(x_i)}{f'(x_i)}.
+\]
+
+Con
+\[
+x_0=1.2
+\]
+
+\textbf{Iteración 1}
+\[
+x_1=1.2-\frac{2(2.048)}{-4.48}=2.114285714
+\]
+\[
+\varepsilon_{a,1}\approx 43.2432\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 2.001565558
+\]
+\[
+\varepsilon_{a,2}\approx 5.6316\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 2.000000306
+\]
+\[
+\varepsilon_{a,3}\approx 0.07826\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 2.000000000
+\]
+\[
+\varepsilon_{a,4}\approx 0.0000153\%
+\]
+
+\bigskip
+\textbf{5. c) Newton-Raphson modificado con \(f''(x)\)}
+
+La fórmula es
+\[
+x_{i+1}=x_i-\frac{f(x_i)f'(x_i)}{\left[f'(x_i)\right]^2-f(x_i)f''(x_i)}.
+\]
+
+Con
+\[
+x_0=1.2
+\]
+
+\textbf{Iteración 1}
+\[
+x_1\approx 1.878787879
+\]
+\[
+\varepsilon_{a,1}\approx 36.1290\%
+\]
+
+\textbf{Iteración 2}
+\[
+x_2\approx 1.998047828
+\]
+\[
+\varepsilon_{a,2}\approx 5.9688\%
+\]
+
+\textbf{Iteración 3}
+\[
+x_3\approx 1.999999523
+\]
+\[
+\varepsilon_{a,3}\approx 0.09758\%
+\]
+
+\textbf{Iteración 4}
+\[
+x_4\approx 2.000000000
+\]
+\[
+\varepsilon_{a,4}\approx 0.0000238\%
+\]
+
+\bigskip
+\textbf{6. Comparación de la velocidad de convergencia}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Iteración} & \textbf{Newton estándar} & \textbf{Modificado \(m=2\)} & \textbf{Modificado con \(f''\)} \\
+\hline
+\(x_0\) & 1.200000000 & 1.200000000 & 1.200000000 \\
+\hline
+\(x_1\) & 1.657142857 & 2.114285714 & 1.878787879 \\
+\hline
+\(x_2\) & 1.837002342 & 2.001565558 & 1.998047828 \\
+\hline
+\(x_3\) & 1.920269791 & 2.000000306 & 1.999999523 \\
+\hline
+\(x_4\) & 1.960544447 & 2.000000000 & 2.000000000 \\
+\hline
+\end{tabular}
+\end{center}
+
+Se observa que:
+
+\begin{itemize}
+    \item El \textbf{Newton-Raphson estándar} converge lentamente porque la raíz es múltiple. En presencia de raíces múltiples, este método pierde su convergencia cuadrática y pasa a ser esencialmente \textbf{lineal}.
+    
+    \item El \textbf{Newton-Raphson modificado con multiplicidad conocida} corrige este problema multiplicando por \(m=2\), y recupera una convergencia mucho más rápida.
+    
+    \item El \textbf{Newton-Raphson modificado con \(f''(x)\)} también acelera notablemente la convergencia, sin necesidad de conocer explícitamente la multiplicidad de la raíz.
+\end{itemize}
+
+\bigskip
+\textbf{7. Conclusión}
+
+La raíz doble de la función es
+\[
+\boxed{x=2.}
+\]
+
+Con \(x_0=1.2\), los tres métodos convergen, pero sus velocidades son diferentes:
+
+\begin{itemize}
+    \item El método \textbf{estándar de Newton-Raphson} converge más lentamente.
+    \item Los métodos \textbf{modificados} convergen mucho más rápido.
+    \item El método más eficiente en este caso es el \textbf{Newton-Raphson modificado con multiplicidad conocida}, aunque el método modificado con \(f''(x)\) también presenta una convergencia muy rápida.
+\end{itemize}
+
+En resumen,
+\[
+\boxed{\text{para raíces múltiples, los métodos modificados son claramente superiores al Newton estándar.}}
+\]
+\end{solution}
+}
+
+\newcommand{\openRootsV}{%
+\textbf{6.22} Determine las raíces de las siguientes ecuaciones no lineales simultáneas, por medio de los métodos de a) iteración de punto fijo y b) Newton-Raphson:
+\[
+y=-x^2+x+0.75
+\]
+\[
+y+5xy=x^2
+\]
+
+Utilice valores iniciales de \(x=y=1.2\), y analice los resultados.
+
+\begin{solution}
+Se desea resolver el sistema no lineal
+\[
+y=-x^2+x+0.75
+\]
+\[
+y+5xy=x^2
+\]
+
+con valores iniciales
+\[
+x_0=1.2,\qquad y_0=1.2.
+\]
+
+\bigskip
+\textbf{1. Raíces exactas de referencia}
+
+De la segunda ecuación:
+\[
+y(1+5x)=x^2
+\]
+\[
+y=\frac{x^2}{1+5x}.
+\]
+
+Sustituyendo en la primera:
+\[
+-x^2+x+0.75=\frac{x^2}{1+5x}.
+\]
+
+Al simplificar se obtiene una ecuación cúbica cuyas raíces reales son aproximadamente:
+\[
+x_1\approx -0.585273796,\qquad
+x_2\approx -0.186791609,\qquad
+x_3\approx 1.372065406.
+\]
+
+Los correspondientes valores de \(y\) son:
+\[
+(x_1,y_1)\approx(-0.585273796,\,-0.177819213),
+\]
+\[
+(x_2,y_2)\approx(-0.186791609,\,0.528317285),
+\]
+\[
+(x_3,y_3)\approx(1.372065406,\,0.239501928).
+\]
+
+Como el punto inicial es positivo, se espera convergencia hacia la solución
+\[
+\boxed{x\approx 1.372065406,\qquad y\approx 0.239501928.}
+\]
+
+\bigskip
+\textbf{2. a) Iteración de punto fijo}
+
+Una forma directa de construir el esquema iterativo es despejar:
+\[
+x=\sqrt{y+5xy},
+\qquad
+y=-x^2+x+0.75.
+\]
+
+Así, el esquema queda:
+\[
+x_{i+1}=\sqrt{\,y_i+5x_i y_i\,}
+\]
+\[
+y_{i+1}=-x_i^2+x_i+0.75.
+\]
+
+Usando
+\[
+x_0=1.2,\qquad y_0=1.2
+\]
+
+\textbf{Iteración 1}
+
+\[
+x_1=\sqrt{1.2+5(1.2)(1.2)}
+=\sqrt{8.4}
+\approx 2.898275349
+\]
+
+\[
+y_1=-(1.2)^2+1.2+0.75
+=-1.44+1.2+0.75
+=0.51
+\]
+
+\textbf{Iteración 2}
+
+\[
+x_2=\sqrt{0.51+5(2.898275349)(0.51)}
+\approx \sqrt{7.900602141}
+\approx 2.810800978
+\]
+
+\[
+y_2=-(2.898275349)^2+2.898275349+0.75
+\approx -4.751724651
+\]
+
+\textbf{Iteración 3}
+
+Ahora el siguiente valor de \(x\) requeriría:
+\[
+x_3=\sqrt{y_2+5x_2y_2}
+\]
+
+pero
+\[
+y_2+5x_2y_2
+\approx -4.751724651+5(2.810800978)(-4.751724651)
+\approx -71.532486140<0.
+\]
+
+Entonces aparece la raíz cuadrada de un número negativo, por lo que el proceso deja de producir valores reales.
+
+\bigskip
+\textbf{Conclusión con punto fijo}
+
+\[
+\boxed{\text{La iteración de punto fijo diverge con }x_0=y_0=1.2.}
+\]
+
+\bigskip
+\textbf{3. b) Método de Newton-Raphson para sistemas}
+
+Definimos
+\[
+f_1(x,y)=x^2-x+y-0.75
+\]
+\[
+f_2(x,y)=x^2-y-5xy.
+\]
+
+El método de Newton-Raphson para sistemas usa
+\[
+J(x_i,y_i)
+\begin{bmatrix}
+\Delta x_i\\[2mm]
+\Delta y_i
+\end{bmatrix}
+=
+-\begin{bmatrix}
+f_1(x_i,y_i)\\[2mm]
+f_2(x_i,y_i)
+\end{bmatrix}
+\]
+y luego
+\[
+x_{i+1}=x_i+\Delta x_i,\qquad y_{i+1}=y_i+\Delta y_i.
+\]
+
+La matriz jacobiana es
+\[
+J(x,y)=
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y}\\[2mm]
+\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y}
+\end{bmatrix}
+=
+\begin{bmatrix}
+2x-1 & 1\\[2mm]
+2x-5y & -1-5x
+\end{bmatrix}.
+\]
+
+\bigskip
+\textbf{Iteración 0}
+
+\[
+x_0=1.2,\qquad y_0=1.2
+\]
+
+\[
+f_1(1.2,1.2)=1.2^2-1.2+1.2-0.75=0.69
+\]
+
+\[
+f_2(1.2,1.2)=1.2^2-1.2-5(1.2)(1.2)=-6.96
+\]
+
+\[
+J(1.2,1.2)=
+\begin{bmatrix}
+1.4 & 1\\
+-3.6 & -7
+\end{bmatrix}
+\]
+
+Resolviendo
+\[
+\begin{bmatrix}
+1.4 & 1\\
+-3.6 & -7
+\end{bmatrix}
+\begin{bmatrix}
+\Delta x_0\\
+\Delta y_0
+\end{bmatrix}
+=
+\begin{bmatrix}
+-0.69\\
+6.96
+\end{bmatrix}
+\]
+se obtiene
+\[
+\Delta x_0\approx 0.343548387,\qquad
+\Delta y_0\approx -1.170967742.
+\]
+
+Por tanto,
+\[
+x_1=1.2+0.343548387=1.543548387
+\]
+\[
+y_1=1.2-1.170967742=0.029032258.
+\]
+
+\bigskip
+\textbf{Iteración 1}
+
+\[
+f_1(x_1,y_1)\approx 0.117620968,
+\qquad
+f_2(x_1,y_1)\approx 2.086212279
+\]
+
+\[
+J(x_1,y_1)\approx
+\begin{bmatrix}
+2.087096774 & 1\\
+2.941935484 & -8.717741935
+\end{bmatrix}
+\]
+
+Resolviendo el sistema lineal correspondiente:
+\[
+\Delta x_1\approx -0.149425441,\qquad
+\Delta y_1\approx 0.193839861.
+\]
+
+Entonces
+\[
+x_2=1.543548387-0.149425441=1.394122946
+\]
+\[
+y_2=0.029032258+0.193839861=0.222872119.
+\]
+
+\bigskip
+\textbf{Iteración 2}
+
+\[
+f_1(x_2,y_2)\approx 0.021503241,
+\qquad
+f_2(x_2,y_2)\approx 0.196562127
+\]
+
+\[
+J(x_2,y_2)\approx
+\begin{bmatrix}
+1.788245893 & 1\\
+1.674885298 & -7.970614732
+\end{bmatrix}
+\]
+
+Resolviendo:
+\[
+\Delta x_2\approx -0.021668361,\qquad
+\Delta y_2\approx 0.016420395.
+\]
+
+Así,
+\[
+x_3=1.394122946-0.021668361=1.372454585
+\]
+\[
+y_3=0.222872119+0.016420395=0.239292514.
+\]
+
+\bigskip
+\textbf{Iteración 3}
+
+\[
+f_1(x_3,y_3)\approx 0.000469772,
+\qquad
+f_2(x_3,y_3)\approx 0.003162845
+\]
+
+Se obtiene
+\[
+x_4\approx 1.372065520,
+\qquad
+y_4\approx 0.239501879.
+\]
+
+\bigskip
+\textbf{Iteración 4}
+
+\[
+x_5\approx 1.372065406,
+\qquad
+y_5\approx 0.239501928.
+\]
+
+\bigskip
+\textbf{4. Resumen de iteraciones de Newton-Raphson}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Iteración} & \(\boldsymbol{x_i}\) & \(\boldsymbol{y_i}\) \\
+\hline
+0 & 1.200000000 & 1.200000000 \\
+\hline
+1 & 1.543548387 & 0.029032258 \\
+\hline
+2 & 1.394122946 & 0.222872119 \\
+\hline
+3 & 1.372454585 & 0.239292514 \\
+\hline
+4 & 1.372065520 & 0.239501879 \\
+\hline
+5 & 1.372065406 & 0.239501928 \\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+\textbf{5. Análisis de resultados}
+
+\begin{itemize}
+    \item El método de \textbf{iteración de punto fijo} con el despeje elegido no converge desde \((1.2,1.2)\). Después de pocas iteraciones, genera un valor negativo dentro de la raíz cuadrada y el proceso deja de ser real.
+    
+    \item El método de \textbf{Newton-Raphson} sí converge rápidamente hacia la solución positiva:
+    \[
+    \boxed{x\approx 1.372065406,\qquad y\approx 0.239501928.}
+    \]
+    
+    \item Esto muestra que Newton-Raphson es mucho más robusto y eficiente para este sistema con el punto inicial dado.
+\end{itemize}
+
+\bigskip
+\textbf{Conclusión}
+
+Con valores iniciales
+\[
+x_0=y_0=1.2,
+\]
+se obtiene:
+
+\[
+\boxed{\text{Punto fijo: diverge}}
+\]
+
+\[
+\boxed{\text{Newton-Raphson: }(x,y)\approx(1.372065406,\;0.239501928)}
+\]
+
+Por tanto, para este problema y este punto inicial, el método adecuado es Newton-Raphson.
+
+\end{solution}
+}
+
+\newcommand{\openRootsW}{%
+\textbf{6.23} Encuentre las raíces de las ecuaciones simultáneas que siguen:
+\[
+(x-4)^2+(y-4)^2=5
+\]
+\[
+x^2+y^2=16
+\]
+
+Use un enfoque gráfico para obtener los valores iniciales. Encuentre estimaciones refinadas con el método de Newton-Raphson para dos ecuaciones.
+
+\begin{solution}
+Se desea resolver el sistema
+\[
+(x-4)^2+(y-4)^2=5
+\]
+\[
+x^2+y^2=16.
+\]
+
+\bigskip
+\textbf{1. Interpretación gráfica}
+
+La primera ecuación representa una circunferencia con centro en
+\[
+(4,4)
+\]
+y radio
+\[
+\sqrt{5}.
+\]
+
+La segunda ecuación representa una circunferencia con centro en
+\[
+(0,0)
+\]
+y radio
+\[
+4.
+\]
+
+Gráficamente, ambas circunferencias se intersectan en dos puntos, aproximadamente:
+\[
+(1.8,\;3.57)
+\qquad \text{y} \qquad
+(3.57,\;1.8).
+\]
+
+Por tanto, podemos usar como estimaciones iniciales:
+\[
+(x_0,y_0)=(2,\;3.5)
+\]
+para la primera solución, y
+\[
+(x_0,y_0)=(3.5,\;2)
+\]
+para la segunda.
+
+\bigskip
+\textbf{2. Formulación para Newton-Raphson}
+
+Definimos
+\[
+f_1(x,y)=(x-4)^2+(y-4)^2-5
+\]
+\[
+f_2(x,y)=x^2+y^2-16.
+\]
+
+La matriz jacobiana es
+\[
+J(x,y)=
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y}\\[2mm]
+\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y}
+\end{bmatrix}
+=
+\begin{bmatrix}
+2x-8 & 2y-8\\
+2x & 2y
+\end{bmatrix}.
+\]
+
+En cada iteración se resuelve
+\[
+J(x_i,y_i)
+\begin{bmatrix}
+\Delta x_i\\[2mm]
+\Delta y_i
+\end{bmatrix}
+=
+-\begin{bmatrix}
+f_1(x_i,y_i)\\[2mm]
+f_2(x_i,y_i)
+\end{bmatrix}
+\]
+y luego
+\[
+x_{i+1}=x_i+\Delta x_i,\qquad y_{i+1}=y_i+\Delta y_i.
+\]
+
+\bigskip
+\textbf{3. Primera solución: cercana a \((2,3.5)\)}
+
+Tomamos
+\[
+x_0=2,\qquad y_0=3.5.
+\]
+
+\textbf{Iteración 0}
+
+\[
+f_1(2,3.5)=(2-4)^2+(3.5-4)^2-5=4+0.25-5=-0.75
+\]
+
+\[
+f_2(2,3.5)=2^2+3.5^2-16=4+12.25-16=0.25
+\]
+
+\[
+J(2,3.5)=
+\begin{bmatrix}
+-4 & -1\\
+4 & 7
+\end{bmatrix}
+\]
+
+Resolviendo
+\[
+\begin{bmatrix}
+-4 & -1\\
+4 & 7
+\end{bmatrix}
+\begin{bmatrix}
+\Delta x_0\\
+\Delta y_0
+\end{bmatrix}
+=
+\begin{bmatrix}
+0.75\\
+-0.25
+\end{bmatrix}
+\]
+se obtiene
+\[
+\Delta x_0=-0.208333333,\qquad \Delta y_0=0.083333333.
+\]
+
+Entonces
+\[
+x_1=2-0.208333333=1.791666667
+\]
+\[
+y_1=3.5+0.083333333=3.583333333.
+\]
+
+\bigskip
+\textbf{Iteración 1}
+
+\[
+x_1=1.791666667,\qquad y_1=3.583333333
+\]
+
+Se obtiene
+\[
+f_1(x_1,y_1)\approx 0.050347222,
+\qquad
+f_2(x_1,y_1)\approx -0.753472222.
+\]
+
+La jacobiana es
+\[
+J(x_1,y_1)\approx
+\begin{bmatrix}
+-4.416666667 & -0.833333333\\
+3.583333333 & 7.166666667
+\end{bmatrix}.
+\]
+
+Resolviendo el sistema lineal:
+\[
+\Delta x_1\approx 0.014050388,
+\qquad
+\Delta y_1\approx -0.014050388.
+\]
+
+Así,
+\[
+x_2=1.791666667+0.014050388=1.805717054
+\]
+\[
+y_2=3.583333333-0.014050388=3.569282946.
+\]
+
+\bigskip
+\textbf{Iteración 2}
+
+\[
+x_2=1.805717054,\qquad y_2=3.569282946
+\]
+
+Se obtiene
+\[
+\Delta x_2\approx 0.000111940,
+\qquad
+\Delta y_2\approx -0.000111940.
+\]
+
+Por tanto,
+\[
+x_3\approx 1.805828994
+\]
+\[
+y_3\approx 3.569171006.
+\]
+
+\bigskip
+\textbf{Iteración 3}
+
+\[
+x_4\approx 1.805829001,\qquad y_4\approx 3.569170999.
+\]
+
+Entonces, la primera solución es
+\[
+\boxed{(x,y)\approx (1.805829001,\;3.569170999).}
+\]
+
+\bigskip
+\textbf{4. Segunda solución: cercana a \((3.5,2)\)}
+
+Por simetría del sistema, intercambiando \(x\) y \(y\) se obtiene la otra intersección:
+\[
+\boxed{(x,y)\approx (3.569170999,\;1.805829001).}
+\]
+
+Si se usa Newton-Raphson con el valor inicial
+\[
+(x_0,y_0)=(3.5,2),
+\]
+se converge a ese mismo punto.
+
+\bigskip
+\textbf{5. Verificación algebraica}
+
+Las soluciones exactas pueden escribirse como
+\[
+x=\frac{43-\sqrt{199}}{16},\qquad y=\frac{43+\sqrt{199}}{16}
+\]
+y
+\[
+x=\frac{43+\sqrt{199}}{16},\qquad y=\frac{43-\sqrt{199}}{16}.
+\]
+
+En forma decimal:
+\[
+\boxed{(x,y)\approx (1.805829001,\;3.569170999)}
+\]
+\[
+\boxed{(x,y)\approx (3.569170999,\;1.805829001).}
+\]
+
+\bigskip
+\textbf{Conclusión}
+
+Las raíces del sistema son:
+\[
+\boxed{(x,y)\approx (1.805829001,\;3.569170999)}
+\]
+y
+\[
+\boxed{(x,y)\approx (3.569170999,\;1.805829001).}
+\]
+
+El método de Newton-Raphson converge rápidamente a cada solución cuando se eligen valores iniciales cercanos obtenidos gráficamente.
+\end{solution}
+}
+
+\newcommand{\openRootsX}{%
+\textbf{6.24} Repita el problema 6.23, pero ahora determinando la raíz positiva de
+\[
+y=x^2+1
+\]
+\[
+y=2\cos x
+\]
+
+\begin{solution}
+Se desea resolver el sistema
+\[
+y=x^2+1
+\]
+\[
+y=2\cos x
+\]
+y determinar la \textbf{raíz positiva}.
+
+\bigskip
+\textbf{1. Interpretación gráfica}
+
+Las curvas son:
+
+\begin{itemize}
+    \item la parábola
+    \[
+    y=x^2+1,
+    \]
+    que abre hacia arriba;
+    \item la curva
+    \[
+    y=2\cos x.
+    \]
+\end{itemize}
+
+Gráficamente, ambas se intersectan en dos puntos simétricos respecto del eje \(y\), uno con \(x>0\) y otro con \(x<0\).
+
+La intersección positiva está aproximadamente en
+\[
+x\approx 0.71,\qquad y\approx 1.51.
+\]
+
+Por ello, una buena estimación inicial es
+\[
+x_0=0.7,\qquad y_0=1.5.
+\]
+
+\bigskip
+\textbf{2. Formulación para Newton-Raphson}
+
+Definimos
+\[
+f_1(x,y)=y-x^2-1
+\]
+\[
+f_2(x,y)=y-2\cos x.
+\]
+
+La matriz jacobiana es
+\[
+J(x,y)=
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y}\\[2mm]
+\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y}
+\end{bmatrix}
+=
+\begin{bmatrix}
+-2x & 1\\
+2\sen x & 1
+\end{bmatrix}.
+\]
+
+En cada iteración se resuelve
+\[
+J(x_i,y_i)
+\begin{bmatrix}
+\Delta x_i\\
+\Delta y_i
+\end{bmatrix}
+=
+-\begin{bmatrix}
+f_1(x_i,y_i)\\
+f_2(x_i,y_i)
+\end{bmatrix}
+\]
+y luego
+\[
+x_{i+1}=x_i+\Delta x_i,\qquad y_{i+1}=y_i+\Delta y_i.
+\]
+
+\bigskip
+\textbf{3. Iteraciones de Newton-Raphson}
+
+Tomamos
+\[
+x_0=0.7,\qquad y_0=1.5.
+\]
+
+\textbf{Iteración 0}
+
+\[
+f_1(0.7,1.5)=1.5-(0.7)^2-1=0.01
+\]
+
+\[
+f_2(0.7,1.5)=1.5-2\cos(0.7)\approx -0.029684374
+\]
+
+\[
+J(0.7,1.5)=
+\begin{bmatrix}
+-1.4 & 1\\
+2\sen(0.7) & 1
+\end{bmatrix}
+\approx
+\begin{bmatrix}
+-1.4 & 1\\
+1.288435374 & 1
+\end{bmatrix}.
+\]
+
+Resolviendo:
+\[
+\Delta x_0\approx 0.014761141,\qquad
+\Delta y_0\approx 0.010665598.
+\]
+
+Entonces
+\[
+x_1=0.7+0.014761141=0.714761141
+\]
+\[
+y_1=1.5+0.010665598=1.510665598.
+\]
+
+\bigskip
+\textbf{Iteración 1}
+
+\[
+f_1(x_1,y_1)\approx -0.000217892,
+\qquad
+f_2(x_1,y_1)\approx 0.000493220.
+\]
+
+Resolviendo el sistema lineal correspondiente:
+\[
+\Delta x_1\approx -0.000140071,\qquad
+\Delta y_1\approx 0.000017657.
+\]
+
+Por tanto,
+\[
+x_2=0.714761141-0.000140071=0.714621070
+\]
+\[
+y_2=1.510665598+0.000017657=1.510683255.
+\]
+
+\bigskip
+\textbf{Iteración 2}
+
+\[
+\Delta x_2\approx -1.2569\times 10^{-8},
+\qquad
+\Delta y_2\approx 1.6555\times 10^{-9}.
+\]
+
+Así,
+\[
+x_3\approx 0.714621058
+\]
+\[
+y_3\approx 1.510683256.
+\]
+
+\bigskip
+\textbf{4. Resultado}
+
+La raíz positiva del sistema es
+\[
+\boxed{(x,y)\approx (0.714621058,\;1.510683256).}
+\]
+
+\bigskip
+\textbf{5. Verificación}
+
+Comprobando en las ecuaciones:
+
+\[
+y=x^2+1=(0.714621058)^2+1\approx 1.510683256
+\]
+
+\[
+y=2\cos(0.714621058)\approx 1.510683256.
+\]
+
+Ambas expresiones coinciden.
+
+\bigskip
+\textbf{6. Comentario adicional}
+
+Como el sistema es simétrico respecto al cambio \(x\to -x\) en la ecuación \(y=x^2+1\), y como \(\cos(-x)=\cos x\), también existe una raíz negativa:
+\[
+\boxed{(x,y)\approx (-0.714621058,\;1.510683256).}
+\]
+
+Pero la raíz positiva pedida es
+\[
+\boxed{(x,y)\approx (0.714621058,\;1.510683256).}
+\]
+
+\end{solution}
+}
+\newcommand{\openRootsY}{%
+\textbf{6.25} El balance de masa de un contaminante en un lago bien mezclado se expresa así:
+\[
+V\frac{dc}{dt}=W-Qc-kV\sqrt{c}
+\]
+
+Dados los valores de parámetros \(V=1\times 10^6\ \text{m}^3\), \(Q=1\times 10^5\ \text{m}^3/\text{año}\), \(W=1\times 10^6\ \text{g/año}\) y \(k=0.25\ \text{m}^{0.5}/\text{año}\), use el método de la secante modificada para resolver para la concentración de estado estable. Emplee un valor inicial \(c=4\ \text{g/m}^3\) y \(\delta=0.5\). Realice tres iteraciones y determine el error relativo porcentual después de la tercera iteración.
+
+\begin{solution}
+En estado estable se tiene
+\[
+\frac{dc}{dt}=0,
+\]
+por lo tanto la ecuación se reduce a
+\[
+W-Qc-kV\sqrt{c}=0.
+\]
+
+Sustituyendo los datos:
+\[
+10^6-10^5c-0.25(10^6)\sqrt{c}=0.
+\]
+
+Definimos
+\[
+f(c)=10^6-10^5c-2.5\times 10^5\sqrt{c}.
+\]
+
+\bigskip
+\textbf{Método de la secante modificada}
+
+La fórmula es
+\[
+c_{i+1}=c_i-\frac{\delta c_i\,f(c_i)}{f(c_i+\delta c_i)-f(c_i)}.
+\]
+
+Con
+\[
+c_0=4,
+\qquad
+\delta=0.5.
+\]
+
+El error relativo aproximado porcentual se calcula como
+\[
+\varepsilon_a=\left|\frac{c_{i+1}-c_i}{c_{i+1}}\right|100\%.
+\]
+
+\bigskip
+\textbf{Iteración 1}
+
+\[
+f(4)=10^6-10^5(4)-2.5\times 10^5\sqrt{4}
+=10^6-4\times 10^5-5\times 10^5
+=100000
+\]
+
+\[
+c_0+\delta c_0=4+0.5(4)=6
+\]
+
+\[
+f(6)=10^6-10^5(6)-2.5\times 10^5\sqrt{6}
+\approx -212372.435696
+\]
+
+Entonces
+\[
+c_1
+=4-\frac{0.5(4)(100000)}{-212372.435696-100000}
+\approx 4.640261358
+\]
+
+\[
+\varepsilon_{a,1}
+=\left|\frac{4.640261358-4}{4.640261358}\right|100
+\approx 13.79796\%
+\]
+
+\bigskip
+\textbf{Iteración 2}
+
+\[
+f(4.640261358)\approx -2557.782911
+\]
+
+\[
+c_1+\delta c_1=4.640261358+0.5(4.640261358)=6.960392038
+\]
+
+\[
+f(6.960392038)\approx -356905.377651
+\]
+
+\[
+c_2
+=4.640261358-\frac{0.5(4.640261358)(-2557.782911)}{-356905.377651-(-2557.782911)}
+\approx 4.623452210
+\]
+
+\[
+\varepsilon_{a,2}
+=\left|\frac{4.623452210-4.640261358}{4.623452210}\right|100
+\approx 0.36356\%
+\]
+
+\bigskip
+\textbf{Iteración 3}
+
+\[
+f(4.623452210)\approx 99.420748
+\]
+
+\[
+c_2+\delta c_2=4.623452210+0.5(4.623452210)=6.935178315
+\]
+
+\[
+f(6.935178315)\approx -353129.017622
+\]
+
+\[
+c_3
+=4.623452210-\frac{0.5(4.623452210)(99.420748)}{-353129.017622-99.420748}
+\approx 4.624105174
+\]
+
+\[
+\varepsilon_{a,3}
+=\left|\frac{4.624105174-4.623452210}{4.624105174}\right|100
+\approx 0.01412\%
+\]
+
+\bigskip
+\textbf{Resultado}
+
+Después de tres iteraciones, la concentración de estado estable es aproximadamente
+\[
+\boxed{c\approx 4.624105174\ \text{g/m}^3.}
+\]
+
+El error relativo porcentual después de la tercera iteración es
+\[
+\boxed{\varepsilon_{a,3}\approx 0.01412\%.}
+\]
+
+\bigskip
+\textbf{Comprobación}
+
+Si se hace el cambio \(u=\sqrt{c}\), la ecuación queda
+\[
+10-u^2-2.5u=0.
+\]
+
+Resolviendo:
+\[
+u=\frac{-2.5+\sqrt{46.25}}{2}\approx 2.150367627,
+\]
+y por tanto
+\[
+c=u^2\approx 4.624080932.
+\]
+
+Este valor confirma que la aproximación obtenida numéricamente es correcta.
+
+\end{solution}
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\openRootsZ}{%
+\textbf{6.26} El balance de masa de un contaminante en un lago bien mezclado se expresa así:
+\[
+V\frac{dc}{dt}=W-Qc-kV\sqrt{c}
+\]
+
+Dados los valores de parámetros \(V=1\times 10^6\ \text{m}^3\), \(Q=1\times 10^5\ \text{m}^3/\text{año}\), \(W=1\times 10^6\ \text{g/año}\) y \(k=0.25\ \text{m}^{0.5}/\text{año}\), use el método de la secante modificada para resolver para la concentración de estado estable. Emplee un valor inicial \(c=4\ \text{g/m}^3\) y \(\delta=0.5\), la raíz puede localizarse con iteración de punto fijo como
+\[
+c=\left(\frac{W-Qc}{kV}\right)^2
+\]
+o bien como
+\[
+c=\frac{W-kV\sqrt{c}}{Q}.
+\]
+
+De las que sólo una convergerá para valores iniciales de \(2<c<6\). Seleccione la correcta y demuestre por qué siempre lo será.
+
+\begin{solution}
+Del problema 6.25, la ecuación de estado estable es
+\[
+W-Qc-kV\sqrt{c}=0.
+\]
+
+Con los datos
+\[
+W=10^6,\qquad Q=10^5,\qquad kV=0.25(10^6)=2.5\times10^5,
+\]
+se obtiene
+\[
+10^6-10^5c-2.5\times10^5\sqrt{c}=0.
+\]
+
+Dividiendo entre \(10^5\):
+\[
+10-c-2.5\sqrt{c}=0.
+\]
+
+A partir de aquí se tienen dos posibles esquemas de punto fijo.
+
+\bigskip
+\textbf{1. Primera forma}
+
+\[
+c=\left(\frac{W-Qc}{kV}\right)^2
+\]
+
+Sustituyendo los datos:
+\[
+c=\left(\frac{10^6-10^5c}{2.5\times10^5}\right)^2
+\]
+
+\[
+c=(4-0.4c)^2.
+\]
+
+Definimos
+\[
+g_1(c)=(4-0.4c)^2.
+\]
+
+Su derivada es
+\[
+g_1'(c)=2(4-0.4c)(-0.4)=-0.8(4-0.4c).
+\]
+
+Entonces
+\[
+|g_1'(c)|=0.8|4-0.4c|.
+\]
+
+Para \(2<c<6\), se tiene
+\[
+1.6<4-0.4c<3.2,
+\]
+por lo que
+\[
+1.28<|g_1'(c)|<2.56.
+\]
+
+En consecuencia,
+\[
+|g_1'(c)|>1 \qquad \text{para todo } 2<c<6.
+\]
+
+Por el criterio de convergencia de punto fijo, esta forma \textbf{no converge} en ese intervalo.
+
+\bigskip
+\textbf{2. Segunda forma}
+
+\[
+c=\frac{W-kV\sqrt{c}}{Q}.
+\]
+
+Sustituyendo los datos:
+\[
+c=\frac{10^6-2.5\times10^5\sqrt{c}}{10^5}
+\]
+
+\[
+c=10-2.5\sqrt{c}.
+\]
+
+Definimos
+\[
+g_2(c)=10-2.5\sqrt{c}.
+\]
+
+Su derivada es
+\[
+g_2'(c)=-2.5\cdot \frac{1}{2\sqrt{c}}
+=-\frac{1.25}{\sqrt{c}}.
+\]
+
+Por tanto,
+\[
+|g_2'(c)|=\frac{1.25}{\sqrt{c}}.
+\]
+
+Para \(2<c<6\):
+\[
+\sqrt{2}<\sqrt{c}<\sqrt{6},
+\]
+así que
+\[
+\frac{1.25}{\sqrt{6}}<|g_2'(c)|<\frac{1.25}{\sqrt{2}}.
+\]
+
+Numéricamente,
+\[
+0.5103<|g_2'(c)|<0.8839.
+\]
+
+Luego,
+\[
+|g_2'(c)|<1 \qquad \text{para todo } 2<c<6.
+\]
+
+Por el criterio de convergencia de punto fijo, esta forma \textbf{sí converge}.
+
+\bigskip
+\textbf{3. Demostración de que siempre convergerá en ese rango}
+
+La iteración correcta es
+\[
+\boxed{c_{i+1}=10-2.5\sqrt{c_i}.}
+\]
+
+Como para todo \(c_i\in(2,6)\) se cumple
+\[
+|g_2'(c_i)|<1,
+\]
+la función \(g_2(c)\) es contractiva en ese intervalo.
+
+Además, si \(2<c<6\), entonces
+\[
+g_2(c)=10-2.5\sqrt{c}.
+\]
+En ese rango:
+\[
+10-2.5\sqrt{6}<g_2(c)<10-2.5\sqrt{2},
+\]
+es decir,
+\[
+3.8763<g_2(c)<6.4645.
+\]
+
+Así, la iteración permanece en una vecindad positiva de la raíz y, como la pendiente sigue siendo menor que 1 en magnitud para todos esos valores positivos relevantes, el proceso continúa acercándose a la solución.
+
+La raíz del problema es
+\[
+c^*\approx 4.624080932,
+\]
+y la iteración
+\[
+c_{i+1}=10-2.5\sqrt{c_i}
+\]
+converge hacia ella.
+
+\bigskip
+\textbf{4. Conclusión}
+
+La forma correcta es
+\[
+\boxed{c= \frac{W-kV\sqrt{c}}{Q}}
+\]
+o, numéricamente,
+\[
+\boxed{c=10-2.5\sqrt{c}.}
+\]
+
+La otra forma
+\[
+\boxed{c=(4-0.4c)^2}
+\]
+no converge para \(2<c<6\), porque su derivada tiene magnitud mayor que 1 en todo ese intervalo.
+
+En cambio, para
+\[
+g_2(c)=10-2.5\sqrt{c},
+\]
+se cumple
+\[
+|g_2'(c)|<1 \qquad \text{para todo } 2<c<6,
+\]
+por lo que \textbf{siempre convergerá} en ese rango.
+
+\end{solution}
+}

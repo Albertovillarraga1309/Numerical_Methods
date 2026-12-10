@@ -12,3 +12,4 @@ pdf/
 *.xdv
 __pycache__/
 .ipynb_checkpoints/
+evaluaciones/salida/

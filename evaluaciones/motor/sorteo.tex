@@ -1,0 +1,299 @@
+%!TEX encoding = UTF-8
+% =====================================================================
+% MOTOR DE SORTEO COMÚN PARA TALLERES, PREPARCIALES Y PARCIALES
+% ---------------------------------------------------------------------
+% Cada banco declara sus ejercicios y sus cuatro niveles excluyentes
+% (basico, intermedio, avanzado, codigo, aplicacion) en bancos/<banco>/niveles.tex.
+% La actividad pide, por banco, cuántos ejercicios de cada nivel:
+%
+%   \Sortear{U2-metodos-cerrados}{basico=2, intermedio=2, avanzado=1, aplicacion=1}
+%
+% El sorteo es aleatorio dentro de cada nivel, sin repetir, y
+% reproducible: depende de \SemillaActividad y del número de grupo.
+% Con la misma semilla y el mismo grupo, el taller y su solucionario
+% muestran exactamente los mismos ejercicios.
+% Requiere pdflatex (o lualatex) y la clase exam.
+% =====================================================================
+
+\ExplSyntaxOn
+
+% ---------------------------------------------------------------------
+% Registro de bancos
+% ---------------------------------------------------------------------
+\tl_new:N  \l_banco_actual_tl
+\prop_new:N \g_banco_titulos_prop
+\seq_new:N  \g_banco_usados_seq          % ejercicios ya sorteados en este documento
+\seq_new:N  \g_banco_resumen_seq         % texto del resumen para el solucionario
+\int_new:N  \g_banco_total_int
+
+% \CargarBanco{<carpeta>}: lee ejercicios y niveles una sola vez
+\cs_new_protected:Npn \banco_cargar:n #1
+  {
+    \cs_if_exist:cF { g_banco_cargado_#1_bool }
+      {
+        \bool_new:c { g_banco_cargado_#1_bool }
+        \tl_set:Nn \l_banco_actual_tl {#1}
+        \file_input:n { \RaizBanco bancos/#1/ejercicios.tex }
+        \file_input:n { \RaizBanco bancos/#1/niveles.tex }
+      }
+  }
+\NewDocumentCommand \CargarBanco { m } { \banco_cargar:n {#1} }
+
+% \TituloBanco{<título legible>}
+\NewDocumentCommand \TituloBanco { m }
+  { \prop_gput:NVn \g_banco_titulos_prop \l_banco_actual_tl {#1} }
+
+% \EjerciciosBanco{\ErrA,\ErrB,...}: el orden define el número de cada ejercicio
+\NewDocumentCommand \EjerciciosBanco { m }
+  {
+    \seq_gclear_new:c { g_banco_ej_ \l_banco_actual_tl _seq }
+    \seq_gset_from_clist:cn { g_banco_ej_ \l_banco_actual_tl _seq } {#1}
+  }
+
+% \NivelBanco{basico|intermedio|avanzado|aplicacion}{1,2,3}
+\NewDocumentCommand \NivelBanco { m m }
+  { \clist_gclear_new:c { g_banco_niv_ \l_banco_actual_tl _ #1 _clist }
+    \clist_gset:cn { g_banco_niv_ \l_banco_actual_tl _ #1 _clist } {#2} }
+
+% \ExcluidosBanco{7,9}: ejercicios que no entran al sorteo
+% (por ejemplo, los que remiten a otro problema o a una figura del libro)
+\NewDocumentCommand \ExcluidosBanco { m }
+  { \clist_gclear_new:c { g_banco_exc_ \l_banco_actual_tl _clist }
+    \clist_gset:cn { g_banco_exc_ \l_banco_actual_tl _clist } {#1} }
+
+% ---------------------------------------------------------------------
+% Claves de \Sortear
+% ---------------------------------------------------------------------
+\int_new:N \l_sorteo_basico_int
+\int_new:N \l_sorteo_intermedio_int
+\int_new:N \l_sorteo_avanzado_int
+\int_new:N \l_sorteo_aplicacion_int
+\int_new:N \l_sorteo_codigo_int
+\tl_new:N  \l_sorteo_pts_basico_tl
+\tl_new:N  \l_sorteo_pts_intermedio_tl
+\tl_new:N  \l_sorteo_pts_avanzado_tl
+\tl_new:N  \l_sorteo_pts_aplicacion_tl
+\tl_new:N  \l_sorteo_pts_codigo_tl
+\clist_new:N \l_sorteo_excluir_clist
+\clist_new:N \l_sorteo_incluir_clist
+\bool_new:N \l_sorteo_permitir_excluidos_bool
+
+\keys_define:nn { sorteo }
+  {
+    basico     .int_set:N = \l_sorteo_basico_int ,
+    intermedio .int_set:N = \l_sorteo_intermedio_int ,
+    avanzado   .int_set:N = \l_sorteo_avanzado_int ,
+    aplicacion .int_set:N = \l_sorteo_aplicacion_int ,
+    codigo     .int_set:N = \l_sorteo_codigo_int ,
+    puntos-basico     .tl_set:N = \l_sorteo_pts_basico_tl ,
+    puntos-intermedio .tl_set:N = \l_sorteo_pts_intermedio_tl ,
+    puntos-avanzado   .tl_set:N = \l_sorteo_pts_avanzado_tl ,
+    puntos-aplicacion .tl_set:N = \l_sorteo_pts_aplicacion_tl ,
+    puntos-codigo     .tl_set:N = \l_sorteo_pts_codigo_tl ,
+    % números que no deben salir (por ejemplo, los ya usados en el taller)
+    excluir    .clist_set:N = \l_sorteo_excluir_clist ,
+    % números que deben salir siempre (cuentan dentro de su nivel)
+    incluir    .clist_set:N = \l_sorteo_incluir_clist ,
+    permitir-excluidos .bool_set:N = \l_sorteo_permitir_excluidos_bool ,
+    permitir-excluidos .default:n = true ,
+  }
+
+% ---------------------------------------------------------------------
+% Semilla: \SemillaActividad + 1000 * \Grupo
+% ---------------------------------------------------------------------
+\bool_new:N \g_sorteo_iniciado_bool
+\cs_new_protected:Npn \sorteo_iniciar:
+  {
+    \bool_if:NF \g_sorteo_iniciado_bool
+      {
+        \bool_gset_true:N \g_sorteo_iniciado_bool
+        \sys_gset_rand_seed:n { \SemillaActividad + 1000 * \Grupo }
+      }
+  }
+
+% ---------------------------------------------------------------------
+% Sorteo de un nivel
+% ---------------------------------------------------------------------
+\seq_new:N \l_sorteo_pool_seq
+\seq_new:N \l_sorteo_sel_seq
+\int_new:N \l_sorteo_pos_int
+\tl_new:N  \l_sorteo_item_tl
+\tl_new:N  \l_sorteo_pts_tl
+
+% #1 banco, #2 nivel, #3 cantidad
+\cs_new_protected:Npn \sorteo_nivel:nnn #1 #2 #3
+  {
+    \seq_clear:N \l_sorteo_pool_seq
+    \seq_clear:N \l_sorteo_sel_seq
+    \clist_if_exist:cT { g_banco_niv_ #1 _ #2 _clist }
+      {
+        \clist_map_inline:cn { g_banco_niv_ #1 _ #2 _clist }
+          { \seq_put_right:Nn \l_sorteo_pool_seq {##1} }
+      }
+    % primero los ejercicios pedidos con incluir=
+    \clist_map_inline:Nn \l_sorteo_incluir_clist
+      {
+        \seq_if_in:NnT \l_sorteo_pool_seq {##1}
+          {
+            \seq_put_right:Nn \l_sorteo_sel_seq {##1}
+            \seq_remove_all:Nn \l_sorteo_pool_seq {##1}
+          }
+      }
+    % fuera del sorteo: excluidos del banco, excluir= y los ya usados
+    \bool_if:NF \l_sorteo_permitir_excluidos_bool
+      {
+        \clist_if_exist:cT { g_banco_exc_ #1 _clist }
+          {
+            \clist_map_inline:cn { g_banco_exc_ #1 _clist }
+              { \seq_remove_all:Nn \l_sorteo_pool_seq {##1} }
+          }
+      }
+    \clist_map_inline:Nn \l_sorteo_excluir_clist
+      { \seq_remove_all:Nn \l_sorteo_pool_seq {##1} }
+    \seq_if_exist:cT { g_banco_usados_ #1 _seq }
+      {
+        \seq_map_inline:cn { g_banco_usados_ #1 _seq }
+          { \seq_remove_all:Nn \l_sorteo_pool_seq {##1} }
+      }
+    % sorteo sin repetición
+    \int_while_do:nNnn { \seq_count:N \l_sorteo_sel_seq } < {#3}
+      {
+        \seq_if_empty:NTF \l_sorteo_pool_seq
+          {
+            \msg_warning:nnnnn { sorteo } { faltan } {#1} {#2} {#3}
+            \seq_put_right:Nn \l_sorteo_sel_seq { 0 }
+          }
+          {
+            \int_set:Nn \l_sorteo_pos_int
+              { \int_rand:nn { 1 } { \seq_count:N \l_sorteo_pool_seq } }
+            \tl_set:Ne \l_sorteo_item_tl
+              { \seq_item:Nn \l_sorteo_pool_seq { \l_sorteo_pos_int } }
+            \seq_put_right:NV \l_sorteo_sel_seq \l_sorteo_item_tl
+            \seq_remove_all:NV \l_sorteo_pool_seq \l_sorteo_item_tl
+          }
+      }
+    % impresión
+    \seq_map_inline:Nn \l_sorteo_sel_seq
+      {
+        \int_compare:nNnF {##1} = { 0 }
+          { \sorteo_imprimir:nnn {#1} {#2} {##1} }
+      }
+  }
+
+% #1 banco, #2 categoría, #3 número
+\cs_new_protected:Npn \sorteo_imprimir:nnn #1 #2 #3
+  {
+    \tl_if_exist:cTF { l_sorteo_pts_ #2 _tl }
+      { \tl_set_eq:Nc \l_sorteo_pts_tl { l_sorteo_pts_ #2 _tl } }
+      { \tl_clear:N \l_sorteo_pts_tl }
+    \seq_if_exist:cF { g_banco_usados_ #1 _seq }
+      { \seq_new:c { g_banco_usados_ #1 _seq } }
+    \seq_gput_right:cn { g_banco_usados_ #1 _seq } {#3}
+    \int_gincr:N \g_banco_total_int
+    \seq_gput_right:Ne \g_banco_resumen_seq
+      { \int_use:N \g_banco_total_int .~\exp_not:N\NombreBanco{#1},~n.~#3~(#2) }
+    \iow_term:e { [sorteo]~Grupo~\Grupo :~ #1 ~ #2 ~ #3 }
+    \tl_if_empty:NTF \l_sorteo_pts_tl
+      { \question }
+      { \use:e { \exp_not:N \question [ \l_sorteo_pts_tl ] } }
+    \NivelEjercicio{#2}
+    \seq_item:cn { g_banco_ej_ #1 _seq } {#3}
+  }
+\cs_generate_variant:Nn \sorteo_imprimir:nnn { nVn }
+
+\msg_new:nnn { sorteo } { faltan }
+  { El~banco~#1~no~tiene~suficientes~ejercicios~de~nivel~#2~(se~pidieron~#3). }
+
+% \Sortear{<banco>}{basico=..., intermedio=..., avanzado=..., aplicacion=...}
+\NewDocumentCommand \Sortear { m m }
+  {
+    \sorteo_iniciar:
+    \banco_cargar:n {#1}
+    \group_begin:
+      \int_zero:N \l_sorteo_basico_int
+      \int_zero:N \l_sorteo_intermedio_int
+      \int_zero:N \l_sorteo_avanzado_int
+      \int_zero:N \l_sorteo_aplicacion_int
+      \int_zero:N \l_sorteo_codigo_int
+      \clist_clear:N \l_sorteo_excluir_clist
+      \clist_clear:N \l_sorteo_incluir_clist
+      \tl_set_eq:NN \l_sorteo_pts_basico_tl \PuntosBasico
+      \tl_set_eq:NN \l_sorteo_pts_intermedio_tl \PuntosIntermedio
+      \tl_set_eq:NN \l_sorteo_pts_avanzado_tl \PuntosAvanzado
+      \tl_set_eq:NN \l_sorteo_pts_aplicacion_tl \PuntosAplicacion
+      \tl_set_eq:NN \l_sorteo_pts_codigo_tl \PuntosCodigo
+      \keys_set:nn { sorteo } {#2}
+      \sorteo_nivel:nnV {#1} { basico }     \l_sorteo_basico_int
+      \sorteo_nivel:nnV {#1} { intermedio } \l_sorteo_intermedio_int
+      \sorteo_nivel:nnV {#1} { avanzado }   \l_sorteo_avanzado_int
+      \sorteo_nivel:nnV {#1} { codigo }     \l_sorteo_codigo_int
+      \sorteo_nivel:nnV {#1} { aplicacion } \l_sorteo_aplicacion_int
+    \group_end:
+  }
+\cs_generate_variant:Nn \sorteo_nivel:nnn { nnV }
+
+
+% ---------------------------------------------------------------------
+% Selección manual: \Seleccionar{<banco>}{3,7,12}
+% Imprime esos ejercicios, en ese orden, con los puntos de su categoría.
+% Admite las mismas claves de puntos que \Sortear como argumento opcional:
+% \Seleccionar[puntos-codigo=30]{U2-metodos-abiertos}{3,7}
+% ---------------------------------------------------------------------
+\tl_new:N \l_sorteo_cat_tl
+\cs_new_protected:Npn \sorteo_categoria:nn #1 #2
+  {
+    \tl_set:Nn \l_sorteo_cat_tl { sin-categoria }
+    \clist_map_inline:nn { basico, intermedio, avanzado, codigo, aplicacion }
+      {
+        \clist_if_exist:cT { g_banco_niv_ #1 _ ##1 _clist }
+          {
+            \clist_if_in:cnT { g_banco_niv_ #1 _ ##1 _clist } {#2}
+              { \tl_set:Nn \l_sorteo_cat_tl {##1} }
+          }
+      }
+  }
+\NewDocumentCommand \Seleccionar { O{} m m }
+  {
+    \sorteo_iniciar:
+    \banco_cargar:n {#2}
+    \group_begin:
+      \tl_set_eq:NN \l_sorteo_pts_basico_tl \PuntosBasico
+      \tl_set_eq:NN \l_sorteo_pts_intermedio_tl \PuntosIntermedio
+      \tl_set_eq:NN \l_sorteo_pts_avanzado_tl \PuntosAvanzado
+      \tl_set_eq:NN \l_sorteo_pts_aplicacion_tl \PuntosAplicacion
+      \tl_set_eq:NN \l_sorteo_pts_codigo_tl \PuntosCodigo
+      \keys_set:nn { sorteo } {#1}
+      \clist_map_inline:nn {#3}
+        {
+          \sorteo_categoria:nn {#2} {##1}
+          \sorteo_imprimir:nVn {#2} \l_sorteo_cat_tl {##1}
+        }
+    \group_end:
+  }
+
+% Resumen de los ejercicios sorteados (para el solucionario)
+\NewDocumentCommand \ResumenSorteo { }
+  { \seq_use:Nn \g_banco_resumen_seq { ;~ } }
+
+% Título legible de un banco
+\NewDocumentCommand \NombreBanco { m }
+  { \prop_item:Nn \g_banco_titulos_prop {#1} }
+
+\ExplSyntaxOff
+
+% Puntos por defecto de cada nivel (vacío = sin puntos)
+\providecommand{\PuntosBasico}{}
+\providecommand{\PuntosIntermedio}{}
+\providecommand{\PuntosAvanzado}{}
+\providecommand{\PuntosAplicacion}{}
+\providecommand{\PuntosCodigo}{}
+
+% Fuente bibliográfica del ejercicio (solo en el solucionario)
+\newcommand{\Fuente}[1]{\ifprintanswers\par{\footnotesize\textit{Fuente: #1}}\par\fi}
+
+% Etiqueta de nivel junto al ejercicio (solo en el solucionario)
+\newcommand{\NivelEjercicio}[1]{%
+  \ifprintanswers{\footnotesize\textit{(Nivel: #1)}}\par\fi}
+
+% Entorno usado por el banco de regresión
+\ifdefined\exercise\else\newenvironment{exercise}{\par}{\par}\fi
