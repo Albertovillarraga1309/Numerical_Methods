@@ -46,13 +46,14 @@ def maclaurin_cos(x, es=0.000001, maxit=100):
 ## Ejemplo de uso
 x = float(input("Ingrese el valor de x en radianes: "))
 
-usar_default = input("¿Desea usar es=0.000001 y maxit=100? (s/n): ").strip().lower()
+usar_default = input("¿Usar es=0.000001 y maxit=100? (s/n): ")
+usar_default = usar_default.strip().lower()
 
 if usar_default == "s":
     aprox, ea, it, et = maclaurin_cos(x)
 else:
     es = float(input("Ingrese el criterio de paro es (%): "))
-    maxit = int(input("Ingrese el número máximo de iteraciones maxit: "))
+    maxit = int(input("Número máximo de iteraciones maxit: "))
     aprox, ea, it, et = maclaurin_cos(x, es, maxit)
 
 print("\nResultados:")

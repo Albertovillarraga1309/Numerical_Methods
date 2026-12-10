@@ -1,4 +1,4 @@
-# Suma de 1/i^4 en precisión sencilla (float32), hacia adelante y hacia atrás
+# Suma de 1/i^4 en float32, hacia adelante y hacia atrás
 import math
 import numpy as np
 
