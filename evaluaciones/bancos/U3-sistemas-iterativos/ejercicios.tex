@@ -1,0 +1,565 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U3/gen_iterativos.py; las cifras de las soluciones se calcularon en Python.
+% 1. Burden 7.3 1a
+\newcommand{\linIterA}{%
+Calcule las dos primeras iteraciones del método de Jacobi para
+\[
+\begin{aligned}3x_{1}-x_{2}+x_{3} &= 1\\ 3x_{1}+6x_{2}+2x_{3} &= 0\\ 3x_{1}+3x_{2}+7x_{3} &= 4\end{aligned}
+\]
+partiendo de $x^{(0)}=(0,0,0)^T$. ¿Se puede garantizar la convergencia?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1a del conjunto 7.3, p. 459.}
+\begin{solution}
+Se despeja la incógnita de la diagonal en cada ecuación; en Jacobi todo el lado derecho usa la iteración anterior:
+\[
+\begin{aligned}x_{1}^{(k+1)}&=\dfrac{1+x_{2}^{(k)}-x_{3}^{(k)}}{3}\\[2pt] x_{2}^{(k+1)}&=\dfrac{0-3x_{1}^{(k)}-2x_{3}^{(k)}}{6}\\[2pt] x_{3}^{(k+1)}&=\dfrac{4-3x_{1}^{(k)}-3x_{2}^{(k)}}{7}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.3333 & 0 & 0.5714 & $0.571$\\
+2 & 0.1429 & -0.3571 & 0.4286 & $0.357$\\ \hline
+\end{tabular}\end{center}
+Por ejemplo, $x_1^{(2)}=(1+x_2^{(1)}-x_3^{(1)})/3=(1+0-0.5714)/3=0.1429$.
+
+Convergencia: la matriz es diagonalmente dominante por filas ($|3|>2$, $|6|>5$, $|7|>6$), así que Jacobi converge para cualquier $x^{(0)}$.
+\end{solution}
+}
+% 2. Burden 7.3 3a
+\newcommand{\linIterB}{%
+Calcule las dos primeras iteraciones del método de Gauss-Seidel para
+\[
+\begin{aligned}3x_{1}-x_{2}+x_{3} &= 1\\ 3x_{1}+6x_{2}+2x_{3} &= 0\\ 3x_{1}+3x_{2}+7x_{3} &= 4\end{aligned}
+\]
+partiendo de $x^{(0)}=(0,0,0)^T$. ¿En qué se diferencia de Jacobi?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3a del conjunto 7.3, p. 460.}
+\begin{solution}
+En Gauss-Seidel cada valor nuevo se usa apenas se calcula:
+\[
+\begin{aligned}x_{1}^{(k+1)}&=\dfrac{1+x_{2}^{(k)}-x_{3}^{(k)}}{3}\\[2pt] x_{2}^{(k+1)}&=\dfrac{0-3x_{1}^{(k+1)}-2x_{3}^{(k)}}{6}\\[2pt] x_{3}^{(k+1)}&=\dfrac{4-3x_{1}^{(k+1)}-3x_{2}^{(k+1)}}{7}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.3333 & -0.1667 & 0.5 & $0.5$\\
+2 & 0.1111 & -0.2222 & 0.619 & $0.222$\\ \hline
+\end{tabular}\end{center}
+Primera iteración: $x_1=1/3=0.3333$; $x_2=(0-3(0.3333))/6=-0.1667$; $x_3=(4-3(0.3333)-3(-0.1667))/7=0.5$.
+
+Diferencia con Jacobi: Jacobi usa solo los valores de la iteración anterior (se puede calcular en paralelo); Gauss-Seidel usa los más recientes y suele converger más rápido. La solución exacta es $\begin{pmatrix}0.0351\\ -0.2368\\ 0.6579\end{pmatrix}$.
+\end{solution}
+}
+% 3. Burden 7.3 1b y 3b
+\newcommand{\linIterC}{%
+Para el sistema
+\[
+\begin{aligned}10x_{1}-x_{2} &= 9\\ -x_{1}+10x_{2}-2x_{3} &= 7\\ -2x_{2}+10x_{3} &= 6\end{aligned}
+\]
+calcule dos iteraciones de Jacobi y dos de Gauss-Seidel desde $x^{(0)}=0$. ¿Cuál se acerca más a la solución $(0.9958,\ 0.9579,\ 0.7916)$?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 1b (p. 459) y 3b (p. 460) del conjunto 7.3.}
+\begin{solution}
+Jacobi:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.9 & 0.7 & 0.6 & $0.9$\\
+2 & 0.97 & 0.91 & 0.74 & $0.21$\\ \hline
+\end{tabular}\end{center}
+Gauss-Seidel:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.9 & 0.79 & 0.758 & $0.9$\\
+2 & 0.979 & 0.9495 & 0.7899 & $0.16$\\ \hline
+\end{tabular}\end{center}
+Con la solución $x=(0.9958, 0.9579, 0.7916)$, el error después de dos iteraciones es $0.0516$ con Jacobi y $0.0168$ con Gauss-Seidel: Gauss-Seidel está más cerca.
+\end{solution}
+}
+% 4. Chapra 11.11
+\newcommand{\linIterD}{%
+Use el método de Gauss-Seidel para resolver
+\[
+\begin{aligned}10x_{1}+2x_{2}-x_{3} &= 27\\ -3x_{1}-6x_{2}+2x_{3} &= -61.5\\ x_{1}+x_{2}+5x_{3} &= -21.5\end{aligned}
+\]
+hasta que el error relativo porcentual aproximado de todas las incógnitas sea menor que $\varepsilon_s=5\%$. Parta de $x=(0,0,0)$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.11, p. 251.}
+\begin{solution}
+La matriz es diagonalmente dominante ($|10|>3$, $|6|>5$, $|5|>2$), así que el método converge.
+\[
+\begin{aligned}x_{1}^{(k+1)}&=\dfrac{27-2x_{2}^{(k)}+x_{3}^{(k)}}{10}\\[2pt] x_{2}^{(k+1)}&=\dfrac{-61.5+3x_{1}^{(k+1)}-2x_{3}^{(k)}}{-6}\\[2pt] x_{3}^{(k+1)}&=\dfrac{-21.5-x_{1}^{(k+1)}-x_{2}^{(k+1)}}{5}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 2.7 & 8.9 & -6.62 & $100$\\
+2 & 0.258 & 7.9143 & -5.9345 & $947$\\
+3 & 0.5237 & 8.01 & -6.0067 & $50.7$\\
+4 & 0.4973 & 7.9991 & -5.9993 & $5.3$\\
+5 & 0.5003 & 8.0001 & -6.0001 & $0.585$\\ \hline
+\end{tabular}\end{center}
+Se detiene en la iteración 5 porque $\varepsilon_a=0.585\%<5\%$. La solución exacta es $(0.5,\ 8,\ -6)$. Comprobación de la exacta: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 5. Burden 7.4 1b
+\newcommand{\linIterE}{%
+Calcule las dos primeras iteraciones del método SOR con $\omega=1.1$, desde $x^{(0)}=0$, para
+\[
+\begin{aligned}10x_{1}-x_{2} &= 9\\ -x_{1}+10x_{2}-2x_{3} &= 7\\ -2x_{2}+10x_{3} &= 6\end{aligned}
+\]
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1b del conjunto 7.4, p. 467.}
+\begin{solution}
+SOR combina el valor de Gauss-Seidel con el anterior: $x_i^{(k+1)}=(1-\omega)x_i^{(k)}+\omega\,x_{i,\text{GS}}$.
+\[
+\begin{aligned}x_{1}^{(k+1)}&=-0.1x_{1}^{(k)}+1.1\,\dfrac{9+x_{2}^{(k)}}{10}\\[2pt] x_{2}^{(k+1)}&=-0.1x_{2}^{(k)}+1.1\,\dfrac{7+x_{1}^{(k+1)}+2x_{3}^{(k)}}{10}\\[2pt] x_{3}^{(k+1)}&=-0.1x_{3}^{(k)}+1.1\,\dfrac{6+2x_{2}^{(k+1)}}{10}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.99 & 0.8789 & 0.8534 & $0.99$\\
+2 & 0.9877 & 0.9785 & 0.7899 & $0.0996$\\ \hline
+\end{tabular}\end{center}
+Primera iteración: $x_1=1.1(9/10)=0.99$; $x_2=1.1(7+0.99)/10=0.8789$; $x_3=1.1(6+2(0.8789))/10=0.8534$.
+\end{solution}
+}
+% 6. Chapra 11.9
+\newcommand{\linIterF}{%
+Las concentraciones $c_i$ (g/m$^3$) de tres reactores acoplados cumplen
+\[
+15c_1-3c_2-c_3=3800,\qquad -3c_1+18c_2-6c_3=1200,\qquad -4c_1-c_2+12c_3=2350.
+\]
+Resuelva con el método de Gauss-Seidel hasta $\varepsilon_s=5\%$, partiendo de $c=(0,0,0)$. Justifique la convergencia.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.9, p. 251.}
+\begin{solution}
+Dominancia diagonal: $|15|>4$, $|18|>9$, $|12|>5$, así que converge.
+\[
+\begin{aligned}c_{1}^{(k+1)}&=\dfrac{3800+3c_{2}^{(k)}+c_{3}^{(k)}}{15}\\[2pt] c_{2}^{(k+1)}&=\dfrac{1200+3c_{1}^{(k+1)}+6c_{3}^{(k)}}{18}\\[2pt] c_{3}^{(k+1)}&=\dfrac{2350+4c_{1}^{(k+1)}+c_{2}^{(k+1)}}{12}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $c_{1}$ & $c_{2}$ & $c_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 253.33 & 108.89 & 289.35 & $100$\\
+2 & 294.4 & 212.18 & 311.65 & $48.7$\\
+3 & 316.55 & 223.31 & 319.96 & $7$\\
+4 & 319.33 & 226.54 & 321.15 & $1.43$\\ \hline
+\end{tabular}\end{center}
+Se detiene en $k=4$ con $\varepsilon_a=1.43\%$. La solución exacta es $c=(320.21, 227.2, 321.5)$ g/m$^3$.
+\end{solution}
+}
+% 7. Chapra 11.10
+\newcommand{\linIterG}{%
+Resuelva el sistema de los reactores
+\[
+15c_1-3c_2-c_3=3800,\qquad -3c_1+18c_2-6c_3=1200,\qquad -4c_1-c_2+12c_3=2350
+\]
+con el método de Jacobi hasta $\varepsilon_s=5\%$, desde $c=(0,0,0)$. Compare con el resultado de Gauss-Seidel (4 iteraciones, $c\approx(319.33,\ 226.54,\ 321.15)$).
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.10, p. 251.}
+\begin{solution}
+\[
+\begin{aligned}c_{1}^{(k+1)}&=\dfrac{3800+3c_{2}^{(k)}+c_{3}^{(k)}}{15}\\[2pt] c_{2}^{(k+1)}&=\dfrac{1200+3c_{1}^{(k)}+6c_{3}^{(k)}}{18}\\[2pt] c_{3}^{(k+1)}&=\dfrac{2350+4c_{1}^{(k)}+c_{2}^{(k)}}{12}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $c_{1}$ & $c_{2}$ & $c_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 253.33 & 66.67 & 195.83 & $100$\\
+2 & 279.72 & 174.17 & 285.83 & $61.7$\\
+3 & 307.22 & 208.56 & 303.59 & $16.5$\\
+4 & 315.29 & 219.07 & 315.62 & $4.79$\\ \hline
+\end{tabular}\end{center}
+Con $\varepsilon_s=5\%$ ambos métodos se detienen en la iteración 4, pero Gauss-Seidel llega más cerca: su $\varepsilon_a$ final es $1.43\%$ frente a $4.79\%$ y su error máximo es $0.88$ frente a $8.14$ g/m$^3$, porque Jacobi no aprovecha los valores recién calculados. Solución exacta: $c=(320.21, 227.2, 321.5)$.
+\end{solution}
+}
+% 8. Chapra 11.12
+\newcommand{\linIterH}{%
+Resuelva con Gauss-Seidel a) sin relajación y b) con relajación $\lambda=0.95$, hasta $\varepsilon_s=5\%$:
+\[
+\begin{aligned}-3x_{1}+x_{2}+12x_{3} &= 50\\ 6x_{1}-x_{2}-x_{3} &= 3\\ 6x_{1}+9x_{2}+x_{3} &= 40\end{aligned}
+\]
+Si es necesario, reordene las ecuaciones para lograr la convergencia.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.12, p. 251.}
+\begin{solution}
+Tal como está, la diagonal es $(-3,-1,1)$ y no es dominante. Se reordena: la ecuación con $6x_1$ primero, la de $9x_2$ segunda y la de $12x_3$ tercera:
+\[
+\begin{aligned}6x_{1}-x_{2}-x_{3} &= 3\\ 6x_{1}+9x_{2}+x_{3} &= 40\\ -3x_{1}+x_{2}+12x_{3} &= 50\end{aligned}
+\]
+Ahora sí es dominante ($|6|>2$, $|9|>7$, $|12|>4$).
+
+a) Sin relajación:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 0.5 & 4.1111 & 3.9491 & $100$\\
+2 & 1.8434 & 2.7767 & 4.3961 & $72.9$\\
+3 & 1.6955 & 2.8257 & 4.3551 & $8.72$\\
+4 & 1.6968 & 2.8294 & 4.3551 & $0.13$\\ \hline
+\end{tabular}\end{center}
+b) Con $\lambda=0.95$, $x_i^{\text{nuevo}}=0.95\,x_i^{\text{GS}}+0.05\,x_i^{\text{anterior}}$:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 0.475 & 3.9214 & 3.7607 & $100$\\
+2 & 1.7151 & 2.9351 & 4.3213 & $72.3$\\
+3 & 1.7097 & 2.83 & 4.3564 & $3.71$\\ \hline
+\end{tabular}\end{center}
+Solución exacta: $x=(1.6974, 2.8289, 4.3553)$. La subrelajación ($\lambda<1$) no acelera aquí: sirve para amortiguar oscilaciones, y este sistema no las tiene.
+\end{solution}
+}
+% 9. Chapra 11.13
+\newcommand{\linIterI}{%
+Resuelva con Gauss-Seidel a) sin relajación y b) con relajación $\lambda=1.2$, hasta $\varepsilon_s=5\%$:
+\[
+\begin{aligned}2x_{1}-6x_{2}-x_{3} &= -38\\ -3x_{1}-x_{2}+7x_{3} &= -34\\ -8x_{1}+x_{2}-2x_{3} &= -20\end{aligned}
+\]
+Si es necesario, reordene las ecuaciones para lograr la convergencia.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.13, p. 251.}
+\begin{solution}
+Se reordena para dejar los coeficientes grandes en la diagonal ($-8x_1$, $-6x_2$, $7x_3$):
+\[
+\begin{aligned}-8x_{1}+x_{2}-2x_{3} &= -20\\ 2x_{1}-6x_{2}-x_{3} &= -38\\ -3x_{1}-x_{2}+7x_{3} &= -34\end{aligned}
+\]
+Dominancia: $|8|>3$, $|6|>3$, $|7|>4$.
+
+a) Sin relajación:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 2.5 & 7.1667 & -2.7619 & $100$\\
+2 & 4.0863 & 8.1558 & -1.9408 & $42.3$\\
+3 & 4.0047 & 7.9917 & -1.9992 & $2.92$\\ \hline
+\end{tabular}\end{center}
+b) Con $\lambda=1.2$:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 3 & 8.8 & -2.7771 & $100$\\
+2 & 4.5531 & 8.2167 & -1.523 & $82.4$\\
+3 & 3.7788 & 7.7728 & -2.2481 & $32.3$\\
+4 & 4.0846 & 8.1289 & -1.8848 & $19.3$\\
+5 & 3.9678 & 7.9383 & -2.0502 & $8.07$\\
+6 & 4.0122 & 8.0273 & -1.979 & $3.6$\\ \hline
+\end{tabular}\end{center}
+Solución exacta: $x=(4, 8, -2)$. Con este criterio, la sobrerrelajación necesita más iteraciones (6 frente a 3): $\lambda=1.2$ no es el valor óptimo para este sistema.
+\end{solution}
+}
+% 10. Burden 7.3 11
+\newcommand{\linIterJ}{%
+El sistema
+\[
+x_1-x_3=0.2,\qquad -\tfrac12x_1+x_2-\tfrac14x_3=-1.425,\qquad x_1-\tfrac12x_2+x_3=2
+\]
+tiene solución $(0.9,\,-0.8,\,0.7)^T$.
+\begin{enumerate}[a)]
+\item ¿La matriz es estrictamente diagonal dominante?
+\item Calcule el radio espectral de la matriz de iteración de Gauss-Seidel, $T_g=(D-L)^{-1}U$.
+\item Aplique Gauss-Seidel desde $x^{(0)}=0$ con tolerancia $10^{-2}$ en la norma infinito (máximo 300 iteraciones).
+\item ¿Qué ocurre en c) si la primera ecuación se cambia por $x_1-2x_3=0.2$?
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 11 del conjunto 7.3, p. 460.}
+\begin{solution}
+a) No: $|1|=1$, $|1|>0.75$, $|1|<1.5$. En la fila 1 y en la fila 3 la diagonal no supera la suma del resto.
+
+b) $\rho(T_g)=0.625<1$, así que Gauss-Seidel converge aunque la matriz no sea dominante (la dominancia es suficiente, no necesaria).
+
+c) \begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.2 & -1.325 & 1.1375 & $1.32$\\
+2 & 1.3375 & -0.4719 & 0.4266 & $1.14$\\
+3 & 0.6266 & -1.0051 & 0.8709 & $0.711$\\
+4 & 1.0709 & -0.6718 & 0.5932 & $0.444$\\
+5 & 0.7932 & -0.8801 & 0.7668 & $0.278$\\
+6 & 0.9668 & -0.7499 & 0.6583 & $0.174$\\
+7 & 0.8583 & -0.8313 & 0.7261 & $0.108$\\
+\vdots &  &  &  & \\
+13 & 0.8975 & -0.8019 & 0.7016 & $0.00647$\\ \hline
+\end{tabular}\end{center}
+Se detiene en $k=13$ con $x\approx(0.8975, -0.8019, 0.7016)$. La convergencia es lenta porque $\rho(T_g)$ está cerca de 1.
+
+d) Con $-2x_3$: $\rho(T_g)=1.375>1$; las iteraciones divergen (después de 88 iteraciones, $\|x^{(k)}\|_\infty\approx1.03\times10^{12}$).
+\end{solution}
+}
+% 11. Burden 7.3 9
+\newcommand{\linIterK}{%
+El sistema
+\[
+\begin{aligned}2x_{1}-x_{2}+x_{3} &= -1\\ 2x_{1}+2x_{2}+2x_{3} &= 4\\ -x_{1}-x_{2}+2x_{3} &= -5\end{aligned}
+\]
+tiene solución $(1,2,-1)^T$.
+\begin{enumerate}[a)]
+\item Muestre que el radio espectral de la matriz de Jacobi es $\rho(T_j)=\sqrt5/2>1$.
+\item Muestre que Jacobi desde $x^{(0)}=0$ no da una buena aproximación después de 25 iteraciones.
+\item Muestre que $\rho(T_g)=1/2$.
+\item Use Gauss-Seidel desde $x^{(0)}=0$ con tolerancia $10^{-5}$ en la norma infinito.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 9 del conjunto 7.3, p. 460.}
+\begin{solution}
+a) $T_j=D^{-1}(L+U)=\begin{bmatrix}0&0.5&-0.5\\-1&0&-1\\0.5&0.5&0\end{bmatrix}$. Su polinomio característico es $\det(\lambda I-T_j)=\lambda^3+\tfrac54\lambda=\lambda(\lambda^2+\tfrac54)$, con raíces $0$ y $\pm i\sqrt5/2$. Así $\rho(T_j)=\sqrt5/2\approx1.118>1$.
+
+b) Después de 25 iteraciones $x^{(25)}\approx(-20.83, 2, -22.83)$: muy lejos de $(1,2,-1)$; el error crece como $(\sqrt5/2)^k$.
+
+c) $T_g=(D-L)^{-1}U=\begin{bmatrix}0&0.5&-0.5\\0&-0.5&-0.5\\0&0&-0.5\end{bmatrix}$, triangular superior: sus valores propios son $0,-\tfrac12,-\tfrac12$, de modo que $\rho(T_g)=0.5$.
+
+d) Gauss-Seidel converge en 23 iteraciones a $x\approx(1, 2, -1)$. Cada iteración reduce el error a la mitad, aproximadamente.
+
+Conclusión: para un mismo sistema, uno de los métodos puede diverger y el otro converger; lo decide $\rho(T)$.
+\end{solution}
+}
+% 12. Burden 7.3 10
+\newcommand{\linIterL}{%
+El sistema
+\[
+\begin{aligned}x_{1}+2x_{2}-2x_{3} &= 7\\ x_{1}+x_{2}+x_{3} &= 2\\ 2x_{1}+2x_{2}+x_{3} &= 5\end{aligned}
+\]
+tiene solución $(1,2,-1)^T$.
+\begin{enumerate}[a)]
+\item Muestre que $\rho(T_j)=0$.
+\item Use Jacobi desde $x^{(0)}=0$ con tolerancia $10^{-5}$ en la norma infinito.
+\item Muestre que $\rho(T_g)=2$.
+\item Muestre que Gauss-Seidel desde $x^{(0)}=0$ no da una buena aproximación en 25 iteraciones.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 10 del conjunto 7.3, p. 460.}
+\begin{solution}
+a) $T_j=\begin{bmatrix}0&-2&2\\-1&0&-1\\-2&-2&0\end{bmatrix}$ y $\det(\lambda I-T_j)=\lambda^3$, así que todos sus valores propios son 0 y $\rho(T_j)=0$. Como $T_j^3=0$, Jacobi llega a la solución exacta en 3 iteraciones.
+
+b) \begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 7 & 2 & 5 & $7$\\
+2 & 13 & -10 & -13 & $18$\\
+3 & 1 & 2 & -1 & $12$\\
+4 & 1 & 2 & -1 & $0$\\ \hline
+\end{tabular}\end{center}
+La iteración 4 solo confirma que la diferencia es 0.
+
+c) $T_g=\begin{bmatrix}0&-2&2\\0&2&-3\\0&0&2\end{bmatrix}$ es triangular superior con valores propios $0,2,2$: $\rho(T_g)=2$.
+
+d) Después de 25 iteraciones $x^{(25)}\approx(1.309\times10^{9}, -1.325\times10^{9}, 3.355\times10^{7})$: las iteraciones divergen.
+
+Este ejemplo muestra que Gauss-Seidel no siempre es mejor que Jacobi.
+\end{solution}
+}
+% 13. Chapra 11.15
+\newcommand{\linIterM}{%
+De los tres sistemas siguientes, identifique cuál o cuáles \emph{no} se pueden resolver con Gauss-Seidel. Muestre que la iteración no converge y explique con qué criterio lo decide.
+\[
+\text{(1)}\ \ \begin{aligned}8x+3y+z &= 12\\ -6x+7z &= 1\\ 2x+4y-z &= 5\end{aligned}\qquad
+\text{(2)}\ \ \begin{aligned}x+y+5z &= 7\\ x+4y-z &= 4\\ 3x+y-z &= 4\end{aligned}\qquad
+\text{(3)}\ \ \begin{aligned}-x+3y+5z &= 7\\ -2x+4y-5z &= -3\\ 2y-z &= 1\end{aligned}
+\]
+Para los que sí se puedan, reordene las ecuaciones y resuélvalos.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.15, p. 251.}
+\begin{solution}
+Criterio: se reordenan las ecuaciones buscando dominancia diagonal; si no se consigue, se calcula $\rho(T_g)$ o se observa si $\varepsilon_a$ deja de disminuir.
+
+Sistema (1): con el orden 1, 3, 2 la diagonal es $(8,4,7)$ y es dominante ($|8|>4$, $|4|>3$, $|7|>6$). Gauss-Seidel converge a $(1.001, 1, 1.001)$ en 6 iteraciones ($\varepsilon_s=0.5\%$); la solución exacta es $(1,1,1)$.
+
+Sistema (2): con el orden 3, 2, 1 la diagonal es $(3,4,5)$ y es dominante ($|3|>2$, $|4|>2$, $|5|>2$). Converge a $(1.352, 0.9, 0.95)$ en 4 iteraciones; la exacta es $(1.35,\ 0.9,\ 0.95)$.
+
+Sistema (3): $x$ solo aparece con coeficientes $-1$ y $-2$ en ecuaciones donde $y$ o $z$ pesan más, así que ningún orden es dominante. Con los órdenes que no dejan ceros en la diagonal, $\rho(T_g)$ vale 9, 1, 4.333, 1: nunca es menor que 1. Con el orden original:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & -7 & -4.25 & -9.5 & $100$\\
+2 & -67.25 & -46.25 & -93.5 & $90.8$\\
+3 & -613.25 & -424.25 & -849.5 & $89.1$\\
+4 & -5527.25 & -3826.25 & -7653.5 & $88.9$\\
+5 & -49753.25 & -34444.25 & -68889.5 & $88.9$\\ \hline
+\end{tabular}\end{center}
+$\varepsilon_a$ no disminuye y los valores crecen: no converge. La solución $(1,1,1)$ existe ($\det=-32$), pero hay que hallarla con un método directo.
+\end{solution}
+}
+% 14. Burden 7.4 7
+\newcommand{\linIterN}{%
+La matriz del sistema
+\[
+\begin{aligned}10x_{1}-x_{2} &= 9\\ -x_{1}+10x_{2}-2x_{3} &= 7\\ -2x_{2}+10x_{3} &= 6\end{aligned}
+\]
+es tridiagonal y definida positiva, así que el factor de relajación óptimo es
+\[
+\omega_{\text{ópt}}=\frac{2}{1+\sqrt{1-\rho(T_j)^2}}.
+\]
+\begin{enumerate}[a)]
+\item Verifique que la matriz es definida positiva y calcule $\rho(T_j)$.
+\item Calcule $\omega_{\text{ópt}}$ y resuelva con SOR con ese valor desde $x^{(0)}=0$ y tolerancia $10^{-3}$ en la norma infinito.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 7 del conjunto 7.4, p. 468; teorema 7.26, p. 467.}
+\begin{solution}
+a) Es simétrica y sus menores principales son $10>0$, $99>0$ y $\det A=950>0$: es definida positiva.
+
+$T_j=\begin{bmatrix}0&0.1&0\\0.1&0&0.2\\0&0.2&0\end{bmatrix}$, \ $\det(\lambda I-T_j)=\lambda^3-0.05\lambda$, así que $\rho(T_j)=\sqrt{0.05}=0.223607$.
+
+b) $\omega_{\text{ópt}}=\dfrac{2}{1+\sqrt{1-0.05}}=1.012823$, apenas mayor que 1: como $\rho(T_j)$ es pequeño, Gauss-Seidel ya converge rápido y la relajación casi no ayuda.
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $x_{1}$ & $x_{2}$ & $x_{3}$ & $\|x^{(k)}-x^{(k-1)}\|_\infty$\\ \hline
+1 & 0.9115 & 0.8013 & 0.77 & $0.912$\\
+2 & 0.981 & 0.954 & 0.7911 & $0.153$\\
+3 & 0.9956 & 0.9578 & 0.7916 & $0.0146$\\
+4 & 0.9958 & 0.9579 & 0.7916 & $0.000196$\\ \hline
+\end{tabular}\end{center}
+\end{solution}
+}
+% 15. Chapra 11.26
+\newcommand{\linIterO}{%
+Escriba en Python una función \texttt{gauss\_seidel(A, b, x0, es, lam, imax)} con relajación $\lambda$ y criterio de parada $\varepsilon_a<\varepsilon_s$ (error relativo porcentual máximo). Pruébela con
+\[
+3x_1-0.1x_2-0.2x_3=7.85,\qquad 0.1x_1+7x_2-0.3x_3=-19.3,\qquad 0.3x_1-0.2x_2+10x_3=71.4,
+\]
+cuya solución exacta es $(3,\,-2.5,\,7)$, con $\varepsilon_s=10^{-5}\%$ y $\lambda=1$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.26, p. 252; datos del ejemplo 11.3, p. 241.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-gauss-seidel.py}
+Salida:
+\VerbatimInput[fontsize=\small]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-gauss-seidel-salida.txt}
+La primera iteración coincide con el ejemplo 11.3 ($x_1=2.616667$, $x_2=-2.794524$, $x_3=7.005610$). La convergencia es rápida porque la matriz es fuertemente diagonal dominante.
+\end{solution}
+}
+% 16. Burden 7.3 5b
+\newcommand{\linIterP}{%
+Escriba en Python una función \texttt{jacobi(A, b, x0, tol, nmax)} que detenga las iteraciones cuando $\|x^{(k)}-x^{(k-1)}\|_\infty<\text{tol}$ y que avise si hay ceros en la diagonal. Úsela para resolver
+\[
+10x_1-x_2=9,\qquad -x_1+10x_2-2x_3=7,\qquad -2x_2+10x_3=6
+\]
+con $\text{tol}=10^{-3}$ desde $x^{(0)}=0$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 5b del conjunto 7.3, p. 460; algoritmo 7.1.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-jacobi.py}
+Salida:
+\VerbatimInput[fontsize=\small]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-jacobi-salida.txt}
+Se usa la forma vectorial $x^{(k)}=D^{-1}\big(b-(A-D)x^{(k-1)}\big)$, que es exactamente Jacobi porque todo el lado derecho usa la iteración anterior. La solución exacta es
+\[x=(0.995789,\ 0.957895,\ 0.791579).\]
+\end{solution}
+}
+% 17. Burden 7.4 5b
+\newcommand{\linIterQ}{%
+Escriba en Python una función \texttt{sor(A, b, w, tol)} y úsela para resolver
+\[
+10x_1-x_2=9,\qquad -x_1+10x_2-2x_3=7,\qquad -2x_2+10x_3=6
+\]
+con $\text{tol}=10^{-6}$ en la norma infinito, para $\omega=0.8,0.9,\dots,1.8$ y para $\omega_{\text{ópt}}=2/(1+\sqrt{1-\rho(T_j)^2})$. Haga una tabla de iteraciones contra $\omega$ y comente.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 5b del conjunto 7.4, p. 468 (adaptado: barrido de $\omega$); teorema 7.26, p. 467.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-sor-omega.py}
+Salida:
+\VerbatimInput[fontsize=\small]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-sor-omega-salida.txt}
+El mínimo de iteraciones está en $\omega_{\text{ópt}}\approx1.0128$. Para $\omega<1$ (subrelajación) y para $\omega$ grandes el número de iteraciones crece; con $\omega\ge2$ SOR diverge. Aquí la ganancia frente a Gauss-Seidel ($\omega=1$) es pequeña porque $\rho(T_j)=0.22$ ya es pequeño.
+\end{solution}
+}
+% 18. Burden 7.3 15
+\newcommand{\linIterR}{%
+Sea $A$ la matriz de $80\times80$ con
+\[
+a_{ij}=\begin{cases}2i, & j=i,\\ 0.5i, & |j-i|=2,\\ 0.25i, & |j-i|=4,\\ 0, & \text{en otro caso,}\end{cases}
+\qquad b_i=\pi.
+\]
+Construya $A$ en Python, verifique si es diagonalmente dominante y resuelva $Ax=b$ con a) Jacobi y b) Gauss-Seidel, con tolerancia $10^{-5}$ en la norma infinito desde $x^{(0)}=0$. Compare el número de iteraciones y el error frente a \texttt{numpy.linalg.solve}.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 15 del conjunto 7.3, p. 461.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-sistema-80.py}
+Salida:
+\VerbatimInput[fontsize=\small]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-sistema-80-salida.txt}
+La fila $i$ tiene diagonal $2i$ y fuera de ella a lo sumo $2(0.5i)+2(0.25i)=1.5i<2i$: es diagonalmente dominante y ambos métodos convergen. Gauss-Seidel necesita unas cuatro veces menos iteraciones. Observe que el error real queda por debajo de $10^{-5}$ en ambos casos, pero la tolerancia limita la diferencia entre iteraciones, no el error.
+\end{solution}
+}
+% 19. Chapra 12.29
+\newcommand{\linIterS}{%
+Al aplicar la ley de mallas a un circuito se obtuvo
+\[
+55I_1-25I_4=-200,\qquad -37I_3-4I_4=-250,\qquad -25I_1-4I_3+29I_4=100
+\]
+(corrientes en A). Resuelva con Gauss-Seidel hasta $\varepsilon_s=1\%$ desde corrientes nulas. ¿Por qué se puede garantizar la convergencia?
+\Fuente{Chapra y Canale, 7.ª ed., problema 12.29, p. 266.}
+\begin{solution}
+Las incógnitas son $I_1,I_3,I_4$. Dominancia: $|55|>25$, $|37|>4$, $|29|=29$. Las filas 1 y 2 son estrictamente dominantes y la 3 solo débilmente ($29=25+4$), así que el criterio de dominancia estricta no basta. Pero el radio espectral de la matriz de Gauss-Seidel es $\rho(T_g)=0.3769<1$, así que Gauss-Seidel converge.
+\[
+\begin{aligned}I_{1}^{(k+1)}&=\dfrac{-200+25I_{4}^{(k)}}{55}\\[2pt] I_{3}^{(k+1)}&=\dfrac{-250+4I_{4}^{(k)}}{-37}\\[2pt] I_{4}^{(k+1)}&=\dfrac{100+25I_{1}^{(k+1)}+4I_{3}^{(k+1)}}{29}\end{aligned}
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $I_1$ & $I_3$ & $I_4$ & $\varepsilon_a$ (\%)\\ \hline
+1 & -3.6364 & 6.7568 & 1.2454 & $100$\\
+2 & -3.0703 & 6.6221 & 1.7149 & $27.4$\\
+3 & -2.8569 & 6.5714 & 1.8919 & $9.35$\\
+4 & -2.7764 & 6.5522 & 1.9586 & $3.41$\\
+5 & -2.7461 & 6.545 & 1.9837 & $1.27$\\
+6 & -2.7347 & 6.5423 & 1.9932 & $0.475$\\ \hline
+\end{tabular}\end{center}
+Solución exacta: $I_1=-2.7278$, $I_3=6.5407$, $I_4=1.9989$ A. El signo negativo de $I_1$ indica que circula en sentido contrario al supuesto.
+\end{solution}
+}
+% 20. Chapra 12.39
+\newcommand{\linIterT}{%
+La temperatura de estado estable en una placa cuadrada cumple la ecuación de Laplace. Con una malla de $2\times2$ nodos interiores ($T_{11},T_{21}$ abajo y $T_{12},T_{22}$ arriba) y bordes a $200\,^\circ$C (izquierdo), $0\,^\circ$C (derecho), $75\,^\circ$C (inferior) y $25\,^\circ$C (superior), la aproximación por diferencias finitas dice que cada nodo interior es el promedio de sus cuatro vecinos:
+\[
+T_{ij}=\frac{T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}}{4}.
+\]
+Plantee las cuatro ecuaciones y resuélvalas con Gauss-Seidel hasta $\varepsilon_s=1\%$, partiendo de temperaturas nulas.
+\Fuente{Chapra y Canale, 7.ª ed., problema 12.39, p. 268.}
+\begin{solution}
+Cada nodo interior toca dos bordes y dos nodos interiores:
+\[
+\begin{aligned}
+4T_{11}-T_{21}-T_{12}&=200+75=275, & 4T_{21}-T_{11}-T_{22}&=0+75=75,\\
+4T_{12}-T_{11}-T_{22}&=200+25=225, & 4T_{22}-T_{21}-T_{12}&=0+25=25.
+\end{aligned}
+\]
+La matriz es diagonalmente dominante ($4>2$), así que Gauss-Seidel converge. Con el orden $T_{11},T_{21},T_{12},T_{22}$:
+\begin{center}\small\begin{tabular}{rrrrrr}\hline
+$k$ & $T_{11}$ & $T_{21}$ & $T_{12}$ & $T_{22}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 68.75 & 35.94 & 73.44 & 33.59 & $100$\\
+2 & 96.09 & 51.17 & 88.67 & 41.21 & $29.8$\\
+3 & 103.71 & 54.98 & 92.48 & 43.12 & $7.34$\\
+4 & 105.62 & 55.93 & 93.43 & 43.59 & $1.8$\\
+5 & 106.09 & 56.17 & 93.67 & 43.71 & $0.449$\\ \hline
+\end{tabular}\end{center}
+Solución exacta: $T_{11}=106.25$, $T_{21}=56.25$, $T_{12}=93.75$, $T_{22}=43.75$ $^\circ$C. Los nodos cercanos al borde caliente son los más calientes, como se espera.
+\end{solution}
+}
+% 21. Burden 7.3 16
+\newcommand{\linIterU}{%
+Un objeto puede estar en uno de los $n+1$ puntos $x_0,\dots,x_n$. Desde $x_i$ pasa a $x_{i-1}$ o a $x_{i+1}$ con probabilidad $\tfrac12$ cada una. La probabilidad $P_i$ de llegar a $x_0$ antes que a $x_n$ cumple
+\[
+P_i=\tfrac12P_{i-1}+\tfrac12P_{i+1},\qquad i=1,\dots,n-1,\qquad P_0=1,\ P_n=0.
+\]
+\begin{enumerate}[a)]
+\item Escriba el sistema lineal para $P_1,\dots,P_{n-1}$ y su matriz.
+\item Resuélvalo con Gauss-Seidel en Python para $n=10$ y $n=50$ (tolerancia $10^{-8}$).
+\item Repita con probabilidad $\alpha=\tfrac13$ de moverse a la izquierda y $1-\alpha$ a la derecha: $P_i=\alpha P_{i-1}+(1-\alpha)P_{i+1}$.
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 16 del conjunto 7.3, p. 461 (se usan $n=10$ y $50$).}
+\begin{solution}
+a) $P_i-\tfrac12P_{i-1}-\tfrac12P_{i+1}=0$; en la primera ecuación $P_0=1$ pasa al lado derecho:
+\[
+\begin{bmatrix}1&-\tfrac12&&\\-\tfrac12&1&-\tfrac12&\\&\ddots&\ddots&\ddots\\&&-\tfrac12&1\end{bmatrix}
+\begin{bmatrix}P_1\\P_2\\\vdots\\P_{n-1}\end{bmatrix}=\begin{bmatrix}\tfrac12\\0\\\vdots\\0\end{bmatrix}.
+\]
+La matriz es tridiagonal, simétrica y definida positiva, pero solo débilmente dominante ($1=\tfrac12+\tfrac12$ en las filas internas).
+
+b) y c)
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-caminata.py}
+Salida:
+\VerbatimInput[fontsize=\small]{\RaizBanco bancos/U3-sistemas-iterativos/codigo/U3-caminata-salida.txt}
+Para $\alpha=\tfrac12$ la solución exacta es $P_i=1-i/n$ (con $n=10$: $P_1=0.9$, $P_5=0.5$). Para $\alpha=\tfrac13$, $P_i=\dfrac{\rho^i-\rho^n}{1-\rho^n}$ con $\rho=\alpha/(1-\alpha)=\tfrac12$, así que $P_1\approx0.5$.
+
+Con $\alpha=\tfrac12$ y $n=50$ Gauss-Seidel necesita más de 3000 iteraciones y el error ($\approx2.5\times10^{-6}$) es mucho mayor que la tolerancia: cuando $\rho(T_g)$ está muy cerca de 1, una diferencia pequeña entre iteraciones no garantiza un error pequeño. Para este sistema tridiagonal es mejor el algoritmo de Thomas.
+\end{solution}
+}
+% 22. Chapra 12.30 iterativo
+\newcommand{\linIterV}{%
+Las corrientes de malla de un circuito cumplen
+\[
+60I_1-40I_2=200,\qquad -40I_1+150I_2-100I_3=0,\qquad -100I_2+130I_3=230.
+\]
+Resuelva con Jacobi y con Gauss-Seidel hasta $\varepsilon_s=1\%$ desde corrientes nulas. Compare el número de iteraciones y explique la diferencia.
+\Fuente{Chapra y Canale, 7.ª ed., problema 12.30, p. 266.}
+\begin{solution}
+Dominancia: $|60|>40$, $|150|>140$, $|130|>100$ (estricta en las tres filas).
+
+Jacobi:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $I_{1}$ & $I_{2}$ & $I_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 3.3333 & 0 & 1.7692 & $100$\\
+2 & 3.3333 & 2.0684 & 1.7692 & $100$\\
+3 & 4.7123 & 2.0684 & 3.3603 & $47.3$\\
+4 & 4.7123 & 3.4968 & 3.3603 & $40.8$\\
+5 & 5.6645 & 3.4968 & 4.4591 & $24.6$\\
+6 & 5.6645 & 4.4833 & 4.4591 & $22$\\
+\vdots &  &  &  & \\
+21 & 7.6801 & 6.5201 & 6.7847 & $0.838$\\ \hline
+\end{tabular}\end{center}
+Gauss-Seidel:
+\begin{center}\small\begin{tabular}{rrrrr}\hline
+$k$ & $I_{1}$ & $I_{2}$ & $I_{3}$ & $\varepsilon_a$ (\%)\\ \hline
+1 & 3.3333 & 0.8889 & 2.453 & $100$\\
+2 & 3.9259 & 2.6822 & 3.8325 & $66.9$\\
+3 & 5.1215 & 3.9207 & 4.7852 & $31.6$\\
+4 & 5.9472 & 4.776 & 5.4431 & $17.9$\\
+5 & 6.5173 & 5.3667 & 5.8975 & $11$\\
+6 & 6.9111 & 5.7746 & 6.2112 & $7.06$\\
+\vdots &  &  &  & \\
+11 & 7.652 & 6.5421 & 6.8016 & $0.979$\\ \hline
+\end{tabular}\end{center}
+Solución exacta: $I=(7.7901, 6.6851, 6.9116)$ A. Jacobi necesita 21 iteraciones y Gauss-Seidel 11. La dominancia es débil ($150>140$, $130>100$), por eso la convergencia es lenta; Gauss-Seidel, al usar los valores nuevos, converge más o menos el doble de rápido ($\rho(T_g)=\rho(T_j)^2$ para matrices tridiagonales: 0.6906 frente a 0.831).
+\end{solution}
+}

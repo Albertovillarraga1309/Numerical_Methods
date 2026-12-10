@@ -1,0 +1,823 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U3/gen_directos.py; las cifras de las soluciones se calcularon en Python.
+% 1. Chapra 9.1
+\newcommand{\linDirA}{%
+Considere el sistema
+\[
+8 = 6x_3 + 2x_2,\qquad 2 - x_1 = x_3,\qquad 5x_2 + 8x_1 = 13.
+\]
+\begin{enumerate}[a)]
+\item Escríbalo en forma matricial $[A]\{x\}=\{b\}$, con las incógnitas en el orden $x_1,x_2,x_3$.
+\item Calcule el producto $[A][A]^T$. ¿Qué propiedad tiene la matriz resultante?
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.1, p. 216.}
+\begin{solution}
+a) Se pasan las incógnitas al lado izquierdo y se ordenan:
+\[
+2x_2+6x_3=8,\qquad -x_1-x_3=-2,\qquad 8x_1+5x_2=13
+\ \Rightarrow\
+\begin{bmatrix}0 & 2 & 6\\ -1 & 0 & -1\\ 8 & 5 & 0\end{bmatrix}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}=\begin{bmatrix}8\\ -2\\ 13\end{bmatrix}.
+\]
+(La segunda ecuación también puede escribirse $x_1+x_3=2$, multiplicando por $-1$.)
+
+b)
+\[
+[A][A]^T=\begin{bmatrix}0 & 2 & 6\\ -1 & 0 & -1\\ 8 & 5 & 0\end{bmatrix}\begin{bmatrix}0 & -1 & 8\\ 2 & 0 & 5\\ 6 & -1 & 0\end{bmatrix}=\begin{bmatrix}40 & -6 & 10\\ -6 & 2 & -8\\ 10 & -8 & 89\end{bmatrix}.
+\]
+El resultado es simétrico, como todo producto $[A][A]^T$: $\left([A][A]^T\right)^T=[A][A]^T$.
+\end{solution}
+}
+% 2. Chapra 9.4
+\newcommand{\linDirB}{%
+Resuelva gráficamente el sistema
+\[
+4x_1-8x_2=-24,\qquad -x_1+6x_2=34
+\]
+y compruebe el resultado por eliminación de incógnitas y sustituyendo en las ecuaciones.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.4, p. 217.}
+\begin{solution}
+Se despeja $x_2$ en cada ecuación para graficar dos rectas:
+\[
+x_2=\tfrac12x_1+3,\qquad x_2=\tfrac16x_1+\tfrac{34}{6}.
+\]
+Las rectas se cortan en $(x_1,x_2)=(8,7)$.
+
+Eliminación: al multiplicar la segunda ecuación por 4 y sumarla a la primera, $16x_2=112$, así que $x_2=7$ y $x_1=(-24+56)/4=8$.
+
+Comprobación: $4(8)-8(7)=-24$ y $-8+6(7)=34$.
+\end{solution}
+}
+% 3. Chapra 9.6
+\newcommand{\linDirC}{%
+Para el sistema
+\[
+2x_2+5x_3=9,\qquad 2x_1+x_2+x_3=9,\qquad 3x_1+x_2=10:
+\]
+\begin{enumerate}[a)]
+\item calcule el determinante de la matriz de coeficientes;
+\item use la regla de Cramer para hallar $x_1$, $x_2$ y $x_3$;
+\item sustituya el resultado en las ecuaciones originales para comprobarlo.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.6, p. 217.}
+\begin{solution}
+a) $A=\begin{bmatrix}0 & 2 & 5\\ 2 & 1 & 1\\ 3 & 1 & 0\end{bmatrix}$. Por cofactores de la primera fila:
+\[
+D=0\begin{vmatrix}1&1\\1&0\end{vmatrix}-2\begin{vmatrix}2&1\\3&0\end{vmatrix}+5\begin{vmatrix}2&1\\3&1\end{vmatrix}=0-2(-3)+5(-1)=1.
+\]
+b) Se reemplaza cada columna por $\{b\}=(9,9,10)^T$:
+\[
+D_1=6,\quad D_2=-8,\quad D_3=5
+\ \Rightarrow\ x_1=\frac{D_1}{D}=6,\quad x_2=-8,\quad x_3=5.
+\]
+c) $2(-8)+5(5)=9$, \ $2(6)+-8+5=9$, \ $3(6)+-8=10$.
+\end{solution}
+}
+% 4. Chapra 9.12
+\newcommand{\linDirD}{%
+Resuelva con el método de Gauss-Jordan, sin pivoteo:
+\[
+\begin{aligned}2x_{1}+x_{2}-x_{3} &= 1\\ 5x_{1}+2x_{2}+2x_{3} &= -4\\ 3x_{1}+x_{2}+x_{3} &= 5\end{aligned}
+\]
+Compruebe la respuesta sustituyendo en las ecuaciones originales.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.12, p. 217.}
+\begin{solution}
+\[\left[\begin{array}{rrr|r}2 & 1 & -1 & 1\\ 5 & 2 & 2 & -4\\ 3 & 1 & 1 & 5\end{array}\right]\]
+
+Columna 1: se divide $R_{1}$ entre $2$ y se anulan los demás elementos de la columna:
+\[\left[\begin{array}{rrr|r}1 & 0.5 & -0.5 & 0.5\\ 0 & -0.5 & 4.5 & -6.5\\ 0 & -0.5 & 2.5 & 3.5\end{array}\right]\]
+
+Columna 2: se divide $R_{2}$ entre $-0.5$ y se anulan los demás elementos de la columna:
+\[\left[\begin{array}{rrr|r}1 & 0 & 4 & -6\\ 0 & 1 & -9 & 13\\ 0 & 0 & -2 & 10\end{array}\right]\]
+
+Columna 3: se divide $R_{3}$ entre $-2$ y se anulan los demás elementos de la columna:
+\[\left[\begin{array}{rrr|r}1 & 0 & 0 & 14\\ 0 & 1 & 0 & -32\\ 0 & 0 & 1 & -5\end{array}\right]\]
+
+La solución queda en la última columna: $x_{1}=14$, $x_{2}=-32$, $x_{3}=-5$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 5. Chapra 11.7
+\newcommand{\linDirE}{%
+Calcule la descomposición de Cholesky $[A]=[L][L]^T$ de
+\[
+[A]=\begin{bmatrix}9&0&0\\0&25&0\\0&0&4\end{bmatrix}
+\]
+con las fórmulas
+\[
+l_{ki}=\frac{a_{ki}-\sum_{j=1}^{i-1}l_{ij}l_{kj}}{l_{ii}}\ (i<k),\qquad
+l_{kk}=\sqrt{a_{kk}-\sum_{j=1}^{k-1}l_{kj}^2}.
+\]
+¿El resultado tiene sentido?
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.7, p. 250; ecuaciones (11.3) y (11.4).}
+\begin{solution}
+Todos los elementos fuera de la diagonal son cero, así que $l_{ki}=0$ para $i<k$, y
+\[
+l_{11}=\sqrt9=3,\qquad l_{22}=\sqrt{25}=5,\qquad l_{33}=\sqrt4=2,\qquad
+[L]=\begin{bmatrix}3&0&0\\0&5&0\\0&0&2\end{bmatrix}.
+\]
+Tiene sentido: para una matriz diagonal con elementos positivos, $[L]$ es la diagonal de las raíces cuadradas, y $[L][L]^T=\operatorname{diag}(9,25,4)=[A]$.
+\end{solution}
+}
+% 6. Chapra 9.8
+\newcommand{\linDirF}{%
+Resuelva por eliminación de Gauss simple (sin pivoteo), mostrando todos los pasos:
+\[
+\begin{aligned}10x_{1}+2x_{2}-x_{3} &= 27\\ -3x_{1}-6x_{2}+2x_{3} &= -61.5\\ x_{1}+x_{2}+5x_{3} &= -21.5\end{aligned}
+\]
+Sustituya el resultado en las ecuaciones originales para comprobarlo.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.8, p. 217.}
+\begin{solution}
+\[\left[\begin{array}{rrr|r}10 & 2 & -1 & 27\\ -3 & -6 & 2 & -61.5\\ 1 & 1 & 5 & -21.5\end{array}\right]\]
+
+Paso 1: $m_{21}=-0.3,\ m_{31}=0.1$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}10 & 2 & -1 & 27\\ 0 & -5.4 & 1.7 & -53.4\\ 0 & 0.8 & 5.1 & -24.2\end{array}\right]\]
+
+Paso 2: $m_{32}=-0.1481$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}10 & 2 & -1 & 27\\ 0 & -5.4 & 1.7 & -53.4\\ 0 & 0 & 5.3519 & -32.1111\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=-6$, $x_{2}=8$, $x_{1}=0.5$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 7. Chapra 9.9
+\newcommand{\linDirG}{%
+Use la eliminación de Gauss con pivoteo parcial para resolver
+\[
+\begin{aligned}8x_{1}+2x_{2}-2x_{3} &= -2\\ 10x_{1}+2x_{2}+4x_{3} &= 4\\ 12x_{1}+2x_{2}+2x_{3} &= 6\end{aligned}
+\]
+y compruebe las respuestas sustituyéndolas en las ecuaciones originales.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.9, p. 217.}
+\begin{solution}
+\[\left[\begin{array}{rrr|r}8 & 2 & -2 & -2\\ 10 & 2 & 4 & 4\\ 12 & 2 & 2 & 6\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i1}|$ está en la fila 3; se intercambian $R_{1}\leftrightarrow R_{3}$.
+
+Paso 1: $m_{21}=0.8333,\ m_{31}=0.6667$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}12 & 2 & 2 & 6\\ 0 & 0.3333 & 2.3333 & -1\\ 0 & 0.6667 & -3.3333 & -6\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i2}|$ está en la fila 3; se intercambian $R_{2}\leftrightarrow R_{3}$.
+
+Paso 2: $m_{32}=0.5$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}12 & 2 & 2 & 6\\ 0 & 0.6667 & -3.3333 & -6\\ 0 & 0 & 4 & 2\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=0.5$, $x_{2}=-6.5$, $x_{1}=1.5$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 8. Chapra 9.10
+\newcommand{\linDirH}{%
+Dado el sistema
+\[
+\begin{aligned}-3x_{2}+7x_{3} &= 2\\ x_{1}+2x_{2}-x_{3} &= 3\\ 5x_{1}-2x_{2} &= 2\end{aligned}
+\]
+\begin{enumerate}[a)]
+\item calcule el determinante;
+\item use la regla de Cramer para hallar las $x$;
+\item resuelva por eliminación de Gauss con pivoteo parcial;
+\item sustituya los resultados en las ecuaciones originales.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.10, p. 217.}
+\begin{solution}
+a) Por cofactores de la primera fila:
+\[
+D=0-(-3)\begin{vmatrix}1&-1\\5&0\end{vmatrix}+7\begin{vmatrix}1&2\\5&-2\end{vmatrix}=3(5)+7(-12)=-69.
+\]
+b) $D_1=-68$, $D_2=-101$, $D_3=-63$, de modo que
+$x_1=0.9855$, $x_2=1.4638$, $x_3=0.913$.
+
+c) Como $a_{11}=0$, el pivoteo es obligatorio.
+
+\[\left[\begin{array}{rrr|r}0 & -3 & 7 & 2\\ 1 & 2 & -1 & 3\\ 5 & -2 & 0 & 2\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i1}|$ está en la fila 3; se intercambian $R_{1}\leftrightarrow R_{3}$.
+
+Paso 1: $m_{21}=0.2$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}5 & -2 & 0 & 2\\ 0 & 2.4 & -1 & 2.6\\ 0 & -3 & 7 & 2\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i2}|$ está en la fila 3; se intercambian $R_{2}\leftrightarrow R_{3}$.
+
+Paso 2: $m_{32}=-0.8$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}5 & -2 & 0 & 2\\ 0 & -3 & 7 & 2\\ 0 & 0 & 4.6 & 4.2\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=0.913$, $x_{2}=1.4638$, $x_{1}=0.9855$.
+
+d) Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 9. Chapra 9.11
+\newcommand{\linDirI}{%
+Resuelva por eliminación de Gauss con pivoteo parcial, efectuando todos los pasos:
+\[
+\begin{aligned}2x_{1}-6x_{2}-x_{3} &= -38\\ -3x_{1}-x_{2}+7x_{3} &= -34\\ -8x_{1}+x_{2}-2x_{3} &= -20\end{aligned}
+\]
+Sustituya los resultados en las ecuaciones originales para comprobarlos.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.11, p. 217.}
+\begin{solution}
+\[\left[\begin{array}{rrr|r}2 & -6 & -1 & -38\\ -3 & -1 & 7 & -34\\ -8 & 1 & -2 & -20\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i1}|$ está en la fila 3; se intercambian $R_{1}\leftrightarrow R_{3}$.
+
+Paso 1: $m_{21}=0.375,\ m_{31}=-0.25$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}-8 & 1 & -2 & -20\\ 0 & -1.375 & 7.75 & -26.5\\ 0 & -5.75 & -1.5 & -43\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i2}|$ está en la fila 3; se intercambian $R_{2}\leftrightarrow R_{3}$.
+
+Paso 2: $m_{32}=0.2391$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}-8 & 1 & -2 & -20\\ 0 & -5.75 & -1.5 & -43\\ 0 & 0 & 8.1087 & -16.2174\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=-2$, $x_{2}=8$, $x_{1}=4$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 10. Chapra 9.13
+\newcommand{\linDirJ}{%
+Resuelva el sistema
+\[
+\begin{aligned}x_{1}+x_{2}-x_{3} &= -3\\ 6x_{1}+2x_{2}+2x_{3} &= 2\\ -3x_{1}+4x_{2}+x_{3} &= 1\end{aligned}
+\]
+por medio de a) eliminación de Gauss simple, b) eliminación de Gauss con pivoteo parcial y c) Gauss-Jordan sin pivoteo.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.13, p. 217.}
+\begin{solution}
+a) Gauss simple:
+\[\left[\begin{array}{rrr|r}1 & 1 & -1 & -3\\ 6 & 2 & 2 & 2\\ -3 & 4 & 1 & 1\end{array}\right]\]
+
+Paso 1: $m_{21}=6,\ m_{31}=-3$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}1 & 1 & -1 & -3\\ 0 & -4 & 8 & 20\\ 0 & 7 & -2 & -8\end{array}\right]\]
+
+Paso 2: $m_{32}=-1.75$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}1 & 1 & -1 & -3\\ 0 & -4 & 8 & 20\\ 0 & 0 & 12 & 27\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=2.25$, $x_{2}=-0.5$, $x_{1}=-0.25$.
+
+b) Con pivoteo parcial:
+\[\left[\begin{array}{rrr|r}1 & 1 & -1 & -3\\ 6 & 2 & 2 & 2\\ -3 & 4 & 1 & 1\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i1}|$ está en la fila 2; se intercambian $R_{1}\leftrightarrow R_{2}$.
+
+Paso 1: $m_{21}=0.1667,\ m_{31}=-0.5$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}6 & 2 & 2 & 2\\ 0 & 0.6667 & -1.3333 & -3.3333\\ 0 & 5 & 2 & 2\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i2}|$ está en la fila 3; se intercambian $R_{2}\leftrightarrow R_{3}$.
+
+Paso 2: $m_{32}=0.1333$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}6 & 2 & 2 & 2\\ 0 & 5 & 2 & 2\\ 0 & 0 & -1.6 & -3.6\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=2.25$, $x_{2}=-0.5$, $x_{1}=-0.25$.
+
+c) Gauss-Jordan:
+\[\left[\begin{array}{rrr|r}1 & 1 & -1 & -3\\ 6 & 2 & 2 & 2\\ -3 & 4 & 1 & 1\end{array}\right]\]
+
+Columna 1: se divide $R_{1}$ entre $1$ y se anulan los demás elementos de la columna:
+\[\left[\begin{array}{rrr|r}1 & 1 & -1 & -3\\ 0 & -4 & 8 & 20\\ 0 & 7 & -2 & -8\end{array}\right]\]
+
+Columna 2: se divide $R_{2}$ entre $-4$ y se anulan los demás elementos de la columna:
+\[\left[\begin{array}{rrr|r}1 & 0 & 1 & 2\\ 0 & 1 & -2 & -5\\ 0 & 0 & 12 & 27\end{array}\right]\]
+
+Columna 3: se divide $R_{3}$ entre $12$ y se anulan los demás elementos de la columna:
+\[\left[\begin{array}{rrr|r}1 & 0 & 0 & -0.25\\ 0 & 1 & 0 & -0.5\\ 0 & 0 & 1 & 2.25\end{array}\right]\]
+
+La solución queda en la última columna: $x_{1}=-0.25$, $x_{2}=-0.5$, $x_{3}=2.25$.
+
+Los tres métodos dan la misma solución. Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 11. Chapra 10.2
+\newcommand{\linDirK}{%
+Para el sistema
+\[
+\begin{aligned}10x_{1}+2x_{2}-x_{3} &= 27\\ -3x_{1}-6x_{2}+2x_{3} &= -61.5\\ x_{1}+x_{2}+5x_{3} &= -21.5\end{aligned}
+\]
+\begin{enumerate}[a)]
+\item obtenga la descomposición $[A]=[L][U]$ con la eliminación de Gauss simple y compruebe que $[L][U]=[A]$;
+\item use la descomposición para resolver el sistema;
+\item resuelva también para el lado derecho alternativo $\{B\}^T=[12\ \ 18\ \ -6]$.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 10.2, p. 235.}
+\begin{solution}
+a) Eliminación hacia adelante (los multiplicadores se guardan en $[L]$): $l_{21}=m_{21}=-0.3$, $l_{31}=m_{31}=0.1$, $l_{32}=m_{32}=-0.1481$.
+\[[L]=\begin{bmatrix}1 & 0 & 0\\ -0.3 & 1 & 0\\ 0.1 & -0.1481 & 1\end{bmatrix},\qquad [U]=\begin{bmatrix}10 & 2 & -1\\ 0 & -5.4 & 1.7\\ 0 & 0 & 5.3519\end{bmatrix}.\]
+Al multiplicar, $[L][U]=\begin{bmatrix}10 & 2 & -1\\ -3 & -6 & 2\\ 1 & 1 & 5\end{bmatrix}=[A]$.
+
+b) Sustitución hacia adelante $[L]\{y\}=\{b\}$: $y_{1}=27$, $y_{2}=-53.4$, $y_{3}=-32.1111$.
+
+Sustitución hacia atrás $[U]\{x\}=\{y\}$: $x_{3}=-6$, $x_{2}=8$, $x_{1}=0.5$.
+
+c) Se reutilizan $[L]$ y $[U]$; solo se repiten las sustituciones. Con $\{B\}=(12, 18, -6)^T$: $y_{1}=12$, $y_{2}=21.6$, $y_{3}=-4$; luego $x_{3}=-0.7474$, $x_{2}=-4.2353$, $x_{1}=1.9723$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 12. Chapra 10.3
+\newcommand{\linDirL}{%
+\begin{enumerate}[a)]
+\item Resuelva por descomposición LU sin pivoteo:
+\[
+\begin{aligned}8x_{1}+4x_{2}-x_{3} &= 11\\ -2x_{1}+5x_{2}+x_{3} &= 4\\ 2x_{1}-x_{2}+6x_{3} &= 7\end{aligned}
+\]
+\item Determine la matriz inversa usando la misma descomposición y los vectores unitarios. Compruebe que $[A][A]^{-1}=[I]$.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 10.3, p. 235 (inciso b adaptado).}
+\begin{solution}
+a) Eliminación hacia adelante (los multiplicadores se guardan en $[L]$): $l_{21}=m_{21}=-0.25$, $l_{31}=m_{31}=0.25$, $l_{32}=m_{32}=-0.3333$.
+\[[L]=\begin{bmatrix}1 & 0 & 0\\ -0.25 & 1 & 0\\ 0.25 & -0.3333 & 1\end{bmatrix},\qquad [U]=\begin{bmatrix}8 & 4 & -1\\ 0 & 6 & 0.75\\ 0 & 0 & 6.5\end{bmatrix}.\]
+Sustitución hacia adelante $[L]\{y\}=\{b\}$: $y_{1}=11$, $y_{2}=6.75$, $y_{3}=6.5$.
+
+Sustitución hacia atrás $[U]\{x\}=\{y\}$: $x_{3}=1$, $x_{2}=1$, $x_{1}=1$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+
+b) Cada columna de $[A]^{-1}$ se obtiene resolviendo $[L][U]\{x\}=\{e_j\}$:
+\[
+\begin{gathered}\text{col. }1=(0.09936, 0.04487, -0.02564),\\ \text{col. }2=(-0.07372, 0.16026, 0.05128),\\ \text{col. }3=(0.02885, -0.01923, 0.15385).\end{gathered}
+\]
+\[
+[A]^{-1}=\begin{bmatrix}0.09936 & -0.07372 & 0.02885\\ 0.04487 & 0.16026 & -0.01923\\ -0.02564 & 0.05128 & 0.15385\end{bmatrix},\qquad [A][A]^{-1}=[I]\ \text{(hasta el redondeo)}.
+\]
+Además $[A]^{-1}\{b\}=\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}$ coincide con a).
+\end{solution}
+}
+% 13. Chapra 10.7
+\newcommand{\linDirM}{%
+Resuelva por descomposición de Crout ($[U]$ con unos en la diagonal):
+\[
+\begin{aligned}2x_{1}-5x_{2}+x_{3} &= 12\\ -x_{1}+3x_{2}-x_{3} &= -8\\ 3x_{1}-4x_{2}+2x_{3} &= 16\end{aligned}
+\]
+Compruebe el resultado.
+\Fuente{Chapra y Canale, 7.ª ed., problema 10.7, p. 235.}
+\begin{solution}
+En Crout se alterna: una columna de $[L]$ ($l_{ij}=a_{ij}-\sum_{k<j}l_{ik}u_{kj}$) y una fila de $[U]$ ($u_{jk}=(a_{jk}-\sum_{i<j}l_{ji}u_{ik})/l_{jj}$).
+\[
+[L]=\begin{bmatrix}2 & 0 & 0\\ -1 & 0.5 & 0\\ 3 & 3.5 & 4\end{bmatrix},\qquad [U]=\begin{bmatrix}1 & -2.5 & 0.5\\ 0 & 1 & -1\\ 0 & 0 & 1\end{bmatrix}.
+\]
+$[L]\{y\}=\{b\}$: $y_{1}=6$, $y_{2}=-4$, $y_{3}=3$.
+
+$[U]\{x\}=\{y\}$: $x_{3}=3$, $x_{2}=-1$, $x_{1}=2$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 14. Chapra 10.9 y 10.11
+\newcommand{\linDirN}{%
+\begin{enumerate}[a)]
+\item Resuelva con descomposición LU:
+\[
+\begin{aligned}3x_{1}-2x_{2}+x_{3} &= -10\\ 2x_{1}+6x_{2}-4x_{3} &= 44\\ -x_{1}-2x_{2}+5x_{3} &= -26\end{aligned}
+\]
+\item Use $[U]$ para calcular el determinante de $[A]$ y compruébelo por cofactores.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problemas 10.9 y 10.11, p. 235.}
+\begin{solution}
+a) Eliminación hacia adelante (los multiplicadores se guardan en $[L]$): $l_{21}=m_{21}=0.6667$, $l_{31}=m_{31}=-0.3333$, $l_{32}=m_{32}=-0.3636$.
+\[[L]=\begin{bmatrix}1 & 0 & 0\\ 0.6667 & 1 & 0\\ -0.3333 & -0.3636 & 1\end{bmatrix},\qquad [U]=\begin{bmatrix}3 & -2 & 1\\ 0 & 7.3333 & -4.6667\\ 0 & 0 & 3.6364\end{bmatrix}.\]
+Sustitución hacia adelante $[L]\{y\}=\{b\}$: $y_{1}=-10$, $y_{2}=50.6667$, $y_{3}=-10.9091$.
+
+Sustitución hacia atrás $[U]\{x\}=\{y\}$: $x_{3}=-3$, $x_{2}=5$, $x_{1}=1$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+
+b) Como $\det[L]=1$, $\det[A]=u_{11}u_{22}u_{33}=3\cdot7.3333\cdot3.6364=80$.
+Por cofactores: $3(30-8)+2(10-4)+1(-4+6)=66+12+2=80$.
+\end{solution}
+}
+% 15. Chapra 11.6
+\newcommand{\linDirO}{%
+Realice a mano la descomposición de Cholesky de la matriz simétrica del sistema
+\[
+\begin{bmatrix}8 & 20 & 15\\ 20 & 80 & 50\\ 15 & 50 & 60\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}100\\ 250\\ 100\end{bmatrix}
+\]
+y úsela para resolverlo.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.6, p. 250.}
+\begin{solution}
+Fórmulas: $l_{ki}=\dfrac{a_{ki}-\sum_{j<i}l_{ij}l_{kj}}{l_{ii}}$ para $i<k$ y $l_{kk}=\sqrt{a_{kk}-\sum_{j<k}l_{kj}^2}$.
+
+Fila por fila: $l_{11}=2.8284,\ l_{21}=7.0711,\ l_{22}=5.4772,\ l_{31}=5.3033,\ l_{32}=2.2822,\ l_{33}=5.164$, de modo que
+\[[L]=\begin{bmatrix}2.8284 & 0 & 0\\ 7.0711 & 5.4772 & 0\\ 5.3033 & 2.2822 & 5.164\end{bmatrix}.\]
+
+Por ejemplo, $l_{11}=\sqrt8=2.8284$, $l_{21}=20/2.8284=7.0711$, $l_{22}=\sqrt{80-50}=5.4772$.
+
+$[L]\{y\}=\{b\}$: $y_{1}=35.3553$, $y_{2}=0$, $y_{3}=-16.9443$; \ $[L]^T\{x\}=\{y\}$: $x_{3}=-3.2812$, $x_{2}=1.3672$, $x_{1}=15.2344$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 16. Burden 6.2 1a
+\newcommand{\linDirP}{%
+Determine qué intercambios de filas se necesitan para resolver por eliminación de Gauss \emph{simple} (solo se intercambia cuando el pivote es cero)
+\[
+\begin{aligned}x_{1}-5x_{2}+x_{3} &= 7\\ 10x_{1}+20x_{3} &= 6\\ 5x_{1}-x_{3} &= 4\end{aligned}
+\]
+y halle la solución. ¿Qué intercambios haría el pivoteo parcial?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1a del conjunto 6.2, p. 379 (adaptado).}
+\begin{solution}
+Primer paso: $a_{11}=1\ne0$, no hay intercambio. $m_{21}=10$, $m_{31}=5$:
+\[
+\left[\begin{array}{rrr|r}1 & -5 & 1 & 7\\ 0 & 50 & 10 & -64\\ 0 & 25 & -6 & -31\end{array}\right]
+\]
+Segundo paso: el pivote $50\ne0$, tampoco hay intercambio; $m_{32}=0.5$ y la última fila queda $-11x_3=1$.
+
+Sustitución hacia atrás: $x_{3}=-0.0909$, $x_{2}=-1.2618$, $x_{1}=0.7818$.
+
+Con eliminación simple no se requiere ningún intercambio. Con pivoteo parcial basta un intercambio, $R_1\leftrightarrow R_2$ (el mayor $|a_{i1}|$ es 10); después de eliminar, el elemento $(3,2)$ ya es cero y no hace falta otro. Ambas rutas dan la misma solución. Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 17. Chapra 9.5
+\newcommand{\linDirQ}{%
+Dado el sistema
+\[
+-1.1x_1+10x_2=120,\qquad -2x_1+17.4x_2=174:
+\]
+\begin{enumerate}[a)]
+\item resuélvalo gráficamente y compruebe sustituyendo;
+\item con base en la gráfica, ¿qué espera de la condición del sistema?
+\item calcule el determinante;
+\item resuelva por eliminación de incógnitas.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.5, p. 217.}
+\begin{solution}
+a) Despejando $x_2$: $x_2=12+0.11x_1$ y $x_2=10+0.114943x_1$. Las rectas se cortan en $x_1\approx404.65$, $x_2\approx56.51$.
+
+b) Las pendientes ($0.11$ y $0.1149$) son casi iguales: las rectas son casi paralelas y el punto de corte es difícil de ubicar. Se espera un sistema mal condicionado.
+
+c) $D=(-1.1)(17.4)-(10)(-2)=-19.14+20=0.86$. Al normalizar cada fila por su mayor coeficiente ($10$ y $17.4$), $D=(-0.11)(1)-(1)(-0.114943)=0.00494$, muy cercano a cero: confirma el mal condicionamiento.
+
+d) Por eliminación (Cramer):
+\[
+x_1=\frac{120(17.4)-10(174)}{0.86}=\frac{348}{0.86}=404.6512,\]\[
+x_2=\frac{-1.1(174)-(-2)(120)}{0.86}=\frac{48.6}{0.86}=56.5116.
+\]
+Comprobación: $-1.1(404.6512)+10(56.5116)\approx120$.
+\end{solution}
+}
+% 18. Chapra 9.7
+\newcommand{\linDirR}{%
+Dadas las ecuaciones
+\[
+0.5x_1-x_2=-9.5,\qquad 1.02x_1-2x_2=-18.8:
+\]
+\begin{enumerate}[a)]
+\item resuelva gráficamente;
+\item calcule el determinante;
+\item con base en a) y b), ¿qué espera de la condición del sistema?
+\item resuelva por eliminación de incógnitas;
+\item resuelva de nuevo cambiando ligeramente $a_{11}$ a $0.52$ e interprete.
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.7, p. 217.}
+\begin{solution}
+a) $x_2=0.5x_1+9.5$ y $x_2=0.51x_1+9.4$: rectas casi paralelas que se cortan en $(10,14.5)$.
+
+b) $D=0.5(-2)-(-1)(1.02)=0.02$.
+
+c) Pendientes casi iguales y determinante pequeño frente a los coeficientes: sistema mal condicionado.
+
+d) $x_1=\dfrac{(-9.5)(-2)-(-1)(-18.8)}{0.02}=\dfrac{0.2}{0.02}=10$, \ $x_2=\dfrac{0.5(-18.8)-1.02(-9.5)}{0.02}=\dfrac{0.29}{0.02}=14.5$.
+
+e) Con $a_{11}=0.52$: $D=0.52(-2)+1.02=-0.02$, y
+$x_1=0.2/(-0.02)=-10$, $x_2=\dfrac{0.52(-18.8)+1.02(9.5)}{-0.02}=4.3$.
+
+Un cambio de 4\,\% en un coeficiente cambia la solución de $(10,14.5)$ a $(-10,4.3)$: así se manifiesta el mal condicionamiento.
+\end{solution}
+}
+% 19. Burden 6.2 9a y 13a
+\newcommand{\linDirS}{%
+Resuelva con aritmética de tres cifras significativas \emph{con corte} (cada operación se trunca a tres cifras):
+\[
+0.03x_1+58.9x_2=59.2,\qquad 5.31x_1-6.10x_2=47.0
+\]
+\begin{enumerate}[a)]
+\item por eliminación de Gauss simple;
+\item por eliminación de Gauss con pivoteo parcial.
+\end{enumerate}
+Compare con la solución exacta $(10,\,1)$ y explique la diferencia.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 9a (p. 380) y 13a (p. 381) del conjunto 6.2.}
+\begin{solution}
+a) Sin pivoteo: $m=\mathrm{fl}(5.31/0.03)=177$; $a_{22}'=\mathrm{fl}(-6.1-\mathrm{fl}(177\cdot58.9))=\mathrm{fl}(-6.1-10400)=-10400$; $b_2'=\mathrm{fl}(47-10400)=-10300$. Entonces $x_2=\mathrm{fl}(-10300/(-10400))=0.99$ y $x_1=\mathrm{fl}\big((59.2-58.3)/0.03\big)=30$.
+
+Resultado $(30, 0.99)$: $x_1$ tiene un error de 200\,\%.
+
+b) Con pivoteo, como $|5.31|>|0.03|$, primero se intercambian las filas. $m=\mathrm{fl}(0.03/5.31)=0.00564$; $a_{22}'=\mathrm{fl}(58.9-\mathrm{fl}(0.00564\cdot(-6.1)))=\mathrm{fl}(58.9-(-0.0344))=58.9$; $b_2'=\mathrm{fl}(59.2-0.265)=58.9$. Entonces $x_2=\mathrm{fl}(58.9/58.9)=1$ y $x_1=\mathrm{fl}\big((47-(-6.1))/5.31\big)=10$.
+
+Resultado $(10, 1)$, igual a la solución exacta.
+
+Explicación: el pivote $0.03$ es muy pequeño, el multiplicador $177$ es grande y al restar $177\cdot58.9$ se pierde la información de $-6.10$ y de $47.0$. El pequeño error en $x_2$ se amplifica al dividir entre $0.03$ en la sustitución hacia atrás. Con pivoteo, $|m|<1$ y el error no crece.
+\end{solution}
+}
+% 20. Burden 7.5 1 y 3
+\newcommand{\linDirT}{%
+\begin{enumerate}[a)]
+\item Calcule el número de condición $K_\infty(A)=\|A\|_\infty\|A^{-1}\|_\infty$ de
+\[
+A_1=\begin{bmatrix}3.9&1.6\\6.8&2.9\end{bmatrix},\qquad A_2=\begin{bmatrix}1.003&58.09\\5.550&321.8\end{bmatrix}.
+\]
+\item El sistema $A_1x=b_1$, con $b_1=(5.5,\,9.7)^T$, tiene solución $x=(1,1)^T$ y una aproximación $\tilde x=(0.98,\,1.1)^T$. El sistema $A_2x=(68.12,\,377.3)^T$ tiene solución $x=(10,1)^T$ y una aproximación $\tilde x=(-10,1)^T$.
+Para cada caso calcule $\|x-\tilde x\|_\infty$ y la cota $K_\infty(A)\dfrac{\|b-A\tilde x\|_\infty}{\|A\|_\infty}$. ¿Qué concluye?
+\end{enumerate}
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 1b, 1d (p. 476) y 3b, 3d (pp. 476--477) del conjunto 7.5.}
+\begin{solution}
+a) Para $A_1$: $\det=3.9(2.9)-1.6(6.8)=0.43$, \ $A_1^{-1}=\dfrac1{0.43}\begin{bmatrix}2.9&-1.6\\-6.8&3.9\end{bmatrix}$,
+$\|A_1\|_\infty=9.7$, $\|A_1^{-1}\|_\infty=10.7/0.43=24.8837$, de modo que $K_\infty(A_1)=241.37$.
+
+Para $A_2$: $\det=0.3659$, $\|A_2\|_\infty=327.35$, $\|A_2^{-1}\|_\infty=1038.23$, \ $K_\infty(A_2)=3.399\times10^{5}$.
+
+b) Caso $A_1$: $b-A\tilde x=(-0.082, -0.154)^T$; $\|x-\tilde x\|_\infty=0.1$ y la cota vale $3.8321$.
+
+Caso $A_2$: $b-A\tilde x=(20.06, 111)^T$; $\|x-\tilde x\|_\infty=20$ y la cota vale $115244.03$.
+
+En ambos casos la cota es mayor o igual que el error real, como garantiza $\|x-\tilde x\|_\infty\le K_\infty(A)\|b-A\tilde x\|_\infty/\|A\|_\infty$. Con $A_1$ ($K\approx241$) la cota es útil: $3.8$ frente a un error de $0.1$. Con $A_2$ ($K\approx3.4\times10^5$) la cota es inútil y el residuo no informa sobre el error: $\tilde x=(-10,1)$ tiene el signo de $x_1$ cambiado y, aun así, el residuo $111$ es pequeño frente a $\|b\|_\infty=377.3$. Cuanto mayor es $K(A)$, menos se puede confiar en el residuo para juzgar una solución.
+\end{solution}
+}
+% 21. Chapra 10.3 normas
+\newcommand{\linDirU}{%
+Para la matriz
+\[
+[A]=\begin{bmatrix}8 & 4 & -1\\ -2 & 5 & 1\\ 2 & -1 & 6\end{bmatrix},\qquad [A]^{-1}=\begin{bmatrix}0.09936 & -0.07372 & 0.02885\\ 0.04487 & 0.16026 & -0.01923\\ -0.02564 & 0.05128 & 0.15385\end{bmatrix}
+\]
+\begin{enumerate}[a)]
+\item calcule las normas de Frobenius, de suma de columnas ($\|A\|_1$) y de suma de filas ($\|A\|_\infty$);
+\item calcule $\operatorname{Cond}[A]=\|A\|_\infty\|A^{-1}\|_\infty$;
+\item si los datos tienen 7 cifras significativas, ¿cuántas cifras se pueden perder por el redondeo?
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., matriz del problema 10.3 (p. 235); normas y número de condición, sección 10.3 (pp. 230--233).}
+\begin{solution}
+a) $\|A\|_e=\sqrt{\sum a_{ij}^2}=\sqrt{152}=12.3288$.
+
+Sumas de columnas: $8+2+2=12$, $4+5+1=10$, $1+1+6=8$, así que $\|A\|_1=12$.
+
+Sumas de filas: $13$, $8$, $9$, así que $\|A\|_\infty=13$.
+
+b) Sumas de filas de $[A]^{-1}$: 0.20192, 0.22436, 0.23077. Entonces $\|A^{-1}\|_\infty=0.23077$ y
+$\operatorname{Cond}[A]=13\times0.23077=3$.
+
+c) Se pierden unas $\log_{10}(3)=0.48$ cifras: quedan unas $7-0.48\approx6.5$ cifras confiables. La matriz está bien condicionada (es diagonalmente dominante).
+\end{solution}
+}
+% 22. Chapra 11.16a
+\newcommand{\linDirV}{%
+Para el sistema
+\[
+\begin{bmatrix}1 & 4 & 9\\ 4 & 9 & 16\\ 9 & 16 & 25\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}14\\ 29\\ 50\end{bmatrix}
+\]
+obtenga la solución, la inversa y el número de condición (sin escalar) con la norma de suma de filas. La solución exacta es $x_1=x_2=x_3=1$. Interprete el número de condición.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.16a, p. 251.}
+\begin{solution}
+Por eliminación de Gauss (o con \texttt{numpy.linalg.solve}): $x=(1, 1, 1)$.
+
+Inversa (calculada columna por columna o con \texttt{numpy.linalg.inv}):
+\[
+[A]^{-1}=\begin{bmatrix}3.875 & -5.5 & 2.125\\ -5.5 & 7 & -2.5\\ 2.125 & -2.5 & 0.875\end{bmatrix}=\frac18\begin{bmatrix}31&-44&17\\-44&56&-20\\17&-20&7\end{bmatrix}.
+\]
+$\|A\|_\infty=9+16+25=50$; $\|A^{-1}\|_\infty=(44+56+20)/8=15$; \ $\operatorname{Cond}[A]=750$.
+
+Se pierden unas $\log_{10}750\approx2.9$ cifras. En doble precisión (unas 16 cifras) la solución sigue siendo excelente, pero con 4 cifras de trabajo solo quedaría una confiable.
+\end{solution}
+}
+% 23. Chapra 11.24
+\newcommand{\linDirW}{%
+Escriba en Python una función \texttt{thomas(e, f, g, r)} que resuelva un sistema tridiagonal con el algoritmo de Thomas (descomposición, sustitución hacia adelante y hacia atrás). Pruébela con el sistema de la barra calentada
+\[
+\begin{bmatrix}2.04&-1&&\\-1&2.04&-1&\\&-1&2.04&-1\\&&-1&2.04\end{bmatrix}
+\begin{bmatrix}T_1\\T_2\\T_3\\T_4\end{bmatrix}=\begin{bmatrix}40.8\\0.8\\0.8\\200.8\end{bmatrix}.
+\]
+¿Cuántas operaciones requiere frente a la eliminación de Gauss completa?
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.24, p. 252; datos del ejemplo 11.1, p. 238.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-directos/codigo/U3-thomas.py}
+Salida: $T=(65.97, 93.778, 124.538, 159.48)$, igual que el ejemplo 11.1.
+
+Después de la descomposición, $f=(2.04, 1.55, 1.395, 1.323)$; \ $e=(\,\cdot\,, -0.49, -0.645, -0.717)$.
+
+El algoritmo hace del orden de $8n$ operaciones (proporcional a $n$), mientras que Gauss completo hace del orden de $2n^3/3$: para $n=1000$, unas $8\times10^3$ frente a $7\times10^8$.
+\end{solution}
+}
+% 24. Chapra 11.25
+\newcommand{\linDirX}{%
+Escriba en Python una función que calcule la descomposición de Cholesky $[A]=[L][L]^T$ de una matriz simétrica y que avise si la matriz no es definida positiva. Pruébela con
+\[
+[A]=\begin{bmatrix}6&15&55\\15&55&225\\55&225&979\end{bmatrix}
+\]
+y compruebe que $[L][L]^T=[A]$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.25, p. 252; datos del ejemplo 11.2, p. 240.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-directos/codigo/U3-cholesky.py}
+\[
+[L]=\begin{bmatrix}2.4495 & 0 & 0\\ 6.1237 & 4.1833 & 0\\ 22.4537 & 20.9165 & 6.1101\end{bmatrix},
+\]
+que coincide con el ejemplo 11.2; la diferencia $\max|LL^T-A|$ es del orden de $10^{-15}$ (redondeo). Si en algún paso el radicando es $\le0$, la matriz no es definida positiva y el método no aplica.
+\end{solution}
+}
+% 25. Chapra 9.18
+\newcommand{\linDirY}{%
+Escriba en Python una función \texttt{gauss\_pivoteo(A, b)} que resuelva $[A]\{x\}=\{b\}$ por eliminación de Gauss con pivoteo parcial, y que detecte una matriz singular. Pruébela con
+\[
+x_1+2x_2-x_3=2,\qquad 5x_1+2x_2+2x_3=9,\qquad -3x_1+5x_2-x_3=1,
+\]
+cuya solución es $x_1=x_2=x_3=1$. Compare con \texttt{numpy.linalg.solve}.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.18, p. 218.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-directos/codigo/U3-gauss-pivoteo.py}
+Salida: \texttt{x = [1. 1. 1.]}, igual a \texttt{numpy}.
+
+En el primer paso el pivote es $5$ (fila 2) y se intercambian las filas 1 y 2. Si en algún paso todos los candidatos a pivote son cero, la matriz es singular y la función lo informa.
+\end{solution}
+}
+% 26. Chapra 11.28
+\newcommand{\linDirZ}{%
+Un sistema pentadiagonal tiene a lo sumo dos elementos no nulos a cada lado de la diagonal. Escriba en Python una función que lo resuelva sin pivoteo, recorriendo solo la banda (como el algoritmo de Thomas para tridiagonales). Pruébela con
+\[
+\begin{bmatrix}8 & -2 & -1 & 0 & 0\\ -2 & 9 & -4 & -1 & 0\\ -1 & -3 & 7 & -1 & -2\\ 0 & -4 & -2 & 12 & -5\\ 0 & 0 & -7 & -3 & 15\end{bmatrix}\{x\}=\begin{bmatrix}5\\ 2\\ 1\\ 1\\ 5\end{bmatrix}.
+\]
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.28, p. 252.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-directos/codigo/U3-pentadiagonal.py}
+Salida: $x=(1.082504, 1.175912, 1.308204, 1.185382, 1.180905)$, igual a \texttt{numpy}.
+
+En cada paso se eliminan solo las dos filas de abajo y en cada fila solo se actualizan tres columnas, así que el costo crece como $n$ y no como $n^3$.
+\end{solution}
+}
+% 27. Chapra 11.19
+\newcommand{\linDirAA}{%
+Con Python, calcule el número de condición espectral ($\texttt{numpy.linalg.cond}$) de la matriz de Hilbert de orden 10, $h_{ij}=1/(i+j-1)$. ¿Cuántas cifras se espera perder por el mal condicionamiento?
+Resuelva $[H]\{x\}=\{b\}$ con $b_i=\sum_j h_{ij}$, de modo que la solución exacta es $x_i=1$, y compare el error obtenido con lo esperado.
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.19, p. 251.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U3-sistemas-directos/codigo/U3-hilbert.py}
+Salida (los últimos dígitos pueden variar según el equipo): $\operatorname{cond}_2(H)\approx1.6\times10^{13}$, así que se pueden perder unas $13$ de las $\approx16$ cifras de la doble precisión. El error máximo obtenido es del orden de $10^{-4}$ (unas 3 o 4 cifras correctas), coherente con esa predicción.
+\end{solution}
+}
+% 28. Chapra 9.14
+\newcommand{\linDirAB}{%
+Cinco paracaidistas unidos por cuerdas ligeras caen en formación vertical a $v=9$~m/s. El paracaidista 1 es el de abajo y el 5 el de arriba; $T_i$ es la tensión de la cuerda entre los paracaidistas $i$ e $i+1$. Con la segunda ley de Newton,
+\[
+m_1g-T_1-c_1v=m_1a,\qquad m_ig+T_{i-1}-T_i-c_iv=m_ia\ (i=2,3,4),\qquad m_5g+T_4-c_5v=m_5a,
+\]
+con $g=9.8$~m/s$^2$ y
+\begin{center}\small
+\begin{tabular}{cccccc}\hline Paracaidista & 1&2&3&4&5\\ \hline Masa (kg) & 55&75&60&75&90\\ Arrastre (kg/s) & 10&12&15&16&10\\ \hline\end{tabular}
+\end{center}
+plantee el sistema de 5 ecuaciones con incógnitas $a,T_1,\dots,T_4$ y resuélvalo.
+\Fuente{Chapra y Canale, 7.ª ed., problema 9.14, p. 217; modelo del ejemplo 9.11, pp. 210--211.}
+\begin{solution}
+Pasando las incógnitas a la izquierda ($m_ia+T_i-T_{i-1}=m_ig-c_iv$):
+\[
+\begin{bmatrix}55 & 1 & 0 & 0 & 0\\ 75 & -1 & 1 & 0 & 0\\ 60 & 0 & -1 & 1 & 0\\ 75 & 0 & 0 & -1 & 1\\ 90 & 0 & 0 & 0 & -1\end{bmatrix}\begin{bmatrix}a\\T_1\\T_2\\T_3\\T_4\end{bmatrix}=\begin{bmatrix}449\\ 627\\ 453\\ 591\\ 792\end{bmatrix}.
+\]
+Al sumar las cinco ecuaciones las tensiones se cancelan:
+\[
+a=\dfrac{g\sum m_i-v\sum c_i}{\sum m_i}=\dfrac{9.8(355)-9(63)}{355}=8.2028\ \text{m/s}^2.
+\] Luego, empezando por el paracaidista 1, $T_1=m_1(g-a)-c_1v$, $T_2=T_1+m_2(g-a)-c_2v$, etc.:
+\[
+a=8.2028\ \text{m/s}^2,\quad T_1=-2.1549,\quad T_2=9.6338,\quad T_3=-29.5352,\quad T_4=-53.7465\ \text{N}.
+\]
+(Gauss sobre la matriz da lo mismo.) Interpretación: $T_1$, $T_3$ y $T_4$ salen negativas. El modelo supone cuerdas tensas; un valor negativo significa que la cuerda tendría que \emph{empujar}, cosa que una cuerda no puede hacer. Con estos datos, a 9~m/s esas cuerdas estarían flojas y el modelo de cuerdas tensas deja de ser válido. El sistema está bien resuelto: lo que falla es una hipótesis física, y por eso siempre hay que interpretar los resultados.
+\end{solution}
+}
+% 29. Chapra 10.8
+\newcommand{\linDirAC}{%
+Las concentraciones $c_i$ (g/m$^3$) de tres reactores acoplados cumplen
+\[
+15c_1-3c_2-c_3=3800,\qquad -3c_1+18c_2-6c_3=1200,\qquad -4c_1-c_2+12c_3=2350,
+\]
+donde los lados derechos son las masas que entran a cada reactor (g/día).
+\begin{enumerate}[a)]
+\item Determine la matriz inversa.
+\item Use la inversa para hallar las concentraciones.
+\item ¿Cuánto debe aumentar la entrada al reactor 3 para que la concentración del reactor 1 suba 10 g/m$^3$?
+\item ¿Cuánto bajaría la concentración del reactor 3 si las entradas a los reactores 1 y 2 se redujeran en 500 y 250 g/día?
+\end{enumerate}
+\Fuente{Chapra y Canale, 7.ª ed., problema 10.8, p. 235.}
+\begin{solution}
+a) Por LU y vectores unitarios:
+\[
+[A]^{-1}=\begin{bmatrix}0.072539 & 0.012781 & 0.012435\\ 0.020725 & 0.060794 & 0.032124\\ 0.025907 & 0.009326 & 0.090155\end{bmatrix}.
+\]
+b) $\{c\}=[A]^{-1}\{b\}=(320.21, 227.2, 321.5)$ g/m$^3$.
+
+c) $\Delta c_1=a^{-1}_{13}\,\Delta W_3$, así que $\Delta W_3=10/0.012435=804.2$ g/día.
+
+d) $\Delta c_3=a^{-1}_{31}(-500)+a^{-1}_{32}(-250)=0.025907(-500)+0.009326(-250)=-15.28$ g/m$^3$.
+
+Cada elemento $a^{-1}_{ij}$ es la respuesta del reactor $i$ a una unidad de carga en el reactor $j$.
+\end{solution}
+}
+% 30. Chapra 11.18
+\newcommand{\linDirAD}{%
+Una empresa de electrónica fabrica transistores, resistores y chips. Cada transistor requiere 4 unidades de cobre, 1 de zinc y 2 de vidrio; cada resistor, 3, 3 y 1; y cada chip, 2, 1 y 3. Una semana se dispone de 960 unidades de cobre, 510 de zinc y 610 de vidrio. Plantee el sistema y determine cuántos transistores, resistores y chips se deben fabricar (resuelva por eliminación de Gauss y compruebe con \texttt{numpy.linalg.solve}).
+\Fuente{Chapra y Canale, 7.ª ed., problema 11.18, p. 251.}
+\begin{solution}
+Con $x_1,x_2,x_3$ = transistores, resistores y chips (una ecuación por material):
+\[
+4x_1+3x_2+2x_3=960,\qquad x_1+3x_2+x_3=510,\qquad 2x_1+x_2+3x_3=610.
+\]
+\[\left[\begin{array}{rrr|r}4 & 3 & 2 & 960\\ 1 & 3 & 1 & 510\\ 2 & 1 & 3 & 610\end{array}\right]\]
+
+Paso 1: $m_{21}=0.25,\ m_{31}=0.5$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}4 & 3 & 2 & 960\\ 0 & 2.25 & 0.5 & 270\\ 0 & -0.5 & 2 & 130\end{array}\right]\]
+
+Paso 2: $m_{32}=-0.2222$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}4 & 3 & 2 & 960\\ 0 & 2.25 & 0.5 & 270\\ 0 & 0 & 2.1111 & 190\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=90$, $x_{2}=100$, $x_{1}=120$.
+
+Se fabrican $120$ transistores, $100$ resistores y $90$ chips. Comprobación: $\|Ax-b\|_\infty=0$.
+\end{solution}
+}
+% 31. Chapra 12.13
+\newcommand{\linDirAE}{%
+Un ingeniero civil necesita 4800, 5800 y 5690 m$^3$ de arena, grava fina y grava gruesa. Hay tres canteras con la composición siguiente:
+\begin{center}\small
+\begin{tabular}{lccc}\hline & Arena (\%) & Grava fina (\%) & Grava gruesa (\%)\\ \hline
+Cantera 1 & 52 & 30 & 18\\ Cantera 2 & 20 & 50 & 30\\ Cantera 3 & 25 & 20 & 55\\ \hline\end{tabular}
+\end{center}
+¿Cuántos metros cúbicos se deben extraer de cada cantera? Resuelva por eliminación de Gauss con pivoteo parcial.
+\Fuente{Chapra y Canale, 7.ª ed., problema 12.13, p. 263.}
+\begin{solution}
+Con $x_j$ = m$^3$ extraídos de la cantera $j$, cada material da una ecuación (las columnas son las canteras):
+\[
+\begin{aligned}0.52x_{1}+0.2x_{2}+0.25x_{3} &= 4800\\ 0.3x_{1}+0.5x_{2}+0.2x_{3} &= 5800\\ 0.18x_{1}+0.3x_{2}+0.55x_{3} &= 5690\end{aligned}
+\]
+\[\left[\begin{array}{rrr|r}0.52 & 0.2 & 0.25 & 4800\\ 0.3 & 0.5 & 0.2 & 5800\\ 0.18 & 0.3 & 0.55 & 5690\end{array}\right]\]
+
+Paso 1: $m_{21}=0.5769,\ m_{31}=0.3462$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}0.52 & 0.2 & 0.25 & 4800\\ 0 & 0.3846 & 0.0558 & 3030.7692\\ 0 & 0.2308 & 0.4635 & 4028.4615\end{array}\right]\]
+
+Paso 2: $m_{32}=0.6$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}0.52 & 0.2 & 0.25 & 4800\\ 0 & 0.3846 & 0.0558 & 3030.7692\\ 0 & 0 & 0.43 & 2210\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=5139.5349$, $x_{2}=7134.7674$, $x_{1}=4015.6977$.
+
+Se extraen aproximadamente $4015.7$, $7134.8$ y $5139.5$ m$^3$ de las canteras 1, 2 y 3. Comprobación: $\|Ax-b\|_\infty=0$.
+
+Error frecuente: armar la matriz con las filas de la tabla (canteras) en vez de sus columnas.
+\end{solution}
+}
+% 32. Chapra 12.26
+\newcommand{\linDirAF}{%
+Se producen tres tipos de componentes eléctricos con metal, plástico y caucho:
+\begin{center}\small
+\begin{tabular}{cccc}\hline Componente & Metal (g) & Plástico (g) & Caucho (g)\\ \hline 1 & 15 & 0.30 & 1.0\\ 2 & 17 & 0.40 & 1.2\\ 3 & 19 & 0.55 & 1.5\\ \hline\end{tabular}
+\end{center}
+Si cada día hay 3.88, 0.095 y 0.282 kg de metal, plástico y caucho, ¿cuántos componentes de cada tipo se pueden producir por día?
+\Fuente{Chapra y Canale, 7.ª ed., problema 12.26, pp. 265--266.}
+\begin{solution}
+Se pasan los kilogramos a gramos (3880, 95 y 282 g) y se escribe una ecuación por material:
+\[
+\begin{aligned}15x_{1}+17x_{2}+19x_{3} &= 3880\\ 0.3x_{1}+0.4x_{2}+0.55x_{3} &= 95\\ x_{1}+1.2x_{2}+1.5x_{3} &= 282\end{aligned}
+\]
+\[\left[\begin{array}{rrr|r}15 & 17 & 19 & 3880\\ 0.3 & 0.4 & 0.55 & 95\\ 1 & 1.2 & 1.5 & 282\end{array}\right]\]
+
+Paso 1: $m_{21}=0.02,\ m_{31}=0.0667$, \ $R_i\leftarrow R_i-m_{i1}R_{1}$:
+
+\[\left[\begin{array}{rrr|r}15 & 17 & 19 & 3880\\ 0 & 0.06 & 0.17 & 17.4\\ 0 & 0.0667 & 0.2333 & 23.3333\end{array}\right]\]
+
+Pivoteo: el mayor $|a_{i2}|$ está en la fila 3; se intercambian $R_{2}\leftrightarrow R_{3}$.
+
+Paso 2: $m_{32}=0.9$, \ $R_i\leftarrow R_i-m_{i2}R_{2}$:
+
+\[\left[\begin{array}{rrr|r}15 & 17 & 19 & 3880\\ 0 & 0.0667 & 0.2333 & 23.3333\\ 0 & 0 & -0.04 & -3.6\end{array}\right]\]
+
+Sustitución hacia atrás: $x_{3}=90$, $x_{2}=35$, $x_{1}=105$.
+
+Se producen $105$, $35$ y $90$ componentes de los tipos 1, 2 y 3. Comprobación: $\|Ax-b\|_\infty=0$.
+
+Si no se convierten las unidades, el sistema mezcla kg con g y el resultado sale mil veces menor.
+\end{solution}
+}
+% 33. Chapra 12.30
+\newcommand{\linDirAG}{%
+Al aplicar la ley de mallas a un circuito se obtuvo
+\[
+60I_1-40I_2=200,\qquad -40I_1+150I_2-100I_3=0,\qquad -100I_2+130I_3=230
+\]
+(corrientes en A). Halle $I_1$, $I_2$ e $I_3$ por descomposición LU. ¿Qué estructura tiene la matriz y qué método especial podría usarse?
+\Fuente{Chapra y Canale, 7.ª ed., problema 12.30, p. 266.}
+\begin{solution}
+Eliminación hacia adelante (los multiplicadores se guardan en $[L]$): $l_{21}=m_{21}=-0.6667$, $l_{31}=m_{31}=0$, $l_{32}=m_{32}=-0.8108$.
+\[[L]=\begin{bmatrix}1 & 0 & 0\\ -0.6667 & 1 & 0\\ 0 & -0.8108 & 1\end{bmatrix},\qquad [U]=\begin{bmatrix}60 & -40 & 0\\ 0 & 123.3333 & -100\\ 0 & 0 & 48.9189\end{bmatrix}.\]
+Sustitución hacia adelante $[L]\{y\}=\{b\}$: $y_{1}=200$, $y_{2}=133.3333$, $y_{3}=338.1081$.
+
+Sustitución hacia atrás $[U]\{x\}=\{y\}$: $x_{3}=6.9116$, $x_{2}=6.6851$, $x_{1}=7.7901$.
+
+Comprobación: $\|Ax-b\|_\infty=0$.
+
+La matriz es tridiagonal y simétrica: también sirven el algoritmo de Thomas y la descomposición de Cholesky (es definida positiva).
+\end{solution}
+}

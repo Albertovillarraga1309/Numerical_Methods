@@ -59,9 +59,11 @@ Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercic
 | U2-metodos-abiertos | 34 | 11 | 8 | 6 | 5 | 4 | 0 |
 | U2-metodos-cerrados | 33 | 6 | 8 | 4 | 6 | 9 | 0 |
 | U2-raices-polinomios | 23 | 3 | 4 | 2 | 10 | 4 | 0 |
+| U3-sistemas-directos | 33 | 6 | 10 | 6 | 5 | 6 | 0 |
+| U3-sistemas-iterativos | 22 | 5 | 5 | 4 | 4 | 4 | 0 |
 | U4-regresion | 14 | 3 | 3 | 3 | 0 | 5 | 1 |
 
-U1 y U2 están completas. U4-regresion es el banco original sin completar: el ejercicio 4 remite al libro y no tiene ejercicios de código. Faltan los bancos de U3 (sistemas lineales), U4 (interpolación y splines), U5, U6 y U7.
+U1, U2 y U3 están completas. Los bancos de U3 se generan con `verificacion/U3/gen_directos.py` y `gen_iterativos.py`: no edite a mano sus `ejercicios.tex`; cambie el script y vuelva a ejecutarlo. U4-regresion es el banco original sin completar: el ejercicio 4 remite al libro y no tiene ejercicios de código. Faltan los bancos de U4 (interpolación y splines), U5, U6 y U7.
 
 ## Agregar un banco nuevo
 

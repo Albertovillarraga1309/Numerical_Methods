@@ -1,0 +1,3 @@
+diagonal dominante: True
+jacobi        k =  33  x1 = 1.538735  x80 = 0.015238  error = 3.8e-06
+gauss-seidel  k =   8  x1 = 1.538733  x80 = 0.015238  error = 1.5e-06
