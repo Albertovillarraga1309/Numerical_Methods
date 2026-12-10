@@ -2,140 +2,318 @@
 \newcommand{\DiagramaEscala}{0.9}
 \begin{document}
 
-\section{Ecuaciones Diferenciales Parciales}
+\section{Ecuaciones diferenciales parciales}
 
-% --- Diapositiva 1: Definición de derivada parcial ---
-\begin{frame}{Motivación: Derivadas Parciales}
-\small
-Dada una función \( u(x, y) \), la derivada parcial con respecto a \( x \) se define como:
-\[
-\frac{\partial u}{\partial x} = \lim_{\Delta x \to 0} \frac{u(x + \Delta x, y) - u(x, y)}{\Delta x}
-\]
-De forma similar, la derivada parcial con respecto a \( y \) es:
-\[
-\frac{\partial u}{\partial y} = \lim_{\Delta y \to 0} \frac{u(x, y + \Delta y) - u(x, y)}{\Delta y}
-\]
-\end{frame}
+%==================================================
+% 1. EDP: CLASIFICACIÓN Y DIFERENCIAS FINITAS EN UNA MALLA
+%==================================================
 
-% --- Diapositiva 2: ¿Qué es una EDP? ---
-\begin{frame}{¿Qué es una Ecuación Diferencial Parcial (EDP)?}
-\small
-Una EDP es una ecuación que contiene derivadas parciales de una función desconocida de dos o más variables independientes.
+\subsection{EDP: clasificación y diferencias finitas en una malla}
 
-\textbf{Ejemplos:}
-\begin{align*}
-\frac{\partial^2 u}{\partial x^2} + x y \frac{\partial^2 u}{\partial y^2} + u &= 1 \\
-\frac{\partial^3 u}{\partial x^2 \partial y} + 8x \frac{\partial u}{\partial y} + 5u &= y \\
-\frac{\partial^2 u}{\partial x^2} + \frac{\partial^3 u}{\partial x \partial y^2} &= 6 \\
-\frac{\partial^2 u}{\partial x^2} + x \frac{\partial u}{\partial x} &= \frac{\partial u}{\partial y}
-\end{align*}
-\end{frame}
-
-% --- Diapositiva 3: Orden y linealidad de una EDP ---
-\begin{frame}{Orden y Linealidad}
-\small
-\textbf{Orden:} Determinado por la derivada de mayor orden presente.
-
-\textbf{Ejemplos:}
+\begin{frame}{Motivación: magnitudes que cambian en el espacio}
+\footnotesize
+En la Unidad 6 la incógnita dependía de \textbf{una} variable (\(t\)). Muchas magnitudes dependen de la
+\textbf{posición} y a veces también del tiempo: \(T(x,y)\), \(u(x,t)\), \(V(x,y,z)\).
 \begin{itemize}
-  \item PT8.3: Orden 2
-  \item PT8.4: Orden 3
+  \item \textbf{Electrónica:} temperatura en una placa de circuito impreso o en un disipador; potencial eléctrico
+        entre conductores (\(\nabla^2V=0\) sin carga, \(\nabla^2V=-\rho/\varepsilon\) con carga).
+  \item \textbf{Mecatrónica:} calentamiento del eje de un motor; distribución de temperatura en la carcasa de un
+        actuador; vibración de una viga o de una cuerda.
+  \item \textbf{Sistemas:} suavizado y relleno de imágenes (el valor de un píxel como promedio de sus vecinos);
+        difusión de información o de calor en simulaciones.
 \end{itemize}
+\medskip
+Al escribir el balance de calor, carga o masa en un elemento pequeño aparecen \textbf{derivadas parciales}: una
+\textbf{ecuación diferencial parcial} (EDP).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección PT8.1.1 y figuras PT8.1 a PT8.3, pp.~658--660.}
+\end{frame}
 
-\textbf{Linealidad:} Una EDP es lineal si es lineal en \( u \) y sus derivadas, con coeficientes que dependen solo de las variables independientes.
-
-\textbf{Ejemplos:}
+\begin{frame}{Derivadas parciales y EDP}
+\footnotesize
+Para \(u(x,y)\), la derivada parcial respecto a \(x\) deja \(y\) fija:
+\[
+\frac{\partial u}{\partial x}=\lim_{\Delta x\to0}\frac{u(x+\Delta x,y)-u(x,y)}{\Delta x},\qquad
+\frac{\partial u}{\partial y}=\lim_{\Delta y\to0}\frac{u(x,y+\Delta y)-u(x,y)}{\Delta y}.
+\]
+\textbf{EDP:} ecuación con derivadas parciales de una función desconocida de \textbf{dos o más} variables
+independientes.
 \begin{itemize}
-  \item PT8.3 y PT8.4: lineales
-  \item PT8.5 y PT8.6: no lineales
+  \item \textbf{Orden:} el de la derivada de mayor orden.
+  \item \textbf{Lineal:} \(u\) y sus derivadas aparecen a la primera potencia y sin productos entre ellas; los
+        coeficientes dependen solo de \(x\) y \(y\).
 \end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Ecuación & Orden & ¿Lineal?\\
+\midrule
+\(\dfrac{\partial^2u}{\partial x^2}+2xy\dfrac{\partial^2u}{\partial y^2}+u=1\) & 2 & Sí\\[1.2ex]
+\(\dfrac{\partial^3u}{\partial x^2\partial y}+x\dfrac{\partial^2u}{\partial y^2}+8u=5y\) & 3 & Sí\\[1.2ex]
+\(\Bigl(\dfrac{\partial^2u}{\partial x^2}\Bigr)^3+6\dfrac{\partial^3u}{\partial x\,\partial y^2}=x\) & 3 & No (derivada al cubo)\\
+\(\dfrac{\partial^2u}{\partial x^2}+xu\dfrac{\partial u}{\partial y}=x\) & 2 & No (producto \(u\,\partial u/\partial y\))\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~PT8.1 a PT8.6, p.~657.}
 \end{frame}
 
-% --- Clasificación de EDPs ---
-\begin{frame}{Clasificación de EDPs de segundo orden}
-\small
-Forma general:
+\begin{frame}{Clasificación de las EDP lineales de segundo orden}
+\footnotesize
 \[
-A \frac{\partial^2 u}{\partial x^2} + B \frac{\partial^2 u}{\partial x \partial y} + C \frac{\partial^2 u}{\partial y^2} + D = 0
+A\frac{\partial^2u}{\partial x^2}+B\frac{\partial^2u}{\partial x\,\partial y}+C\frac{\partial^2u}{\partial y^2}+D=0
 \]
-\textbf{Clasificación según } \( B^2 - 4AC \):
+(\(A,B,C\) dependen de \(x,y\); \(D\) puede depender de \(x,y,u,\partial u/\partial x,\partial u/\partial y\)).
+\begin{center}
+\begin{tabular}{@{}cllp{3.6cm}@{}}
+\toprule
+\(B^2-4AC\) & Tipo & Ejemplo & Describe\\
+\midrule
+\(<0\) & \textbf{Elíptica} & Laplace: \(\dfrac{\partial^2T}{\partial x^2}+\dfrac{\partial^2T}{\partial y^2}=0\) &
+  Estado estacionario en 2D (cap.~2)\\[2ex]
+\(=0\) & \textbf{Parabólica} & Calor: \(\dfrac{\partial T}{\partial t}=k\dfrac{\partial^2T}{\partial x^2}\) &
+  Evolución en el tiempo en 1D (cap.~3)\\[2ex]
+\(>0\) & \textbf{Hiperbólica} & Onda: \(\dfrac{\partial^2y}{\partial x^2}=\dfrac1{c^2}\dfrac{\partial^2y}{\partial t^2}\) &
+  Vibraciones, propagación\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ejercicio rápido.} En la ecuación del calor, \(x\) y \(t\) son las variables: \(A=k\), \(B=0\),
+\(C=0\Rightarrow B^2-4AC=0\): parabólica. En la de onda, \(A=1\), \(C=-1/c^2\Rightarrow B^2-4AC=4/c^2>0\).
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~PT8.7, p.~657, y tabla PT8.1, p.~658.}
+\end{frame}
+
+\begin{frame}{La ecuación de Laplace: balance de calor en una placa}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+Placa delgada de espesor \(\Delta z\), aislada en sus caras, en \textbf{estado estacionario}: el calor que entra a un
+elemento \(\Delta x\times\Delta y\) en \(\Delta t\) es igual al que sale:
+\begin{multline*}
+q(x)\,\Delta y\,\Delta z\,\Delta t+q(y)\,\Delta x\,\Delta z\,\Delta t\\
+=q(x+\Delta x)\,\Delta y\,\Delta z\,\Delta t+q(y+\Delta y)\,\Delta x\,\Delta z\,\Delta t
+\end{multline*}
+\(q\): flujo de calor (cal/(cm\(^2\)\,s)). Se divide entre \(\Delta x\,\Delta y\,\Delta z\,\Delta t\) y se toma el
+límite:
+\(\displaystyle -\frac{\partial q_x}{\partial x}-\frac{\partial q_y}{\partial y}=0 .\)
+\end{column}
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \fill[ColorPrimario!12] (0,0) rectangle (2.4,2);
+  \draw[thick] (0,0) rectangle (2.4,2);
+  \draw[->, thick, red] (-1,1) -- (-0.05,1) node[pos=0.4, above] {\tiny $q(x)$};
+  \draw[->, thick, red] (2.45,1) -- (3.4,1) node[pos=0.6, above] {\tiny $q(x{+}\Delta x)$};
+  \draw[->, thick, red] (1.2,-0.9) -- (1.2,-0.05) node[pos=0.4, right] {\tiny $q(y)$};
+  \draw[->, thick, red] (1.2,2.05) -- (1.2,2.9) node[pos=0.6, right] {\tiny $q(y{+}\Delta y)$};
+  \draw[<->] (0,-0.2) -- (1,-0.2) node[midway, below] {\tiny $\Delta x$};
+  \draw[<->] (-0.2,1.2) -- (-0.2,2) node[midway, left] {\tiny $\Delta y$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+\textbf{Ley de Fourier:} el calor fluye de lo caliente a lo frío, \(q_x=-k'\dfrac{\partial T}{\partial x}\),
+\(q_y=-k'\dfrac{\partial T}{\partial y}\) (\(k'\): conductividad térmica). Al sustituir:
+\[
+\boxed{\ \frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=0\ }\ \text{(Laplace)}
+\qquad
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=f(x,y)\ \text{(Poisson: con fuentes)}
+\]
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.1, ecs.~29.1 a 29.7, pp.~663--664.}
+\end{frame}
+
+\begin{frame}{Problema bien planteado: condiciones de frontera}
+\footnotesize
+Una EDP elíptica en una región necesita información en \textbf{todo el borde}:
 \begin{itemize}
-  \item \( < 0 \): Elíptica
-  \item \( = 0 \): Parabólica
-  \item \( > 0 \): Hiperbólica
+  \item \textbf{Dirichlet:} se conoce el valor de \(T\) en el borde (borde a temperatura fija).
+  \item \textbf{Neumann:} se conoce la derivada normal \(\partial T/\partial n\), es decir, el flujo
+        (borde aislado: \(\partial T/\partial n=0\)). Se trata en el capítulo 2.
 \end{itemize}
+\medskip
+\textbf{Problema modelo de este capítulo.} Placa cuadrada de 40 cm \(\times\) 40 cm con los bordes a temperatura
+constante:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Superior & Inferior & Izquierdo & Derecho\\
+\midrule
+100 °C & 0 °C & 75 °C & 50 °C\\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Cuál es la temperatura en el interior? No hay fórmula sencilla para \(T(x,y)\): se aproxima en una malla de puntos.
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.1 y figura 29.4, pp.~665--666.}
 \end{frame}
 
-% --- Ejemplos de cada categoría ---
-\begin{frame}{Ejemplos de Clasificación}
+\begin{frame}{Diferencias finitas: la malla y el laplaciano de 5 puntos}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+Se divide la placa en nodos \(x_i=i\,\Delta x\), \(y_j=j\,\Delta y\) y se escribe \(T_{i,j}\approx T(x_i,y_j)\).
+
+\medskip
+Con la diferencia centrada de la \textbf{Unidad 5}, error \(O(h^2)\):
+\begin{gather*}
+\frac{\partial^2T}{\partial x^2}\approx\frac{T_{i+1,j}-2T_{i,j}+T_{i-1,j}}{\Delta x^2}\\
+\frac{\partial^2T}{\partial y^2}\approx\frac{T_{i,j+1}-2T_{i,j}+T_{i,j-1}}{\Delta y^2}
+\end{gather*}
+Con \(\Delta x=\Delta y\), Laplace se vuelve
+\begin{block}{Laplaciano de 5 puntos}
+\[
+T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}-4T_{i,j}=0
+\]
+\end{block}
+\(T_{i,j}\) es el \textbf{promedio de sus cuatro vecinos}.
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tikzpicture}[scale=0.95]
+  \draw[gray!50] (-0.3,-0.3) grid (3.3,3.3);
+  \fill[ColorPrimario] (1.5,1.5) circle (3.5pt);
+  \node[below right, ColorPrimario] at (1.5,1.5) {\scriptsize $(i,j)$};
+  \foreach \x/\y/\t in {2.5/1.5/{i{+}1,j}, 0.5/1.5/{i{-}1,j}, 1.5/2.5/{i,j{+}1}, 1.5/0.5/{i,j{-}1}}{
+    \fill[red] (\x,\y) circle (3pt);
+    \node[above right, font=\tiny] at (\x,\y) {$(\t)$};
+  }
+  \draw[red, thick] (0.5,1.5) -- (2.5,1.5);
+  \draw[red, thick] (1.5,0.5) -- (1.5,2.5);
+  \draw[<->] (0.5,-0.5) -- (1.5,-0.5) node[midway, below] {\scriptsize $\Delta x$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), sección 29.2.1, ec.~29.8 y figura 29.3, pp.~664--665.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: placa con 3 \(\times\) 3 nodos interiores (1/3)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] (0,0) rectangle (4,4);
+  \foreach \i in {1,2,3} \foreach \j in {1,2,3} {
+    \fill[ColorPrimario] (\i,\j) circle (3pt);
+    \node[below right, font=\tiny] at (\i,\j) {$T_{\i\j}$};
+  }
+  \foreach \k in {1,2,3} {
+    \draw[gray] (\k,0) -- (\k,4); \draw[gray] (0,\k) -- (4,\k);
+  }
+  \node[above] at (2,4) {\scriptsize 100 °C};
+  \node[below] at (2,0) {\scriptsize 0 °C};
+  \node[left] at (0,2) {\scriptsize 75 °C};
+  \node[right] at (4,2) {\scriptsize 50 °C};
+\end{tikzpicture}
+
+\scriptsize \(\Delta x=\Delta y=10\) cm; nueve incógnitas.
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{Nodo (1,1)} (esquina inferior izquierda): sus vecinos \(T_{01}=75\) y \(T_{10}=0\) están en el borde:
+\[
+T_{21}+75+T_{12}+0-4T_{11}=0\ \Rightarrow\ 4T_{11}-T_{21}-T_{12}=75
+\]
+\textbf{Nodo (2,2)} (centro): todos los vecinos son incógnitas:
+\[
+4T_{22}-T_{32}-T_{12}-T_{23}-T_{21}=0
+\]
+\textbf{Nodo (3,3)} (esquina superior derecha):
+\[
+4T_{33}-T_{23}-T_{32}=50+100=150
+\]
+Los valores de borde conocidos pasan al lado derecho.
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ecs.~29.9 y 29.10 y figura 29.4, pp.~665--666.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: el sistema lineal (2/3)}
+\footnotesize
+Numerando los nodos fila por fila, \(T_{11},T_{21},T_{31},T_{12},\dots,T_{33}\):
+\[
+\left[\begin{array}{rrrrrrrrr}
+ 4&-1& 0&-1& 0& 0& 0& 0& 0\\
+-1& 4&-1& 0&-1& 0& 0& 0& 0\\
+ 0&-1& 4& 0& 0&-1& 0& 0& 0\\
+-1& 0& 0& 4&-1& 0&-1& 0& 0\\
+ 0&-1& 0&-1& 4&-1& 0&-1& 0\\
+ 0& 0&-1& 0&-1& 4& 0& 0&-1\\
+ 0& 0& 0&-1& 0& 0& 4&-1& 0\\
+ 0& 0& 0& 0&-1& 0&-1& 4&-1\\
+ 0& 0& 0& 0& 0&-1& 0&-1& 4
+\end{array}\right]
+\begin{Bmatrix}T_{11}\\T_{21}\\T_{31}\\T_{12}\\T_{22}\\T_{32}\\T_{13}\\T_{23}\\T_{33}\end{Bmatrix}
+=
+\begin{Bmatrix}75\\0\\50\\75\\0\\50\\175\\100\\150\end{Bmatrix}
+\]
+\begin{itemize}
+  \item \textbf{Simétrica, en banda y dispersa}: a lo sumo 5 elementos no nulos por fila.
+  \item \textbf{Diagonalmente dominante} (\(4\ge1+1+1+1\)): Gauss-Seidel converge (Unidad 3).
+  \item Una EDP elíptica se convierte en un \textbf{sistema de ecuaciones lineales}.
+\end{itemize}
+\par\vfill{\scriptsize Fuente: Chapra y Canale (2015), ec.~29.10, p.~665.}
+\end{frame}
+
+\begin{frame}{Ejemplo 1.1: solución y refinamiento de la malla (3/3)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\scriptsize
+Solución con eliminación de Gauss (\texttt{np.linalg.solve}):
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+ & \(i=1\) & \(i=2\) & \(i=3\)\\
+\midrule
+\(j=3\) & 78.5714 & 76.1161 & 69.6429\\
+\(j=2\) & 63.1696 & 56.2500 & 52.4554\\
+\(j=1\) & 42.8571 & 33.2589 & 33.9286\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Refinamiento:} temperatura en \((x,y)=(10,30)\) cm
+\begin{center}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}rrc@{}}
+\toprule
+\(n\times n\) & Incógnitas & \(T(10,30)\)\\
+\midrule
+3 \(\times\) 3 & 9 & 78.5714\\
+7 \(\times\) 7 & 49 & 78.8816\\
+15 \(\times\) 15 & 225 & 78.9724\\
+31 \(\times\) 31 & 961 & 78.9957\\
+63 \(\times\) 63 & 3969 & 79.0016\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=0.85\textwidth]{unidades/U7-edp/img/placa-temperatura.png}
+
+\scriptsize
+Con 9 nodos la diferencia con la malla más fina es de 0.5 \%. Al refinar, el número de incógnitas crece como \(n^2\): con 63 \(\times\)
+63 hay casi 4000 ecuaciones, por eso se usan matrices dispersas o métodos iterativos (capítulo 2).
+\end{column}
+\end{columns}
+\par\vfill{\scriptsize Programas: \texttt{codigo/laplace\_directo.py} y \texttt{codigo/placa\_malla\_fina.py}.}
+\end{frame}
+
+\begin{frame}[fragile]{Armar el sistema en Python}
+\codigo[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont,firstline=17,lastline=35]{unidades/U7-edp/codigo/laplace_directo.py}
+\footnotesize
+\texttt{sistema\_laplace(T\_sup, T\_inf, T\_izq, T\_der, n)} recorre los nodos fila por fila con
+\(k=(j-1)n+(i-1)\). Cada nodo interior aporta una fila: 4 en la diagonal, \(-1\) por cada vecino interior y el valor de cada vecino de
+borde en \(b\).
+\end{frame}
+
+\begin{frame}{Resumen: EDP y diferencias finitas}
 \small
 \begin{itemize}
-  \item Elíptica: \( \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0 \)
-  \item Parabólica: \( \frac{\partial T}{\partial t} = k' \frac{\partial^2 T}{\partial x^2} \)
-  \item Hiperbólica: \( \frac{\partial^2 y}{\partial x^2} = \frac{1}{c^2} \frac{\partial^2 y}{\partial t^2} \)
+  \item Una EDP tiene dos o más variables independientes. Las de segundo orden se clasifican con \(B^2-4AC\):
+        elípticas (Laplace, Poisson), parabólicas (calor) e hiperbólicas (onda).
+  \item Las elípticas describen estados estacionarios y necesitan condiciones en todo el borde.
+  \item Diferencias finitas: derivadas \(\to\) diferencias centradas \(O(h^2)\) en una malla. Laplace \(\to\)
+        \(T_{i,j}=\) promedio de sus 4 vecinos.
+  \item Resultado: un sistema lineal \textbf{grande, disperso y diagonalmente dominante}.
+  \item Siguiente paso: resolverlo sin guardar la matriz, con Gauss-Seidel (\textbf{método de Liebmann}).
 \end{itemize}
 \end{frame}
-
-% --- Motivación física: placa caliente ---
-\begin{frame}{29.1 La ecuación de Laplace: Motivación Física}
-\small
-Placa rectangular delgada con espesor \(\Delta z\), aislada excepto en los extremos.
-
-Flujo neto de calor en estado estacionario:
-\[
-q(x) \Delta y \Delta z \Delta t + q(y) \Delta x \Delta z \Delta t = q(x + \Delta x) \Delta y \Delta z \Delta t + q(y + \Delta y) \Delta x \Delta z \Delta t
-\]
-Dividiendo entre \( \Delta z \Delta t \) y reorganizando:
-\[
-[q(x) - q(x + \Delta x)] \Delta y + [q(y) - q(y + \Delta y)] \Delta x = 0
-\]
-\end{frame}
-
-% --- De flujo a derivadas ---
-\begin{frame}{Derivadas parciales del flujo}
-\small
-Reescribiendo con cocientes de diferencia:
-\[
-\frac{q(x) - q(x + \Delta x)}{\Delta x} + \frac{q(y) - q(y + \Delta y)}{\Delta y} = 0
-\]
-Tomando el límite cuando \( \Delta x, \Delta y \to 0 \):
-\[
--\frac{\partial q}{\partial x} - \frac{\partial q}{\partial y} = 0
-\]
-\end{frame}
-
-% --- Ley de Fourier ---
-\begin{frame}{Ley de Fourier del calor}
-\small
-\textbf{Ley de Fourier:} El flujo de calor es proporcional al gradiente de temperatura:
-\[
-q_i = -k \rho C \frac{\partial T}{\partial x_i}
-\]
-\textbf{Definición de conductividad térmica:}
-\[
-k' = k \rho C
-\]
-\textbf{Sustituyendo en la ecuación:}
-\[
-\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0 \quad \text{(Ecuación de Laplace)}
-\]
-\end{frame}
-
-% --- Ecuación de Poisson ---
-\begin{frame}{Ecuación de Poisson}
-\small
-Si existen fuentes o pérdidas de calor:
-\[
-\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = f(x, y)
-\]
-\textbf{f(x,y)} representa las fuentes internas (positiva) o sumideros (negativa) de calor en el dominio.
-
-\textbf{Ecuaciones:}
-\begin{itemize}
-  \item \textbf{Laplace:} sin fuentes internas
-  \item \textbf{Poisson:} con fuentes internas
-\end{itemize}
-\end{frame}
-
 
 \end{document}

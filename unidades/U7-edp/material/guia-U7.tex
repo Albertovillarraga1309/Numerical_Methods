@@ -1,0 +1,44 @@
+% ==================================================================
+%  Guía paso a paso · Unidad 7: ecuaciones diferenciales parciales
+%  Compilar con XeLaTeX desde la raíz del repositorio (ver estilo-material.tex de la Unidad 1)
+% ==================================================================
+\documentclass[11pt]{article}
+\newcommand{\rutaU}{unidades/U7-edp}
+\input{unidades/U1-errores-taylor-python/material/estilo-material}
+
+\begin{document}
+\portadaMaterial{Guía paso a paso}{Unidad 7: ecuaciones diferenciales parciales}
+
+\tableofcontents
+\newpage
+
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+Esta guía desarrolla con detalle lo que las diapositivas de la Unidad 7 presentan en forma resumida.
+Cada capítulo sigue la misma secuencia: motivación, fundamento matemático, método y algoritmo, ejemplos
+resueltos paso a paso, implementación en Python, análisis de resultados y ejercicios.
+
+\begin{itemize}[nosep]
+  \item Todos los programas están en la carpeta \texttt{codigo/} de la unidad y se pueden ejecutar tal como aparecen.
+        Las salidas que se muestran son las que producen esos programas.
+  \item Los números se escriben con punto decimal, como en Python. El error relativo porcentual aproximado es
+        $\varepsilon_a=100\,(\text{actual}-\text{anterior})/\text{actual}$, como en Chapra y Canale (2015).
+  \item Cada ejemplo tomado de Chapra y Canale (2015) indica la página. Cuando un resultado de esta guía difiere del
+        libro, una nota ``Una diferencia con el libro'' explica por qué. Los ejemplos marcados como propios y los
+        ejercicios del último capítulo no están en el libro.
+  \item Todos los programas usan NumPy y las figuras se generan con Matplotlib; los que resuelven mallas grandes usan
+        además las matrices dispersas de SciPy.
+\end{itemize}
+
+\input{\rutaU/material/guia/cap1-introduccion}
+
+\section*{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+\begin{itemize}
+  \item Chapra, S. C. y Canale, R. P. (2015). \emph{Métodos numéricos para ingenieros} (7.\textsuperscript{a} ed.).
+        McGraw-Hill. ISBN 978-607-15-1294-9. Parte 8, ecuaciones diferenciales parciales: introducción
+        (pp.~657--662) y cap.~29 (diferencias finitas: ecuaciones elípticas, p.~663). La página de cada ejemplo
+        tomado del libro se indica en el ejemplo.
+  \item Burden, R. L. y Faires, J. D. (2010). \emph{Numerical Analysis} (9th ed.). Brooks/Cole. Capítulo 12.
+\end{itemize}
+\end{document}
