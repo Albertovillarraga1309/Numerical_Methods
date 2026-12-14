@@ -638,23 +638,23 @@ La reacción $A\to B$ tiene lugar en dos reactores en serie, bien mezclados pero
 \[
 \begin{aligned}
 \frac{dC_{A1}}{dt}&=\frac1\tau\left(C_{A0}-C_{A1}\right)-kC_{A1}, & \frac{dC_{B1}}{dt}&=-\frac1\tau C_{B1}+kC_{A1},\\
-\frac{dC_{A2}}{dt}&=\frac1\tau\left(C_{A1}-C_{A2}\right)-kC_{A2}, & \frac{dC_{B2}}{dt}&=\frac1\tau\left(C_{B1}-C_{B2}\right)+kC_{A2},
+\frac{dC_{A2}}{dt}&=\frac1\tau\left(C_{A1}-C_{A2}\right)-kC_{A2}, & \frac{dC_{B2}}{dt}&=\frac1\tau\left(C_{B1}-C_{B2}\right)-kC_{A2},
 \end{aligned}
 \]
 donde $C_{A0}=20$ es la concentración de $A$ a la entrada del primer reactor, $\tau=5$ min el tiempo de residencia de cada reactor y $k=0.12$ min$^{-1}$ la constante de reacción. Todas las concentraciones valen cero al inicio. Encuentre las concentraciones durante los primeros 10 minutos de operación con RK4 y $h=0.5$ min, y compárelas con los valores de estado estable.
-\Fuente{Chapra y Canale, 7.ª ed., problema 28.10, p. 644 (en el libro la cuarta ecuación aparece con $-kC_{A2}$; aquí se usa $+kC_{A2}$, porque $B$ se produce en el segundo reactor; se fijaron el método y el paso).}
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.10, p. 644 (ecuaciones tal como aparecen en el libro; se fijaron el método y el paso).}
 \begin{solution}
 Primer paso: $\mathbf f(0,\mathbf 0)=(4,0,0,0)$; solo $C_{A1}$ empieza a cambiar, y las demás concentraciones arrancan con retraso.
 \[\begin{array}{rrrrr}
 t\ (\text{min}) & C_{A1} & C_{B1} & C_{A2} & C_{B2}\\ \hline
 0 & 0 & 0 & 0 & 0\\
-2 & 5.9088 & 0.6848 & 1.0566 & 0.1744\\
-4 & 9.0245 & 1.9889 & 2.86 & 0.9642\\
-6 & 10.6674 & 3.3087 & 4.4681 & 2.2794\\
-8 & 11.5337 & 4.4284 & 5.6625 & 3.8389\\
-10 & 11.9905 & 5.3028 & 6.475 & 5.4049\\
+2 & 5.9088 & 0.6848 & 1.0566 & 0.0051\\
+4 & 9.0245 & 1.9889 & 2.86 & 0.0545\\
+6 & 10.6674 & 3.3087 & 4.4681 & 0.1865\\
+8 & 11.5337 & 4.4284 & 5.6625 & 0.4026\\
+10 & 11.9905 & 5.3028 & 6.475 & 0.6788\\
 \end{array}\]
-Estado estable (derivadas iguales a cero): $C_{A1}=\dfrac{C_{A0}}{1+k\tau}=12.5$, $C_{B1}=k\tau C_{A1}=7.5$, $C_{A2}=\dfrac{C_{A1}}{1+k\tau}=7.8125$, $C_{B2}=12.1875$ (note que $C_{A2}+C_{B2}=C_{A0}$ y $C_{A1}+C_{B1}=C_{A0}$: se conserva la masa). A los 10 min el primer reactor ya está cerca del estado estable, mientras que el segundo todavía no, porque recibe la salida del primero con retraso. Los resultados de RK4 coinciden con \texttt{solve\_ivp} en cuatro decimales.
+Estado estable (derivadas iguales a cero): $C_{A1}=\dfrac{C_{A0}}{1+k\tau}=12.5$, $C_{B1}=k\tau C_{A1}=7.5$, $C_{A2}=\dfrac{C_{A1}}{1+k\tau}=7.8125$, $C_{B2}=C_{B1}-k\tau C_{A2}=2.8125$ (en el primer reactor $C_{A1}+C_{B1}=C_{A0}$; en el segundo, con el término $-kC_{A2}$ que trae el libro, $C_{A2}+C_{B2}\neq C_{A0}$). A los 10 min el primer reactor ya está cerca del estado estable, mientras que el segundo todavía no, porque recibe la salida del primero con retraso. Los resultados de RK4 coinciden con \texttt{solve\_ivp} en cuatro decimales.
 \end{solution}
 }
 % 28. Chapra 25.25

@@ -837,24 +837,24 @@ assert abs(v26[.005] - ref26) < 1 and abs(v26[.02] - ref26) > 100
 
 # 27. Chapra 28.10
 tau, k27, CA0 = 5., .12, 20.
-F27 = lambda t, u: np.array([(CA0 - u[0]) / tau - k27 * u[0], -u[1] / tau + k27 * u[0], (u[0] - u[2]) / tau - k27 * u[2], (u[1] - u[3]) / tau + k27 * u[2]])
+F27 = lambda t, u: np.array([(CA0 - u[0]) / tau - k27 * u[0], -u[1] / tau + k27 * u[0], (u[0] - u[2]) / tau - k27 * u[2], (u[1] - u[3]) / tau - k27 * u[2]])
 t27, U27 = rk4(F27, 0, np.zeros(4), 10, .5); r27 = referencia(F27, 0, np.zeros(4), t27); assert abs(U27 - r27).max() < 1e-4
-ss27 = np.linalg.solve(np.array([[-1 / tau - k27, 0, 0, 0], [k27, -1 / tau, 0, 0], [1 / tau, 0, -1 / tau - k27, 0], [0, 1 / tau, k27, -1 / tau]]), -np.array([CA0 / tau, 0, 0, 0]))
+ss27 = np.linalg.solve(np.array([[-1 / tau - k27, 0, 0, 0], [k27, -1 / tau, 0, 0], [1 / tau, 0, -1 / tau - k27, 0], [0, 1 / tau, -k27, -1 / tau]]), -np.array([CA0 / tau, 0, 0, 0]))
 ej("Chapra 28.10",
 r"""
 La reacción $A\to B$ tiene lugar en dos reactores en serie, bien mezclados pero no en estado estable. Los balances de masa son
 \[
 \begin{aligned}
 \frac{dC_{A1}}{dt}&=\frac1\tau\left(C_{A0}-C_{A1}\right)-kC_{A1}, & \frac{dC_{B1}}{dt}&=-\frac1\tau C_{B1}+kC_{A1},\\
-\frac{dC_{A2}}{dt}&=\frac1\tau\left(C_{A1}-C_{A2}\right)-kC_{A2}, & \frac{dC_{B2}}{dt}&=\frac1\tau\left(C_{B1}-C_{B2}\right)+kC_{A2},
+\frac{dC_{A2}}{dt}&=\frac1\tau\left(C_{A1}-C_{A2}\right)-kC_{A2}, & \frac{dC_{B2}}{dt}&=\frac1\tau\left(C_{B1}-C_{B2}\right)-kC_{A2},
 \end{aligned}
 \]
 donde $C_{A0}=20$ es la concentración de $A$ a la entrada del primer reactor, $\tau=5$ min el tiempo de residencia de cada reactor y $k=0.12$ min$^{-1}$ la constante de reacción. Todas las concentraciones valen cero al inicio. Encuentre las concentraciones durante los primeros 10 minutos de operación con RK4 y $h=0.5$ min, y compárelas con los valores de estado estable.
-""", CH + "problema 28.10, p. 644 (en el libro la cuarta ecuación aparece con $-kC_{A2}$; aquí se usa $+kC_{A2}$, porque $B$ se produce en el segundo reactor; se fijaron el método y el paso).",
+""", CH + "problema 28.10, p. 644 (ecuaciones tal como aparecen en el libro; se fijaron el método y el paso).",
 r"""
 Primer paso: $\mathbf f(0,\mathbf 0)=(4,0,0,0)$; solo $C_{A1}$ empieza a cambiar, y las demás concentraciones arrancan con retraso.
 """ + tabla([("t\\ (\\text{min})", t27[::4]), ("C_{A1}", U27[::4, 0]), ("C_{B1}", U27[::4, 1]), ("C_{A2}", U27[::4, 2]), ("C_{B2}", U27[::4, 3])], d=4) + r"""
-Estado estable (derivadas iguales a cero): $C_{A1}=\dfrac{C_{A0}}{1+k\tau}=""" + num(ss27[0], 4) + r"$, $C_{B1}=k\tau C_{A1}=" + num(ss27[1], 4) + r"$, $C_{A2}=\dfrac{C_{A1}}{1+k\tau}=" + num(ss27[2], 4) + r"$, $C_{B2}=" + num(ss27[3], 4) + r"""$ (note que $C_{A2}+C_{B2}=C_{A0}$ y $C_{A1}+C_{B1}=C_{A0}$: se conserva la masa). A los 10 min el primer reactor ya está cerca del estado estable, mientras que el segundo todavía no, porque recibe la salida del primero con retraso. Los resultados de RK4 coinciden con \texttt{solve\_ivp} en cuatro decimales.
+Estado estable (derivadas iguales a cero): $C_{A1}=\dfrac{C_{A0}}{1+k\tau}=""" + num(ss27[0], 4) + r"$, $C_{B1}=k\tau C_{A1}=" + num(ss27[1], 4) + r"$, $C_{A2}=\dfrac{C_{A1}}{1+k\tau}=" + num(ss27[2], 4) + r"$, $C_{B2}=C_{B1}-k\tau C_{A2}=" + num(ss27[3], 4) + r"""$ (en el primer reactor $C_{A1}+C_{B1}=C_{A0}$; en el segundo, con el término $-kC_{A2}$ que trae el libro, $C_{A2}+C_{B2}\neq C_{A0}$). A los 10 min el primer reactor ya está cerca del estado estable, mientras que el segundo todavía no, porque recibe la salida del primero con retraso. Los resultados de RK4 coinciden con \texttt{solve\_ivp} en cuatro decimales.
 """)
 
 # 28. Chapra 25.25
