@@ -63,8 +63,10 @@ Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercic
 | U3-sistemas-iterativos | 22 | 5 | 5 | 4 | 4 | 4 | 0 |
 | U4-regresion | 28 | 6 | 6 | 5 | 5 | 6 | 0 |
 | U4-interpolacion | 29 | 6 | 6 | 5 | 5 | 7 | 0 |
+| U5-integracion | 29 | 6 | 6 | 5 | 5 | 7 | 0 |
+| U5-derivacion | 27 | 5 | 5 | 5 | 5 | 7 | 0 |
 
-U1 a U4 están completas. Los bancos de U3 y U4 se generan con los scripts de `verificacion/U3/` (`gen_directos.py`, `gen_iterativos.py`) y `verificacion/U4/` (`gen_regresion.py`, `gen_interpolacion.py`): no edite a mano sus `ejercicios.tex`; cambie el script y vuelva a ejecutarlo (requieren NumPy y SciPy; también ejecutan los programas de `codigo/` y guardan sus salidas). En U4-regresion se conservó la numeración de los ejercicios 1 a 14 del banco anterior; el 4 se reescribió para no remitir al libro y se corrigieron las cifras de los ejercicios 2, 4, 10, 11, 12 y 14. Faltan los bancos de U5, U6 y U7.
+U1 a U5 están completas. Los bancos de U3, U4 y U5 se generan con los scripts de `verificacion/U3/` (`gen_directos.py`, `gen_iterativos.py`), `verificacion/U4/` (`gen_regresion.py`, `gen_interpolacion.py`) y `verificacion/U5/` (`gen_integracion.py`, `gen_derivacion.py`): no edite a mano sus `ejercicios.tex`; cambie el script y vuelva a ejecutarlo (requieren NumPy y SciPy; también ejecutan los programas de `codigo/` y guardan sus salidas). En U4-regresion se conservó la numeración de los ejercicios 1 a 14 del banco anterior; el 4 se reescribió para no remitir al libro y se corrigieron las cifras de los ejercicios 2, 4, 10, 11, 12 y 14. Los bancos de U5 siguen el alcance del syllabus USTA: trapecio, Simpson 1/3 y 3/8, datos desiguales y diferencias finitas, sin Romberg, cuadratura de Gauss, extrapolación de Richardson ni integrales múltiples. Faltan los bancos de U6 y U7.
 
 ## Agregar un banco nuevo
 
