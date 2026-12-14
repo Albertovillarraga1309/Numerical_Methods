@@ -51,7 +51,7 @@ Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercic
 - `permitir-excluidos` deja entrar al sorteo los ejercicios excluidos del banco.
 - Use una semilla distinta para el taller, el preparcial y el parcial.
 
-## Contenido de los bancos (2026-12-10)
+## Contenido de los bancos (2026-12-14)
 
 | Banco | Total | Básico | Intermedio | Avanzado | Código | Aplicación | Excluidos |
 |---|---|---|---|---|---|---|---|
@@ -61,9 +61,10 @@ Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercic
 | U2-raices-polinomios | 23 | 3 | 4 | 2 | 10 | 4 | 0 |
 | U3-sistemas-directos | 33 | 6 | 10 | 6 | 5 | 6 | 0 |
 | U3-sistemas-iterativos | 22 | 5 | 5 | 4 | 4 | 4 | 0 |
-| U4-regresion | 14 | 3 | 3 | 3 | 0 | 5 | 1 |
+| U4-regresion | 28 | 6 | 6 | 5 | 5 | 6 | 0 |
+| U4-interpolacion | 29 | 6 | 6 | 5 | 5 | 7 | 0 |
 
-U1, U2 y U3 están completas. Los bancos de U3 se generan con `verificacion/U3/gen_directos.py` y `gen_iterativos.py`: no edite a mano sus `ejercicios.tex`; cambie el script y vuelva a ejecutarlo. U4-regresion es el banco original sin completar: el ejercicio 4 remite al libro y no tiene ejercicios de código. Faltan los bancos de U4 (interpolación y splines), U5, U6 y U7.
+U1 a U4 están completas. Los bancos de U3 y U4 se generan con los scripts de `verificacion/U3/` (`gen_directos.py`, `gen_iterativos.py`) y `verificacion/U4/` (`gen_regresion.py`, `gen_interpolacion.py`): no edite a mano sus `ejercicios.tex`; cambie el script y vuelva a ejecutarlo (requieren NumPy y SciPy; también ejecutan los programas de `codigo/` y guardan sus salidas). En U4-regresion se conservó la numeración de los ejercicios 1 a 14 del banco anterior; el 4 se reescribió para no remitir al libro y se corrigieron las cifras de los ejercicios 2, 4, 10, 11, 12 y 14. Faltan los bancos de U5, U6 y U7.
 
 ## Agregar un banco nuevo
 

@@ -1,0 +1,5 @@
+natural    : error máx. = 2.218 en x = 0.241
+not-a-knot : error máx. = 2.329 en x = 0.241
+Máximo de la función: 96.500 en x = 0.300
+Máximo del trazador natural: 96.500
+Paso 0.05: error máximo = 0.318

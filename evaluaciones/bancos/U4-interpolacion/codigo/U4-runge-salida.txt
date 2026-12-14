@@ -1,0 +1,8 @@
+f(0.8) exacto = 0.058824
+  Newton grado 1: 0.078249
+  Newton grado 2: -0.013263
+  Newton grado 3: -0.172414
+  Newton grado 4: -0.379310
+Error máximo, polinomio de grado 4: 0.4384
+Error máximo, trazador natural:     0.2793
+11 puntos: polinomio 1.9156   trazador 0.0220

@@ -1,0 +1,5 @@
+ln(1.5) ~ 0.382534   exacto = 0.405465   error = 2.29e-02
+ln(4.5) ~ 1.504451   exacto = 1.504077   error = 3.74e-04
+ln(7.25) ~ 1.981036   exacto = 1.981001   error = 3.43e-05
+ln(9.5) ~ 2.251458   exacto = 2.251292   error = 1.66e-04
+Error: x = 12 está fuera de la tabla [1.0, 10.0]
