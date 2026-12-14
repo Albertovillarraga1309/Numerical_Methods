@@ -813,3 +813,103 @@ Coincide con el libro: $137.6753$, $245.9678$, $340.2862$ y $424.1537$.
 b) $I\approx\dfrac{0.1}2\left[f(0.5)+2\displaystyle\sum_{i=1}^4f(r_i)+f(1)\right]$ con $f=10.7\,T\,r$: $I=1242.537$, igual al del libro (1242.537).
 \end{solution}
 }
+% 28. Chapra ej. 30.5 (IDA, primer medio paso)
+\newcommand{\paAB}{%
+La placa de aluminio de $40\times40$ cm de los ejemplos 29.1 y 29.2 de Chapra y Canale ($k=0.835$ cm$^2$/s, $\Delta x=\Delta y=10$ cm, $3\times3$ nodos interiores) está a 0~°C en $t=0$, y sus bordes se llevan de inmediato a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha). Se resuelve $\dfrac{\partial T}{\partial t}=k\left(\dfrac{\partial^2T}{\partial x^2}+\dfrac{\partial^2T}{\partial y^2}\right)$ con el método implícito de dirección alternante (IDA) y $\Delta t=10$ s. En el primer medio paso ($t=5$ s) la derivada en $x$ es explícita y la de $y$ implícita:
+\[
+-\lambda T_{i,j-1}^{l+1/2}+2(1+\lambda)\,T_{i,j}^{l+1/2}-\lambda T_{i,j+1}^{l+1/2}=\lambda T_{i-1,j}^{l}+2(1-\lambda)\,T_{i,j}^{l}+\lambda T_{i+1,j}^{l},\qquad \lambda=\frac{k\,\Delta t}{(\Delta x)^2}.
+\]
+a) Calcule $\lambda$ y escriba el sistema tridiagonal de la columna $i=1$ (nodos $(1,1)$, $(1,2)$ y $(1,3)$).
+
+b) Resuélvalo.
+
+c) ¿Por qué el método conduce a sistemas tridiagonales? ¿Qué tamaño tendría el sistema de Crank-Nicolson aplicado directamente a la placa?
+
+d) El método explícito en dos dimensiones es estable si $\Delta t\le\dfrac18\,\dfrac{(\Delta x)^2+(\Delta y)^2}{k}$. ¿Cuál es el límite aquí?
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 30.5 y ecuación 30.20, pp. 687--689 (criterio explícito, p. 687).}
+\begin{solution}
+a) $\lambda=0.835(10)/10^2=0.0835$ y $2(1+\lambda)=2.167$. En $t=0$ los nodos interiores valen 0, así que el lado derecho solo tiene los bordes: el vecino izquierdo de la columna 1 es el borde a 75~°C ($\lambda\cdot75=6.2625$), y en $(1,3)$ se suma además el borde superior ($\lambda\cdot100=8.35$):
+\[\begin{bmatrix}2.167 & -0.0835 & 0\\ -0.0835 & 2.167 & -0.0835\\ 0 & -0.0835 & 2.167\end{bmatrix}\begin{bmatrix}T_{1,1}\\ T_{1,2}\\ T_{1,3}\end{bmatrix}=\begin{bmatrix}6.2625\\ 6.2625\\ 14.6125\end{bmatrix}\]
+b) $T_{1,1}=3.016$, $T_{1,2}=3.2708$, $T_{1,3}=6.8692$~°C, como en el libro.
+
+c) En cada medio paso solo una dirección es implícita: las incógnitas de una ecuación están en la misma columna (primer medio paso) o en la misma fila (segundo), y se resuelve un sistema tridiagonal de 3 incógnitas por línea, con el algoritmo de Thomas. Crank-Nicolson directo daría un sistema de $9\times9$ (en general $n^2\times n^2$) que ya no es tridiagonal, porque cada nodo se acopla con vecinos en las dos direcciones.
+
+d) $\Delta t\le\dfrac{100+100}{8(0.835)}=29.94$ s, es decir, $\lambda\le\frac14$. Con $\Delta t=10$ s ($\lambda=0.0835$) aquí también serviría el explícito; la ventaja del IDA es que es incondicionalmente estable y permite pasos grandes en mallas finas.
+\end{solution}
+}
+% 29. Chapra ej. 30.5 (IDA, paso completo)
+\newcommand{\paAC}{%
+Para la placa del ejemplo 30.5 de Chapra y Canale (aluminio, $40\times40$ cm, $\Delta x=10$ cm, $k=0.835$ cm$^2$/s, inicialmente a 0~°C; bordes a 100~°C arriba, 0~°C abajo, 75~°C a la izquierda y 50~°C a la derecha; $\Delta t=10$ s, $\lambda=0.0835$):
+
+a) Escriba las ecuaciones de los dos medios pasos del método IDA y explique por qué se alterna la dirección implícita.
+
+b) Con Python, complete el primer paso (los nueve nodos en $t=5$ y $t=10$ s).
+
+c) El libro obtiene, para la segunda columna en $t=5$ s, $T_{2,1}=0.1274$, $T_{2,2}=0.2900$, $T_{2,3}=4.1291$. Compare con su resultado y explique la diferencia.
+
+d) Compare el costo por paso con el de Crank-Nicolson aplicado directamente a una placa de $n\times n$ nodos interiores.
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 30.5, ecuaciones 30.19 a 30.22 y figura 30.11, pp. 687--689.}
+\begin{solution}
+a) Primer medio paso ($x$ explícita, $y$ implícita):
+\[
+-\lambda T_{i,j-1}^{l+1/2}+2(1+\lambda)T_{i,j}^{l+1/2}-\lambda T_{i,j+1}^{l+1/2}=\lambda T_{i-1,j}^{l}+2(1-\lambda)T_{i,j}^{l}+\lambda T_{i+1,j}^{l};
+\]
+segundo medio paso ($x$ implícita, $y$ explícita):
+\[
+-\lambda T_{i-1,j}^{l+1}+2(1+\lambda)T_{i,j}^{l+1}-\lambda T_{i+1,j}^{l+1}=\lambda T_{i,j-1}^{l+1/2}+2(1-\lambda)T_{i,j}^{l+1/2}+\lambda T_{i,j+1}^{l+1/2}.
+\]
+Cada medio paso, por sí solo, trata una dirección de forma explícita y otra implícita; al alternarlas, el sesgo de un medio paso se compensa en el siguiente y el método completo es de segundo orden e incondicionalmente estable.
+
+b) Con la formulación anterior (filas de arriba hacia abajo, columnas $i=1,2,3$):
+\[
+T^{5}=\begin{bmatrix}6.8692 & 3.859 & 5.8658\\ 3.2708 & 0.1489 & 2.2302\\ 3.016 & 0.0057 & 2.0126\end{bmatrix},\qquad T^{10}=\begin{bmatrix}12.99 & 8.0529 & 11.1378\\ 6.0633 & 0.6681 & 4.1424\\ 5.5813 & 0.3693 & 3.7292\end{bmatrix}.
+\]
+c) La primera columna coincide con el libro, pero en la segunda el libro da valores mayores. El libro, al armar el lado derecho de la columna 2, usa como vecino izquierdo los valores de la columna 1 ya calculados en $t=5$ s (y lo mismo en el segundo medio paso, fila por fila), en lugar de los de $t=0$ que indica la ecuación 30.20. Con esa variante se reproducen todas las cifras del ejemplo ($T_{2,1}=0.1274$ y, en $t=10$ s, $T_{1,2}=6.1683$) y de la figura 30.12. Las dos versiones son estables y tienden al mismo estado estacionario; en $t=300$ s difieren en menos de 0.35~°C.
+
+d) El IDA resuelve $2n$ sistemas tridiagonales de orden $n$ por paso, del orden de $16n^2$ operaciones con Thomas: proporcional al número de nodos, como un método explícito. Crank-Nicolson directo exige resolver un sistema de $n^2$ incógnitas con matriz de banda (ancho $n$), de unas $n^4$ operaciones por eliminación, o un método iterativo en cada paso.
+\end{solution}
+}
+% 30. Chapra 30.12
+\newcommand{\paAD}{%
+Escriba en Python un programa para el método implícito de dirección alternante (IDA) en una placa cuadrada con bordes a temperatura fija, que resuelva en cada medio paso los sistemas tridiagonales con el algoritmo de Thomas.
+
+a) Pruébelo duplicando el ejemplo 30.5 de Chapra y Canale: placa de aluminio de $40\times40$ cm ($k=0.835$ cm$^2$/s), $\Delta x=10$ cm, $\Delta t=10$ s, inicialmente a 0~°C, con bordes a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha). Muestre las temperaturas en $t=100$, $200$ y $300$ s (figura 30.12 del libro).
+
+b) Agregue una opción para calcular cada línea con los valores más recientes de la línea anterior, como hace el libro, y compare las dos versiones.
+
+c) Avance hasta $t=3000$ s y compare con la solución de estado estacionario del ejemplo 29.1, que con Liebmann y $\varepsilon_s=1$~\% da $T_{11}=43.00$ y $T_{33}=69.71$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.12, p. 690 (ejemplo 30.5 y figura 30.12, pp. 688--689; ejemplo 29.1, p. 666).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-ida.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-ida-salida.txt}
+a) y b) Con la opción \texttt{recientes=True} se reproduce la figura 30.12 (por ejemplo, 60.76, 52.57 y 53.02 en la fila superior en $t=100$ s). El IDA estándar, que usa en el lado derecho solo valores del nivel de tiempo anterior, da temperaturas algo menores al principio, porque el calor de los bordes tarda un medio paso más en pasar de una línea a la siguiente; la diferencia se reduce con el tiempo.
+
+c) En $t=3000$ s la placa ya está en estado estacionario: $T_{11}=42.86$ y $T_{33}=69.64$, que son los valores exactos del sistema de Laplace de la placa. El ejemplo 29.1 da 43.00 y 69.71 porque Liebmann se detuvo con $\varepsilon_s=1$~\%. La solución transitoria tiende a la de la ecuación de Laplace con los mismos bordes.
+\end{solution}
+}
+% 31. Chapra 30.6
+\newcommand{\paAE}{%
+Repita el ejemplo 30.5 de Chapra y Canale (método IDA, placa de aluminio de $40\times40$ cm, $k=0.835$ cm$^2$/s, $\Delta x=10$ cm, $\Delta t=10$ s, inicialmente a 0~°C) para la placa del problema 29.2: borde superior a 120~°C, izquierdo a 60~°C, derecho a 50~°C e inferior a 0~°C.
+
+a) Calcule las temperaturas en $t=100$, $200$, $300$ y $600$ s.
+
+b) ¿Cuánto tarda la placa en llegar a menos de 0.5~°C del estado estacionario en todos los nodos? Compare el estado final con la solución de la ecuación de Laplace.
+
+c) Estime con la escala de tiempo $L^2/k$ si el resultado es razonable.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.6, p. 690 (ejemplo 30.5, pp. 688--689; problema 29.2, p. 676).}
+\begin{solution}
+a) Con el IDA estándar (ecuaciones 30.20 y 30.22), temperaturas en °C (fila superior primero, columnas $i=1,2,3$):
+\[
+\begin{array}{cc}
+t=100\text{ s} & t=200\text{ s}\\[2pt]
+\begin{bmatrix}61.98 & 58.36 & 58.79\\ 36.51 & 27 & 32.76\\ 23.71 & 13.32 & 20.52\end{bmatrix} & \begin{bmatrix}74.49 & 75.1 & 70.97\\ 50.62 & 45.7 & 46.39\\ 32.16 & 24.41 & 28.63\end{bmatrix}\\[6pt]
+t=300\text{ s} & t=600\text{ s}\\[2pt]
+\begin{bmatrix}78.46 & 80.65 & 74.89\\ 55.87 & 53.05 & 51.59\\ 35.66 & 29.31 & 32.09\end{bmatrix} & \begin{bmatrix}80.6 & 83.67 & 77.02\\ 58.85 & 57.26 & 54.57\\ 37.74 & 32.24 & 34.17\end{bmatrix}
+\end{array}
+\]
+b) La diferencia máxima con el estado estacionario baja de 0.5~°C a los 530 s. El estado final coincide con la solución directa de la ecuación de Laplace (la del problema 29.2):
+\[
+T_{\infty}=\begin{bmatrix}80.71 & 83.84 & 77.14\\ 59.02 & 57.5 & 54.73\\ 37.86 & 32.41 & 34.29\end{bmatrix}.
+\]
+c) $L^2/k=40^2/0.835\approx1900$ s. El modo más lento decae como $e^{-2\pi^2kt/L^2}$, con constante de tiempo $L^2/(2\pi^2k)\approx97$ s; reducir una diferencia inicial de unos 100~°C a 0.5~°C requiere unas $\ln(200)\approx5.3$ constantes de tiempo, del orden de 500 s, coherente con el resultado. (Con una malla tan gruesa el modo más lento de la malla decae algo más rápido que el continuo.)
+\end{solution}
+}

@@ -1186,10 +1186,216 @@ Coincide con el libro: $137.6753$, $245.9678$, $340.2862$ y $424.1537$.
 b) $I\approx\dfrac{0.1}2\left[f(0.5)+2\displaystyle\sum_{i=1}^4f(r_i)+f(1)\right]$ con $f=10.7\,T\,r$: $I=""" + num(I27, 3) + r"""$, igual al del libro (1242.537).
 """)
 
+# ================================================================== IDA (ejercicios 28 a 31)
+def ida(n, abajo, arriba, izq, der, lam, pasos, recientes=False):
+    """Método IDA (Chapra, ecs. 30.20 y 30.22) en una placa con n x n nodos interiores.
+    recientes=True usa, en cada línea, los valores ya calculados de la línea anterior
+    (así se obtienen las cifras del ejemplo 30.5 del libro). Devuelve [(T^{l+1/2}, T^{l+1})]."""
+    T = placa(n + 1, n + 1, abajo, arriba, izq, der)
+    A = 2 * (1 + lam) * np.eye(n) - lam * (np.eye(n, k=1) + np.eye(n, k=-1))
+    res = []
+    for _ in range(pasos):
+        H = T.copy()
+        for i in range(1, n + 1):                           # implícito en y
+            v = H[i - 1, 1:-1] if recientes else T[i - 1, 1:-1]
+            r = lam * v + 2 * (1 - lam) * T[i, 1:-1] + lam * T[i + 1, 1:-1]
+            r[0] += lam * T[i, 0]; r[-1] += lam * T[i, -1]
+            H[i, 1:-1] = np.linalg.solve(A, r)
+        Tn = H.copy()
+        for j in range(1, n + 1):                           # implícito en x
+            v = Tn[1:-1, j - 1] if recientes else H[1:-1, j - 1]
+            r = lam * v + 2 * (1 - lam) * H[1:-1, j] + lam * H[1:-1, j + 1]
+            r[0] += lam * H[0, j]; r[-1] += lam * H[-1, j]
+            Tn[1:-1, j] = np.linalg.solve(A, r)
+        T = Tn; res.append((H, T.copy()))
+    return res
+lam28 = 0.835 * 10 / 100
+R28 = ida(3, 0, 100, 75, 50, lam28, 30)
+R28b = ida(3, 0, 100, 75, 50, lam28, 30, recientes=True)
+A28 = 2 * (1 + lam28) * np.eye(3) - lam28 * (np.eye(3, k=1) + np.eye(3, k=-1))
+b28 = np.array([lam28 * 75 + lam28 * 0, lam28 * 75, lam28 * 75 + lam28 * 100])
+assert np.allclose(np.round(np.linalg.solve(A28, b28), 4), [3.016, 3.2708, 6.8692])
+assert np.allclose(np.round(R28b[0][0][1:-1, 1:-1], 4), [[3.016, 3.2708, 6.8692], [0.1274, 0.29, 4.1291], [2.0181, 2.2477, 6.0256]])
+fig28 = {100: [[60.76, 52.57, 53.02], [41.09, 27.20, 31.94], [28.56, 14.57, 20.73]],
+         200: [[72.82, 68.17, 64.12], [55.26, 45.32, 44.86], [37.40, 25.72, 28.69]],
+         300: [[76.54, 73.29, 67.68], [60.30, 52.25, 49.67], [40.82, 30.43, 31.96]]}
+for t, M in fig28.items():   # filas de arriba hacia abajo, columnas de izquierda a derecha
+    assert np.allclose(R28b[t // 10 - 1][1][1:-1, 1:-1][:, ::-1].T, M, atol=0.011), t
+dtexp28 = (100 + 100) / (8 * 0.835)
+ej("Chapra ej. 30.5 (IDA, primer medio paso)",
+r"""
+La placa de aluminio de $40\times40$ cm de los ejemplos 29.1 y 29.2 de Chapra y Canale ($k=0.835$ cm$^2$/s, $\Delta x=\Delta y=10$ cm, $3\times3$ nodos interiores) está a 0~°C en $t=0$, y sus bordes se llevan de inmediato a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha). Se resuelve $\dfrac{\partial T}{\partial t}=k\left(\dfrac{\partial^2T}{\partial x^2}+\dfrac{\partial^2T}{\partial y^2}\right)$ con el método implícito de dirección alternante (IDA) y $\Delta t=10$ s. En el primer medio paso ($t=5$ s) la derivada en $x$ es explícita y la de $y$ implícita:
+\[
+-\lambda T_{i,j-1}^{l+1/2}+2(1+\lambda)\,T_{i,j}^{l+1/2}-\lambda T_{i,j+1}^{l+1/2}=\lambda T_{i-1,j}^{l}+2(1-\lambda)\,T_{i,j}^{l}+\lambda T_{i+1,j}^{l},\qquad \lambda=\frac{k\,\Delta t}{(\Delta x)^2}.
+\]
+a) Calcule $\lambda$ y escriba el sistema tridiagonal de la columna $i=1$ (nodos $(1,1)$, $(1,2)$ y $(1,3)$).
+
+b) Resuélvalo.
+
+c) ¿Por qué el método conduce a sistemas tridiagonales? ¿Qué tamaño tendría el sistema de Crank-Nicolson aplicado directamente a la placa?
+
+d) El método explícito en dos dimensiones es estable si $\Delta t\le\dfrac18\,\dfrac{(\Delta x)^2+(\Delta y)^2}{k}$. ¿Cuál es el límite aquí?
+""", CH + "ejemplo 30.5 y ecuación 30.20, pp. 687--689 (criterio explícito, p. 687).",
+r"""
+a) $\lambda=0.835(10)/10^2=""" + num(lam28, 4) + r"""$ y $2(1+\lambda)=""" + num(2 * (1 + lam28), 3) + r"""$. En $t=0$ los nodos interiores valen 0, así que el lado derecho solo tiene los bordes: el vecino izquierdo de la columna 1 es el borde a 75~°C ($\lambda\cdot75=""" + num(lam28 * 75, 4) + r"""$), y en $(1,3)$ se suma además el borde superior ($\lambda\cdot100=""" + num(lam28 * 100, 2) + r"""$):
+""" + tridiag_tex(A28, b28, d=4, incog=["T_{1,1}", "T_{1,2}", "T_{1,3}"]) + r"""
+b) $T_{1,1}=""" + num(np.linalg.solve(A28, b28)[0], 4) + r"""$, $T_{1,2}=""" + num(np.linalg.solve(A28, b28)[1], 4) + r"""$, $T_{1,3}=""" + num(np.linalg.solve(A28, b28)[2], 4) + r"""$~°C, como en el libro.
+
+c) En cada medio paso solo una dirección es implícita: las incógnitas de una ecuación están en la misma columna (primer medio paso) o en la misma fila (segundo), y se resuelve un sistema tridiagonal de 3 incógnitas por línea, con el algoritmo de Thomas. Crank-Nicolson directo daría un sistema de $9\times9$ (en general $n^2\times n^2$) que ya no es tridiagonal, porque cada nodo se acopla con vecinos en las dos direcciones.
+
+d) $\Delta t\le\dfrac{100+100}{8(0.835)}=""" + num(dtexp28, 2) + r"""$ s, es decir, $\lambda\le\frac14$. Con $\Delta t=10$ s ($\lambda=0.0835$) aquí también serviría el explícito; la ventaja del IDA es que es incondicionalmente estable y permite pasos grandes en mallas finas.
+""")
+
+H28, T28 = R28[0]; H28b, T28b = R28b[0]
+ej("Chapra ej. 30.5 (IDA, paso completo)",
+r"""
+Para la placa del ejemplo 30.5 de Chapra y Canale (aluminio, $40\times40$ cm, $\Delta x=10$ cm, $k=0.835$ cm$^2$/s, inicialmente a 0~°C; bordes a 100~°C arriba, 0~°C abajo, 75~°C a la izquierda y 50~°C a la derecha; $\Delta t=10$ s, $\lambda=0.0835$):
+
+a) Escriba las ecuaciones de los dos medios pasos del método IDA y explique por qué se alterna la dirección implícita.
+
+b) Con Python, complete el primer paso (los nueve nodos en $t=5$ y $t=10$ s).
+
+c) El libro obtiene, para la segunda columna en $t=5$ s, $T_{2,1}=0.1274$, $T_{2,2}=0.2900$, $T_{2,3}=4.1291$. Compare con su resultado y explique la diferencia.
+
+d) Compare el costo por paso con el de Crank-Nicolson aplicado directamente a una placa de $n\times n$ nodos interiores.
+""", CH + "ejemplo 30.5, ecuaciones 30.19 a 30.22 y figura 30.11, pp. 687--689.",
+r"""
+a) Primer medio paso ($x$ explícita, $y$ implícita):
+\[
+-\lambda T_{i,j-1}^{l+1/2}+2(1+\lambda)T_{i,j}^{l+1/2}-\lambda T_{i,j+1}^{l+1/2}=\lambda T_{i-1,j}^{l}+2(1-\lambda)T_{i,j}^{l}+\lambda T_{i+1,j}^{l};
+\]
+segundo medio paso ($x$ implícita, $y$ explícita):
+\[
+-\lambda T_{i-1,j}^{l+1}+2(1+\lambda)T_{i,j}^{l+1}-\lambda T_{i+1,j}^{l+1}=\lambda T_{i,j-1}^{l+1/2}+2(1-\lambda)T_{i,j}^{l+1/2}+\lambda T_{i,j+1}^{l+1/2}.
+\]
+Cada medio paso, por sí solo, trata una dirección de forma explícita y otra implícita; al alternarlas, el sesgo de un medio paso se compensa en el siguiente y el método completo es de segundo orden e incondicionalmente estable.
+
+b) Con la formulación anterior (filas de arriba hacia abajo, columnas $i=1,2,3$):
+\[
+T^{5}=""" + bmat(H28[1:-1, 1:-1][:, ::-1].T, 4) + r""",\qquad T^{10}=""" + bmat(T28[1:-1, 1:-1][:, ::-1].T, 4) + r""".
+\]
+c) La primera columna coincide con el libro, pero en la segunda el libro da valores mayores. El libro, al armar el lado derecho de la columna 2, usa como vecino izquierdo los valores de la columna 1 ya calculados en $t=5$ s (y lo mismo en el segundo medio paso, fila por fila), en lugar de los de $t=0$ que indica la ecuación 30.20. Con esa variante se reproducen todas las cifras del ejemplo ($T_{2,1}=""" + num(H28b[2, 1], 4) + r"""$ y, en $t=10$ s, $T_{1,2}=""" + num(T28b[1, 2], 4) + r"""$) y de la figura 30.12. Las dos versiones son estables y tienden al mismo estado estacionario; en $t=300$ s difieren en menos de """ + num(abs(R28[29][1] - R28b[29][1]).max(), 2) + r"""~°C.
+
+d) El IDA resuelve $2n$ sistemas tridiagonales de orden $n$ por paso, del orden de $16n^2$ operaciones con Thomas: proporcional al número de nodos, como un método explícito. Crank-Nicolson directo exige resolver un sistema de $n^2$ incógnitas con matriz de banda (ancho $n$), de unas $n^4$ operaciones por eliminación, o un método iterativo en cada paso.
+""")
+
+out30 = programa("U7-ida.py", r'''
+# Método implícito de dirección alternante (IDA) para una placa calentada
+# (Chapra, problema 30.12; ejemplo 30.5)
+import numpy as np
+
+
+def thomas(a, b, c, r):
+    """Sistema tridiagonal con diagonales constantes a (sub), b (diag), c (super)."""
+    n = len(r)
+    f = np.full(n, float(b)); r = np.array(r, float); e = np.zeros(n)
+    for i in range(1, n):
+        e[i] = a / f[i - 1]
+        f[i] -= e[i] * c
+        r[i] -= e[i] * r[i - 1]
+    x = np.zeros(n)
+    x[-1] = r[-1] / f[-1]
+    for i in range(n - 2, -1, -1):
+        x[i] = (r[i] - c * x[i + 1]) / f[i]
+    return x
+
+
+def ida(n, abajo, arriba, izq, der, k, dx, dt, tf, recientes=False):
+    """Placa cuadrada con n x n nodos interiores y bordes a temperatura fija.
+    T[i, j]: i en x (columnas), j en y (filas). Inicialmente a 0."""
+    lam = k * dt / dx**2
+    T = np.zeros((n + 2, n + 2))
+    T[:, 0], T[:, -1], T[0, 1:-1], T[-1, 1:-1] = abajo, arriba, izq, der
+    for _ in range(round(tf / dt)):
+        H = T.copy()                          # primer medio paso: y implícita
+        for i in range(1, n + 1):
+            vec = H[i - 1, 1:-1] if recientes else T[i - 1, 1:-1]
+            r = lam * vec + 2 * (1 - lam) * T[i, 1:-1] + lam * T[i + 1, 1:-1]
+            r[0] += lam * T[i, 0]; r[-1] += lam * T[i, -1]
+            H[i, 1:-1] = thomas(-lam, 2 * (1 + lam), -lam, r)
+        N = H.copy()                          # segundo medio paso: x implícita
+        for j in range(1, n + 1):
+            vec = N[1:-1, j - 1] if recientes else H[1:-1, j - 1]
+            r = lam * vec + 2 * (1 - lam) * H[1:-1, j] + lam * H[1:-1, j + 1]
+            r[0] += lam * H[0, j]; r[-1] += lam * H[-1, j]
+            N[1:-1, j] = thomas(-lam, 2 * (1 + lam), -lam, r)
+        T = N
+    return T
+
+
+def mostrar(T):
+    """Nodos interiores, fila superior primero (como la figura 30.12)."""
+    for fila in T[1:-1, 1:-1].T[::-1]:
+        print("   " + "  ".join(f"{v:7.2f}" for v in fila))
+
+
+placa = dict(n=3, abajo=0, arriba=100, izq=75, der=50, k=0.835, dx=10, dt=10)
+for recientes, nombre in [(True, "como en el libro (valores recientes)"),
+                          (False, "IDA estándar (ecs. 30.20 y 30.22)")]:
+    print(nombre)
+    for tf in (100, 200, 300):
+        print(f" t = {tf} s")
+        mostrar(ida(**placa, tf=tf, recientes=recientes))
+print("t = 3000 s (estado estacionario)")
+mostrar(ida(**placa, tf=3000))
+''')
+assert "60.76" in out30 and "76.54" in out30 and "42.86" in out30 and "69.64" in out30
+ej("Chapra 30.12",
+r"""
+Escriba en Python un programa para el método implícito de dirección alternante (IDA) en una placa cuadrada con bordes a temperatura fija, que resuelva en cada medio paso los sistemas tridiagonales con el algoritmo de Thomas.
+
+a) Pruébelo duplicando el ejemplo 30.5 de Chapra y Canale: placa de aluminio de $40\times40$ cm ($k=0.835$ cm$^2$/s), $\Delta x=10$ cm, $\Delta t=10$ s, inicialmente a 0~°C, con bordes a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha). Muestre las temperaturas en $t=100$, $200$ y $300$ s (figura 30.12 del libro).
+
+b) Agregue una opción para calcular cada línea con los valores más recientes de la línea anterior, como hace el libro, y compare las dos versiones.
+
+c) Avance hasta $t=3000$ s y compare con la solución de estado estacionario del ejemplo 29.1, que con Liebmann y $\varepsilon_s=1$~\% da $T_{11}=43.00$ y $T_{33}=69.71$.
+""", CH + "problema 30.12, p. 690 (ejemplo 30.5 y figura 30.12, pp. 688--689; ejemplo 29.1, p. 666).",
+codigo("U7-ida.py") + salida("U7-ida.py") + r"""
+a) y b) Con la opción \texttt{recientes=True} se reproduce la figura 30.12 (por ejemplo, 60.76, 52.57 y 53.02 en la fila superior en $t=100$ s). El IDA estándar, que usa en el lado derecho solo valores del nivel de tiempo anterior, da temperaturas algo menores al principio, porque el calor de los bordes tarda un medio paso más en pasar de una línea a la siguiente; la diferencia se reduce con el tiempo.
+
+c) En $t=3000$ s la placa ya está en estado estacionario: $T_{11}=42.86$ y $T_{33}=69.64$, que son los valores exactos del sistema de Laplace de la placa. El ejemplo 29.1 da 43.00 y 69.71 porque Liebmann se detuvo con $\varepsilon_s=1$~\%. La solución transitoria tiende a la de la ecuación de Laplace con los mismos bordes.
+""")
+
+# 31. Chapra 30.6: placa del problema 29.2
+R31 = ida(3, 0, 120, 60, 50, lam28, 400)
+fin31 = R31[-1][1]
+M31 = Malla(4, 4, interiores(4, 4), regla_laplace, placa(4, 4, 0, 120, 60, 50))
+S31 = M31.directa()
+assert np.allclose(fin31[1:-1, 1:-1], S31[1:-1, 1:-1], atol=1e-6)
+dif31 = [abs(R31[s][1][1:-1, 1:-1] - S31[1:-1, 1:-1]).max() for s in range(400)]
+t31 = 10 * (next(s for s in range(400) if dif31[s] < 0.5) + 1)
+sel31 = [9, 19, 29, 59]
+ej("Chapra 30.6",
+r"""
+Repita el ejemplo 30.5 de Chapra y Canale (método IDA, placa de aluminio de $40\times40$ cm, $k=0.835$ cm$^2$/s, $\Delta x=10$ cm, $\Delta t=10$ s, inicialmente a 0~°C) para la placa del problema 29.2: borde superior a 120~°C, izquierdo a 60~°C, derecho a 50~°C e inferior a 0~°C.
+
+a) Calcule las temperaturas en $t=100$, $200$, $300$ y $600$ s.
+
+b) ¿Cuánto tarda la placa en llegar a menos de 0.5~°C del estado estacionario en todos los nodos? Compare el estado final con la solución de la ecuación de Laplace.
+
+c) Estime con la escala de tiempo $L^2/k$ si el resultado es razonable.
+""", CH + "problema 30.6, p. 690 (ejemplo 30.5, pp. 688--689; problema 29.2, p. 676).",
+r"""
+a) Con el IDA estándar (ecuaciones 30.20 y 30.22), temperaturas en °C (fila superior primero, columnas $i=1,2,3$):
+\[
+\begin{array}{cc}
+t=100\text{ s} & t=200\text{ s}\\[2pt]
+""" + " & ".join(bmat(R31[s][1][1:-1, 1:-1][:, ::-1].T, 2) for s in sel31[:2]) + r"""\\[6pt]
+t=300\text{ s} & t=600\text{ s}\\[2pt]
+""" + " & ".join(bmat(R31[s][1][1:-1, 1:-1][:, ::-1].T, 2) for s in sel31[2:]) + r"""
+\end{array}
+\]
+b) La diferencia máxima con el estado estacionario baja de 0.5~°C a los """ + str(t31) + r""" s. El estado final coincide con la solución directa de la ecuación de Laplace (la del problema 29.2):
+\[
+T_{\infty}=""" + bmat(S31[1:-1, 1:-1][:, ::-1].T, 2) + r""".
+\]
+c) $L^2/k=40^2/0.835\approx1900$ s. El modo más lento decae como $e^{-2\pi^2kt/L^2}$, con constante de tiempo $L^2/(2\pi^2k)\approx""" + num(1600 / (2 * np.pi ** 2 * 0.835), 0) + r"""$ s; reducir una diferencia inicial de unos 100~°C a 0.5~°C requiere unas $\ln(200)\approx5.3$ constantes de tiempo, del orden de 500 s, coherente con el resultado. (Con una malla tan gruesa el modo más lento de la malla decae algo más rápido que el continuo.)
+""")
+
 # ------------------------------------------------------------------ SALIDA
 if __name__ == "__main__":
-    escribir(EJ, BANCO, "pa", "EDP parabólicas: ecuación de calor, explícito, implícito y Crank-Nicolson",
-             {"basico": [1, 2, 3, 4, 5, 6], "intermedio": [7, 8, 9, 10, 11, 12],
-              "avanzado": [13, 14, 15, 16, 17], "codigo": [18, 19, 20, 21, 22],
-              "aplicacion": [23, 24, 25, 26, 27]}, "gen_parabolicas.py")
+    escribir(EJ, BANCO, "pa", "EDP parabólicas: ecuación de calor, explícito, implícito, Crank-Nicolson e IDA",
+             {"basico": [1, 2, 3, 4, 5, 6], "intermedio": [7, 8, 9, 10, 11, 12, 28],
+              "avanzado": [13, 14, 15, 16, 17, 29], "codigo": [18, 19, 20, 21, 22, 30],
+              "aplicacion": [23, 24, 25, 26, 27, 31]}, "gen_parabolicas.py")
     print(len(EJ), "ejercicios")
