@@ -1,0 +1,3 @@
+pensamiento = 0.18745 v      r2 = 0.9986   (tiempo de reacción = 0.675 s)
+frenado = 0.00527 v^2.0250  r2 = 0.9998
+Distancia total a 110 km/h = 20.6 + 71.7 = 92.3 m

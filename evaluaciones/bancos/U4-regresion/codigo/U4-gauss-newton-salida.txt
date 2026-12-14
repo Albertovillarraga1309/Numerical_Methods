@@ -1,0 +1,2 @@
+Linealizado:  a = 9.6618  b = -2.4733  Sr = 0.02121
+Gauss-Newton: a = 9.8974  b = -2.5319  Sr = 0.01832  (6 iteraciones)

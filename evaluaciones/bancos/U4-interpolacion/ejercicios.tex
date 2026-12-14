@@ -1,0 +1,659 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U4/gen_interpolacion.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Chapra 18.1
+\newcommand{\interpA}{%
+Estime el logaritmo en base 10 de 10 por medio de interpolación lineal.
+
+a) Interpole entre $\log 8=0.9030900$ y $\log 12=1.0791812$.
+
+b) Interpole entre $\log 9=0.9542425$ y $\log 11=1.0413927$.
+
+Para cada interpolación calcule el error relativo porcentual con base en el valor verdadero.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.1, p. 408. En el libro el enunciado dice «logaritmo natural», pero los datos son logaritmos en base 10; aquí se corrigió.}
+\begin{solution}
+Interpolación lineal: $f_1(x)=f(x_0)+\dfrac{f(x_1)-f(x_0)}{x_1-x_0}(x-x_0)$. Valor verdadero: $\log 10=1$.
+
+a) $f_1(10)=0.9030900+\dfrac{1.0791812-0.9030900}{12-8}(10-8)=0.9911356$; \ $\varepsilon_t=0.89$~\%.
+
+b) $f_1(10)=0.9542425+\dfrac{1.0413927-0.9542425}{11-9}(10-9)=0.9978176$; \ $\varepsilon_t=50.11$~\%.
+
+El intervalo más pequeño da un error menor: la función es cóncava y la recta la aproxima mejor cuando los puntos están más cerca de $x=10$. Además, el error es por defecto (la cuerda queda por debajo de la curva).
+\end{solution}
+}
+% 2. Chapra 18.2
+\newcommand{\interpB}{%
+Ajuste un polinomio de interpolación de Newton de segundo grado para estimar $\log 10$ (base 10) con los datos $\log 8=0.9030900$, $\log 9=0.9542425$ y $\log 11=1.0413927$. Calcule el error relativo porcentual verdadero.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.2, p. 408 (datos del problema 18.1).}
+\begin{solution}
+Diferencias divididas:
+\[\begin{array}{rrrrr}i & x_i & f(x_i) & \text{orden }1 & \text{orden }2\\ \hline 0 & 8 & 0.90309 & 0.0511525 & -0.0025258\\ 1 & 9 & 0.9542425 & 0.0435751 & \\ 2 & 11 & 1.0413927 &  & \end{array}\]
+$f_2(x)=b_0+b_1(x-8)+b_2(x-8)(x-9)$ con $b_0=0.90309$, $b_1=0.0511525$, $b_2=-0.0025258$.
+\[
+f_2(10)=0.90309+0.0511525(2)+(-0.0025258)(2)(1)=1.0003434
+\]
+$\varepsilon_t=0.034$~\%. El término cuadrático corrige la curvatura y el error baja mucho respecto a la interpolación lineal (0.49~\%).
+\end{solution}
+}
+% 3. Burden 3.1 1a
+\newcommand{\interpC}{%
+Sea $f(x)=\cos x$ y los nodos $x_0=0$, $x_1=0.6$ y $x_2=0.9$. Construya los polinomios de interpolación de grado a lo sumo uno (con $x_0$, $x_1$) y a lo sumo dos para aproximar $f(0.45)$, y encuentre el error absoluto de cada aproximación. Use radianes.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1a del conjunto 3.1, p. 114.}
+\begin{solution}
+Valores: $f(0)=1$, $f(0.6)=0.8253356$, $f(0.9)=0.62161$. Valor exacto $\cos 0.45=0.9004471$.
+
+Grado 1: $P_1(x)=\dfrac{x-0.6}{0-0.6}(1)+\dfrac{x-0}{0.6-0}(0.8253356)$; \ $P_1(0.45)=0.8690017$, \ error $=0.0314454$.
+
+Grado 2 (Lagrange):
+\[\begin{aligned}L_0(0.45)&=\frac{(0.45-0.6)(0.45-0.9)}{(0-0.6)(0-0.9)}=0.125\\ L_1(0.45)&=\frac{(0.45-0)(0.45-0.9)}{(0.6-0)(0.6-0.9)}=1.125\\ L_2(0.45)&=\frac{(0.45-0)(0.45-0.6)}{(0.9-0)(0.9-0.6)}=-0.25\end{aligned}\]
+\[P_2(0.45)=1(0.125)+0.825336(1.125)+0.62161((-0.25))=0.8981001\]
+Error $=|0.9004471-0.8981001|=0.002347$. El polinomio de grado 2 es unas 13 veces más exacto.
+\end{solution}
+}
+% 4. Chapra 18.15
+\newcommand{\interpD}{%
+Determine los coeficientes de la parábola $f(x)=a_0+a_1x+a_2x^2$ que pasa por los tres últimos puntos de la tabla
+\[\begin{array}{c|cccccc} x & 1.6 & 2 & 2.5 & 3.2 & 4 & 4.5\\ \hline f(x) & 2 & 8 & 14 & 15 & 8 & 2\end{array}\]
+planteando y resolviendo el sistema de ecuaciones lineales correspondiente. Compruebe el resultado en los tres puntos.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.15, p. 409 (datos del problema 18.5, p. 408).}
+\begin{solution}
+Puntos: $(3.2,15)$, $(4,8)$, $(4.5,2)$. Cada punto da una ecuación $a_0+a_1x_i+a_2x_i^2=f(x_i)$:
+\[
+\begin{bmatrix}1 & 3.2 & 10.24\\ 1 & 4 & 16\\ 1 & 4.5 & 20.25\end{bmatrix}\begin{bmatrix}a_0\\a_1\\a_2\end{bmatrix}=\begin{bmatrix}15\\ 8\\ 2\end{bmatrix}
+\]
+(matriz de Vandermonde). Resolviendo: $a_0=11$, $a_1=9.25$, $a_2=-2.5$:
+\[
+\boxed{f(x)=11+9.25x-2.5x^2}
+\]
+Comprobación: $f(3.2)=15$, $f(4)=8$, $f(4.5)=2$.
+\end{solution}
+}
+% 5. Burden 3.5 1-2
+\newcommand{\interpE}{%
+a) Determine el trazador cúbico natural $S$ que interpola los datos $f(0)=0$, $f(1)=1$ y $f(2)=2$.
+
+b) Determine el trazador cúbico sujeto $s$ que interpola los mismos datos y cumple $s'(0)=s'(2)=1$.
+
+c) ¿Qué concluye cuando los datos están sobre una recta?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 1 y 2 del conjunto 3.5, p. 161 (y 20, p. 162).}
+\begin{solution}
+a) Natural: $f''(0)=f''(2)=0$. La ecuación del nodo interior $x_1=1$ ($h_0=h_1=1$) es
+\[
+1\cdot f''(0)+2(2)f''(1)+1\cdot f''(2)=\frac61(2-1)+\frac61(0-1)=0\ \Rightarrow\ f''(1)=0.
+\]
+Todas las segundas derivadas son cero, así que cada tramo es lineal: $S(x)=x$ en $[0,2]$.
+
+b) Sujeto: las ecuaciones de los extremos son
+\[
+2f''_0+f''_1=6\left[\frac{1-0}{1}-1\right]=0,\qquad f''_1+2f''_2=6\left[1-\frac{2-1}{1}\right]=0,
+\]
+y la del nodo interior $f''_0+4f''_1+f''_2=0$. La única solución es $f''_0=f''_1=f''_2=0$, de modo que también $s(x)=x$.
+
+c) Si los datos están sobre una recta (y, en el sujeto, las pendientes dadas son las de esa recta), los dos trazadores son la misma recta: un trazador cúbico reproduce exactamente un polinomio de grado 1.
+\end{solution}
+}
+% 6. Burden 3.5 11
+\newcommand{\interpF}{%
+Un trazador cúbico natural $S$ en $[0,2]$ está definido por
+\[
+S(x)=\begin{cases}S_0(x)=1+2x-x^3, & 0\le x<1,\\ S_1(x)=2+b(x-1)+c(x-1)^2+d(x-1)^3, & 1\le x\le 2.\end{cases}
+\]
+Encuentre $b$, $c$ y $d$. Justifique cada condición que use.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 11 del conjunto 3.5, p. 162.}
+\begin{solution}
+Condiciones en $x=1$ (continuidad de $S$, $S'$ y $S''$) y condición natural en $x=2$:
+
+$S_0(1)=1+2-1=2=S_1(1)$: se cumple (por eso el término independiente de $S_1$ es 2).
+
+$S_0'(x)=2-3x^2\Rightarrow S_0'(1)=-1$; \ $S_1'(1)=b\ \Rightarrow\ \boxed{b=-1}$.
+
+$S_0''(x)=-6x\Rightarrow S_0''(1)=-6$; \ $S_1''(1)=2c\ \Rightarrow\ \boxed{c=-3}$.
+
+Natural: $S_1''(2)=2c+6d(2-1)=0\ \Rightarrow\ -6+6d=0\ \Rightarrow\ \boxed{d=1}$.
+
+Además $S_0''(0)=0$, como exige el trazador natural. Entonces $S_1(x)=2-(x-1)-3(x-1)^2+(x-1)^3$.
+\end{solution}
+}
+% 7. Chapra 18.5
+\newcommand{\interpG}{%
+Dados los datos
+\[\begin{array}{c|cccccc} x & 1.6 & 2 & 2.5 & 3.2 & 4 & 4.5\\ \hline f(x) & 2 & 8 & 14 & 15 & 8 & 2\end{array}\]
+a) Calcule $f(2.8)$ con polinomios de interpolación de Newton de grados 1 a 3. Elija la secuencia de puntos más apropiada para obtener la mayor exactitud posible.
+
+b) Estime el error de cada predicción con la fórmula $R_n\approx f[x_{n+1},x_n,\dots,x_0](x-x_0)(x-x_1)\cdots(x-x_n)$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.5, p. 408 (el inciso b se refiere a la ecuación 18.18).}
+\begin{solution}
+Se ordenan los puntos por cercanía a $x=2.8$: $2.5,\ 3.2,\ 2,\ 4,\ 1.6,\ 4.5$ (centrados alrededor del valor buscado).
+\[\begin{array}{rrrrrrrr}i & x_i & f(x_i) & \text{orden }1 & \text{orden }2 & \text{orden }3 & \text{orden }4 & \text{orden }5\\ \hline 0 & 2.5 & 14 & 1.42857 & -8.80952 & 1.0119 & 1.84772 & -0.48115\\ 1 & 3.2 & 15 & 5.83333 & -7.29167 & -0.65104 & 0.88542 & \\ 2 & 2 & 8 & 0 & -6.25 & 0.5 &  & \\ 3 & 4 & 8 & 2.5 & -5 &  &  & \\ 4 & 1.6 & 2 & 0 &  &  &  & \\ 5 & 4.5 & 2 &  &  &  &  & \end{array}\]
+\[
+f_n(2.8)=f_{n-1}(2.8)+b_n(2.8-x_0)\cdots(2.8-x_{n-1})
+\]
+\[
+\begin{array}{cccc}
+n & \text{Puntos} & f_n(2.8) & R_n\approx\text{término siguiente}\\ \hline
+1 & 2.5, 3.2 & 14.42857 & 1.05714\\ 2 & 2.5, 3.2, 2 & 15.48571 & -0.09714\\ 3 & 2.5, 3.2, 2, 4 & 15.38857 & 0.21286
+\end{array}
+\]
+Los errores estimados son pequeños y oscilan en signo; la mejor estimación es $f_3(2.8)\approx15.3886$, cuya incertidumbre ronda $\pm0.21$.
+\end{solution}
+}
+% 8. Chapra 18.6
+\newcommand{\interpH}{%
+Dados los datos
+\[\begin{array}{c|cccccc} x & 1 & 2 & 3 & 5 & 7 & 8\\ \hline f(x) & 3 & 6 & 19 & 99 & 291 & 444\end{array}\]
+calcule $f(4)$ con polinomios de interpolación de Newton de grados 1 a 4. Elija los puntos base para obtener buena exactitud. ¿Qué indican los resultados sobre el grado del polinomio que generó los datos?
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.6, p. 408.}
+\begin{solution}
+Puntos ordenados por cercanía a $x=4$: $3,\ 5,\ 2,\ 7,\ 1,\ 8$.
+\[\begin{array}{rrrrrrrr}i & x_i & f(x_i) & \text{orden }1 & \text{orden }2 & \text{orden }3 & \text{orden }4 & \text{orden }5\\ \hline 0 & 3 & 19 & 40 & 9 & 1 & 0 & 0\\ 1 & 5 & 99 & 31 & 13 & 1 & 0 & \\ 2 & 2 & 6 & 57 & 9 & 1 &  & \\ 3 & 7 & 291 & 48 & 15 &  &  & \\ 4 & 1 & 3 & 63 &  &  &  & \\ 5 & 8 & 444 &  &  &  &  & \end{array}\]
+\[
+\begin{array}{ccc}
+n & f_n(4) & \text{término siguiente}\\ \hline
+1 & 59 & -9\\ 2 & 50 & -2\\ 3 & 48 & 0\\ 4 & 48 & 0
+\end{array}
+\]
+Las diferencias divididas de tercer orden son todas iguales a 1 y las de cuarto y quinto orden son cero: los datos provienen de un polinomio cúbico (de hecho $f(x)=x^3-x^2-x+4$). Por eso $f_3(4)=f_4(4)=48$ es exacto.
+\end{solution}
+}
+% 9. Burden 3.1 5a, 7a
+\newcommand{\interpI}{%
+Se tienen los datos $f(8.1)=16.94410$, $f(8.3)=17.56492$, $f(8.6)=18.50515$ y $f(8.7)=18.82091$.
+
+a) Use polinomios de interpolación de Lagrange de grados uno, dos y tres, con los nodos más adecuados, para aproximar $f(8.4)$.
+
+b) Los datos se generaron con $f(x)=x\ln x$. Use la fórmula del error de interpolación,
+\[
+f(x)-P_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)\cdots(x-x_n),
+\]
+para hallar una cota del error en los casos $n=1$ y $n=2$, y compárela con el error real.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 5a y 7a del conjunto 3.1, p. 115.}
+\begin{solution}
+a) Grado 1 con $8.3$ y $8.6$ (encierran a $8.4$): $P_1(8.4)=17.87833$.
+
+Grado 2 con $8.3$, $8.6$ y $8.7$:
+\[\begin{aligned}L_0(8.4)&=\frac{(8.4-8.6)(8.4-8.7)}{(8.3-8.6)(8.3-8.7)}=0.5\\ L_1(8.4)&=\frac{(8.4-8.3)(8.4-8.7)}{(8.6-8.3)(8.6-8.7)}=1\\ L_2(8.4)&=\frac{(8.4-8.3)(8.4-8.6)}{(8.7-8.3)(8.7-8.6)}=-0.5\end{aligned}\]
+\[P_2(8.4)=17.56492(0.5)+18.50515(1)+18.82091((-0.5))=17.877155\]
+Grado 3 con los cuatro nodos: $P_3(8.4)=17.877143$.
+
+b) $f(8.4)=8.4\ln 8.4=17.877146$. Derivadas: $f''(x)=1/x$, $f'''(x)=-1/x^2$, decrecientes en valor absoluto, así que el máximo está en el nodo menor ($8.3$).
+
+$n=1$: $|E|\le\dfrac{1/8.3}{2}|(8.4-8.3)(8.4-8.6)|=0.001205$; error real $=0.001184$.
+
+$n=2$: $|E|\le\dfrac{1/8.3^2}{6}|(0.1)(-0.2)(-0.3)|=1.452\times10^{-5}$; error real $=8.671\times10^{-6}$.
+
+En los dos casos el error real es menor que la cota, como debe ser. Con $n=2$ el error es tan pequeño que queda al nivel del redondeo de los datos (5 decimales).
+\end{solution}
+}
+% 10. Chapra 18.13
+\newcommand{\interpJ}{%
+Desarrolle trazadores cuadráticos $f_i(x)=a_ix^2+b_ix+c_i$ para los cinco primeros puntos de la tabla
+\[\begin{array}{c|cccccc} x & 1.6 & 2 & 2.5 & 3.2 & 4 & 4.5\\ \hline f(x) & 2 & 8 & 14 & 15 & 8 & 2\end{array}\]
+y pronostique $f(3.4)$ y $f(2.2)$. Use la condición adicional $a_1=0$ (el primer tramo es una recta).
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.13, p. 409 (datos del problema 18.5, p. 408).}
+\begin{solution}
+Hay 4 intervalos y $3\cdot4=12$ incógnitas. Condiciones: 8 ecuaciones de paso por los extremos de cada tramo, 3 de continuidad de la primera derivada en los nodos interiores ($2a_{i}x_i+b_{i}=2a_{i+1}x_i+b_{i+1}$) y $a_1=0$. Resolviendo el sistema de $12\times12$:
+\[
+\begin{array}{cc|rrr}
+\text{Tramo} & \text{Intervalo} & a_i & b_i & c_i\\ \hline
+1 & [1.6,\,2] & 0 & 15 & -22\\ 2 & [2,\,2.5] & -6 & 39 & -46\\ 3 & [2.5,\,3.2] & -10.8163 & 63.0816 & -76.102\\ 4 & [3.2,\,4] & -3.2589 & 14.7143 & 1.2857
+\end{array}
+\]
+$f(3.4)$ está en el tramo 4: $f(3.4)=-3.2589(3.4)^2+14.7143(3.4)+1.2857=\boxed{13.6411}$.
+
+$f(2.2)$ está en el tramo 2: $f(2.2)=\boxed{10.76}$.
+
+Observación: con $a_1=0$ el primer tramo es una recta y los demás heredan esa pendiente; los trazadores cuadráticos pueden oscilar entre nodos, por eso en la práctica se prefieren los cúbicos.
+\end{solution}
+}
+% 11. Burden 3.5 3d, 5d
+\newcommand{\interpK}{%
+a) Construya el trazador cúbico natural para los datos
+\[\begin{array}{c|cccc}x & 0.1 & 0.2 & 0.3 & 0.4\\ \hline f(x) & -0.62049958 & -0.28398668 & 0.00660095 & 0.2484244\end{array}\]
+b) Los datos se generaron con $f(x)=x\cos x-2x^2+3x-1$. Use el trazador para aproximar $f(0.25)$ y $f'(0.25)$, y calcule los errores reales.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 3d y 5d del conjunto 3.5, p. 161.}
+\begin{solution}
+a) Trazador natural: $f''(0.1)=f''(0.4)=0$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(0.1, 0.1, 0.1)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}0.4 & 0.1\\ 0.1 & 0.4\end{bmatrix}\begin{bmatrix}f''(0.2)\\ f''(0.3)\end{bmatrix}=\begin{bmatrix}-2.75552\\ -2.92585\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(0.1)&=0 & f''(0.2)&=-5.39748 & f''(0.3)&=-5.96526\\ f''(0.4)&=0\end{aligned}\]
+
+En el tramo $[0.2,0.3]$ (ecuación 18.36 de Chapra):
+\[
+f_2(x)=-8.995793(0.3-x)^3-9.942097(x-0.2)^3-2.749909(0.3-x)+0.16543(x-0.2)
+\]
+b) $f_2(0.25)=-0.1315912$; exacto $f(0.25)=-0.1327719$; error $=0.00118$.
+
+Derivando el tramo: $f_2'(0.25)=2.908242$; exacto $f'(0.25)=\cos0.25-0.25\sin0.25-4(0.25)+3=2.907061$; error $=0.00118$.
+
+La derivada se aproxima peor que la función, lo cual es usual en interpolación.
+\end{solution}
+}
+% 12. Burden 3.5 12
+\newcommand{\interpL}{%
+Un trazador cúbico sujeto $s$ de una función $f$ está definido en $[1,3]$ por
+\[
+s(x)=\begin{cases}s_0(x)=3(x-1)+2(x-1)^2-(x-1)^3, & 1\le x<2,\\ s_1(x)=a+b(x-2)+c(x-2)^2+d(x-2)^3, & 2\le x\le 3.\end{cases}
+\]
+Si $f'(1)=f'(3)$, encuentre $a$, $b$, $c$ y $d$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 12 del conjunto 3.5, p. 162.}
+\begin{solution}
+En $x=2$: $s_0(2)=3+2-1=4\Rightarrow a=4$.
+
+$s_0'(x)=3+4(x-1)-3(x-1)^2\Rightarrow s_0'(2)=3+4-3=4\Rightarrow b=4$.
+
+$s_0''(x)=4-6(x-1)\Rightarrow s_0''(2)=-2=2c\Rightarrow c=-1$.
+
+Condición sujeta: $s'(1)=f'(1)$ y $s'(3)=f'(3)$, y como $f'(1)=f'(3)$, se exige $s_1'(3)=s_0'(1)=3$:
+\[
+s_1'(3)=b+2c(1)+3d(1)^2=4-2+3d=3\ \Rightarrow\ d=\tfrac13.
+\]
+\[
+\boxed{a=4,\quad b=4,\quad c=-1,\quad d=\tfrac13}
+\]
+\end{solution}
+}
+% 13. Chapra 18.14
+\newcommand{\interpM}{%
+Obtenga el trazador cúbico natural para los datos
+\[\begin{array}{c|cccccc} x & 1 & 2 & 3 & 5 & 7 & 8\\ \hline f(x) & 3 & 6 & 19 & 99 & 291 & 444\end{array}\]
+a) Pronostique $f(4)$ y $f(2.5)$. b) Verifique que los tramos vecinos $f_2$ y $f_3$ valen 19 en $x=3$. c) Compare con el valor del polinomio cúbico que generó los datos, $f(x)=x^3-x^2-x+4$, y explique la diferencia.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.14, p. 409 (datos del problema 18.6, p. 408).}
+\begin{solution}
+Trazador natural: $f''(1)=f''(8)=0$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(1, 1, 2, 2, 1)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}4 & 1 & 0 & 0\\ 1 & 6 & 2 & 0\\ 0 & 2 & 8 & 2\\ 0 & 0 & 2 & 6\end{bmatrix}\begin{bmatrix}f''(2)\\ f''(3)\\ f''(5)\\ f''(7)\end{bmatrix}=\begin{bmatrix}60\\ 162\\ 336\\ 342\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(1)&=0 & f''(2)&=10.84716 & f''(3)&=16.61135\\ f''(5)&=25.74236 & f''(7)&=48.41921 & f''(8)&=0\end{aligned}\]
+
+a) $f(4)$ está en $[3,5]$: $f_3(x)=1.38428(5-x)^3+2.1452(x-3)^3+3.96288(5-x)+40.91921(x-3)$, así que $f_3(4)=\boxed{48.4116}$.
+
+$f(2.5)$ está en $[2,3]$: $f_2(x)=1.80786(3-x)^3+2.76856(x-2)^3+4.19214(3-x)+16.23144(x-2)$, $f_2(2.5)=\boxed{10.7838}$.
+
+b) En $x=3$, en $f_2$ los términos con $(3-x)$ se anulan y queda $\left[\dfrac{19}{1}-\dfrac{f''(3)(1)}{6}\right](1)+\dfrac{f''(3)}{6}(1)^3=19$; en $f_3$ se anulan los términos con $(x-3)$ y queda $\dfrac{f''(3)}{12}(2)^3+\left[\dfrac{19}{2}-\dfrac{2f''(3)}{6}\right](2)=19$.
+
+c) Valores verdaderos: $f(4)=48$ y $f(2.5)=10.875$. El trazador natural no reproduce el cúbico porque impone $f''=0$ en los extremos, mientras que el polinomio tiene $f''(1)=4$ y $f''(8)=46$. El error es mayor cerca de los extremos.
+\end{solution}
+}
+% 14. Burden 3.5 7d, 9d
+\newcommand{\interpN}{%
+Construya el trazador cúbico sujeto para los datos
+\[\begin{array}{c|cccc}x & 0.1 & 0.2 & 0.3 & 0.4\\ \hline f(x) & -0.62049958 & -0.28398668 & 0.00660095 & 0.2484244\end{array}\]
+sabiendo que $f'(0.1)=3.58502082$ y $f'(0.4)=2.16529366$. Use el trazador para aproximar $f(0.25)$ y $f'(0.25)$, donde $f(x)=x\cos x-2x^2+3x-1$, calcule los errores reales y compárelos con los del trazador natural ($f(0.25)\approx-0.131591$, $f'(0.25)\approx2.90824$).
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 7d y 9d del conjunto 3.5, pp. 161--162.}
+\begin{solution}
+Trazador sujeto: $f'(0.1)=3.585021$ y $f'(0.4)=2.165294$. En los extremos se agregan $2h_0f''_0+h_0f''_1=6\left[\dfrac{f_1-f_0}{h_0}-f'_0\right]$ y $h_{n-1}f''_{n-1}+2h_{n-1}f''_n=6\left[f'_n-\dfrac{f_n-f_{n-1}}{h_{n-1}}\right]$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(0.1, 0.1, 0.1)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}0.2 & 0.1 & 0 & 0\\ 0.1 & 0.4 & 0.1 & 0\\ 0 & 0.1 & 0.4 & 0.1\\ 0 & 0 & 0.1 & 0.2\end{bmatrix}\begin{bmatrix}f''(0.1)\\ f''(0.2)\\ f''(0.3)\\ f''(0.4)\end{bmatrix}=\begin{bmatrix}-1.31935\\ -2.75552\\ -2.92585\\ -1.51765\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(0.1)&=-4.29968 & f''(0.2)&=-4.59415 & f''(0.3)&=-4.8789\\ f''(0.4)&=-5.14878\end{aligned}\]
+
+Tramo $[0.2,0.3]$: $f_2(x)=-7.65691(0.3-x)^3-8.131494(x-0.2)^3-2.763298(0.3-x)+0.147324(x-0.2)$.
+
+$f_2(0.25)=-0.1327722$ (error $3.19\times10^{-7}$); \ $f_2'(0.25)=2.907063$ (error $1.33\times10^{-6}$).
+
+Natural: errores $0.00118$ y $0.00118$. El trazador sujeto es más exacto porque usa la información correcta de la pendiente en los extremos; el natural impone $f''=0$, que no se cumple para esta función ($f''(0.1)=-4.299$).
+\end{solution}
+}
+% 15. Chapra 18.12
+\newcommand{\interpO}{%
+Use interpolación inversa para determinar el valor de $x$ que corresponde a $f(x)=0.85$, con los datos
+\[
+\begin{array}{c|cccccc} x & 0 & 1 & 2 & 3 & 4 & 5\\ \hline f(x) & 0 & 0.5 & 0.8 & 0.9 & 0.941176 & 0.961538\end{array}
+\]
+generados con $f(x)=x^2/(1+x^2)$.
+
+a) Determine analíticamente el valor correcto.
+
+b) Use interpolación cúbica de $x$ versus $y$.
+
+c) Use interpolación inversa con interpolación cuadrática y la fórmula cuadrática.
+
+d) Use interpolación inversa con interpolación cúbica y bisección.
+
+Para b) a d) calcule el error relativo porcentual verdadero.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.12, pp. 408--409.}
+\begin{solution}
+a) $\dfrac{x^2}{1+x^2}=0.85\Rightarrow x^2=\dfrac{0.85}{0.15}\Rightarrow x=\sqrt{5.6667}=2.380476$.
+
+b) Se intercambian los papeles: $x$ como función de $y$, con los 4 puntos más cercanos ($x=2,3,4,5$) y Lagrange en $y=0.85$: $x\approx2.67348$, \ $\varepsilon_t=12.31$~\%. Es poco exacto porque $x(y)$ crece muy rápido cerca de $y=1$ y un polinomio la aproxima mal.
+
+c) Parábola $f_2(x)=a x^2+bx+c$ por $x=2,3,4$: $f_2(x)=-0.029412x^2+0.247059x+(0.423529)$. Se resuelve $f_2(x)=0.85$:
+\[
+x=\frac{-b\pm\sqrt{b^2-4a(c-0.85)}}{2a}\ \Rightarrow\ x=2.428\ \text{o}\ x=5.972.
+\]
+La raíz en $[2,4]$ es $x=2.428$, \ $\varepsilon_t=2$~\%.
+
+d) Cúbica de $f$ versus $x$ por $x=2,3,4,5$ y bisección de $f_3(x)-0.85=0$ en $[2,3]$ (porque $f(2)=0.8<0.85<0.9=f(3)$): $x=2.40479$, \ $\varepsilon_t=1.02$~\%.
+
+La interpolación inversa (interpolar $f(x)$ y luego buscar la raíz) es mucho mejor que interpolar $x(y)$ directamente.
+\end{solution}
+}
+% 16. Burden 3.1 9
+\newcommand{\interpP}{%
+Sea $P_3(x)$ el polinomio de interpolación de los datos $(0,0)$, $(0.5,y)$, $(1,3)$ y $(2,2)$. El coeficiente de $x^3$ en $P_3(x)$ es $6$. Encuentre $y$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 9 del conjunto 3.1, p. 115.}
+\begin{solution}
+En la forma de Newton, $P_3(x)=b_0+b_1(x-x_0)+b_2(x-x_0)(x-x_1)+b_3(x-x_0)(x-x_1)(x-x_2)$; el coeficiente de $x^3$ es $b_3=f[x_0,x_1,x_2,x_3]$. Con $x_0=0$, $x_1=0.5$, $x_2=1$, $x_3=2$:
+\[
+f[0,0.5]=\frac{y-0}{0.5}=2y,\qquad f[0.5,1]=\frac{3-y}{0.5}=6-2y,\qquad f[1,2]=\frac{2-3}{1}=-1,
+\]
+\[
+f[0,0.5,1]=\frac{(6-2y)-2y}{1}=6-4y,\qquad f[0.5,1,2]=\frac{-1-(6-2y)}{1.5}=\frac{2y-7}{1.5},
+\]
+\[
+f[0,0.5,1,2]=\frac{\frac{2y-7}{1.5}-(6-4y)}{2}=6\ \Rightarrow\ \frac{2y-7}{1.5}=18-4y\ \Rightarrow\ 2y-7=27-6y\ \Rightarrow\ \boxed{y=4.25}.
+\]
+Comprobación: con $y=4.25$ se obtiene $P_3(x)=6x^3-20x^2+17x$.
+\end{solution}
+}
+% 17. Burden 3.5 15
+\newcommand{\interpQ}{%
+Construya un trazador cúbico natural para aproximar $f(x)=\cos\pi x$ con los valores de $f$ en $x=0,\ 0.25,\ 0.5,\ 0.75$ y $1$. Integre el trazador en $[0,1]$ y compare con $\int_0^1\cos\pi x\,dx=0$. Use las derivadas del trazador para aproximar $f'(0.5)$ y $f''(0.5)$, y compárelas con los valores reales.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 15 del conjunto 3.5, p. 162.}
+\begin{solution}
+Valores: $f=(1,\ 0.707107,\ 0,\ -0.707107,\ -1)$.
+
+Trazador natural: $f''(0)=f''(1)=0$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(0.25, 0.25, 0.25, 0.25)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}1 & 0.25 & 0\\ 0.25 & 1 & 0.25\\ 0 & 0.25 & 1\end{bmatrix}\begin{bmatrix}f''(0.25)\\ f''(0.5)\\ f''(0.75)\end{bmatrix}=\begin{bmatrix}-9.94113\\ 0\\ 9.94113\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(0)&=0 & f''(0.25)&=-9.94113 & f''(0.5)&=0\\ f''(0.75)&=9.94113 & f''(1)&=0\end{aligned}\]
+
+Escribiendo cada tramo como $S_j(x)=a_j+b_j(x-x_j)+c_j(x-x_j)^2+d_j(x-x_j)^3$ (con $c_j=f''_j/2$, $d_j=\dfrac{f''_{j+1}-f''_j}{6h}$, $b_j=\dfrac{f_{j+1}-f_j}{h}-\dfrac{h(2f''_j+f''_{j+1})}{6}$):
+\[
+\begin{array}{c|rrrr}
+j & a_j & b_j & c_j & d_j\\ \hline
+0 & 1 & -0.757359 & 0 & -6.627417\\ 1 & 0.707107 & -2 & -4.970563 & 6.627417\\ 2 & 0 & -3.242641 & 0 & 6.627417\\ 3 & -0.707107 & -2 & 4.970563 & -6.627417
+\end{array}
+\]
+Integral: $\displaystyle\int_0^1S\,dx=\sum_j\left(a_jh+\frac{b_jh^2}{2}+\frac{c_jh^3}{3}+\frac{d_jh^4}{4}\right)=0$, que coincide con el valor exacto 0 (por la simetría impar de los datos alrededor de $x=0.5$).
+
+Derivadas: $S'(0.5)=-3.24264$ frente a $f'(0.5)=-\pi=-3.14159$ (error $0.101$); \ $S''(0.5)=0$ frente a $f''(0.5)=-\pi^2\cos(\pi/2)=0$.
+\end{solution}
+}
+% 18. Chapra 18.17, 18.19
+\newcommand{\interpR}{%
+Escriba en Python una función que implemente la interpolación con el polinomio de Newton en diferencias divididas: debe construir la tabla de diferencias divididas y devolver las estimaciones de grados $0,1,\dots,n$ en un punto, junto con el error aproximado de cada una (el término que agrega el grado siguiente). Pruébela estimando $\log_{10}10$ con los datos $\log 8=0.9030900$, $\log 9=0.9542425$, $\log 11=1.0413927$ y $\log 12=1.0791812$, ordenados según su cercanía a $x=10$.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 18.17 y 18.19, p. 409 (fig. 18.7; datos del problema 18.1).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U4-interpolacion/codigo/U4-newton.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U4-interpolacion/codigo/U4-newton-salida.txt}
+Los errores aproximados disminuyen al subir el grado y siguen bien al error verdadero. El orden de los puntos (9, 11, 8, 12) hace que cada grado use los puntos más cercanos a $x=10$. Con puntos repetidos en $x$ la división de la tabla sería entre cero: la función supone abscisas distintas.
+\end{solution}
+}
+% 19. Chapra 18.22
+\newcommand{\interpS}{%
+Una aplicación útil de la interpolación de Lagrange es la \emph{búsqueda en tabla}. Escriba en Python una función que reciba los arreglos $x$, $f(x)$ de una tabla y un valor $x_i$; que busque el intervalo donde está $x_i$ y lo interpole con un polinomio cúbico de Lagrange cuyo intervalo central sea el de $x_i$. En el primer y en el último intervalo use un polinomio cuadrático. Si $x_i$ está fuera de la tabla, la función debe avisar con un mensaje de error. Pruébela con $f(x)=\ln x$ para $x=1,2,\dots,10$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.22, p. 409.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U4-interpolacion/codigo/U4-lagrange-tabla.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U4-interpolacion/codigo/U4-lagrange-tabla-salida.txt}
+El error es mayor en el primer intervalo: allí se usa una cuadrática y la curvatura de $\ln x$ es la más fuerte. La función no extrapola, porque fuera de la tabla el error del polinomio crece sin control.
+\end{solution}
+}
+% 20. Chapra 18.23, 18.24
+\newcommand{\interpT}{%
+Escriba en Python un programa para la interpolación con trazadores cúbicos naturales: una función que plantee el sistema tridiagonal de las segundas derivadas en los nodos y lo resuelva con el algoritmo de Thomas, y otra que evalúe el trazador en un punto. Pruébelo con el ejemplo 18.10 del libro ($x=3,\ 4.5,\ 7,\ 9$; $f=2.5,\ 1,\ 2.5,\ 0.5$; $f(5)\approx1.1029$) y úselo para pronosticar $f(2.25)$ con los datos de los problemas 18.5 y 18.6:
+\[\begin{array}{c|cccccc} x & 1.6 & 2 & 2.5 & 3.2 & 4 & 4.5\\ \hline f(x) & 2 & 8 & 14 & 15 & 8 & 2\end{array}\]\[\begin{array}{c|cccccc} x & 1 & 2 & 3 & 5 & 7 & 8\\ \hline f(x) & 3 & 6 & 19 & 99 & 291 & 444\end{array}\]
+Compare con \texttt{scipy.interpolate.CubicSpline} usando la condición natural.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 18.23 y 18.24, p. 409 (fig. 18.18; ejemplo 18.10).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U4-interpolacion/codigo/U4-trazador-cubico.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U4-interpolacion/codigo/U4-trazador-cubico-salida.txt}
+El sistema es tridiagonal porque cada segunda derivada solo se relaciona con las de sus vecinos; Thomas lo resuelve con un número de operaciones proporcional a $n$. Ojo: \texttt{CubicSpline} usa por defecto la condición \emph{not-a-knot}, no la natural; hay que indicar \texttt{bc\_type="natural"} para comparar.
+\end{solution}
+}
+% 21. Chapra 18.26
+\newcommand{\interpU}{%
+La función de Runge es $f(x)=\dfrac{1}{1+25x^2}$. Escriba un programa en Python que:
+
+a) evalúe la función en $[-1,1]$;
+
+b) construya el polinomio de interpolación de grado 4 con los puntos equiespaciados $x=-1,\ -0.5,\ 0,\ 0.5,\ 1$;
+
+c) estime $f(0.8)$ con polinomios de Newton de grados 1 a 4 a partir de esos cinco puntos;
+
+d) construya un trazador cúbico natural con los mismos cinco puntos;
+
+e) compare el error máximo en $[-1,1]$ del polinomio y del trazador, con 5 y con 11 puntos equiespaciados. Explique los resultados (grafíquelos si es posible).
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.26, p. 409.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U4-interpolacion/codigo/U4-runge.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U4-interpolacion/codigo/U4-runge-salida.txt}
+Las estimaciones de $f(0.8)$ empeoran al subir el grado (incluso dan valores negativos), aunque se usan más puntos. Con puntos equiespaciados, al subir el grado el polinomio oscila cada vez más cerca de los extremos (fenómeno de Runge): con 11 puntos su error máximo crece. El trazador usa polinomios cúbicos por tramos y su error disminuye al agregar puntos. Por eso, para muchos datos, se prefieren los trazadores (o nodos de Chebyshev si se necesita un solo polinomio).
+\end{solution}
+}
+% 22. Chapra 18.27
+\newcommand{\interpV}{%
+La función de gibas (\emph{humps}) que usa MATLAB para demostrar sus capacidades numéricas es
+\[
+f(x)=\frac{1}{(x-0.3)^2+0.01}+\frac{1}{(x-0.9)^2+0.04}-6 .
+\]
+Tiene regiones planas y escarpadas en un rango corto de $x$. Escriba un programa en Python que genere valores de la función a intervalos de $0.1$ entre $x=0$ y $1$, los ajuste con un trazador cúbico y compare el ajuste con la función exacta (error máximo y dónde ocurre). ¿Qué pasa si el paso se reduce a $0.05$?
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.27, p. 409.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U4-interpolacion/codigo/U4-gibas.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U4-interpolacion/codigo/U4-gibas-salida.txt}
+El mayor error está en el pico estrecho cerca de $x=0.3$: con paso $0.1$ solo hay un dato cerca de la cima y el trazador no captura su altura. Reducir el paso a la mitad baja mucho el error. En zonas de cambio rápido hacen falta más datos (o nodos no uniformes, concentrados donde la función cambia).
+\end{solution}
+}
+% 23. Chapra 18.28
+\newcommand{\interpW}{%
+Los datos siguientes dan la concentración de oxígeno disuelto $o$ a nivel del mar en agua dulce en función de la temperatura:
+\[
+\begin{array}{c|cccccc} T\ (^\circ\mathrm{C}) & 0 & 8 & 16 & 24 & 32 & 40\\ \hline
+o\ (\mathrm{mg/L}) & 14.621 & 11.843 & 9.870 & 8.418 & 7.305 & 6.413\end{array}
+\]
+Estime $o(27)$ con a) interpolación lineal, b) polinomio de interpolación de Newton y c) trazadores cúbicos naturales. El valor exacto es $7.986$ mg/L; calcule el error relativo de cada método.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.28, p. 409.}
+\begin{solution}
+a) Entre $24$ y $32$: $o(27)=8.418+\dfrac{7.305-8.418}{8}(3)=8.0006$; \ $\varepsilon_t=0.18$~\%.
+
+b) Puntos ordenados por cercanía a 27: $24,\ 32,\ 16,\ 40,\ 8,\ 0$.
+\[
+\begin{array}{ccc}
+n & f_n(27) & \varepsilon_t\ (\%)\\ \hline
+1 & 8.0006 & 0.183\\ 2 & 7.9609 & 0.314\\ 3 & 7.9672 & 0.235\\ 4 & 7.9686 & 0.217\\ 5 & 7.9682 & 0.222
+\end{array}
+\]
+A partir del grado 2 el resultado se estabiliza cerca de $7.967$.
+
+c) Trazador natural (paso constante $h=8$):
+Trazador natural: $f''(0)=f''(40)=0$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(8, 8, 8, 8, 8)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}32 & 8 & 0 & 0\\ 8 & 32 & 8 & 0\\ 0 & 8 & 32 & 8\\ 0 & 0 & 8 & 32\end{bmatrix}\begin{bmatrix}f''(8)\\ f''(16)\\ f''(24)\\ f''(32)\end{bmatrix}=\begin{bmatrix}0.60375\\ 0.39075\\ 0.25425\\ 0.16575\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(0)&=0 & f''(8)&=0.017225 & f''(16)&=0.006569\\ f''(24)&=0.005342 & f''(32)&=0.003844 & f''(40)&=0\end{aligned}\]
+$o(27)=f_4(27)=7.9657$; \ $\varepsilon_t=0.254$~\%.
+
+Newton (desde el grado 2) y el trazador coinciden entre sí (unos $7.966$ a $7.969$ mg/L) y quedan a cerca de 0.2~\% del valor indicado. La interpolación lineal resulta un poco más cercana a $7.986$, pero no porque sea mejor: como la curva es convexa, la cuerda sobrestima, y esa sobrestimación compensa casualmente la diferencia entre la tabla y el valor de referencia (que proviene de otra fuente o fórmula). Con datos tabulados con 4 cifras, los tres métodos son aceptables; los de mayor orden describen mejor la forma de la curva.
+\end{solution}
+}
+% 24. Chapra 18.25
+\newcommand{\interpX}{%
+Use la porción de la tabla de vapor para H$_2$O sobrecalentada a 200 MPa:
+\[
+\begin{array}{c|ccc} v\ (\mathrm{m^3/kg}) & 0.10377 & 0.11144 & 0.1254\\ \hline s\ (\mathrm{kJ/(kg\cdot K)}) & 6.4147 & 6.5453 & 6.7664\end{array}
+\]
+a) Encuentre la entropía $s$ correspondiente a $v=0.108\ \mathrm{m^3/kg}$ con interpolación lineal. b) Encuentre la misma entropía con interpolación cuadrática. c) Halle el volumen correspondiente a una entropía de $6.6$ con interpolación inversa.
+\Fuente{Chapra y Canale, 7.ª ed., problema 18.25, p. 409.}
+\begin{solution}
+a) $s(0.108)=6.4147+\dfrac{6.5453-6.4147}{0.11144-0.10377}(0.108-0.10377)=6.48673$ kJ/(kg$\cdot$K).
+
+b) Diferencias divididas:
+\[\begin{array}{rrrrr}i & x_i & f(x_i) & \text{orden }1 & \text{orden }2\\ \hline 0 & 0.10377 & 6.4147 & 17.027379 & -54.982456\\ 1 & 0.11144 & 6.5453 & 15.838109 & \\ 2 & 0.1254 & 6.7664 &  & \end{array}\]
+$f_2(0.108)=6.4147+17.0274(0.00423)+(-54.9825)(0.00423)(-0.00344)=6.48753$. La corrección cuadrática es pequeña ($0.0008$), así que la tabla es casi lineal en este rango.
+
+c) Se busca $v$ tal que $f_2(v)=6.6$, es decir, la raíz en $[0.11144,\,0.1254]$ de $f_2(v)-6.6=0$ (fórmula cuadrática con la parábola de b): $v\approx\boxed{0.11477\ \mathrm{m^3/kg}}$. (Con interpolación lineal inversa entre los dos últimos puntos se obtendría $0.11489$.)
+\end{solution}
+}
+% 25. Chapra 20.44
+\newcommand{\interpY}{%
+Las funciones de Bessel aparecen en el estudio de campos eléctricos y suelen estar tabuladas:
+\[
+\begin{array}{c|ccccc} x & 1.8 & 2 & 2.2 & 2.4 & 2.6\\ \hline J_1(x) & 0.5815 & 0.5767 & 0.556 & 0.5202 & 0.4708\end{array}
+\]
+Estime $J_1(2.1)$ a) con un polinomio de interpolación (Newton, grados 1 a 4) y b) con trazadores cúbicos naturales. El valor verdadero es $0.568292$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 20.44, p. 451.}
+\begin{solution}
+a) Puntos ordenados por cercanía a 2.1: $2,\ 2.2,\ 1.8,\ 2.4,\ 2.6$.
+\[
+\begin{array}{ccc}
+n & f_n(2.1) & \varepsilon_t\ (\%)\\ \hline
+1 & 0.56635 & 0.3417\\ 2 & 0.568338 & 0.008\\ 3 & 0.568288 & 0.0008\\ 4 & 0.568304 & 0.0021
+\end{array}
+\]
+b) Trazador natural ($h=0.2$):
+Trazador natural: $f''(1.8)=f''(2.6)=0$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(0.2, 0.2, 0.2, 0.2)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}0.8 & 0.2 & 0\\ 0.2 & 0.8 & 0.2\\ 0 & 0.2 & 0.8\end{bmatrix}\begin{bmatrix}f''(2)\\ f''(2.2)\\ f''(2.4)\end{bmatrix}=\begin{bmatrix}-0.477\\ -0.453\\ -0.408\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(1.8)&=0 & f''(2)&=-0.513482 & f''(2.2)&=-0.331071\\ f''(2.4)&=-0.427232 & f''(2.6)&=0\end{aligned}\]
+$J_1(2.1)\approx0.568461$; \ $\varepsilon_t=0.0298$~\%.
+
+Los dos métodos dan unas 4 cifras correctas; los datos solo tienen 4 cifras, así que no se puede esperar más exactitud.
+\end{solution}
+}
+% 26. Chapra 20.36
+\newcommand{\interpZ}{%
+Se mide la caída de voltaje $V$ en un resistor para varios valores de la corriente $i$:
+\[
+\begin{array}{c|ccccc} i & 0.25 & 0.75 & 1.25 & 1.5 & 2.0\\ \hline V & -0.45 & -0.6 & 0.70 & 1.88 & 6.0\end{array}
+\]
+Use interpolación polinomial de grados 1 a 4 para estimar la caída de voltaje en $i=1.15$. Interprete los resultados.
+\Fuente{Chapra y Canale, 7.ª ed., problema 20.36, p. 450.}
+\begin{solution}
+Con Newton y los puntos ordenados por cercanía a 1.15 ($1.25,\ 0.75,\ 1.5,\ 2.0,\ 0.25$):
+\[\begin{array}{rrrrrrr}i & x_i & f(x_i) & \text{orden }1 & \text{orden }2 & \text{orden }3 & \text{orden }4\\ \hline 0 & 1.25 & 0.7 & 2.6 & 2.8267 & 1.4933 & 0.8869\\ 1 & 0.75 & -0.6 & 3.3067 & 3.9467 & 0.6065 & \\ 2 & 1.5 & 1.88 & 8.24 & 3.6434 &  & \\ 3 & 2 & 6 & 3.6857 &  &  & \\ 4 & 0.25 & -0.45 &  &  &  & \end{array}\]
+\[
+\begin{array}{ccc}
+n & V_n(1.15) & \text{término siguiente}\\ \hline
+1 & 0.44 & -0.1131\\ 2 & 0.3269 & 0.0209\\ 3 & 0.3478 & -0.0106\\ 4 & 0.3373 & --
+\end{array}
+\]
+La estimación lineal ($0.44$) difiere bastante de las demás; desde el grado 2 los valores quedan entre $0.327$ y $0.348$ V y los términos agregados son pequeños. Se adopta $V(1.15)\approx0.34$ V. Si los datos tienen ruido de medición, una regresión (problema 20.37) sería más adecuada que forzar el polinomio por todos los puntos.
+\end{solution}
+}
+% 27. Chapra 20.41
+\newcommand{\interpAA}{%
+La ley de Ohm dice que la caída de voltaje en un resistor ideal es $V=iR$, pero los resistores reales no siempre la cumplen. En experimentos muy precisos se midió:
+\[
+\begin{array}{c|cccccc} i & -2 & -1 & -0.5 & 0.5 & 1 & 2\\ \hline V & -637 & -96.5 & -20.5 & 20.5 & 96.5 & 637\end{array}
+\]
+Como los datos son suaves y precisos, use interpolación con el polinomio de Newton para calcular $V$ en $i=0.10$. ¿Cuál es el grado del polinomio que generó los datos?
+\Fuente{Chapra y Canale, 7.ª ed., problema 20.41, p. 450.}
+\begin{solution}
+Puntos ordenados por cercanía a 0.10: $0.5,\ -0.5,\ 1,\ -1,\ 2,\ -2$.
+\[\begin{array}{rrrrrrrr}i & x_i & f(x_i) & \text{orden }1 & \text{orden }2 & \text{orden }3 & \text{orden }4 & \text{orden }5\\ \hline 0 & 0.5 & 20.5 & 41 & 74 & 74 & 0 & 0\\ 1 & -0.5 & -20.5 & 78 & -37 & 74 & 0 & \\ 2 & 1 & 96.5 & 96.5 & 148 & 74 &  & \\ 3 & -1 & -96.5 & 244.5 & -74 &  &  & \\ 4 & 2 & 637 & 318.5 &  &  &  & \\ 5 & -2 & -637 &  &  &  &  & \end{array}\]
+\[
+\begin{array}{cc}
+n & V_n(0.10)\\ \hline
+1 & 4.1\\ 2 & -13.66\\ 3 & 2.324\\ 4 & 2.324\\ 5 & 2.324
+\end{array}
+\]
+Las diferencias divididas de tercer orden son constantes (74) y las de cuarto y quinto orden son cero: los datos vienen de un polinomio de \textbf{grado 3}, $V=22.5\,i+74\,i^3$ (impar, como debe ser: invertir la corriente invierte el voltaje). Entonces $V(0.10)=22.5(0.1)+74(0.001)=\boxed{2.324\ \text{V}}$, que coincide con $f_3$, $f_4$ y $f_5$.
+\end{solution}
+}
+% 28. Burden 3.5 29
+\newcommand{\interpAB}{%
+Se cronometra un automóvil que viaja por una carretera recta en varios puntos. El tiempo está en segundos, la distancia en pies y la velocidad en pies por segundo:
+\[
+\begin{array}{c|ccccc} \text{Tiempo} & 0 & 3 & 5 & 8 & 13\\ \hline \text{Distancia} & 0 & 225 & 383 & 623 & 993\\ \text{Velocidad} & 75 & 77 & 80 & 74 & 72\end{array}
+\]
+a) Use un trazador cúbico sujeto (con las velocidades inicial y final como pendientes) para predecir la posición y la velocidad del auto en $t=10$ s.
+
+b) Use la derivada del trazador para determinar si el auto supera alguna vez el límite de 55 mi/h ($=80.67$ pies/s) y, si es así, en qué instante lo supera por primera vez.
+
+c) ¿Cuál es la velocidad máxima predicha?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 29 del conjunto 3.5, pp. 162--163.}
+\begin{solution}
+Trazador sujeto: $f'(0)=75$ y $f'(13)=72$. En los extremos se agregan $2h_0f''_0+h_0f''_1=6\left[\dfrac{f_1-f_0}{h_0}-f'_0\right]$ y $h_{n-1}f''_{n-1}+2h_{n-1}f''_n=6\left[f'_n-\dfrac{f_n-f_{n-1}}{h_{n-1}}\right]$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(3, 2, 3, 5)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}6 & 3 & 0 & 0 & 0\\ 3 & 10 & 2 & 0 & 0\\ 0 & 2 & 10 & 3 & 0\\ 0 & 0 & 3 & 16 & 5\\ 0 & 0 & 0 & 5 & 10\end{bmatrix}\begin{bmatrix}f''(0)\\ f''(3)\\ f''(5)\\ f''(8)\\ f''(13)\end{bmatrix}=\begin{bmatrix}0\\ 24\\ 6\\ -36\\ -12\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(0)&=-1.3186 & f''(3)&=2.6372 & f''(5)&=0.792\\ f''(8)&=-2.3982 & f''(13)&=-0.0009\end{aligned}\]
+
+a) $t=10$ está en $[8,13]$: $s(10)=774.8$ pies y $s'(10)=74.2$ pies/s.
+
+b) Al evaluar $s'(t)$ en todo el intervalo, la velocidad pasa de $80.67$ pies/s por primera vez en $t\approx5.49$ s (en el tramo $[5,8]$).
+
+c) La velocidad máxima predicha es $s'\approx80.7$ pies/s ($\approx55$ mi/h) en $t\approx5.74$ s: el auto supera el límite por muy poco.
+\end{solution}
+}
+% 29. Chapra 20.6
+\newcommand{\interpAC}{%
+Un tanque está estratificado térmicamente:
+\[
+\begin{array}{c|ccccccc} \text{Profundidad } z\ (\mathrm{m}) & 0 & 0.5 & 1.0 & 1.5 & 2.0 & 2.5 & 3.0\\ \hline T\ (^\circ\mathrm{C}) & 70 & 68 & 55 & 22 & 13 & 11 & 10\end{array}
+\]
+El tanque se idealiza como dos zonas separadas por un gradiente fuerte de temperatura, la termoclina, cuya profundidad es el punto de inflexión de la curva temperatura-profundidad ($d^2T/dz^2=0$). Allí el flujo de calor se calcula con la ley de Fourier, $J=-k\,\dfrac{dT}{dz}$. Use un trazador cúbico natural para determinar la profundidad de la termoclina y, con $k=0.02$ cal/(s$\cdot$cm$\cdot^\circ$C), calcule el flujo a través de esa interfaz.
+\Fuente{Chapra y Canale, 7.ª ed., problema 20.6, p. 445.}
+\begin{solution}
+Trazador natural: $f''(0)=f''(3)=0$.
+En cada nodo interior (ecuación 18.37 de Chapra):
+\[
+\begin{aligned}&(x_i-x_{i-1})f''_{i-1}+2(x_{i+1}-x_{i-1})f''_i+(x_{i+1}-x_i)f''_{i+1}\\&\qquad=\frac{6}{x_{i+1}-x_i}[f(x_{i+1})-f(x_i)]+\frac{6}{x_i-x_{i-1}}[f(x_{i-1})-f(x_i)]\end{aligned}
+\]
+Con $h_i=x_{i+1}-x_i=(0.5, 0.5, 0.5, 0.5, 0.5, 0.5)$ queda el sistema tridiagonal
+\[
+\begin{bmatrix}2 & 0.5 & 0 & 0 & 0\\ 0.5 & 2 & 0.5 & 0 & 0\\ 0 & 0.5 & 2 & 0.5 & 0\\ 0 & 0 & 0.5 & 2 & 0.5\\ 0 & 0 & 0 & 0.5 & 2\end{bmatrix}\begin{bmatrix}f''(0.5)\\ f''(1)\\ f''(1.5)\\ f''(2)\\ f''(2.5)\end{bmatrix}=\begin{bmatrix}-132\\ -240\\ 288\\ 84\\ 12\end{bmatrix}
+\]
+cuya solución, junto con las condiciones de los extremos, es
+\[
+\begin{aligned}f''(0)&=0 & f''(0.5)&=-26.0308 & f''(1)&=-159.8769\\ f''(1.5)&=185.5385 & f''(2)&=-6.2769 & f''(2.5)&=7.5692\\ f''(3)&=0\end{aligned}\]
+
+En cada tramo $f''$ es lineal, así que la inflexión está donde $f''$ cambia de signo: entre $z=1$ ($f''=-159.877$) y $z=1.5$ ($f''=185.538$). Interpolando linealmente:
+\[
+z_{\text{termo}}=1-\frac{-159.877(0.5)}{185.538-(-159.877)}=\boxed{1.231\ \mathrm{m}}
+\]
+Derivando el trazador en ese punto: $\dfrac{dT}{dz}=-73.32\ ^\circ\mathrm{C/m}=-0.7332\ ^\circ\mathrm{C/cm}$.
+\[
+J=-0.02(-0.7332)=\boxed{0.01466\ \mathrm{cal/(s\cdot cm^2)}}
+\]
+El flujo es positivo: el calor va hacia abajo, de la capa caliente a la fría. Ojo con las unidades: $k$ está en cm, así que el gradiente debe pasarse a °C/cm.
+\end{solution}
+}
