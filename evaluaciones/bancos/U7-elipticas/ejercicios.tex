@@ -1,0 +1,809 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U7/gen_elipticas.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Chapra PT8.1 clasificación
+\newcommand{\elA}{%
+Considere las ecuaciones diferenciales parciales
+\[
+\text{(i)}\ \frac{\partial^2u}{\partial x^2}+2xy\frac{\partial^2u}{\partial y^2}+u=1,\qquad
+\text{(ii)}\ \frac{\partial^3u}{\partial x^2\partial y}+x\frac{\partial^2u}{\partial y^2}+8u=5y,
+\]
+\[
+\text{(iii)}\ \left(\frac{\partial^2u}{\partial x^2}\right)^3+6\frac{\partial^3u}{\partial x\partial y^2}=x,\qquad
+\text{(iv)}\ \frac{\partial^2u}{\partial x^2}+xu\frac{\partial u}{\partial y}=x .
+\]
+a) Indique el orden de cada ecuación y si es lineal o no lineal. Justifique.
+
+b) La ecuación (i) es lineal de segundo orden y tiene la forma $A\,u_{xx}+B\,u_{xy}+C\,u_{yy}+D=0$. Calcule $B^2-4AC$ y determine en qué regiones del plano $xy$ es elíptica, parabólica o hiperbólica.
+
+c) Clasifique la ecuación de Laplace $T_{xx}+T_{yy}=0$, la ecuación de conducción del calor $\partial T/\partial t=k'\,\partial^2T/\partial x^2$ y la ecuación de onda $\partial^2y/\partial x^2=(1/c^2)\,\partial^2y/\partial t^2$, e indique qué tipo de problema de ingeniería describe cada una.
+\Fuente{Chapra y Canale, 7.ª ed., ecuaciones PT8.3 a PT8.7 (p. 657) y tabla PT8.1 (p. 658); el inciso b) se agregó.}
+\begin{solution}
+a) El orden es el de la derivada de mayor orden y una EDP es lineal si lo es en $u$ y en todas sus derivadas, con coeficientes que solo dependen de $x$ y $y$:
+\begin{itemize}[nosep]
+\item (i) segundo orden, lineal (el coeficiente $2xy$ depende solo de las variables independientes).
+\item (ii) tercer orden, lineal.
+\item (iii) tercer orden, no lineal: $u_{xx}$ aparece elevada al cubo.
+\item (iv) segundo orden, no lineal: el término $xu\,u_y$ multiplica la incógnita por su derivada.
+\end{itemize}
+b) $A=1$, $B=0$, $C=2xy$: \ $B^2-4AC=-8xy$.
+\begin{itemize}[nosep]
+\item Elíptica donde $xy>0$ (primer y tercer cuadrantes).
+\item Hiperbólica donde $xy<0$ (segundo y cuarto cuadrantes).
+\item Parabólica sobre los ejes ($x=0$ o $y=0$).
+\end{itemize}
+Como $C$ depende de $x$ y $y$, la categoría cambia con la posición, tal como advierte el libro (p. 658).
+
+c) Laplace: $A=C=1$, $B=0$, $B^2-4AC=-4<0$, elíptica (estado estacionario con dos dimensiones espaciales, por ejemplo la temperatura de una placa). Calor, con variables $(x,t)$: $A=k'$, $B=C=0$, $B^2-4AC=0$, parabólica (problemas de propagación que cambian en el tiempo, por ejemplo una barra que se calienta). Onda: $A=1$, $B=0$, $C=-1/c^2$, $B^2-4AC=4/c^2>0$, hiperbólica (vibraciones, por ejemplo una cuerda).
+\end{solution}
+}
+% 2. Burden 12.1 ej. 1
+\newcommand{\elB}{%
+Aproxime la solución de la ecuación de Poisson
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=4,\qquad 0<x<1,\quad 0<y<2,
+\]
+con $u(x,0)=x^2$, $u(x,2)=(x-2)^2$, $u(0,y)=y^2$ y $u(1,y)=(y-1)^2$. Use $h=k=\tfrac12$ y la ecuación en diferencias de cinco puntos
+\[
+4w_{i,j}-\left(w_{i+1,j}+w_{i-1,j}+w_{i,j+1}+w_{i,j-1}\right)=-h^2f(x_i,y_j).
+\]
+Compare con la solución exacta $u(x,y)=(x-y)^2$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1 del conjunto 12.1, p. 723.}
+\begin{solution}
+Con $h=k=0.5$ los nodos interiores son $(0.5,\,0.5)$, $(0.5,\,1)$ y $(0.5,\,1.5)$, es decir $w_{11}$, $w_{12}$ y $w_{13}$. El lado derecho es $-h^2f=-(0.25)(4)=-1$. Valores de borde que se necesitan: $u(0,0.5)=0.25$, $u(1,0.5)=0.25$, $u(0.5,0)=0.25$; $u(0,1)=1$, $u(1,1)=0$; $u(0,1.5)=2.25$, $u(1,1.5)=0.25$, $u(0.5,2)=2.25$.
+\[
+\begin{aligned}
+4w_{11}-w_{12}&=-1+0.25+0.25+0.25=-0.25\\
+-w_{11}+4w_{12}-w_{13}&=-1+1+0=0\\
+-w_{12}+4w_{13}&=-1+2.25+0.25+2.25=3.75
+\end{aligned}
+\]
+Solución: $w_{11}=0$, $w_{12}=0.25$, $w_{13}=1$, que coinciden exactamente con $u(0.5,0.5)=0$, $u(0.5,1)=0.25$ y $u(0.5,1.5)=1$.
+
+La aproximación es exacta porque el error de truncamiento de las diferencias centradas depende de $\partial^4u/\partial x^4$ y $\partial^4u/\partial y^4$, que son cero para un polinomio de segundo grado.
+\end{solution}
+}
+% 3. Chapra 29.2.1 sistema directo
+\newcommand{\elC}{%
+La placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) tiene el borde superior a 100~°C, el inferior a 0~°C, el izquierdo a 75~°C y el derecho a 50~°C. En cada nodo interior la ecuación de Laplace se aproxima por
+\[
+T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}-4T_{i,j}=0 .
+\]
+a) Escriba la ecuación de los nodos $(1,1)$, $(2,2)$ y $(3,3)$ pasando los valores de borde al lado derecho.
+
+b) Plantee el sistema de $9\times9$ en forma matricial (numere los nodos por filas, de abajo hacia arriba) y resuélvalo con su calculadora o con Python.
+
+c) Verifique que ninguna temperatura interior es mayor que la máxima del borde ni menor que la mínima.
+\Fuente{Chapra y Canale, 7.ª ed., sección 29.2.1, ecuaciones 29.8 a 29.10, pp. 665--666 (figura 29.4).}
+\begin{solution}
+a) $(1,1)$: \ $T_{21}+T_{01}+T_{12}+T_{10}-4T_{11}=0$ con $T_{01}=75$ y $T_{10}=0$: \ $4T_{11}-T_{21}-T_{12}=75$.
+
+$(2,2)$: no tiene vecinos en el borde: \ $4T_{22}-T_{12}-T_{32}-T_{21}-T_{23}=0$.
+
+$(3,3)$: $T_{43}=50$ y $T_{34}=100$: \ $4T_{33}-T_{23}-T_{32}=150$.
+
+b) Con el orden $T_{11},T_{21},T_{31},T_{12},T_{22},T_{32},T_{13},T_{23},T_{33}$ (ecuación 29.10 del libro):
+\[
+\begin{bmatrix}4 & -1 & 0 & -1 & 0 & 0 & 0 & 0 & 0\\ -1 & 4 & -1 & 0 & -1 & 0 & 0 & 0 & 0\\ 0 & -1 & 4 & 0 & 0 & -1 & 0 & 0 & 0\\ -1 & 0 & 0 & 4 & -1 & 0 & -1 & 0 & 0\\ 0 & -1 & 0 & -1 & 4 & -1 & 0 & -1 & 0\\ 0 & 0 & -1 & 0 & -1 & 4 & 0 & 0 & -1\\ 0 & 0 & 0 & -1 & 0 & 0 & 4 & -1 & 0\\ 0 & 0 & 0 & 0 & -1 & 0 & -1 & 4 & -1\\ 0 & 0 & 0 & 0 & 0 & -1 & 0 & -1 & 4\end{bmatrix}\{T\}=\begin{bmatrix}75\\ 0\\ 50\\ 75\\ 0\\ 50\\ 175\\ 100\\ 150\end{bmatrix}
+\]
+Solución:\[\begin{array}{c|ccc}
+j=3 & 78.5714 & 76.1161 & 69.6429\\
+j=2 & 63.1696 & 56.25 & 52.4554\\
+j=1 & 42.8571 & 33.2589 & 33.9286\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+c) Todas las temperaturas están entre 0 y 100~°C: cada nodo es el promedio de sus cuatro vecinos, de modo que los extremos están en el borde. Las temperaturas aumentan hacia la esquina superior izquierda (bordes de 100 y 75~°C). El método de Liebmann del ejemplo 29.1 del libro llega a valores muy cercanos ($T_{11}=43.00$, $T_{22}=56.11$, $T_{33}=69.71$), que difieren de estos en menos del 1~\%, porque se detuvo con $\varepsilon_s=1$~\%.
+\end{solution}
+}
+% 4. Chapra 29.2 primera iteración
+\newcommand{\elD}{%
+La placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) tiene ahora el borde superior a 120~°C, el izquierdo a 60~°C, el derecho a 50~°C y el inferior a 0~°C. Se resolverá con el método de Liebmann (Gauss-Seidel) con sobrerrelajación:
+\[
+T_{i,j}=\frac{T_{i+1,j}+T_{i-1,j}+T_{i,j+1}+T_{i,j-1}}{4}
+\]
+\[
+T_{i,j}^{\text{nuevo}}=\lambda\,T_{i,j}^{\text{nuevo}}+(1-\lambda)\,T_{i,j}^{\text{anterior}},\qquad \lambda=1.2 .
+\]
+a) Partiendo de todas las temperaturas interiores en cero, haga a mano la primera iteración: recorra los nodos por filas, de abajo hacia arriba y de izquierda a derecha, y use cada valor nuevo apenas lo calcule.
+
+b) Haga el cálculo de $T_{11}$ en la segunda iteración y su error relativo porcentual aproximado $(\varepsilon_a)_{11}$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.2, p. 676 (aquí se piden las dos primeras iteraciones; el problema completo está en otro ejercicio del banco).}
+\begin{solution}
+a) Primera iteración:
+\[\begin{aligned}T_{11}&=\frac{0+60+0+0}{4}=15\ \Rightarrow\ 1.2(15)-0.2(0)=18\\ T_{21}&=\frac{0+18+0+0}{4}=4.5\ \Rightarrow\ 1.2(4.5)-0.2(0)=5.4\\ T_{31}&=\frac{50+5.4+0+0}{4}=13.85\ \Rightarrow\ 1.2(13.85)-0.2(0)=16.62\\ T_{12}&=\frac{0+60+0+18}{4}=19.5\ \Rightarrow\ 1.2(19.5)-0.2(0)=23.4\\ T_{22}&=\frac{0+23.4+0+5.4}{4}=7.2\ \Rightarrow\ 1.2(7.2)-0.2(0)=8.64\\ T_{32}&=\frac{50+8.64+0+16.62}{4}=18.815\ \Rightarrow\ 1.2(18.815)-0.2(0)=22.578\\ T_{13}&=\frac{0+60+120+23.4}{4}=50.85\ \Rightarrow\ 1.2(50.85)-0.2(0)=61.02\\ T_{23}&=\frac{0+61.02+120+8.64}{4}=47.415\ \Rightarrow\ 1.2(47.415)-0.2(0)=56.898\\ T_{33}&=\frac{50+56.898+120+22.578}{4}=62.369\ \Rightarrow\ 1.2(62.369)-0.2(0)=74.8428\end{aligned}\]
+Todos los $\varepsilon_a$ de la primera iteración son 100~\%, porque los valores anteriores eran cero.
+
+b) $T_{11}=1.2\cdot\dfrac{5.4+60+23.4+0}{4}-0.2(18)=23.04$, \ $(\varepsilon_a)_{11}=\left|\dfrac{23.04-18}{23.04}\right|\times100=21.88$~\%.
+
+Como es mayor que 1~\%, hay que seguir iterando; el proceso termina en la iteración 6 (ver el problema completo).
+\end{solution}
+}
+% 5. Chapra ej. 29.3 flujos
+\newcommand{\elE}{%
+La placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) (bordes: superior 100~°C, izquierdo 75~°C, derecho 50~°C) tiene el borde inferior \emph{aislado}. Al resolverla se obtuvieron las temperaturas (°C)
+\[
+\begin{array}{c|ccc}
+j=3 & 83.41 & 82.63 & 74.26\\
+j=2 & 76.01 & 72.84 & 64.42\\
+j=1 & 72.81 & 68.31 & 60.57\\
+j=0\ (\text{aislado}) & 71.91 & 67.01 & 59.54\\ \hline
+ & i=1 & i=2 & i=3
+\end{array}
+\]
+La placa es de aluminio, $k'=0.49$ cal/(s$\cdot$cm$\cdot$°C). Con diferencias centradas,
+\[
+q_x=-k'\frac{T_{i+1,j}-T_{i-1,j}}{2\Delta x},\qquad q_y=-k'\frac{T_{i,j+1}-T_{i,j-1}}{2\Delta y},\qquad q_n=\sqrt{q_x^2+q_y^2},
+\]
+a) calcule $q_x$, $q_y$, $q_n$ y la dirección $\theta$ del flujo en los nodos $(1,1)$, $(2,2)$ y $(3,1)$;
+
+b) explique por qué $q_y=0$ en los nodos del borde inferior y calcule $q_x$ en el nodo $(2,0)$.
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 29.3, pp. 669--670 (temperaturas de la figura 29.8) y ecuaciones 29.14 a 29.18 con los parámetros del ejemplo 29.2, pp. 667--668.}
+\begin{solution}
+a) Con $\Delta x=\Delta y=10$ cm (los flujos en cal/(cm$^2\cdot$s)):
+\[\begin{aligned}\text{Nodo }(1,1):&\quad q_x=-0.49\,\frac{68.31-75}{2(10)}=0.1639,\quad q_y=-0.49\,\frac{76.01-71.91}{2(10)}=-0.1005\\ &\quad q_n=0.1922\ \text{cal/(cm}^2\cdot\text{s)},\quad \theta=328.5^\circ\\[4pt] \text{Nodo }(2,2):&\quad q_x=-0.49\,\frac{64.42-76.01}{2(10)}=0.284,\quad q_y=-0.49\,\frac{82.63-68.31}{2(10)}=-0.3508\\ &\quad q_n=0.4514\ \text{cal/(cm}^2\cdot\text{s)},\quad \theta=309^\circ\\[4pt] \text{Nodo }(3,1):&\quad q_x=-0.49\,\frac{50-68.31}{2(10)}=0.4486,\quad q_y=-0.49\,\frac{64.42-59.54}{2(10)}=-0.1196\\ &\quad q_n=0.4643\ \text{cal/(cm}^2\cdot\text{s)},\quad \theta=345.1^\circ\end{aligned}\]
+El ángulo se mide desde el eje $x$ positivo: $\theta=\tan^{-1}(q_y/q_x)$ si $q_x>0$ y se suma $180^\circ$ si $q_x<0$. Los flujos van hacia la derecha (hacia el borde de 50~°C) y apenas bajan: como el borde inferior no deja salir calor, el flujo corre casi paralelo a él.
+
+b) En un borde aislado $\partial T/\partial y=0$; con el nodo imaginario $T_{i,-1}=T_{i,1}$ la diferencia centrada da $q_y=0$. En $(2,0)$: $q_x=-0.49\,\dfrac{59.54-71.91}{20}=0.3031$ cal/(cm$^2\cdot$s), dirigido hacia la derecha.
+\end{solution}
+}
+% 6. Burden 12.1 ej. 2
+\newcommand{\elF}{%
+Aproxime la solución de la ecuación de Laplace
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0,\qquad 1<x<2,\quad 0<y<1,
+\]
+con $u(x,0)=2\ln x$, $u(x,1)=\ln(x^2+1)$, $u(1,y)=\ln(y^2+1)$ y $u(2,y)=\ln(y^2+4)$. Use $h=k=\tfrac13$ (cuatro nodos interiores), plantee el sistema de ecuaciones y resuélvalo. Compare con la solución exacta $u(x,y)=\ln(x^2+y^2)$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 2 del conjunto 12.1, p. 723.}
+\begin{solution}
+Nodos interiores: $x_1=4/3$, $x_2=5/3$; $y_1=1/3$, $y_2=2/3$. Valores de borde (6 decimales): $u(4/3,0)=0.575364$, $u(5/3,0)=1.021651$, $u(1,1/3)=0.105361$, $u(1,2/3)=0.367725$, $u(2,1/3)=1.413693$, $u(2,2/3)=1.491655$, $u(4/3,1)=1.021651$, $u(5/3,1)=1.329136$.
+
+Sistema ($4w_{ij}$ menos sus vecinos interiores igual a la suma de sus vecinos de borde), con el orden $w_{11},w_{21},w_{12},w_{22}$:
+\[
+\begin{bmatrix}4 & -1 & -1 & 0\\ -1 & 4 & 0 & -1\\ -1 & 0 & 4 & -1\\ 0 & -1 & -1 & 4\end{bmatrix}\begin{bmatrix}w_{11}\\ w_{21}\\ w_{12}\\ w_{22}\end{bmatrix}=\begin{bmatrix}0.680725\\ 2.435345\\ 1.389376\\ 2.820791\end{bmatrix}
+\]
+\[\begin{array}{rrrr}
+(x,y) & w & u\ \text{exacta} & |u-w|\\ \hline
+(4/3,1/3) & 0.634804 & 0.635989 & 0.00118\\
+(5/3,1/3) & 1.059992 & 1.060872 & 0.000879\\
+(4/3,2/3) & 0.7985 & 0.798508 & 7.37\times10^{-6}\\
+(5/3,2/3) & 1.169821 & 1.170071 & 0.00025\\
+\end{array}\]
+Los errores son del orden de $10^{-4}$: el esquema de cinco puntos es de segundo orden, y con solo cuatro nodos interiores ya da tres cifras correctas.
+\end{solution}
+}
+% 7. Chapra 29.2
+\newcommand{\elG}{%
+Use el método de Liebmann para calcular la temperatura de la placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm), con el borde superior a 120~°C, el izquierdo a 60~°C, el derecho a 50~°C y el inferior a 0~°C. Use un factor de sobrerrelajación $\lambda=1.2$, parta de cero en todos los nodos interiores e itere hasta que el error relativo porcentual aproximado de todos los nodos sea menor que $\varepsilon_s=1$~\%. Recorra los nodos por filas, de abajo hacia arriba.
+
+a) Muestre los resultados de la primera iteración y de la última, con el número de iteraciones.
+
+b) Compare con la solución directa del sistema de $9\times9$ y comente.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.2, p. 676.}
+\begin{solution}
+a) Primera iteración:\[\begin{array}{c|ccc}
+j=3 & 61.02 & 56.898 & 74.8428\\
+j=2 & 23.4 & 8.64 & 22.578\\
+j=1 & 18 & 5.4 & 16.62\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]Segunda iteración:\[\begin{array}{c|ccc}
+j=3 & 71.2044 & 79.9776 & 75.3913\\
+j=2 & 41.13 & 38.4768 & 51.222\\
+j=1 & 23.04 & 13.41 & 22.4724\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]El criterio se cumple en la iteración 6 (error máximo 0.688~\%):\[\begin{array}{c|ccc}
+j=3 & 80.7192 & 83.8443 & 77.1426\\
+j=2 & 59.0195 & 57.5173 & 54.7388\\
+j=1 & 37.8067 & 32.4163 & 34.2944\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+b) Solución directa (eliminación de Gauss):\[\begin{array}{c|ccc}
+j=3 & 80.7143 & 83.8393 & 77.1429\\
+j=2 & 59.0179 & 57.5 & 54.7321\\
+j=1 & 37.8571 & 32.4107 & 34.2857\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+La mayor diferencia es 0.05~°C: el criterio $\varepsilon_s=1$~\% controla el cambio entre iteraciones, no el error verdadero, pero aquí este también es menor que 1~\%. Frente al ejemplo 29.1 (borde superior a 100~°C e izquierdo a 75~°C), la placa está más caliente arriba y más fría a la izquierda, como se esperaba.
+\end{solution}
+}
+% 8. Chapra 29.3
+\newcommand{\elH}{%
+Con las temperaturas del problema anterior (placa de la figura 29.4 con el borde superior a 120~°C, el izquierdo a 60~°C, el derecho a 50~°C y el inferior a 0~°C, resuelta con Liebmann, $\lambda=1.2$ y $\varepsilon_s=1$~\%)
+\[\begin{array}{c|ccc}
+j=3 & 80.7192 & 83.8443 & 77.1426\\
+j=2 & 59.0195 & 57.5173 & 54.7388\\
+j=1 & 37.8067 & 32.4163 & 34.2944\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+calcule el flujo de calor en los nueve nodos interiores: $q_x$, $q_y$, $q_n$ y su dirección $\theta$. La placa mide $40\times40$ cm ($\Delta x=\Delta y=10$ cm) y es de aluminio, $k'=0.49$ cal/(s$\cdot$cm$\cdot$°C). Describa cómo fluye el calor en la placa.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.3, p. 676 (el libro remite a los parámetros del ejemplo 29.3; los de flujo, $k'=0.49$ y la placa de 40 cm, están en el ejemplo 29.2, p. 668).}
+\begin{solution}
+\[
+q_x=-k'\frac{T_{i+1,j}-T_{i-1,j}}{2\Delta x},\qquad q_y=-k'\frac{T_{i,j+1}-T_{i,j-1}}{2\Delta y},
+\]
+\[
+q_n=\sqrt{q_x^2+q_y^2},\qquad
+\theta=\tan^{-1}\frac{q_y}{q_x}\ (+180^\circ\ \text{si}\ q_x<0).
+\]
+Por ejemplo, en $(1,1)$: $q_x=-0.49\,\dfrac{32.4163-60}{20}=0.6758$, \ $q_y=-0.49\,\dfrac{59.0195-0}{20}=-1.446$.
+\[\begin{array}{rrrrr}
+\text{Nodo} & q_x & q_y & q_n & \theta\ (^\circ)\\ \hline
+(1,1) & 0.6758 & -1.446 & 1.5961 & 295\\
+(2,1) & 0.0861 & -1.4092 & 1.4118 & 273.5\\
+(3,1) & -0.4308 & -1.3411 & 1.4086 & 252.2\\
+(1,2) & 0.0608 & -1.0514 & 1.0531 & 273.3\\
+(2,2) & 0.1049 & -1.26 & 1.2643 & 274.8\\
+(3,2) & 0.1842 & -1.0498 & 1.0658 & 280\\
+(1,3) & -0.5842 & -1.494 & 1.6042 & 248.6\\
+(2,3) & 0.0876 & -1.5308 & 1.5333 & 273.3\\
+(3,3) & 0.8292 & -1.5989 & 1.8011 & 297.4\\
+\end{array}\]
+(flujos en cal/(cm$^2\cdot$s)). En todos los nodos $q_y<0$: el calor baja desde el borde superior (120~°C) hacia el inferior (0~°C), con $\theta$ cercano a $270^\circ$. Los flujos más intensos están junto a los bordes superior e inferior, donde los gradientes son mayores, y en la fila central el flujo es más débil. En las esquinas superiores el flujo se inclina hacia el borde más frío de los lados: hacia la izquierda en $(1,3)$ (borde de 60~°C) y hacia la derecha en $(3,3)$ (borde de 50~°C).
+\end{solution}
+}
+% 9. Chapra 29.1
+\newcommand{\elI}{%
+La placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) tiene ahora el borde superior a 150~°C, el derecho a 50~°C, el inferior a 0~°C y el borde izquierdo \emph{aislado} ($\partial T/\partial x=0$).
+
+a) Escriba la ecuación de un nodo $(0,j)$ del borde aislado usando un nodo imaginario $T_{-1,j}$. Tome las esquinas $T_{00}=0$ y $T_{04}=150$.
+
+b) Resuelva con el método de Liebmann, con $\lambda=1.2$ y $\varepsilon_s=1$~\%, partiendo de cero. Recorra cada fila de $i=0$ a $i=3$, de abajo hacia arriba.
+
+c) Compare con la solución directa del sistema y explique cómo cambia la distribución por el borde aislado.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.1, p. 676 (se fijaron las esquinas del borde aislado).}
+\begin{solution}
+a) La ecuación de Laplace en $(0,j)$ necesita $T_{-1,j}$. La derivada en el borde es cero: $\dfrac{T_{1,j}-T_{-1,j}}{2\Delta x}=0\Rightarrow T_{-1,j}=T_{1,j}$, y queda
+\[
+2T_{1,j}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0\qquad\Longrightarrow\qquad T_{0,j}=\frac{2T_{1,j}+T_{0,j+1}+T_{0,j-1}}{4}.
+\]
+Hay 12 incógnitas: los 9 nodos interiores y los 3 del borde izquierdo.
+
+b) Liebmann termina en la iteración 10 (error máximo 0.761~\%):\[\begin{array}{c|cccc}
+j=3 & 109.851 & 108.863 & 104.611 & 91.543\\
+j=2 & 71.754 & 70.979 & 68.026 & 61.552\\
+j=1 & 35.496 & 35.328 & 34.981 & 36.631\\
+\hline & i=0 & i=1 & i=2 & i=3
+\end{array}\]
+c) Solución directa:\[\begin{array}{c|cccc}
+j=3 & 109.966 & 108.936 & 104.65 & 91.558\\
+j=2 & 71.99 & 71.128 & 68.105 & 61.581\\
+j=1 & 35.739 & 35.482 & 35.062 & 36.661\\
+\hline & i=0 & i=1 & i=2 & i=3
+\end{array}\]
+Diferencia máxima: 0.243~°C. Las temperaturas del borde aislado ya no están fijas: quedan muy cerca de las de la columna vecina ($T_{0,j}\approx T_{1,j}$, porque la derivada es cero) y las isotermas llegan perpendiculares a ese borde. El calor entra por arriba (150~°C) y sale por abajo (0~°C) y por la derecha (50~°C); por el borde izquierdo no pasa calor.
+\end{solution}
+}
+% 10. Chapra ej. 29.4
+\newcommand{\elJ}{%
+En la placa de la figura 29.4 de Chapra y Canale ($3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) la esquina inferior izquierda es un arco circular (figura 29.9 del libro), de modo que el nodo $(1,1)$ está a una distancia $\alpha_1\Delta x$ del borde por la izquierda y $\beta_1\Delta y$ por abajo, con $\alpha_1=\beta_1=0.732$; los demás vecinos están a la distancia normal ($\alpha_2=\beta_2=1$). Los bordes están a 100~°C arriba, 75~°C a la izquierda, 50~°C a la derecha y 75~°C abajo (también sobre el arco). Para un nodo junto a una frontera irregular,
+\[
+\frac{2}{\Delta x^2}\left[\frac{T_{i-1,j}-T_{i,j}}{\alpha_1(\alpha_1+\alpha_2)}+\frac{T_{i+1,j}-T_{i,j}}{\alpha_2(\alpha_1+\alpha_2)}\right]
++\frac{2}{\Delta y^2}\left[\frac{T_{i,j-1}-T_{i,j}}{\beta_1(\beta_1+\beta_2)}+\frac{T_{i,j+1}-T_{i,j}}{\beta_2(\beta_1+\beta_2)}\right]=0 .
+\]
+a) Escriba la ecuación del nodo $(1,1)$ con coeficiente $-4$ en $T_{11}$.
+
+b) Plantee el sistema completo de $9\times9$, resuélvalo y compare con la placa con esquina recta.
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 29.4, pp. 671--672 (ecuación 29.24, p. 671; figura 29.9).}
+\begin{solution}
+a) $\dfrac1{\alpha_1(\alpha_1+\alpha_2)}=\dfrac1{0.732(1.732)}=0.788753$ y $\dfrac1{\alpha_2(\alpha_1+\alpha_2)}=\dfrac1{1.732}=0.577367$. Con $\Delta x=\Delta y$:
+\[
+0.788753(T_{01}-T_{11})+0.577367(T_{21}-T_{11})+0.788753(T_{10}-T_{11})+0.577367(T_{12}-T_{11})=0 .
+\]
+El coeficiente de $T_{11}$ es $-2(0.788753+0.577367)=-2.73224$; al multiplicar por $4/2.73224$:
+\[
+-4T_{11}+0.8453T_{21}+0.8453T_{12}=-1.1547T_{01}-1.1547T_{10},
+\]
+y con $T_{01}=T_{10}=75$, el lado derecho es $-173.21$.
+
+b) Los otros ocho nodos usan la ecuación de cinco puntos. Solución:\[\begin{array}{c|ccc}
+j=3 & 83.93 & 83.48 & 75\\
+j=2 & 77.23 & 75 & 66.52\\
+j=1 & 75 & 72.77 & 66.07\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+Coincide con el libro, con dos observaciones: el texto da $T_{12}=74.23$, pero la figura 29.10 muestra 77.23, que es el valor correcto; y el libro obtiene $T_{11}=74.98$ porque redondea los coeficientes a 0.845 y 1.1547 (con más cifras, $T_{11}=75$). El arco acerca el borde de 75~°C al nodo $(1,1)$, que por eso queda muy cerca de 75~°C. (En la matriz que imprime el libro, el último elemento de la diagonal aparece como $-4$; debe ser $4$.)
+\end{solution}
+}
+% 11. Burden 12.1 ej. 7
+\newcommand{\elK}{%
+Un cable coaxial tiene un conductor interior de sección cuadrada de 0.1 pulgadas de lado y un conductor exterior cuadrado de 0.5 pulgadas de lado, centrados. El potencial en la sección transversal entre ambos cumple la ecuación de Laplace; el conductor interior está a 0 V y el exterior a 110 V. Use una malla con $h=k=0.1$ pulgadas en la región $0\le x,y\le0.5$ (el conductor interior ocupa $0.2\le x,y\le0.3$).
+
+a) ¿Cuántos nodos tienen potencial desconocido? Use la simetría del problema para reducir el número de incógnitas.
+
+b) Plantee y resuelva las ecuaciones y dé el potencial en $(0.1,0.4)$, $(0.2,0.1)$ y $(0.4,0.2)$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 7 del conjunto 12.1, p. 724.}
+\begin{solution}
+a) La malla tiene $6\times6$ nodos; los del contorno exterior están a 110 V y los cuatro nodos $(0.2,0.2)$, $(0.2,0.3)$, $(0.3,0.2)$, $(0.3,0.3)$ pertenecen al conductor interior (0 V). Quedan $16-4=12$ incógnitas. Por la simetría respecto a las rectas $x=0.25$, $y=0.25$ y las diagonales, solo hay dos valores distintos:
+\begin{itemize}[nosep]
+\item $a$: los cuatro nodos de las esquinas del anillo, como $(0.1,0.1)$ y $(0.1,0.4)$;
+\item $b$: los ocho nodos vecinos del conductor interior, como $(0.2,0.1)$ y $(0.4,0.2)$.
+\end{itemize}
+b) Nodo $(0.1,0.1)$: sus vecinos son dos nodos del exterior (110 V) y dos nodos de tipo $b$: $4a=110+110+b+b$.
+
+Nodo $(0.2,0.1)$: sus vecinos son un nodo del exterior (abajo, 110 V), uno de tipo $a$ (a la izquierda), uno de tipo $b$ (a la derecha, $(0.3,0.1)$) y uno del conductor interior (arriba, 0 V): $4b=110+a+b+0$.
+\[
+\begin{aligned}4a-2b&=220\\ -a+3b&=110\end{aligned}\qquad\Longrightarrow\qquad a=88\ \text{V},\quad b=66\ \text{V}.
+\]
+Entonces $V(0.1,0.4)=88$ V, $V(0.2,0.1)=66$ V y $V(0.4,0.2)=66$ V, igual que la respuesta del libro. Resolver el sistema completo de 12 ecuaciones da los mismos valores.
+\end{solution}
+}
+% 12. Chapra ej. 29.3
+\newcommand{\elL}{%
+La placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) tiene el borde superior a 100~°C, el izquierdo a 75~°C, el derecho a 50~°C y el borde inferior \emph{aislado}.
+
+a) Deduzca la ecuación de un nodo $(i,0)$ del borde aislado con un nodo imaginario $T_{i,-1}$. Tome las esquinas inferiores iguales a los bordes laterales ($T_{00}=75$, $T_{40}=50$).
+
+b) Haga a mano la primera iteración del método de Liebmann con $\lambda=1.5$, partiendo de cero y recorriendo las filas de abajo hacia arriba ($j=0,1,2,3$).
+
+c) Continúe (con Python) hasta $\varepsilon_s=1$~\% y compare con la solución directa del sistema de $12\times12$.
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 29.3, pp. 669--670 (se agregó la solución con Liebmann).}
+\begin{solution}
+a) En $j=0$: $T_{i+1,0}+T_{i-1,0}+T_{i,1}+T_{i,-1}-4T_{i,0}=0$. Como $\partial T/\partial y=0$, $\dfrac{T_{i,1}-T_{i,-1}}{2\Delta y}=0\Rightarrow T_{i,-1}=T_{i,1}$:
+\[
+T_{i+1,0}+T_{i-1,0}+2T_{i,1}-4T_{i,0}=0 .
+\]
+b) Primera iteración (los valores nuevos se usan de inmediato):\[\begin{array}{c|ccc}
+j=3 & 81.6101 & 76.6937 & 100.07\\
+j=2 & 42.627 & 22.9065 & 40.1596\\
+j=1 & 38.6719 & 18.457 & 34.1858\\
+j=0 & 28.125 & 10.5469 & 22.7051\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+Por ejemplo, $T_{10}=1.5\cdot\dfrac{0+75+2(0)}{4}=28.125$ y $T_{20}=1.5\cdot\dfrac{0+28.125+0}{4}=10.5469$.
+
+c) Liebmann termina en la iteración 9 (error máximo 0.691~\%). Solución directa:\[\begin{array}{c|ccc}
+j=3 & 83.41 & 82.63 & 74.26\\
+j=2 & 76.02 & 72.84 & 64.42\\
+j=1 & 72.81 & 68.31 & 60.57\\
+j=0 & 71.91 & 67.01 & 59.54\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+Diferencia máxima con Liebmann: 0.287~°C. La placa queda más caliente que con el borde inferior a 0~°C, porque el calor ya no sale por abajo: todo el que entra por los bordes superior e izquierdo sale por el derecho.
+\end{solution}
+}
+% 13. Chapra 29.7
+\newcommand{\elM}{%
+La placa de la figura 29.4 de Chapra y Canale ($3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) tiene redondeadas \emph{dos} esquinas, la inferior izquierda y la superior derecha, con la misma forma que en el ejemplo 29.4: el nodo $(1,1)$ está a $0.732\,\Delta x$ del arco por la izquierda y por abajo, y el nodo $(3,3)$ está a $0.732\,\Delta x$ del arco por la derecha y por arriba. Todas las temperaturas de los bordes superior y derecho (incluido su arco) están fijas en 100~°C, y las de los bordes inferior e izquierdo (incluido su arco) en 50~°C. Use la ecuación para fronteras irregulares
+\[
+\frac{2}{\Delta x^2}\left[\frac{T_{i-1,j}-T_{i,j}}{\alpha_1(\alpha_1+\alpha_2)}+\frac{T_{i+1,j}-T_{i,j}}{\alpha_2(\alpha_1+\alpha_2)}\right]
++\frac{2}{\Delta y^2}\left[\frac{T_{i,j-1}-T_{i,j}}{\beta_1(\beta_1+\beta_2)}+\frac{T_{i,j+1}-T_{i,j}}{\beta_2(\beta_1+\beta_2)}\right]=0 .
+\]
+a) Escriba las ecuaciones de los nodos $(1,1)$ y $(3,3)$. ¿Qué valen $\alpha_1,\alpha_2,\beta_1,\beta_2$ en cada uno?
+
+b) Resuelva el sistema de $9\times9$.
+
+c) Use la simetría de la placa para verificar el resultado, y compare con la placa de esquinas rectas.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.7, p. 676 (ejemplo 29.4, pp. 671--672).}
+\begin{solution}
+a) Nodo $(1,1)$: $\alpha_1=\beta_1=0.732$ (lado del arco), $\alpha_2=\beta_2=1$. Nodo $(3,3)$: $\alpha_1=\beta_1=1$, $\alpha_2=\beta_2=0.732$. Con $\dfrac1{0.732(1.732)}=0.78875$ y $\dfrac1{1.732}=0.57737$, y multiplicando para que el coeficiente del nodo central sea $-4$:
+\[
+\begin{aligned}
+-4T_{11}+0.8453T_{21}+0.8453T_{12}&=-1.1547(T_{01}+T_{10})=-115.47\\
+0.8453T_{23}+0.8453T_{32}-4T_{33}&=-1.1547(T_{43}+T_{34})=-230.95
+\end{aligned}
+\]
+Los demás nodos usan la ecuación de cinco puntos.
+
+b)\[\begin{array}{c|ccc}
+j=3 & 75 & 86.023 & 94.093\\
+j=2 & 63.977 & 75 & 86.023\\
+j=1 & 55.907 & 63.977 & 75\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+c) Las condiciones son simétricas respecto a la diagonal principal (al intercambiar $x$ con $y$ se intercambian los bordes con el mismo valor), así que $T_{ij}=T_{ji}$. Además, al reflejar respecto a la otra diagonal y cambiar $T$ por $150-T$, el problema no cambia: $T_{ij}+T_{4-j,4-i}=150$, de donde $T_{22}=75$, $T_{11}+T_{33}=150$ y $T_{21}+T_{32}=150$. La solución cumple las dos propiedades.
+
+Con esquinas rectas:\[\begin{array}{c|ccc}
+j=3 & 75 & 85.714 & 92.857\\
+j=2 & 64.286 & 75 & 85.714\\
+j=1 & 57.143 & 64.286 & 75\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+Los arcos acercan el borde a los nodos $(1,1)$ y $(3,3)$, que se aproximan más a 50 y a 100~°C respectivamente.
+\end{solution}
+}
+% 14. Chapra 29.6
+\newcommand{\elN}{%
+La placa cuadrada de $40\times40$ cm de la figura 29.4 de Chapra y Canale (malla de $3\times3$ nodos interiores, $\Delta x=\Delta y=10$ cm) tiene el borde superior a 100~°C, el izquierdo a 75~°C y el derecho a 50~°C. En el borde inferior no se conoce la temperatura sino el flujo: sale calor hacia abajo con $q_y=-2$ cal/(cm$^2\cdot$s). La placa es de aluminio, $k'=0.49$ cal/(s$\cdot$cm$\cdot$°C).
+
+a) Con la ley de Fourier, $q_y=-k'\,\partial T/\partial y$, calcule $\partial T/\partial y$ en el borde inferior y deduzca la ecuación de un nodo $(i,0)$ con un nodo imaginario. Tome $T_{00}=75$ y $T_{40}=50$.
+
+b) Resuelva con el método de Liebmann ($\lambda=1.5$, $\varepsilon_s=1$~\%) y compare con la solución directa.
+
+c) Calcule el flujo en los nodos $(1,1)$, $(2,2)$ y $(3,3)$ y compruebe que en el borde inferior $q_y=-2$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.6, p. 676 (repetición de los ejemplos 29.1 y 29.3, pp. 666--670).}
+\begin{solution}
+a) $\dfrac{\partial T}{\partial y}=-\dfrac{q_y}{k'}=\dfrac{2}{0.49}=4.0816$~°C/cm. Con la diferencia centrada, $\dfrac{T_{i,1}-T_{i,-1}}{2\Delta y}=\dfrac{\partial T}{\partial y}$, así que $T_{i,-1}=T_{i,1}-2\Delta y\,\dfrac{\partial T}{\partial y}=T_{i,1}-81.6327$, y la ecuación del nodo es
+\[
+T_{i+1,0}+T_{i-1,0}+2T_{i,1}-2\Delta y\frac{\partial T}{\partial y}-4T_{i,0}=0\quad\Longrightarrow\quad
+T_{i,0}=\frac{T_{i+1,0}+T_{i-1,0}+2T_{i,1}-81.6327}{4}.
+\]
+b) Liebmann termina en la iteración 10 (error máximo 0.91~\%):\[\begin{array}{c|ccc}
+j=3 & 79.96 & 77.71 & 70.77\\
+j=2 & 67 & 60.27 & 55.28\\
+j=1 & 52.58 & 41 & 40.32\\
+j=0 & 27.14 & 10.56 & 14.83\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]Solución directa:\[\begin{array}{c|ccc}
+j=3 & 79.9 & 77.71 & 70.75\\
+j=2 & 66.9 & 60.2 & 55.3\\
+j=1 & 52.5 & 40.88 & 40.26\\
+j=0 & 27.23 & 10.56 & 14.86\\
+\hline & i=1 & i=2 & i=3
+\end{array}\]
+c) Flujos en cal/(cm$^2\cdot$s):\[\begin{array}{rrrrr}
+\text{Nodo} & q_x & q_y & q_n & \theta\ (^\circ)\\ \hline
+(1,1) & 0.8359 & -0.9719 & 1.2819 & 310.7\\
+(2,2) & 0.2841 & -0.9024 & 0.9461 & 287.5\\
+(3,3) & 0.679 & -1.095 & 1.2885 & 301.8\\
+\end{array}\]
+En el borde, con el nodo imaginario, $q_y=-k'\dfrac{T_{i,1}-T_{i,-1}}{2\Delta y}=-0.49\cdot4.0816=-2$ en los tres nodos, como se impuso. La placa queda más fría que con el borde aislado (ejemplo 29.3), porque ahora el calor sale también por abajo.
+\end{solution}
+}
+% 15. Burden 12.1 ej. 3b
+\newcommand{\elO}{%
+Aproxime la solución de
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=-\left[\cos(x+y)+\cos(x-y)\right],\qquad 0<x<\pi,\quad 0<y<\frac\pi2,
+\]
+con $u(0,y)=\cos y$, $u(\pi,y)=-\cos y$, $u(x,0)=\cos x$ y $u(x,\pi/2)=0$, usando $h=\pi/5$ en $x$ y $k=\pi/10$ en $y$.
+
+a) Como $h\neq k$, deduzca la ecuación en diferencias de un nodo interior a partir de las diferencias centradas de $u_{xx}$ y $u_{yy}$.
+
+b) Escriba la ecuación del nodo $(1,1)$ con números.
+
+c) Resuelva el sistema (16 incógnitas) con Python y compare con la solución exacta $u=\cos x\cos y$ en $(x_2,y_1)$, $(x_2,y_3)$, $(x_4,y_1)$ y $(x_4,y_3)$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3b del conjunto 12.1, p. 724 (ecuación 12.4, p. 717).}
+\begin{solution}
+a) Al sustituir las diferencias centradas y multiplicar por $h^2$:
+\[
+\frac{w_{i+1,j}-2w_{ij}+w_{i-1,j}}{h^2}+\frac{w_{i,j+1}-2w_{ij}+w_{i,j-1}}{k^2}=f_{ij},
+\]
+\[
+2\left[\left(\frac hk\right)^2+1\right]w_{ij}-(w_{i+1,j}+w_{i-1,j})-\left(\frac hk\right)^2(w_{i,j+1}+w_{i,j-1})=-h^2f_{ij}.
+\]
+Aquí $(h/k)^2=4$: \ $10w_{ij}-(w_{i+1,j}+w_{i-1,j})-4(w_{i,j+1}+w_{i,j-1})=-h^2f_{ij}$, con $h^2=0.394784$. Los vecinos en $y$ pesan cuatro veces más porque están más cerca.
+
+b) Nodo $(1,1)$, $(x,y)=(\pi/5,\pi/10)$: $f_{11}=-1.538842$; vecinos de borde $u(0,\pi/10)=0.951057$ y $u(\pi/5,0)=0.809017$:
+\[
+10w_{11}-w_{21}-4w_{12}=0.951057+4(0.809017)-(0.394784)(-1.538842)=4.794635.
+\]
+c)\[\begin{array}{rrrr}
+(i,j) & w_{ij} & u\ \text{exacta} & |u-w|\\ \hline
+(2,1) & 0.295185 & 0.293893 & 0.00129\\
+(2,3) & 0.183081 & 0.181636 & 0.00145\\
+(4,1) & -0.772195 & -0.769421 & 0.00277\\
+(4,3) & -0.478517 & -0.475528 & 0.00299\\
+\end{array}\]
+Los errores son del orden de $10^{-3}$, coherentes con un error $O(h^2+k^2)$ y $h=\pi/5\approx0.63$. El libro, con Gauss-Seidel y tolerancia $10^{-6}$, da $w_{21}=0.2951855$ (29 iteraciones); la solución directa difiere en menos de $10^{-6}$.
+\end{solution}
+}
+% 16. Burden 12.1 error de truncamiento
+\newcommand{\elP}{%
+Las diferencias centradas que forman la ecuación de cinco puntos son
+\[
+\frac{\partial^2u}{\partial x^2}(x_i,y_j)=\frac{u_{i+1,j}-2u_{ij}+u_{i-1,j}}{h^2}-\frac{h^2}{12}\frac{\partial^4u}{\partial x^4}(\xi_i,y_j),
+\]
+\[
+\frac{\partial^2u}{\partial y^2}(x_i,y_j)=\frac{u_{i,j+1}-2u_{ij}+u_{i,j-1}}{k^2}-\frac{k^2}{12}\frac{\partial^4u}{\partial y^4}(x_i,\eta_j).
+\]
+a) Escriba el error de truncamiento local del esquema para $\nabla^2u=f$ y explique por qué es $O(h^2+k^2)$.
+
+b) En los problemas con solución exacta $u=(x-y)^2$ y $u=xy$ el esquema reproduce la solución exacta en los nodos, sin importar $h$ y $k$. Explíquelo.
+
+c) Para $\nabla^2u=(x^2+y^2)e^{xy}$ en $0<x<2$, $0<y<1$, con $u=e^{xy}$ en el borde, la aproximación ya no es exacta. Resuelva con Python con $(h,k)=(0.2,\,0.1)$, $(0.1,\,0.05)$ y $(0.05,\,0.025)$ y calcule el error en $(0.8,\,0.3)$. ¿En qué factor disminuye el error cada vez que se dividen $h$ y $k$ entre 2?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ecuaciones 12.2 y 12.3, p. 716, y ejercicios 1 y 3 (a y c) del conjunto 12.1, pp. 723--724 (el inciso c se agregó).}
+\begin{solution}
+a) Al sustituir las fórmulas en $\nabla^2u=f$, la solución exacta cumple la ecuación en diferencias salvo por
+\[
+\tau_{ij}=-\frac{h^2}{12}\frac{\partial^4u}{\partial x^4}(\xi_i,y_j)-\frac{k^2}{12}\frac{\partial^4u}{\partial y^4}(x_i,\eta_j),
+\]
+que tiende a cero como $h^2+k^2$ si las cuartas derivadas están acotadas: el esquema es de segundo orden en cada dirección.
+
+b) Para $u=(x-y)^2$ y $u=xy$ las cuartas derivadas $u_{xxxx}$ y $u_{yyyy}$ son cero, así que $\tau_{ij}=0$: la solución exacta satisface exactamente las ecuaciones en diferencias y, como el sistema tiene solución única, $w_{ij}=u(x_i,y_j)$. Por eso las respuestas del libro para esos problemas solo difieren de la exacta por la tolerancia de Gauss-Seidel.
+
+c) Con la solución directa:
+\[
+\begin{array}{ccc}(h,k) & |u-w|\ \text{en}\ (0.8,0.3) & \text{cociente}\\ \hline
+(0.2,\,0.1) & 0.000204 & \\
+(0.1,\,0.05) & 5.24\times10^{-5} & 3.9\\
+(0.05,\,0.025) & 1.32\times10^{-5} & 3.97
+\end{array}
+\]
+El error se divide aproximadamente entre 4 cada vez que se dividen $h$ y $k$ entre 2: es el comportamiento $O(h^2+k^2)$. (El sistema pasa de 81 a 1521 incógnitas: mejorar la exactitud cuesta caro.)
+\end{solution}
+}
+% 17. Chapra 29.8
+\newcommand{\elQ}{%
+Una placa de aluminio de $40\times40$ cm ($k'=0.49$ cal/(s$\cdot$cm$\cdot$°C)) se discretiza con $\Delta x=\Delta y=10$ cm. Los bordes izquierdo e inferior están aislados. En el borde superior la temperatura sube linealmente de 0 a 100~°C de izquierda a derecha (0, 25, 50, 75 y 100~°C en $i=0,\dots,4$), y en el borde derecho sube de 0~°C abajo a 100~°C arriba (0, 25, 50, 75 y 100~°C en $j=0,\dots,4$).
+
+a) ¿Cuántas incógnitas hay? Escriba la ecuación de un nodo del borde izquierdo, de uno del borde inferior y de la esquina $(0,0)$, donde se cruzan los dos bordes aislados.
+
+b) Resuelva el sistema y dé las temperaturas.
+
+c) Calcule los flujos de calor en los nodos $(0,0)$, $(1,1)$, $(2,2)$, $(3,3)$, $(0,3)$ y $(3,0)$, y describa cómo circula el calor.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.8, p. 676 (figura P29.8; parámetros de los ejemplos 29.1 a 29.3).}
+\begin{solution}
+a) Son incógnitas los nodos con $i=0,\dots,3$ y $j=0,\dots,3$: 16. En un borde aislado el nodo imaginario es igual a su reflejo ($T_{-1,j}=T_{1,j}$, $T_{i,-1}=T_{i,1}$):
+\[
+\begin{aligned}
+\text{borde izquierdo }(0,j):&\quad 2T_{1,j}+T_{0,j+1}+T_{0,j-1}-4T_{0,j}=0\\
+\text{borde inferior }(i,0):&\quad T_{i+1,0}+T_{i-1,0}+2T_{i,1}-4T_{i,0}=0\\
+\text{esquina }(0,0):&\quad 2T_{1,0}+2T_{0,1}-4T_{00}=0
+\end{aligned}
+\]
+b)\[\begin{array}{c|cccc}
+j=3 & 23.897 & 32.169 & 45.588 & 60.294\\
+j=2 & 31.25 & 34.191 & 39.89 & 45.588\\
+j=1 & 32.721 & 33.456 & 34.191 & 32.169\\
+j=0 & 32.721 & 32.721 & 31.25 & 23.897\\
+\hline & i=0 & i=1 & i=2 & i=3
+\end{array}\]
+Las temperaturas son simétricas ($T_{ij}=T_{ji}$), porque las condiciones lo son respecto a la diagonal.
+
+c) Flujos en cal/(cm$^2\cdot$s) (en los bordes aislados se usa el nodo imaginario):\[\begin{array}{rrrrr}
+\text{Nodo} & q_x & q_y & q_n & \theta\ (^\circ)\\ \hline
+(0,0) & 0 & 0 & 0 & \text{--}\\
+(1,1) & -0.036 & -0.036 & 0.051 & 225\\
+(2,2) & -0.2792 & -0.2792 & 0.3949 & 225\\
+(3,3) & -0.7206 & -0.7206 & 1.0191 & 225\\
+(0,3) & 0 & 0.7656 & 0.7656 & 90\\
+(3,0) & 0.7656 & 0 & 0.7656 & 0\\
+\end{array}\]
+El calor entra por la parte caliente de los bordes superior y derecho (cerca de la esquina de 100~°C), recorre la placa y sale por la parte fría de esos mismos bordes (cerca de las esquinas de 0~°C). En los bordes aislados el flujo es paralelo al borde ($q_x=0$ en el izquierdo y $q_y=0$ en el inferior) y en la esquina $(0,0)$ es cero.
+\end{solution}
+}
+% 18. Chapra 29.13 y 29.14
+\newcommand{\elR}{%
+Escriba en Python un programa para el método de Liebmann en una placa rectangular con temperaturas fijas en los bordes (condiciones de Dirichlet) que calcule la temperatura y el flujo de calor ($q_x$, $q_y$, $q_n$ y $\theta$) en los nodos interiores. Debe recibir el factor de relajación $\lambda$ y la tolerancia $\varepsilon_s$, validar $1\le\lambda<2$ y detenerse con un mensaje si no converge.
+
+a) Pruébelo duplicando los ejemplos 29.1 y 29.2 de Chapra y Canale: placa de $40\times40$ cm con $3\times3$ nodos interiores, bordes a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha), $\lambda=1.5$, $\varepsilon_s=1$~\%, $k'=0.49$ cal/(s$\cdot$cm$\cdot$°C). El libro obtiene 9 iteraciones con error máximo de 0.71~\% y, en el nodo $(1,1)$, $q_x=1.022$, $q_y=-1.549$, $q_n=1.856$ y $\theta=-56.584^\circ$.
+
+b) Úselo para resolver el caso con el borde superior a 120~°C y el izquierdo a 60~°C, con $\lambda=1.2$, y calcule los flujos.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 29.13 y 29.14, p. 676 (ejemplos 29.1 y 29.2, pp. 666--668; problemas 29.2 y 29.3).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-elipticas/codigo/U7-liebmann.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-elipticas/codigo/U7-liebmann-salida.txt}
+a) El programa reproduce el ejemplo 29.1 (9 iteraciones, $T_{11}=43.00061$, $T_{33}=69.71050$) y el flujo del ejemplo 29.2. El ángulo sale como $303.42^\circ$, que es la misma dirección que $-56.58^\circ$ (\texttt{arctan2} devuelve el ángulo correcto en los cuatro cuadrantes, sin tener que sumar $180^\circ$ a mano cuando $q_x<0$). El libro da $q_n=1.856$ por redondear $q_x$ y $q_y$ antes de calcularlo.
+
+b) Con $\lambda=1.2$ se necesitan 6 iteraciones. La función \texttt{flujos} usa operaciones con arreglos: \texttt{T[2:, 1:-1] - T[:-2, 1:-1]} es $T_{i+1,j}-T_{i-1,j}$ para todos los nodos interiores a la vez.
+\end{solution}
+}
+% 19. Chapra 29.4, 29.5 y 29.15
+\newcommand{\elS}{%
+Repita el cálculo de la placa de $40\times40$ cm de la figura 29.4 de Chapra y Canale (bordes a 100~°C arriba, 0~°C abajo, 75~°C a la izquierda y 50~°C a la derecha) con 49 nodos interiores, es decir, con $\Delta x=\Delta y=5$ cm.
+
+a) Resuelva con el método de Liebmann ($\lambda=1.5$, $\varepsilon_s=1$~\%) y también armando y resolviendo el sistema lineal con Python. ¿Cuántas iteraciones se necesitan? ¿Qué tan lejos queda Liebmann de la solución directa?
+
+b) Compare las temperaturas en los puntos $x,y=10,20,30$ cm con las de la malla de 9 nodos.
+
+c) Repita con el borde inferior aislado (en este caso la fila $j=0$ también es incógnita).
+\Fuente{Chapra y Canale, 7.ª ed., problemas 29.4, 29.5 y 29.15, p. 676 (ejemplos 29.1 y 29.3).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-elipticas/codigo/U7-placa-49-nodos.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-elipticas/codigo/U7-placa-49-nodos-salida.txt}
+a) Con 49 nodos Liebmann necesita más iteraciones que con 9, y el criterio $\varepsilon_s=1$~\% lo detiene antes de llegar a la solución del sistema: con más nodos la información de los bordes tarda más iteraciones en propagarse hacia el centro, y un cambio pequeño entre iteraciones ya no garantiza un error pequeño. Conviene un $\varepsilon_s$ menor o, para mallas de este tamaño, la solución directa.
+
+b) En los puntos comunes, los resultados de las dos mallas difieren en algunas décimas de grado: la malla de 10 cm ya da una buena idea de la distribución, y la de 5 cm la corrige ligeramente (el error de discretización es $O(\Delta x^2)$, así que al dividir $\Delta x$ entre 2 se espera reducirlo a la cuarta parte).
+
+c) Con el borde inferior aislado la placa queda mucho más caliente; en $y=0$ las temperaturas ya no son cero, y los valores en los puntos comunes son cercanos a los del ejemplo 29.3 del libro (malla de 10 cm: 72.81, 68.31 y 60.57~°C en la fila de 10 cm).
+\end{solution}
+}
+% 20. Burden 12.1 ej. 3 (algoritmo 12.1)
+\newcommand{\elT}{%
+Programe en Python el algoritmo de diferencias finitas para la ecuación de Poisson $u_{xx}+u_{yy}=f(x,y)$ en un rectángulo $[a,b]\times[c,d]$ con $u=g$ en el borde, resolviendo el sistema con Gauss-Seidel: $n$ subintervalos en $x$ ($h=(b-a)/n$), $m$ en $y$ ($k=(d-c)/m$), y la ecuación de cada nodo despejada como
+\[
+w_{ij}=\frac{-h^2f_{ij}+w_{i+1,j}+w_{i-1,j}+\lambda\,(w_{i,j+1}+w_{i,j-1})}{2(1+\lambda)},\qquad \lambda=\frac{h^2}{k^2}.
+\]
+Recorra las filas de arriba hacia abajo y deténgase cuando el mayor cambio entre dos iteraciones sea menor o igual que $10^{-6}$. Úselo en los cuatro problemas y compare con la solución exacta:
+
+a) $\nabla^2u=0$ en $(0,1)^2$, $u=xy$ en el borde, $h=k=0.2$.
+
+b) $\nabla^2u=-[\cos(x+y)+\cos(x-y)]$ en $(0,\pi)\times(0,\pi/2)$, $u=\cos x\cos y$ en el borde, $h=\pi/5$, $k=\pi/10$.
+
+c) $\nabla^2u=(x^2+y^2)e^{xy}$ en $(0,2)\times(0,1)$, $u=e^{xy}$ en el borde, $h=0.2$, $k=0.1$.
+
+d) $\nabla^2u=x/y+y/x$ en $(1,2)^2$, $u=xy\ln(xy)$ en el borde, $h=k=0.1$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3 del conjunto 12.1, p. 724 (algoritmo 12.1, pp. 719--720; se fijó la tolerancia).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-elipticas/codigo/U7-poisson-burden.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-elipticas/codigo/U7-poisson-burden-salida.txt}
+Con la tolerancia $10^{-6}$ se obtienen exactamente los números de iteraciones (30, 29, 126 y 127) y los valores que da el libro en sus respuestas. En a) el error es solo el de la tolerancia de Gauss-Seidel, porque la solución $xy$ hace cero el error de truncamiento. En b), c) y d) el error es de discretización, $O(h^2+k^2)$: es mayor en b), donde $h=\pi/5$ es grande. Los casos c) y d) necesitan cuatro veces más iteraciones porque tienen 81 incógnitas en vez de 16: Gauss-Seidel converge más despacio cuanto más fina es la malla.
+\end{solution}
+}
+% 21. Burden 12.1 ej. 5 y 6 (SOR)
+\newcommand{\elU}{%
+Modifique el algoritmo de diferencias finitas para la ecuación de Poisson (Gauss-Seidel) de modo que use el método SOR,
+\[
+w_{ij}^{\text{nuevo}}=(1-\omega)\,w_{ij}^{\text{anterior}}+\omega\,z_{ij},
+\]
+donde $z_{ij}$ es el valor que daría Gauss-Seidel. Para el esquema de cinco puntos en un rectángulo con $n\times m$ subintervalos, el radio espectral de la matriz de Jacobi es $\rho_J=\dfrac{\cos(\pi/n)+\lambda\cos(\pi/m)}{1+\lambda}$, con $\lambda=h^2/k^2$, y el factor óptimo es
+\[
+\omega=\frac{2}{1+\sqrt{1-\rho_J^2}} .
+\]
+a) Aplique el método con el $\omega$ óptimo a los cuatro problemas del ejercicio anterior (a: $u=xy$; b: $u=\cos x\cos y$; c: $u=e^{xy}$; d: $u=xy\ln xy$), con tolerancia $10^{-6}$, y compare el número de iteraciones con el de Gauss-Seidel.
+
+b) En el problema c), compruebe que el $\omega$ de la fórmula es prácticamente el mejor, probando otros valores.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 5 y 6 del conjunto 12.1, p. 724 (fórmula del $\omega$ óptimo: teorema 7.26, p. 465).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-elipticas/codigo/U7-sor-optimo.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-elipticas/codigo/U7-sor-optimo-salida.txt}
+a) Con el $\omega$ óptimo el número de iteraciones baja a una fracción de las de Gauss-Seidel, y la ventaja crece con el tamaño de la malla (casos c y d, con 81 incógnitas). El teorema 7.26 de Burden se enuncia para matrices tridiagonales definidas positivas; la matriz de cinco puntos no es tridiagonal, pero tiene la misma propiedad que se usa en la demostración (es ``consistentemente ordenada''), y la fórmula sigue dando el valor óptimo, como confirma b).
+
+b) El número de iteraciones es mínimo cerca del $\omega$ de la fórmula y aumenta si $\omega$ se aleja hacia 1 (Gauss-Seidel) o hacia 2.
+\end{solution}
+}
+% 22. Chapra 29.19
+\newcommand{\elV}{%
+La ecuación de Poisson en tres dimensiones es
+\[
+\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}+\frac{\partial^2T}{\partial z^2}=f(x,y,z).
+\]
+a) Deduzca la ecuación en diferencias de un nodo interior con $\Delta x=\Delta y=\Delta z=h$ (molécula de siete puntos).
+
+b) Escriba un programa que calcule la distribución de temperatura dentro de un cubo unitario con $T=0$ en las seis caras y $f=-10$, con $h=1/6$. ¿Cuántas incógnitas hay? Dé la temperatura en el centro y en el plano $z=1/2$.
+
+c) Repita con $h=1/12$ y comente.
+\Fuente{Chapra y Canale, 7.ª ed., problema 29.19, p. 677 (el inciso c se agregó).}
+\begin{solution}
+a) Con diferencias centradas en cada dirección:
+\[
+T_{i+1,j,k}+T_{i-1,j,k}+T_{i,j+1,k}+T_{i,j-1,k}+T_{i,j,k+1}+T_{i,j,k-1}-6T_{i,j,k}=h^2f .
+\]
+b)\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-elipticas/codigo/U7-poisson-3d.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-elipticas/codigo/U7-poisson-3d-salida.txt}
+Con $h=1/6$ hay $5^3=125$ incógnitas. Como $f<0$ hay una fuente de calor uniforme y la temperatura es positiva, máxima en el centro y simétrica respecto a los tres planos medios. El programa arma la matriz completa; para mallas más finas conviene una matriz dispersa (\texttt{scipy.sparse}) o un método iterativo, porque con $h=1/12$ ya hay 1331 incógnitas.
+
+c) Con $h=1/12$ la temperatura del centro pasa de 0.53966 a 0.55627 (un cambio de 3~\%). Como el error es $O(h^2)$, al dividir $h$ entre 2 el error se divide aproximadamente entre 4; la extrapolación de Richardson, $(4T_{h/2}-T_h)/3=0.5618$, estima el valor límite, de modo que con $h=1/6$ el error es de unas 0.022 unidades.
+\end{solution}
+}
+% 23. Chapra 32.7
+\newcommand{\elW}{%
+Una placa cuadrada de 2 m de lado, simplemente apoyada en sus bordes, soporta una carga uniforme $q=33.6$ kN/m$^2$. Su deflexión $z$ cumple
+\[
+\frac{\partial^4z}{\partial x^4}+2\frac{\partial^4z}{\partial x^2\partial y^2}+\frac{\partial^4z}{\partial y^4}=\frac qD,\qquad D=\frac{E\,\Delta z^3}{12(1-\sigma^2)},
+\]
+con $E=2\times10^{11}$ Pa, espesor $\Delta z=10^{-2}$ m y razón de Poisson $\sigma=0.3$. Con $u=\nabla^2z$ el problema se reduce a dos ecuaciones de Poisson que se resuelven una tras otra: primero $\nabla^2u=q/D$ con $u=0$ en el borde, y luego $\nabla^2z=u$ con $z=0$ en el borde.
+
+a) Calcule $D$ y resuelva con $\Delta x=\Delta y=0.5$ m (9 nodos interiores). Compare con los resultados del libro: $u_{22}=-0.515$ y $z_{22}=0.118$ m.
+
+b) Repita con $\Delta x=\Delta y=0.4$ m.
+
+c) Compare la deflexión máxima con la de la solución analítica en serie (serie de Navier), que en el centro vale $z=0.1192$ m.
+\Fuente{Chapra y Canale, 7.ª ed., problema 32.7, p. 720 (sección 32.2, pp. 714--715; la serie de Navier se agregó como referencia).}
+\begin{solution}
+a) $D=\dfrac{(2\times10^{11})(10^{-2})^3}{12(1-0.09)}=18315$ N$\cdot$m (el libro: $1.832\times10^4$). Con $\Delta x=0.5$, la primera ecuación en cada nodo es $u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}-4u_{ij}=\Delta x^2\,q/D=0.4586$, y la segunda, $z_{i+1,j}+z_{i-1,j}+z_{i,j+1}+z_{i,j-1}-4z_{ij}=\Delta x^2u_{ij}$:
+\[
+u:\ \begin{array}{c|ccc}
+j=3 & -0.3153 & -0.4013 & -0.3153\\
+j=2 & -0.4013 & -0.516 & -0.4013\\
+j=1 & -0.3153 & -0.4013 & -0.3153\\
+\hline & i=1 & i=2 & i=3
+\end{array}\qquad
+z\ (\text{m}):\ \begin{array}{c|ccc}
+j=3 & 0.0627 & 0.086 & 0.0627\\
+j=2 & 0.086 & 0.1182 & 0.086\\
+j=1 & 0.0627 & 0.086 & 0.0627\\
+\hline & i=1 & i=2 & i=3
+\end{array}
+\]
+Coinciden con el libro ($u_{11}=-0.315$, $u_{21}=-0.401$, $u_{22}=-0.515$; $z_{11}=0.063$, $z_{21}=0.086$, $z_{22}=0.118$).
+
+b) Con $\Delta x=0.4$ hay $4\times4$ nodos interiores en $x,y=0.4,\,0.8,\,1.2,\,1.6$ m; el lado derecho de la primera ecuación es $0.16\,q/D=0.2935$:
+\[\begin{array}{c|cccc}
+j=4 & 0.0444 & 0.0691 & 0.0691 & 0.0444\\
+j=3 & 0.0691 & 0.1083 & 0.1083 & 0.0691\\
+j=2 & 0.0691 & 0.1083 & 0.1083 & 0.0691\\
+j=1 & 0.0444 & 0.0691 & 0.0691 & 0.0444\\
+\hline & i=1 & i=2 & i=3 & i=4
+\end{array}\]
+La malla no tiene nodo en el centro; la deflexión mayor está en los cuatro nodos centrales, $z(0.8,0.8)=0.1083$ m.
+
+c) La serie de Navier da $z(1,1)=0.1192$ m y $z(0.8,0.8)=0.1087$ m. Con $\Delta x=0.5$ el error en el centro es de 0.8~\%, y con $\Delta x=0.4$ el error en $(0.8,0.8)$ es de 0.4~\%: la malla fina es más exacta, como se espera de un método $O(\Delta x^2)$. (Las condiciones $z=0$ y $\nabla^2z=0$ en el borde corresponden a un apoyo simple, como indica la figura 32.4 del libro; el texto de la sección dice que también la pendiente es cero, lo que correspondería a un borde empotrado y no es lo que impone el método.)
+\end{solution}
+}
+% 24. Chapra 32.6
+\newcommand{\elX}{%
+El desplazamiento $z$ de una membrana cuadrada de 1 cm de lado, con tensión uniforme $T$ y presión uniforme $P$, cumple la ecuación de Poisson
+\[
+\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial y^2}=-\frac PT,
+\]
+con $P/T=0.6$ cm$^{-1}$ y $z=0$ en los cuatro bordes. Use $\Delta x=\Delta y=0.1$ cm.
+
+a) Escriba la ecuación en diferencias de un nodo interior. ¿Cuántas incógnitas hay?
+
+b) Resuelva con Python, dé el desplazamiento máximo y los valores de la fila $y=0.5$ cm, y describa cómo sería la gráfica de contorno.
+
+c) Compare el desplazamiento del centro con la solución en serie, que da $z(0.5,0.5)=0.0442$ cm.
+\Fuente{Chapra y Canale, 7.ª ed., problema 32.6, p. 720 (el inciso c se agregó).}
+\begin{solution}
+a) $z_{i+1,j}+z_{i-1,j}+z_{i,j+1}+z_{i,j-1}-4z_{ij}=-\Delta x^2\,\dfrac PT=-(0.01)(0.6)=-0.006$. Hay $9\times9=81$ incógnitas.
+
+b) El desplazamiento máximo está en el centro: $z(0.5,0.5)=0.04386$ cm. Fila $y=0.5$ cm ($x=0.1,\dots,0.9$):
+\[
+0.0173,\ 0.02959,\ 0.03773,\ 0.04236,\ 0.04386,\ 0.04236,\ 0.03773,\ 0.02959,\ 0.0173
+\]
+Las curvas de nivel son cerradas alrededor del centro: casi circulares cerca de él y cada vez más parecidas al cuadrado cerca del borde, donde $z=0$. La solución es simétrica respecto a las dos medianas y a las dos diagonales (en Python, \texttt{plt.contour(X, Y, Z)}).
+
+c) La diferencia con la solución en serie es de 0.78~\%: con 81 nodos el esquema de cinco puntos ya es muy exacto.
+\end{solution}
+}
+% 25. Burden 12.1 ej. 8
+\newcommand{\elY}{%
+Una placa rectangular de plata de $6\times5$ cm genera calor uniformemente a razón de $q=1.5$ cal/(cm$^3\cdot$s). Sea $x$ la distancia a lo largo del lado de 6 cm y $y$ a lo largo del de 5 cm, con el origen en una esquina. Los bordes se mantienen a
+\[
+u(x,0)=x(6-x),\quad u(x,5)=0,\quad 0\le x\le6;\qquad u(0,y)=y(5-y),\quad u(6,y)=0,\quad 0\le y\le5 .
+\]
+La temperatura de estado estacionario cumple la ecuación de Poisson
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=-\frac qK,
+\]
+con conductividad $K=1.04$ cal/(cm$\cdot$°C$\cdot$s). Aproxime $u(x,y)$ con $h=0.4$ y $k=1/3$.
+
+a) ¿Cuántas incógnitas hay? Escriba la ecuación de un nodo interior con $h\ne k$.
+
+b) Resuelva con Python y dé la temperatura en algunos puntos y la máxima.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 8 del conjunto 12.1, pp. 724--725.}
+\begin{solution}
+a) $n=6/0.4=15$ y $m=5/(1/3)=15$ subintervalos: $14\times14=196$ incógnitas. Con $(h/k)^2=1.44$:
+\[
+2(1.44+1)\,w_{ij}-(w_{i+1,j}+w_{i-1,j})-1.44\,(w_{i,j+1}+w_{i,j-1})=-h^2\left(-\frac qK\right),
+\]
+donde $-h^2(-q/K)=0.16\cdot1.5/1.04=0.230769$.
+b)\[\begin{array}{rr}
+(x,y) & u\\ \hline
+(2,\,1) & 7.7015\\
+(2,\,2) & 7.2023\\
+(4,\,2) & 5.9226\\
+(2,\,4) & 3.6307\\
+(4,\,4) & 2.8317\\
+(3.2,\,2.67) & 6.0354\\
+\end{array}\]
+La temperatura máxima entre los nodos interiores es 8.63~°C, en $(x,y)=(2.8,\,0.33)$, cerca de la esquina donde se unen los dos bordes calientes (en el borde, $u(x,0)$ llega a 9~°C y $u(0,y)$ a 6.25~°C). Para ver el efecto de la generación de calor, la misma placa sin fuente (ecuación de Laplace) da temperaturas menores en todo el interior; la diferencia máxima es de 3.094~°C, en $(x,y)=(3.2,\,2.67)$, cerca del centro de la placa, lejos de los bordes que fijan la temperatura.
+\end{solution}
+}
+% 26. Chapra 32.12
+\newcommand{\elZ}{%
+Use la ecuación de Poisson
+\[
+\frac{\partial^2V}{\partial x^2}+\frac{\partial^2V}{\partial y^2}=-\frac{\rho_v}{\varepsilon}
+\]
+para calcular el potencial eléctrico sobre una placa cuadrada unitaria ($1\times1$) con voltaje cero en los bordes y dos fuentes puntuales de carga: $\rho_v/\varepsilon=1$ en $(0.7,\,0.7)$ y $\rho_v/\varepsilon=-1$ en $(0.3,\,0.3)$. Use $\Delta x=\Delta y=0.1$ y modele cada carga como el valor de $\rho_v/\varepsilon$ en el nodo correspondiente (cero en los demás nodos).
+
+a) Escriba la ecuación de un nodo interior general y la de los dos nodos con carga.
+
+b) Resuelva y describa la distribución del potencial (máximo, mínimo y simetría).
+\Fuente{Chapra y Canale, 7.ª ed., problema 32.12, p. 721 (se fijó cómo representar las cargas puntuales en la malla).}
+\begin{solution}
+a) $V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1}-4V_{ij}=-\Delta x^2\,(\rho_v/\varepsilon)_{ij}$. En los nodos sin carga el lado derecho es cero; en $(0.7,0.7)$ es $-0.01$ y en $(0.3,0.3)$ es $+0.01$. Hay 81 incógnitas.
+
+b) Potencial en la diagonal $x=y$ ($0.1$ a $0.9$):
+\[
+-0.0003,\ -0.00129,\ -0.00449,\ -0.00127,\ 0,\ 0.00127,\ 0.00449,\ 0.00129,\ 0.0003
+\]
+El máximo, $V=0.00449$, está en la carga positiva $(0.7,0.7)$ y el mínimo, $-0.00449$, en la negativa $(0.3,0.3)$. La solución es antisimétrica respecto al centro: $V(x,y)=-V(1-x,1-y)$, de modo que $V=0$ en la otra diagonal ($x+y=1$), igual que en el borde. Lejos de las cargas el potencial es muy pequeño: el borde a cero ``absorbe'' su efecto. Las curvas de nivel son casi círculos alrededor de cada carga.
+\end{solution}
+}
+% 27. Chapra 32.4
+\newcommand{\elAA}{%
+Calcule la distribución de concentración en estado estacionario en un reactor rectangular de 30 m de largo ($x$) y 10 m de ancho ($y$). La EDP es
+\[
+D\left(\frac{\partial^2c}{\partial x^2}+\frac{\partial^2c}{\partial y^2}\right)-kc=0,
+\]
+con $D=0.5$ y $k=0.1$. En el borde izquierdo ($x=0$) hay una frontera abierta con $c=40$; en el tramo del borde inferior entre $x=20$ y $x=30$ entra el fluido con $c=100$; el resto del contorno son paredes, donde $\partial c/\partial n=0$. Use $\Delta x=\Delta y=2.5$ m.
+
+a) Escriba la ecuación de un nodo interior y la de un nodo de pared.
+
+b) Resuelva el sistema y describa cómo varía la concentración en el reactor.
+\Fuente{Chapra y Canale, 7.ª ed., problema 32.4, p. 720 (figura P32.4; se fijó la malla).}
+\begin{solution}
+a) Nodo interior: $D\,\dfrac{c_{i+1,j}+c_{i-1,j}+c_{i,j+1}+c_{i,j-1}-4c_{ij}}{\Delta x^2}-kc_{ij}=0$, es decir
+\[
+c_{ij}=\frac{c_{i+1,j}+c_{i-1,j}+c_{i,j+1}+c_{i,j-1}}{4+k\Delta x^2/D}=\frac{c_{i+1,j}+c_{i-1,j}+c_{i,j+1}+c_{i,j-1}}{5.25}.
+\]
+En una pared el nodo imaginario es el reflejo del vecino interior (derivada normal cero). Por ejemplo, en la pared superior ($j=4$): $c_{i,5}=c_{i,3}$, y la ecuación es $(c_{i+1,4}+c_{i-1,4}+2c_{i,3})/5.25$; en la esquina superior derecha se reflejan los dos vecinos. Hay 55 incógnitas (todos los nodos excepto los de $x=0$ y los del tramo de entrada).
+
+b) Concentraciones (fila superior arriba; se muestran las columnas pares, $i=0,2,\dots,12$, es decir $x=0,5,\dots,30$ m):
+\[\begin{array}{c|ccccccc}
+j=4 & 40 & 4.8 & 0.7 & 0.7 & 2 & 2.6 & 2.8\\
+j=3 & 40 & 4.8 & 0.7 & 1 & 3.3 & 4.4 & 4.5\\
+j=2 & 40 & 4.8 & 0.9 & 2.1 & 9.3 & 11.7 & 12\\
+j=1 & 40 & 4.8 & 1 & 4.3 & 29.5 & 34.2 & 34.4\\
+j=0 & 40 & 4.8 & 1.1 & 6.8 & 100 & 100 & 100\\
+\hline & i=0 & i=2 & i=4 & i=6 & i=8 & i=10 & i=12
+\end{array}\]
+La concentración es máxima junto a la entrada ($c=100$) y disminuye rápidamente al alejarse de ella, porque la sustancia se difunde y a la vez reacciona ($-kc$). Lo mismo ocurre desde la frontera abierta ($c=40$). La reacción es rápida frente a la difusión: la longitud característica $\sqrt{D/k}=\sqrt5\approx2.2$ m es mucho menor que el reactor, así que entre $x=10$ y $x=12.5$ m la concentración cae a 0.5--2.1: cada fuente solo influye en unos pocos metros. Con $\Delta x=2.5$ m la malla es gruesa para variaciones tan rápidas; conviene repetir con una malla más fina.
+\end{solution}
+}
