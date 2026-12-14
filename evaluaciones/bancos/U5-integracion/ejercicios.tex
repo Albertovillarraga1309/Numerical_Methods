@@ -1,0 +1,624 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U5/gen_integracion.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Chapra 21.1
+\newcommand{\integA}{%
+Evalúe la integral
+\[
+\int_0^{\pi/2}(6+3\cos x)\,dx
+\]
+a) en forma analítica; b) con una sola aplicación de la regla del trapecio; c) con la regla del trapecio de aplicación múltiple, con $n=2$ y $n=4$; d) con una sola aplicación de la regla de Simpson 1/3, y e) con la regla de Simpson 1/3 de aplicación múltiple, con $n=4$. Para los incisos b) a e) determine el error relativo porcentual verdadero con base en el resultado del inciso a).
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.1, p. 491 (sin los incisos de Simpson 3/8).}
+\begin{solution}
+a) $\displaystyle\int_0^{\pi/2}(6+3\cos x)\,dx=\big[6x+3\sin x\big]_0^{\pi/2}=3\pi+3=12.424778$.
+
+Valores de la función con $h=\pi/8$ (sirven para todos los incisos): $f(0)=9$, $f(0.392699)=8.771639$, $f(0.785398)=8.12132$, $f(1.178097)=7.14805$, $f(1.570796)=6$.
+
+b) $I=\dfrac{\pi/2}{2}\big[f(0)+f(\pi/2)\big]=\dfrac{\pi}{4}(9+6)=11.780972$.
+
+c) Trapecio múltiple, $I\approx\frac{h}{2}\Big[f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)\Big]$: con $n=2$ ($h=\pi/4$) y $n=4$ ($h=\pi/8$).
+
+d) $I=\dfrac{h}{3}\big[f(0)+4f(\pi/4)+f(\pi/2)\big]$ con $h=\pi/4$.
+
+e) Simpson 1/3 múltiple con $n=4$, $I\approx\frac{h}{3}\Big[f(x_0)+4\sum_{i\ \text{impar}}f(x_i)+2\sum_{i\ \text{par}}f(x_i)+f(x_n)\Big]$.
+\[\begin{array}{lrr}\text{Método} & I & \varepsilon_t\ (\%)\\ \hline \text{Trapecio, $n=1$} & 11.780972 & 5.1816\\ \text{Trapecio, $n=2$} & 12.268956 & 1.2541\\ \text{Trapecio, $n=4$} & 12.386125 & 0.3111\\ \text{Simpson 1/3, $n=2$} & 12.431618 & 0.055\\ \text{Simpson 1/3, $n=4$} & 12.425182 & 0.0032\end{array}\]
+El error del trapecio baja a la cuarta parte cada vez que se duplica $n$ (es $O(h^2)$). Simpson 1/3 es mucho más exacta con el mismo número de evaluaciones.
+\end{solution}
+}
+% 2. Burden 4.3 1a 1d 3 5 7
+\newcommand{\integB}{%
+Aproxime las integrales
+\[
+\text{a) }\int_{0.5}^{1}x^4\,dx\qquad\qquad \text{b) }\int_0^1x^2e^{-x}\,dx
+\]
+con una sola aplicación de la regla del trapecio y con una sola aplicación de la regla de Simpson 1/3. Para cada aproximación, encuentre una cota del error con la fórmula del error de truncamiento y compárela con el error real.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 1a, 1d, 3, 5 y 7 del conjunto 4.3, p. 202.}
+\begin{solution}
+Errores de truncamiento: trapecio $E=-\dfrac{(b-a)^3}{12}f''(\xi)$; Simpson 1/3 $E=-\dfrac{(b-a)^5}{2880}f^{(4)}(\xi)$.
+
+a) Exacta: $\dfrac{1-0.5^5}{5}=0.19375$.
+Trapecio: $\dfrac{0.5}{2}(0.0625+1)=0.265625$, error real $0.071875$. Como $f''=12x^2\le12$: cota $\dfrac{0.5^3}{12}(12)=0.125$.
+Simpson ($h=0.25$): $\dfrac{0.25}{3}\big[0.0625+4(0.31640625)+1\big]=0.19401$, error real $0.00026$. Como $f^{(4)}=24$ es constante, la cota $\dfrac{0.5^5}{2880}(24)=0.00026$ coincide con el error real.
+
+b) Exacta: $\big[-e^{-x}(x^2+2x+2)\big]_0^1=2-5/e=0.160603$.
+Trapecio: $\dfrac12\big[0+e^{-1}\big]=0.18394$, error real $0.023337$. $f''(x)=e^{-x}(x^2-4x+2)$, $\max|f''|=2$ en $x=0$: cota $\dfrac{1}{12}(2)=0.166667$.
+Simpson ($h=0.5$): $\dfrac{0.5}{3}\big[0+4(0.151633)+0.367879\big]=0.162402$, error real $0.001799$. $f^{(4)}(x)=e^{-x}(x^2-8x+12)$, $\max|f^{(4)}|=12$: cota $\dfrac{1}{2880}(12)=0.004167$.
+
+En los cuatro casos el error real es menor o igual que la cota.
+\end{solution}
+}
+% 3. Burden 4.3 13 y 4.4 9
+\newcommand{\integC}{%
+a) La regla del trapecio aplicada a $\int_0^2f(x)\,dx$ da el valor 4 y la regla de Simpson 1/3 da el valor 2. ¿Cuánto vale $f(1)$?
+
+b) Suponga que $f(0)=1$, $f(0.5)=2.5$, $f(1)=2$ y $f(0.25)=f(0.75)=\alpha$. Encuentre $\alpha$ si la regla del trapecio de aplicación múltiple con $n=4$ da el valor $1.75$ para $\int_0^1f(x)\,dx$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 13 del conjunto 4.3, p. 202, y ejercicio 9 del conjunto 4.4, p. 210.}
+\begin{solution}
+a) Trapecio con un segmento ($b-a=2$): $\dfrac{2}{2}\big[f(0)+f(2)\big]=4\Rightarrow f(0)+f(2)=4$.
+Simpson 1/3 ($h=1$): $\dfrac{1}{3}\big[f(0)+4f(1)+f(2)\big]=2\Rightarrow 4+4f(1)=6\Rightarrow \boxed{f(1)=0.5}$.
+
+b) Con $h=0.25$:
+\[
+\frac{0.25}{2}\big[f(0)+2f(0.25)+2f(0.5)+2f(0.75)+f(1)\big]=0.125\big[1+2\alpha+5+2\alpha+2\big]
+\]
+\[
+0.125(8+4\alpha)=1.75 .
+\]
+Entonces $8+4\alpha=14$ y $\boxed{\alpha=1.5}$.
+\end{solution}
+}
+% 4. Chapra 21.10
+\newcommand{\integD}{%
+Evalúe la integral de los datos tabulados a continuación con a) la regla del trapecio de aplicación múltiple y b) las reglas de Simpson (1/3 y 3/8 combinadas, porque el número de segmentos es impar):
+\[\begin{array}{c|cccccc}x & 0 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5\\ \hline f(x) & 1 & 8 & 4 & 3.5 & 5 & 1\end{array}\]
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.10, p. 492.}
+\begin{solution}
+Hay $n=5$ segmentos de ancho $h=0.1$.
+
+a) $I\approx\frac{h}{2}\Big[f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)\Big]$:
+\[
+I=\frac{0.1}{2}\big[1+2(8+4+3.5+5)+1\big]=0.05(43)=2.15
+\]
+b) Como $n$ es impar, se usa Simpson 1/3 en los dos primeros segmentos y Simpson 3/8 en los tres últimos:
+\[
+I_{1/3}=\frac{0.1}{3}\big[1+4(8)+4\big]=1.233333,\qquad I_{3/8}=\frac{3(0.1)}{8}\big[4+3(3.5)+3(5)+1\big]=1.14375
+\]
+$I=1.233333+1.14375=\boxed{2.377083}$.
+
+Los datos cambian bruscamente (sube de 1 a 8 en el primer intervalo), así que las dos estimaciones difieren bastante; ninguna puede considerarse exacta sin más datos.
+\end{solution}
+}
+% 5. Chapra 21.11
+\newcommand{\integE}{%
+Evalúe la integral de los datos que se tabulan en seguida con a) la regla del trapecio de aplicación múltiple y b) la regla de Simpson 1/3 de aplicación múltiple:
+\[\begin{array}{c|ccccccc}x & -2 & 0 & 2 & 4 & 6 & 8 & 10\\ \hline f(x) & 35 & 5 & -10 & 2 & 5 & 3 & 20\end{array}\]
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.11, p. 492.}
+\begin{solution}
+Hay $n=6$ segmentos de ancho $h=2$ (par, así que basta Simpson 1/3).
+
+a) $I=\dfrac{2}{2}\big[35+2(5-10+2+5+3)+20\big]=35+10+20=\boxed{65}$.
+
+b) $I=\dfrac{2}{3}\big[35+4(5+2+3)+2(-10+5)+20\big]=\dfrac{2}{3}(85)=\boxed{56.666667}$.
+
+La diferencia entre las dos estimaciones ($8.3333$) indica que la curvatura de los datos es importante. Observe que el integrando toma valores negativos: la integral es un área con signo.
+\end{solution}
+}
+% 6. Chapra 21.6
+\newcommand{\integF}{%
+Integre la función siguiente en forma analítica y numérica:
+\[
+\int_0^3x^2e^x\,dx
+\]
+Use la regla del trapecio y la regla de Simpson 1/3 de aplicación múltiple, ambas con $n=4$. Calcule los errores relativos porcentuales de los resultados numéricos.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.6, p. 491.}
+\begin{solution}
+Analítica (integración por partes dos veces): $\displaystyle\int x^2e^x\,dx=e^x(x^2-2x+2)$, así que $I=e^3(5)-2=98.427685$.
+
+Con $h=0.75$: $f(0)=0$, $f(0.75)=1.190813$, $f(1.5)=10.0838$, $f(2.25)=48.031663$, $f(3)=180.769832$.
+
+Trapecio: $I=\dfrac{0.75}{2}\big[f(0)+2(f(0.75)+f(1.5)+f(2.25))+f(3)\big]=112.268394$; \ $\varepsilon_t=14.062$~\%.
+
+Simpson 1/3: $I=\dfrac{0.75}{3}\big[f(0)+4(f(0.75)+f(2.25))+2f(1.5)+f(3)\big]=99.456833$; \ $\varepsilon_t=1.046$~\%.
+
+Con las mismas cinco evaluaciones, Simpson reduce el error unas 13 veces: la función crece rápido y tiene mucha curvatura, que el trapecio no capta.
+\end{solution}
+}
+% 7. Chapra 21.2
+\newcommand{\integG}{%
+Evalúe la integral
+\[
+\int_0^3\left(1-e^{-2x}\right)dx
+\]
+a) en forma analítica; b) con la regla de Simpson 1/3 de aplicación múltiple, con $n=4$; c) con una sola aplicación de la regla de Simpson 3/8, y d) con la aplicación múltiple de las reglas de Simpson, con $n=5$ (1/3 en los dos primeros segmentos y 3/8 en los tres últimos). Determine el error relativo porcentual de cada estimación con base en el inciso a).
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.2, p. 491 (incisos de Simpson).}
+\begin{solution}
+a) $I=\Big[x+\dfrac{e^{-2x}}{2}\Big]_0^3=3+\dfrac{e^{-6}-1}{2}=2.501239$.
+
+b) $h=0.75$: $f(0)=0$, $f(0.75)=0.77687$, $f(1.5)=0.950213$, $f(2.25)=0.988891$, $f(3)=0.997521$.
+\[
+I=\frac{0.75}{3}\big[f(0)+4(f(0.75)+f(2.25))+2f(1.5)+f(3)\big]=2.490248,\qquad \varepsilon_t=0.4395~\%
+\]
+c) $h=1$: $f(0)=0$, $f(1)=0.864665$, $f(2)=0.981684$, $f(3)=0.997521$.
+\[
+I=\frac{3(1)}{8}\big[f(0)+3f(1)+3f(2)+f(3)\big]=2.451213,\qquad \varepsilon_t=2.0001~\%
+\]
+d) $h=0.6$: $f(0)=0$, $f(0.6)=0.698806$, $f(1.2)=0.909282$, $f(1.8)=0.972676$, $f(2.4)=0.99177$, $f(3)=0.997521$.
+\[
+I_{1/3}=\frac{0.6}{3}\big[f(0)+4f(0.6)+f(1.2)\big]=0.740901
+\]
+\[
+I_{3/8}=\frac{3(0.6)}{8}\big[f(1.2)+3f(1.8)+3f(2.4)+f(3)\big]=1.755032
+\]
+$I=0.740901+1.755032=2.495933$, \ $\varepsilon_t=0.2121$~\%.
+Los tres resultados tienen errores menores que 1~\%; el más exacto es el que usa más puntos.
+\end{solution}
+}
+% 8. Chapra 21.4
+\newcommand{\integH}{%
+Integre la función siguiente en forma analítica y con la regla del trapecio, con $n=1$, 2, 3 y 4:
+\[
+\int_1^2\left(x+\frac{2}{x}\right)^2dx
+\]
+Use la solución analítica para calcular los errores relativos porcentuales verdaderos. ¿Cómo cambia el error cuando $n$ aumenta? ¿Es lo que predice la teoría?
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.4, p. 491.}
+\begin{solution}
+Analítica: $\left(x+\dfrac2x\right)^2=x^2+4+\dfrac{4}{x^2}$, así que
+\[
+I=\Big[\frac{x^3}{3}+4x-\frac4x\Big]_1^2=\frac73+4+2=8.333333 .
+\]
+Trapecio con $h=1/n$:
+\[
+\begin{array}{crrr}
+n & I_n & \varepsilon_t\ (\%) & E_t=I-I_n\\ \hline
+1 & 9 & 8 & -0.666667\\ 2 & 8.513889 & 2.1667 & -0.180556\\ 3 & 8.415185 & 0.9822 & -0.081852\\ 4 & 8.379725 & 0.5567 & -0.046392
+\end{array}
+\]
+El error es negativo (el trapecio sobrestima, porque la función es convexa: $f''>0$). La razón $E_1/E_2=3.692$ y $E_2/E_4=3.892$ son cercanas a 4: el error es proporcional a $h^2=1/n^2$, como predice $E_a=-\dfrac{(b-a)^3}{12n^2}\bar f''$.
+\end{solution}
+}
+% 9. Chapra 21.5
+\newcommand{\integI}{%
+Integre la función siguiente en forma analítica y con las reglas de Simpson, con $n=4$ (Simpson 1/3) y $n=5$ (1/3 en los dos primeros segmentos y 3/8 en los tres últimos). Analice los resultados.
+\[
+\int_{-3}^{5}(4x-3)^3\,dx
+\]
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.5, p. 491.}
+\begin{solution}
+Analítica: $I=\Big[\dfrac{(4x-3)^4}{16}\Big]_{-3}^{5}=\dfrac{17^4-(-15)^4}{16}=\dfrac{83521-50625}{16}=2056$.
+
+$n=4$, $h=2$: $f(-3)=-3375$, $f(-1)=-343$, $f(1)=1$, $f(3)=729$, $f(5)=4913$.
+\[
+I=\frac23\big[f(-3)+4(f(-1)+f(3))+2f(1)+f(5)\big]=2056
+\]
+$n=5$, $h=1.6$: $f(-3)=-3375$, $f(-1.4)=-636.056$, $f(0.2)=-10.648$, $f(1.8)=74.088$, $f(3.4)=1191.016$, $f(5)=4913$.
+\[
+I_{1/3}=\frac{1.6}{3}\big[f(-3)+4f(-1.4)+f(0.2)\big]=-3162.5984
+\]
+\[
+I_{3/8}=\frac{3(1.6)}{8}\big[f(0.2)+3f(1.8)+3f(3.4)+f(5)\big]=5218.5984
+\]
+$I=2056$.
+
+Las dos estimaciones son \textbf{exactas} (salvo redondeo): el integrando es un polinomio cúbico y tanto Simpson 1/3 como Simpson 3/8 tienen error proporcional a $f^{(4)}$, que aquí es cero. Simpson 1/3 integra cúbicas exactamente aunque se construye con una parábola.
+\end{solution}
+}
+% 10. Chapra 21.13
+\newcommand{\integJ}{%
+La función $f(x)=2e^{-1.5x}$ se usó para generar la tabla siguiente de datos espaciados en forma desigual:
+\[\begin{array}{c|ccccccc}x & 0 & 0.05 & 0.15 & 0.25 & 0.35 & 0.475 & 0.6\\ \hline f(x) & 2 & 1.8555 & 1.597 & 1.3746 & 1.1831 & 0.9808 & 0.8131\end{array}\]
+Evalúe la integral de $a=0$ a $b=0.6$ con a) medios analíticos, b) la regla del trapecio y c) una combinación de las reglas del trapecio y de Simpson; emplee las reglas de Simpson siempre que sea posible para obtener la mayor exactitud. Para los incisos b) y c) calcule el error relativo porcentual verdadero.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.13, p. 492.}
+\begin{solution}
+a) $I=\displaystyle\int_0^{0.6}2e^{-1.5x}dx=\frac{4}{3}\left(1-e^{-0.9}\right)=0.79124$.
+
+b) Trapecio segmento por segmento, $I=\sum h_i\dfrac{f(x_{i-1})+f(x_i)}{2}$:
+\[
+I=0.05\,\frac{2+1.8555}{2}+0.1\,\frac{1.8555+1.597}{2}+\cdots+0.125\,\frac{0.9808+0.8131}{2}=0.79284
+\]
+$\varepsilon_t=0.202$~\%.
+c) Anchos de los segmentos: $0.05,\ 0.1,\ 0.1,\ 0.1,\ 0.125,\ 0.125$. El primero es único (trapecio); los tres de $0.1$ admiten Simpson 3/8 y los dos de $0.125$, Simpson 1/3:
+\[\begin{array}{llr}\text{Regla} & \text{Tramo} & I\\ \hline \text{Trapecio} & [0,\ 0.05] & 0.096388\\ \text{Simpson 3/8} & [0.05,\ 0.35] & 0.448252\\ \text{Simpson 1/3} & [0.35,\ 0.6] & 0.246642\\ \hline & \text{Total} & 0.791282\end{array}\]
+$\varepsilon_t=0.005$~\%. La combinación reduce el error unas 39 veces; el error que queda proviene casi todo del primer segmento (trapecio) y del redondeo de la tabla a 4 decimales.
+\end{solution}
+}
+% 11. Burden 4.4 7
+\newcommand{\integK}{%
+Aproxime $\displaystyle\int_0^2x^2\ln(x^2+1)\,dx$ con $h=0.25$ usando a) la regla del trapecio de aplicación múltiple y b) la regla de Simpson 1/3 de aplicación múltiple. c) El valor de la integral con 7 cifras es $3.1092908$; calcule el error relativo porcentual de cada aproximación.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 7 del conjunto 4.4, p. 210 (sin el inciso del punto medio).}
+\begin{solution}
+$n=(2-0)/0.25=8$ segmentos. Valores de la función:
+\[\begin{array}{c|ccccc}x & 0 & 0.25 & 0.5 & 0.75 & 1\\ \hline f(x) & 0 & 0.003789 & 0.055786 & 0.251036 & 0.693147\end{array}\]
+\[\begin{array}{c|cccc}x & 1.25 & 1.5 & 1.75 & 2\\ \hline f(x) & 1.470286 & 2.651974 & 4.293008 & 6.437752\end{array}\]
+a) $I=\dfrac{0.25}{2}\big[f(0)+2\sum_{i=1}^{7}f(x_i)+f(2)\big]=\boxed{3.159476}$, \ $\varepsilon_t=1.614$~\%.
+
+b) \[\begin{aligned}I&=\frac{0.25}{3}\big[f(0)+4(f(0.25)+f(0.75)+f(1.25)+f(1.75))\\&\qquad+2(f(0.5)+f(1)+f(1.5))+f(2)\big]=\boxed{3.109337}\end{aligned}\]
+$\varepsilon_t=0.0015$~\%.
+
+Con el mismo $h$, Simpson es unas 1084 veces más exacta. (La suma de los valores interiores es $9.419027$; la de los impares, $6.01812$; la de los pares, $3.400907$.)
+\end{solution}
+}
+% 12. Chapra 21.12
+\newcommand{\integL}{%
+Determine el valor medio de la función
+\[
+f(x)=-46+45x-14x^2+2x^3-0.075x^4
+\]
+entre $x=2$ y $x=10$, a) con la definición $\bar f=\dfrac{1}{b-a}\displaystyle\int_a^bf(x)\,dx$ y la evaluación analítica de la integral, y b) con la misma definición y una versión de cinco segmentos de las reglas de Simpson (1/3 en los dos primeros y 3/8 en los tres últimos). Calcule el error relativo porcentual de b).
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.12, p. 492 (sin el inciso de la gráfica).}
+\begin{solution}
+a) $F(x)=-46x+22.5x^2-\dfrac{14}{3}x^3+0.5x^4-0.015x^5$; \ $\displaystyle\int_2^{10}f\,dx=F(10)-F(2)=655.146667$, \ $\bar f=\dfrac{655.146667}{8}=\boxed{81.893333}$.
+
+b) $h=8/5=1.6$: $f(2)=2.8$, $f(3.6)=15.27488$, $f(5.2)=35.81888$, $f(6.8)=81.14368$, $f(8.4)=156.16448$, $f(10)=254$.
+\[
+I_{1/3}=\frac{1.6}{3}\big[f(2)+4f(3.6)+f(5.2)\big]=53.183147
+\]
+\[
+I_{3/8}=\frac{3(1.6)}{8}\big[f(5.2)+3f(6.8)+3f(8.4)+f(10)\big]=601.046016
+\]
+$I=654.229163$, \ $\bar f=81.778645$, \ $\varepsilon_t=0.14$~\%. El error es pequeño pero no nulo, porque la función es de grado 4 y Simpson es exacta solo hasta grado 3.
+\end{solution}
+}
+% 13. Burden 4.4 11ab
+\newcommand{\integM}{%
+Determine los valores de $n$ y $h$ necesarios para aproximar
+\[
+\int_0^2e^{2x}\sin 3x\,dx
+\]
+con un error menor que $10^{-4}$, usando a) la regla del trapecio de aplicación múltiple y b) la regla de Simpson 1/3 de aplicación múltiple. Use las cotas $|E_T|\le\dfrac{(b-a)h^2}{12}\max|f''|$ y $|E_S|\le\dfrac{(b-a)h^4}{180}\max|f^{(4)}|$. Puede usar Python para hallar los máximos y para comprobar que las aproximaciones cumplen la tolerancia.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 11 del conjunto 4.4, pp. 210 (sin el inciso del punto medio).}
+\begin{solution}
+Derivadas:
+\[f''(x)=e^{2x}(12\cos3x-5\sin3x),\qquad f^{(4)}(x)=-e^{2x}(120\cos3x+119\sin3x).\] Evaluándolas en una malla fina de $[0,2]$: $\max|f''|\approx705.36$ y $\max|f^{(4)}|\approx4475.4$ (los dos cerca de $x=2$, donde $e^{2x}$ es mayor).
+
+a) $\dfrac{2h^2}{12}(705.36)<10^{-4}\Rightarrow h<0.000922$, así que $n=2/h>2168.5$: $\boxed{n=2169}$, $h=0.000922$.
+
+b) $\dfrac{2h^4}{180}(4475.4)<10^{-4}\Rightarrow h<0.03766$, $n>53.11$ y $n$ debe ser par: $\boxed{n=54}$, $h=0.037037$.
+
+Comprobación: el valor exacto es $\dfrac{e^4(2\sin6-3\cos6)+3}{13}=-14.2139771$; con esos $n$, el trapecio da $-14.2139684$ (error $8.8\times10^{-6}$) y Simpson da $-14.2139649$ (error $1.2\times10^{-5}$). Las cotas son conservadoras, pero garantizan la tolerancia; Simpson necesita unas 4 veces menos segmentos.
+\end{solution}
+}
+% 14. Burden 4.3 18
+\newcommand{\integN}{%
+La fórmula de cuadratura
+\[
+\int_0^2f(x)\,dx\approx c_0f(0)+c_1f(1)+c_2f(2)
+\]
+es exacta para todos los polinomios de grado menor o igual que 2.
+
+a) Determine $c_0$, $c_1$ y $c_2$. ¿Qué regla conocida se obtiene?
+
+b) Determine el grado de precisión de la fórmula, es decir, el mayor grado $m$ tal que la fórmula es exacta para todo polinomio de grado $\le m$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 18 del conjunto 4.3, p. 202.}
+\begin{solution}
+a) Se exige exactitud para $f=1$, $x$, $x^2$:
+\[
+\begin{aligned}
+f=1:&\quad c_0+c_1+c_2=\int_0^2dx=2\\
+f=x:&\quad c_1+2c_2=\int_0^2x\,dx=2\\
+f=x^2:&\quad c_1+4c_2=\int_0^2x^2dx=\tfrac83
+\end{aligned}
+\]
+Restando las dos últimas: $2c_2=\tfrac23\Rightarrow c_2=\tfrac13$; luego $c_1=\tfrac43$ y $c_0=\tfrac13$:
+\[
+\int_0^2f(x)\,dx\approx\frac13\big[f(0)+4f(1)+f(2)\big],
+\]
+que es la regla de Simpson 1/3 con $h=1$.
+
+b) Con $f=x^3$: la fórmula da $\tfrac13(0+4+8)=4$ y la integral es $\tfrac{2^4}{4}=4$: también es exacta. Con $f=x^4$: la fórmula da $\tfrac13(0+4+16)=\tfrac{20}{3}\approx6.667$ y la integral es $\tfrac{32}{5}=6.4$: no es exacta. El grado de precisión es $\boxed{3}$, uno más de lo que se exigió, por la simetría de los nodos. Por eso el error de Simpson 1/3 depende de $f^{(4)}$.
+\end{solution}
+}
+% 15. Burden 4.3 16
+\newcommand{\integO}{%
+Sea $h=(b-a)/3$, $x_0=a$, $x_1=a+h$ y $x_2=b$. Encuentre el grado de precisión de la fórmula de cuadratura
+\[
+\int_a^bf(x)\,dx\approx\frac94hf(x_1)+\frac34hf(x_2).
+\]
+Sugerencia: como el grado de precisión no cambia con una traslación y un cambio de escala, puede tomar $a=0$, $b=3$ ($h=1$).
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 16 del conjunto 4.3, p. 202.}
+\begin{solution}
+Con $a=0$, $b=3$, $h=1$: la fórmula es $Q(f)=\tfrac94f(1)+\tfrac34f(3)$.
+\[
+\begin{array}{cccc}
+f & \int_0^3f\,dx & Q(f) & \text{¿Exacta?}\\ \hline
+1 & 3 & 3 & \text{sí}\\ x & 4.5 & 4.5 & \text{sí}\\ x^2 & 9 & 9 & \text{sí}\\ x^3 & 20.25 & 22.5 & \text{no}
+\end{array}
+\]
+La fórmula es exacta para $1$, $x$ y $x^2$ (y, por linealidad, para todo polinomio de grado $\le2$), pero no para $x^3$. Su grado de precisión es $\boxed{2}$. Con solo dos evaluaciones logra el mismo grado que una parábola de interpolación, porque los nodos y los pesos se eligieron juntos.
+\end{solution}
+}
+% 16. Chapra 21.9
+\newcommand{\integP}{%
+Si la fuerza de resistencia del aire sobre un objeto que cae es proporcional al cuadrado de la velocidad, la velocidad es
+\[
+v(t)=\sqrt{\frac{gm}{c_d}}\tanh\left(\sqrt{\frac{gc_d}{m}}\,t\right),
+\]
+donde $c_d$ es el coeficiente de arrastre de segundo orden. Con $g=9.81$ m/s$^2$, $m=68.1$ kg y $c_d=0.25$ kg/m:
+
+a) Use integración analítica para determinar qué distancia cae el objeto en 10 s. (Sugerencia: $\int\tanh(ku)\,du=\frac1k\ln\cosh(ku)$.)
+
+b) Haga lo mismo con la regla del trapecio de aplicación múltiple. Use un $n$ suficientemente grande para obtener tres cifras significativas de exactitud.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.9, p. 492.}
+\begin{solution}
+a) Con $k=\sqrt{gc_d/m}=0.189771$ s$^{-1}$ y $\sqrt{gm/c_d}=51.69375$ m/s:
+\[
+d=\int_0^{10}v\,dt=\sqrt{\frac{gm}{c_d}}\frac1k\ln\cosh(10k)=\frac{m}{c_d}\ln\cosh(10k)=334.1782\ \text{m}.
+\]
+b) Trapecio con $n$ creciente:
+\[
+\begin{array}{rrr}
+n & d_n\ (\text{m}) & \varepsilon_t\ (\%)\\ \hline
+1 & 247.1068 & 26.0554\\ 2 & 314.6304 & 5.8495\\ 4 & 329.4623 & 1.4112\\ 8 & 333.0079 & 0.3502\\ 16 & 333.8861 & 0.0874\\ 32 & 334.1052 & 0.0218
+\end{array}
+\]
+Tres cifras significativas exigen $\varepsilon_t<0.5\times10^{2-3}$~\%, es decir, menos de 0.05~\%, lo que se logra desde $\boxed{n=32}$. La función es cóncava ($v''<0$), así que el trapecio subestima la distancia.
+\end{solution}
+}
+% 17. Burden 4.4 15
+\newcommand{\integQ}{%
+Sea $f$ definida por
+\[
+f(x)=\begin{cases}x^3+1, & 0\le x\le0.1,\\ 1.001+0.03(x-0.1)+0.3(x-0.1)^2+2(x-0.1)^3, & 0.1\le x\le0.2,\\ 1.009+0.15(x-0.2)+0.9(x-0.2)^2+2(x-0.2)^3, & 0.2\le x\le0.3.\end{cases}
+\]
+a) Investigue la continuidad de $f$ y de sus derivadas en $x=0.1$ y $x=0.2$.
+
+b) Use la regla del trapecio de aplicación múltiple con $n=6$ para aproximar $\int_0^{0.3}f(x)\,dx$ y estime el error con la cota del error.
+
+c) Use la regla de Simpson 1/3 de aplicación múltiple con $n=6$. ¿Es más exacta que en b)? Explique.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 15 del conjunto 4.4, p. 211.}
+\begin{solution}
+a) En $x=0.1$: los dos tramos valen $1.001$; $f'=3x^2=0.03$ y $0.03$; $f''=6x=0.6$ y $2(0.3)=0.6$; $f'''=6$ y $12$. En $x=0.2$: el segundo tramo vale $1.001+0.003+0.003+0.002=1.009$, $f'=0.03+0.06+0.06=0.15$, $f''=0.6+1.2=1.8=2(0.9)$ y $f'''=12=12$. Por tanto $f$, $f'$ y $f''$ son continuas en $[0,0.3]$ y $f'''$ es discontinua en $x=0.1$.
+
+b) $h=0.05$: $f(0)=1$, $f(0.05)=1.000125$, $f(0.1)=1.001$, $f(0.15)=1.0035$, $f(0.2)=1.009$, $f(0.25)=1.019$, $f(0.3)=1.035$.
+\[
+I_T=\frac{0.05}{2}\big[f(0)+2\sum f(x_i)+f(0.3)\big]=0.30250625
+\]
+Cota: $f''$ crece hasta $f''(0.3)=1.8+12(0.1)=3$, así que $|E|\le\dfrac{0.3(0.05)^2}{12}(3)=0.0001875$. El valor exacto (integrando cada cúbica) es $0.302425$ y el error real es $0.00008125$, menor que la cota.
+
+c) $I_S=\dfrac{0.05}{3}\big[f(0)+4(f(0.05)+f(0.15)+f(0.25))+2(f(0.1)+f(0.2))+f(0.3)\big]=0.302425$: es \textbf{exacta} (error $0$, solo redondeo). Cada par de segmentos de Simpson cae dentro de un solo tramo, y en cada tramo $f$ es una cúbica, que Simpson 1/3 integra sin error. La discontinuidad de $f'''$ no afecta porque está justo en un nodo que separa pares.
+\end{solution}
+}
+% 18. Chapra 21.16
+\newcommand{\integR}{%
+Escriba en Python una función \texttt{trapecio(f, a, b, n)} que aplique la regla del trapecio de aplicación múltiple con $n$ segmentos iguales. Pruébela con la integral de
+\[
+f(x)=0.2+25x-200x^2+675x^3-900x^4+400x^5
+\]
+de $a=0$ a $b=0.8$, cuyo valor exacto es $1.640533$: para $n=2$ debe obtener $1.0688$. Luego calcule la integral con $n=1,2,4,\dots,64$, muestre el error verdadero en cada caso y verifique que el error se divide aproximadamente entre 4 cada vez que $n$ se duplica.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.16, p. 492 (prueba con el ejemplo 21.2, p. 474).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U5-integracion/codigo/U5-trapecio.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U5-integracion/codigo/U5-trapecio-salida.txt}
+La razón entre errores consecutivos tiende a 4: al duplicar $n$, $h$ se reduce a la mitad y el error, que es $O(h^2)$, se divide entre 4. Para $n=1$ y $n=2$ la razón todavía no es 4 porque $h$ es grande y el término $O(h^2)$ no domina.
+\end{solution}
+}
+% 19. Chapra 21.17
+\newcommand{\integS}{%
+Escriba en Python una función \texttt{simpson\_multiple(f, a, b, n)} que use la regla de Simpson 1/3 de aplicación múltiple cuando $n$ es par y, cuando $n$ es impar, Simpson 1/3 en los primeros $n-3$ segmentos y Simpson 3/8 en los tres últimos. Pruébela con la integral de
+\[
+f(x)=0.2+25x-200x^2+675x^3-900x^4+400x^5
+\]
+de 0 a 0.8 (valor exacto $1.640533$): con $n=4$ debe obtener $1.623467$. Muestre los resultados para $n=2,\dots,10$ y compare el caso $n=4$ con \texttt{scipy.integrate.simpson}.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.17, p. 492 (prueba con el ejemplo 21.5, p. 480).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U5-integracion/codigo/U5-simpson.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U5-integracion/codigo/U5-simpson-salida.txt}
+Con $n$ par el error baja rápidamente ($O(h^4)$). Con $n$ impar el resultado es comparable al de los pares vecinos, gracias a que la regla 3/8 tiene el mismo orden de error que la 1/3. \texttt{scipy.integrate.simpson} coincide con la función propia para $n$ par.
+\end{solution}
+}
+% 20. Chapra 21.18
+\newcommand{\integT}{%
+Escriba en Python una función que integre datos con espaciamiento desigual: en cada grupo de segmentos consecutivos de igual ancho debe usar Simpson 3/8 o Simpson 1/3 cuando sea posible, y el trapecio en los segmentos aislados. Pruébela con los datos siguientes, generados con $f(x)=0.2+25x-200x^2+675x^3-900x^4+400x^5$ (integral exacta de 0 a 0.8: $1.640533$):
+\[
+\begin{array}{c|cccccc}
+x & 0 & 0.12 & 0.22 & 0.32 & 0.36 & 0.40\\ \hline
+f(x) & 0.2 & 1.309729 & 1.305241 & 1.743393 & 2.074903 & 2.456
+\end{array}
+\]
+\[
+\begin{array}{c|ccccc}
+x & 0.44 & 0.54 & 0.64 & 0.70 & 0.80\\ \hline
+f(x) & 2.842985 & 3.507297 & 3.181929 & 2.363 & 0.232
+\end{array}
+\]
+Compare con el resultado de usar solo el trapecio.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.18, p. 492 (datos de la tabla 21.3 y ejemplo 21.8, pp. 487--488).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U5-integracion/codigo/U5-datos-desiguales.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U5-integracion/codigo/U5-datos-desiguales-salida.txt}
+Los anchos son $0.12$; $0.10,0.10$; $0.04,0.04,0.04$; $0.10,0.10$; $0.06$; $0.10$. La combinación aprovecha los grupos de anchos iguales y reduce el error a menos de la mitad del que deja el trapecio solo. Observe que el programa compara anchos con una tolerancia: con números de punto flotante, $0.22-0.12$ y $0.32-0.22$ no son exactamente iguales.
+\end{solution}
+}
+% 21. Burden 4.4 20
+\newcommand{\integU}{%
+La función de densidad normal con media 0 y desviación estándar $\sigma$ es
+\[
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac12(x/\sigma)^2}.
+\]
+La probabilidad de que un valor de esa distribución esté en $[a,b]$ es $\int_a^bf(x)\,dx$. Escriba un programa en Python que aproxime, con error menor que $10^{-5}$, la probabilidad de que el valor esté en a) $[-\sigma,\sigma]$, b) $[-2\sigma,2\sigma]$ y c) $[-3\sigma,3\sigma]$. Use la regla de Simpson 1/3 de aplicación múltiple duplicando $n$ hasta que dos resultados consecutivos difieran en menos de $10^{-5}$. Compare con el valor exacto $\operatorname{erf}(k/\sqrt2)$ que da \texttt{math.erf}. (El resultado no depende de $\sigma$; puede usar $\sigma=1$.)
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 20 del conjunto 4.4, p. 211.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U5-integracion/codigo/U5-normal.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U5-integracion/codigo/U5-normal-salida.txt}
+Se obtienen las probabilidades conocidas 68.27~\%, 95.45~\% y 99.73~\%. El criterio de parada compara dos aproximaciones sucesivas (error aproximado); el error verdadero resulta aún menor, porque al duplicar $n$ el error de Simpson se divide entre unas 16.
+\end{solution}
+}
+% 22. Burden 4.4 21
+\newcommand{\integV}{%
+Escriba un programa en Python que determine, con error menor que $10^{-6}$, la longitud de la elipse $4x^2+9y^2=36$. Use la parametrización $x=3\cos t$, $y=2\sin t$, la fórmula de longitud de arco
+\[
+L=\int_0^{2\pi}\sqrt{x'(t)^2+y'(t)^2}\,dt
+\]
+y la regla de Simpson 1/3 de aplicación múltiple, duplicando $n$ hasta que dos resultados consecutivos difieran en menos de $10^{-6}$. Aproveche la simetría de la elipse. Compare con \texttt{scipy.integrate.quad}.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 21 del conjunto 4.4, p. 211.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U5-integracion/codigo/U5-elipse.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U5-integracion/codigo/U5-elipse-salida.txt}
+$x'=-3\sin t$ y $y'=2\cos t$, así que el integrando es $\sqrt{9\sin^2t+4\cos^2t}$. Por simetría basta integrar en $[0,\pi/2]$ y multiplicar por 4. La longitud es $L\approx\boxed{15.86544}$. Esta integral (elíptica) no tiene primitiva elemental: es un caso típico en el que la integración numérica es la única opción práctica. Simpson converge muy rápido porque el integrando es suave y periódico.
+\end{solution}
+}
+% 23. Chapra 21.19
+\newcommand{\integW}{%
+Se recolectaron los datos siguientes de una sección transversal de un río ($y$ = distancia desde una orilla, $H$ = profundidad y $U$ = velocidad):
+\[
+\begin{array}{c|cccccccc}
+y\ (\mathrm{m}) & 0 & 1 & 3 & 5 & 7 & 8 & 9 & 10\\ \hline
+H\ (\mathrm{m}) & 0 & 1 & 1.5 & 3 & 3.5 & 3.2 & 2 & 0\\
+U\ (\mathrm{m/s}) & 0 & 0.1 & 0.12 & 0.2 & 0.25 & 0.3 & 0.15 & 0
+\end{array}
+\]
+Use integración numérica (trapecio y Simpson donde sea posible) para calcular a) el área de la sección transversal, $A_c=\int_0^{10}H(y)\,dy$; b) la profundidad promedio; c) el caudal, $Q=\int_0^{10}H(y)U(y)\,dy$, y d) la velocidad promedio, $\bar U=Q/A_c$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.19, p. 492.}
+\begin{solution}
+Anchos de los segmentos: $1,\ 2,\ 2,\ 2,\ 1,\ 1,\ 1$. Se usa trapecio en $[0,1]$, Simpson 3/8 en $[1,7]$ (tres segmentos de 2 m) y Simpson 3/8 en $[7,10]$ (tres de 1 m).
+
+a) Área:
+\[\begin{array}{llr}\text{Regla} & \text{Tramo} & I\\ \hline \text{Trapecio} & [0,\ 1] & 0.5\\ \text{Simpson 3/8} & [1,\ 7] & 13.5\\ \text{Simpson 3/8} & [7,\ 10] & 7.1625\\ \hline & \text{Total} & 21.1625\end{array}\]
+$A_c\approx\boxed{21.163\ \mathrm{m^2}}$ (solo con trapecio: $20.95$ m$^2$).
+
+b) Profundidad promedio: $\bar H=A_c/10=2.116$ m.
+
+c) Producto $HU$ (m$^2$/s): $0, 0.1, 0.18, 0.6, 0.875, 0.96, 0.3, 0$.
+\[\begin{array}{llr}\text{Regla} & \text{Tramo} & I\\ \hline \text{Trapecio} & [0,\ 1] & 0.05\\ \text{Simpson 3/8} & [1,\ 7] & 2.48625\\ \text{Simpson 3/8} & [7,\ 10] & 1.74562\\ \hline & \text{Total} & 4.28187\end{array}\]
+$Q\approx\boxed{4.282\ \mathrm{m^3/s}}$ (solo con trapecio: $4.283$ m$^3$/s).
+
+d) $\bar U=Q/A_c=4.2819/21.1625=\boxed{0.2023\ \mathrm{m/s}}$.
+
+Como los datos son escasos, las dos reglas difieren en algunos porcentajes; las estimaciones son razonables para un aforo de campo.
+\end{solution}
+}
+% 24. Chapra 21.22
+\newcommand{\integX}{%
+El trabajo producido por un proceso termodinámico se calcula con $W=\int p\,dV$, donde $p$ es la presión y $V$ el volumen. Con una combinación de las reglas del trapecio, de Simpson 1/3 y de Simpson 3/8, use los datos siguientes para calcular el trabajo en kJ (1 kJ = 1 kN$\cdot$m):
+\[
+\begin{array}{c|cccccccc}
+p\ (\mathrm{kPa}) & 336 & 294.4 & 266.4 & 260.8 & 260.5 & 249.6 & 193.6 & 165.6\\ \hline
+V\ (\mathrm{m^3}) & 0.5 & 2 & 3 & 4 & 6 & 8 & 10 & 11
+\end{array}
+\]
+\Fuente{Chapra y Canale, 7.ª ed., problema 21.22, p. 493.}
+\begin{solution}
+Anchos: $1.5;\ 1,\ 1;\ 2,\ 2,\ 2;\ 1$. Trapecio en el primero y en el último, Simpson 1/3 en $[2,4]$ y Simpson 3/8 en $[4,10]$:
+\[\begin{array}{llr}\text{Regla} & \text{Tramo} & I\\ \hline \text{Trapecio} & [0.5,\ 2] & 472.8\\ \text{Simpson 1/3} & [2,\ 4] & 540.267\\ \text{Simpson 3/8} & [4,\ 10] & 1488.525\\ \text{Trapecio} & [10,\ 11] & 179.6\\ \hline & \text{Total} & 2681.192\end{array}\]
+Como kPa$\cdot$m$^3$ = kN/m$^2\cdot$m$^3$ = kN$\cdot$m = kJ: $W\approx\boxed{2681.2\ \text{kJ}}$. Con solo el trapecio se obtendría $2671$ kJ; la diferencia es menor que 0.5~\%, porque los datos son bastante suaves.
+\end{solution}
+}
+% 25. Chapra 24.5
+\newcommand{\integY}{%
+La masa que sale de un reactor entre $t_1$ y $t_2$ es $M=\int_{t_1}^{t_2}Q(t)c(t)\,dt$, donde $Q$ es el caudal y $c$ la concentración. Use integración numérica (la mejor combinación de trapecio y Simpson) para calcular cuánta masa sale del reactor según las mediciones siguientes:
+\[
+\begin{array}{c|cccccccc}
+t\ (\mathrm{min}) & 0 & 10 & 20 & 30 & 35 & 40 & 45 & 50\\ \hline
+Q\ (\mathrm{m^3/min}) & 4 & 4.8 & 5.2 & 5.0 & 4.6 & 4.3 & 4.3 & 5.0\\
+c\ (\mathrm{mg/m^3}) & 10 & 35 & 55 & 52 & 40 & 37 & 32 & 34
+\end{array}
+\]
+\Fuente{Chapra y Canale, 7.ª ed., problema 24.5, p. 534.}
+\begin{solution}
+Integrando $Qc$ (mg/min): $40, 168, 286, 260, 184, 159.1, 137.6, 170$.
+
+Anchos: tres segmentos de 10 min (Simpson 3/8) y cuatro de 5 min (Simpson 1/3 dos veces):
+\[\begin{array}{llr}\text{Regla} & \text{Tramo} & I\\ \hline \text{Simpson 3/8} & [0,\ 30] & 6232.5\\ \text{Simpson 1/3} & [30,\ 40] & 1925.17\\ \text{Simpson 1/3} & [40,\ 50] & 1465.83\\ \hline & \text{Total} & 9623.5\end{array}\]
+$M\approx\boxed{9624\ \text{mg}}$. Con solo el trapecio, $M=9518$ mg. Hay que multiplicar $Q$ por $c$ \emph{antes} de integrar: el producto de las integrales no es la integral del producto.
+\end{solution}
+}
+% 26. Chapra 24.34
+\newcommand{\integZ}{%
+Si un capacitor inicialmente no tiene carga, el voltaje en sus terminales en función del tiempo es
+\[
+V(t)=\frac1C\int_0^ti(t)\,dt .
+\]
+Si $C=10^{-5}$ F, use los datos de corriente siguientes para construir una tabla (y una gráfica) del voltaje en función del tiempo:
+\[
+\begin{array}{c|ccccccc}
+t\ (\mathrm{s}) & 0 & 0.2 & 0.4 & 0.6 & 0.8 & 1 & 1.2\\ \hline
+i\ (10^{-3}\ \mathrm{A}) & 0.2 & 0.3683 & 0.3819 & 0.2282 & 0.0486 & 0.0082 & 0.1441
+\end{array}
+\]
+Use la regla del trapecio acumulada y compruebe los valores en $t=0.4$, $0.8$ y $1.2$ s con Simpson 1/3.
+\Fuente{Chapra y Canale, 7.ª ed., problema 24.34, p. 538.}
+\begin{solution}
+Trapecio acumulado: $V(t_k)=V(t_{k-1})+\dfrac{1}{C}\,\dfrac{h}{2}\big[i(t_{k-1})+i(t_k)\big]$, con $h=0.2$ s y $\dfrac{h}{2C}=10^4$ s/F:
+\[
+\begin{array}{c|ccccccc}
+t\ (\mathrm{s}) & 0 & 0.2 & 0.4 & 0.6 & 0.8 & 1 & 1.2\\ \hline
+V_{\text{trap}}\ (\mathrm{V}) & 0 & 5.68 & 13.18 & 19.29 & 22.05 & 22.62 & 24.14\\
+V_{\text{Simpson}}\ (\mathrm{V}) & 0 & & 13.7 & & 22.66 & & 24.16
+\end{array}
+\]
+Por ejemplo, $V(0.4)$ con Simpson 1/3: $\dfrac{1}{10^{-5}}\cdot\dfrac{0.2}{3}\big[0.2+4(0.3683)+0.3819\big]\times10^{-3}=13.7$ V.
+
+El voltaje crece rápido mientras la corriente es grande ($0<t<0.6$ s), casi se estanca cuando $i\approx0$ ($0.8$ a $1$ s) y vuelve a crecer al final. Como la corriente nunca es negativa, el voltaje nunca disminuye. Las dos reglas difieren en menos de 0.5 V.
+\end{solution}
+}
+% 27. Chapra 24.33
+\newcommand{\integAA}{%
+La corriente a través de una resistencia está dada por
+\[
+i(t)=(60-t)^2+(60-t)\sin\big(\sqrt t\big)
+\]
+y la resistencia depende de la corriente según $R=10i+2i^{2/3}$. Calcule el voltaje promedio entre $t=0$ y $t=60$,
+\[
+\bar V=\frac{1}{60}\int_0^{60}i(t)R(i)\,dt,
+\]
+con la regla de Simpson 1/3 de aplicación múltiple: a mano (o con hoja de cálculo) con $n=6$, y con Python para $n=12$, 24 y 48. ¿Cuántas cifras parecen confiables?
+\Fuente{Chapra y Canale, 7.ª ed., problema 24.33, p. 538.}
+\begin{solution}
+El integrando es $V(t)=i\,R=10i^2+2i^{5/3}$. Con $n=6$ ($h=10$):
+\[\begin{array}{c|ccccccc}t & 0 & 10 & 20 & 30 & 40 & 50 & 60\\ \hline V(t) & 131291223 & 63368675 & 2479204 & 7876196 & 1650205 & 11951 & 0\end{array}\]
+\[
+\bar V=\frac{1}{60}\cdot\frac{10}{3}\big[V(0)+4(V(10)+V(30)+V(50))+2(V(20)+V(40))+V(60)\big]=26090735\ \text{V}.
+\]
+\[
+\begin{array}{rr}
+n & \bar V\ (\text{V})\\ \hline
+6 & 26090735.3\\ 12 & 26278150.9\\ 24 & 26335127.3\\ 48 & 26352517
+\end{array}
+\]
+El valor converge a $\bar V\approx\boxed{26361215\ \text{V}}$ (\texttt{quad} da $26361215.2$ V), unos $26.361\times10^{6}$ V. Con $n=6$ el error relativo ya es de 1.03~\%: el término $(60-t)^2$ domina y es suave. La parte con $\sin\sqrt t$ tiene derivadas no acotadas en $t=0$, pero pesa poco. (El voltaje es enorme porque el modelo de $R$ está en ohmios con $i$ de miles de amperios; es un ejercicio de cálculo, no un circuito real.)
+\end{solution}
+}
+% 28. Burden 4.4 22
+\newcommand{\integAB}{%
+Un automóvil da una vuelta a una pista de carreras en 84 segundos. Su rapidez, medida con un radar cada 6 segundos desde el inicio de la vuelta, en pies por segundo, es:
+\[
+\begin{array}{c|cccccccccccccccc}
+t\ (\mathrm{s}) & 0 & 6 & 12 & 18 & 24 & 30 & 36 & 42 & 48 & 54 & 60 & 66 & 72 & 78 & 84\\ \hline
+v\ (\mathrm{ft/s}) & 124 & 134 & 148 & 156 & 147 & 133 & 121 & 109 & 99 & 85 & 78 & 89 & 104 & 116 & 123
+\end{array}
+\]
+¿Cuál es la longitud de la pista? Calcúlela con la regla del trapecio y con la regla de Simpson 1/3 de aplicación múltiple, y exprese el resultado también en metros (1 ft = 0.3048 m).
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 22 del conjunto 4.4, p. 211.}
+\begin{solution}
+La longitud es la distancia recorrida en una vuelta: $L=\int_0^{84}v(t)\,dt$. Hay $n=14$ segmentos de $h=6$ s (par).
+
+Trapecio: $L=\dfrac{6}{2}\big[124+2(134+148+\cdots+116)+123\big]=3\big[247+2(1519)\big]=\boxed{9855\ \text{ft}}$.
+
+Simpson 1/3: suma de impares $=822$, suma de pares interiores $=697$:
+\[
+L=\frac{6}{3}\big[124+4(822)+2(697)+123\big]=\boxed{9858\ \text{ft}}\approx3005\ \text{m}.
+\]
+Las dos reglas difieren en menos de 0.1~\%: la pista mide unos 9860 ft ($\approx3$ km). La rapidez media es $L/84\approx117.4$ ft/s.
+\end{solution}
+}
+% 29. Chapra 24.25
+\newcommand{\integAC}{%
+Los datos siguientes son mediciones por hora del flujo de calor $q$ (cal/(cm$^2\cdot$h)) en la superficie de un colector solar:
+\[
+\begin{array}{c|cccccccc}
+t\ (\mathrm{h}) & 0 & 2 & 4 & 6 & 8 & 10 & 12 & 14\\ \hline
+q\ (\mathrm{cal/(cm^2\cdot h)}) & 0.10 & 5.32 & 7.80 & 8.00 & 8.03 & 6.27 & 3.54 & 0.20
+\end{array}
+\]
+Estime el calor total absorbido por un panel colector de $150\,000$ cm$^2$ durante las 14 horas, si la eficiencia de absorción es $e_{ab}=0.45$ (45~\%). El calor absorbido es $H=e_{ab}\int_0^{14}qA\,dt$. Use la regla del trapecio y la combinación de Simpson 1/3 y 3/8.
+\Fuente{Chapra y Canale, 7.ª ed., problema 24.25, pp. 537--538.}
+\begin{solution}
+Hay $n=7$ segmentos de $h=2$ h (impar).
+
+Trapecio: $\int q\,dt=\dfrac22\big[0.1+2(5.32+7.8+8+8.03+6.27+3.54)+0.2\big]=78.22$ cal/cm$^2$.
+
+Simpson: 1/3 en $[0,8]$ y 3/8 en $[8,14]$:
+\[
+\frac23\big[0.1+4(5.32+8)+2(7.8)+8.03\big]=51.34
+\]
+\[
+\frac{3(2)}{8}\big[8.03+3(6.27)+3(3.54)+0.2\big]=28.245
+\]
+$\int q\,dt\approx79.585$ cal/cm$^2$.
+
+$H=0.45\,(150\,000)\,(79.585)=\boxed{5.372\times10^6\ \text{cal}}$ (con el trapecio, $5.28\times10^6$ cal), es decir, unos $22.5$ MJ. Como $A$ y $e_{ab}$ son constantes, salen de la integral.
+\end{solution}
+}
