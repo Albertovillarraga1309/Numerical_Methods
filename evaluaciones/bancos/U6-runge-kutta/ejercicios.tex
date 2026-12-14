@@ -1,0 +1,713 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U6/gen_runge_kutta.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Burden 5.4 13a y 13b
+\newcommand{\rkA}{%
+Use el método de Runge-Kutta de cuarto orden (RK4) para aproximar la solución de cada problema y compare con los valores exactos:
+\[
+\begin{aligned}
+k_1&=f(t_i,y_i), & k_2&=f\!\left(t_i+\tfrac h2,\ y_i+\tfrac h2k_1\right),\\
+k_3&=f\!\left(t_i+\tfrac h2,\ y_i+\tfrac h2k_2\right), & k_4&=f(t_i+h,\ y_i+hk_3),\\
+y_{i+1}&=y_i+\tfrac h6\left(k_1+2k_2+2k_3+k_4\right)
+\end{aligned}
+\]
+a) $y'=te^{3t}-2y$, \ $0\le t\le1$, \ $y(0)=0$, con $h=0.5$. \ Exacta: $y=\frac15te^{3t}-\frac1{25}e^{3t}+\frac1{25}e^{-2t}$.
+
+b) $y'=1+(t-y)^2$, \ $2\le t\le3$, \ $y(2)=1$, con $h=0.5$. \ Exacta: $y=t+\dfrac1{1-t}$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 13 (a y b) del conjunto 5.4, p. 292 (problemas del ejercicio 1, p. 291).}
+\begin{solution}
+a)\[\begin{aligned}&t_{0}=0:\quad k_1=0,\quad k_2=0.52925,\quad k_3=0.264625,\quad k_4=1.97622\\ &y_{1}=0+\tfrac{0.5}{6}\left[0+2(0.52925)+2(0.264625)+1.97622\right]=0.296997\\[4pt] &t_{1}=0.5:\quad k_1=1.64685,\quad k_2=5.698382,\quad k_3=3.672616,\quad k_4=15.818926\\ &y_{2}=0.296997+\tfrac{0.5}{6}\left[1.64685+2(5.698382)+2(3.672616)+15.818926\right]=3.314312\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+0 & 0 & 0 & 0\\
+0.5 & 0.296997 & 0.283617 & 0.0134\\
+1 & 3.314312 & 3.219099 & 0.0952\\
+\end{array}\]
+b)\[\begin{aligned}&t_{0}=2:\quad k_1=2,\quad k_2=1.5625,\quad k_3=1.738525,\quad k_4=1.39783\\ &y_{1}=1+\tfrac{0.5}{6}\left[2+2(1.5625)+2(1.738525)+1.39783\right]=1.833323\\[4pt] &t_{1}=2.5:\quad k_1=1.444458,\quad k_2=1.308649,\quad k_3=1.347527,\quad k_4=1.242963\\ &y_{2}=1.833323+\tfrac{0.5}{6}\left[1.444458+2(1.308649)+2(1.347527)+1.242963\right]=2.499971\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+2 & 1 & 1 & 0\\
+2.5 & 1.833323 & 1.833333 & 9.97\times10^{-6}\\
+3 & 2.499971 & 2.5 & 2.88\times10^{-5}\\
+\end{array}\]
+Con solo dos pasos, RK4 da en a) un error mucho menor que Euler o Heun con el mismo $h$ (que se equivocan en más de 2 unidades en $t=1$), y en b) un error del orden de $10^{-5}$.
+\end{solution}
+}
+% 2. Burden 5.4 14a y 14b
+\newcommand{\rkB}{%
+Use el método de Runge-Kutta de cuarto orden para aproximar la solución de cada problema y calcule el error real:
+
+a) $y'=e^{t-y}$, \ $0\le t\le1$, \ $y(0)=1$, con $h=0.5$. \ Exacta: $y=\ln\left(e^t+e-1\right)$.
+
+b) $y'=\dfrac{1+t}{1+y}$, \ $1\le t\le2$, \ $y(1)=2$, con $h=0.5$. \ Exacta: $y=\sqrt{t^2+2t+6}-1$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 14 (a y b) del conjunto 5.4, p. 292 (problemas del ejercicio 2, p. 291).}
+\begin{solution}
+a)\[\begin{aligned}&t_{0}=0:\quad k_1=0.367879,\quad k_2=0.430861,\quad k_3=0.42413,\quad k_4=0.49063\\ &y_{1}=1+\tfrac{0.5}{6}\left[0.367879+2(0.430861)+2(0.42413)+0.49063\right]=1.214041\\[4pt] &t_{1}=0.5:\quad k_1=0.489661,\quad k_2=0.556295,\quad k_3=0.547105,\quad k_4=0.614103\\ &y_{2}=1.214041+\tfrac{0.5}{6}\left[0.489661+2(0.556295)+2(0.547105)+0.614103\right]=1.489921\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+0.5 & 1.2140409 & 1.2140231 & 1.79\times10^{-5}\\
+1 & 1.4899213 & 1.4898801 & 4.12\times10^{-5}\\
+\end{array}\]
+b)\[\begin{aligned}&t_{0}=1:\quad k_1=0.666667,\quad k_2=0.710526,\quad k_3=0.708075,\quad k_4=0.74537\\ &y_{1}=2+\tfrac{0.5}{6}\left[0.666667+2(0.710526)+2(0.708075)+0.74537\right]=2.354103\\[4pt] &t_{1}=1.5:\quad k_1=0.745356,\quad k_2=0.776739,\quad k_3=0.775022,\quad k_4=0.801793\\ &y_{2}=2.354103+\tfrac{0.5}{6}\left[0.745356+2(0.776739)+2(0.775022)+0.801793\right]=2.741659\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+1 & 2 & 2 & 0\\
+1.5 & 2.3541032 & 2.354102 & 1.26\times10^{-6}\\
+2 & 2.7416591 & 2.7416574 & 1.7\times10^{-6}\\
+\end{array}\]
+Los errores son del orden de $10^{-5}$ o menos con solo dos pasos. Con Euler y el mismo paso los errores son de algunas centésimas.
+\end{solution}
+}
+% 3. Chapra 25.1 d
+\newcommand{\rkC}{%
+Resuelva el problema
+\[
+\frac{dy}{dt}=yt^3-1.1y,\qquad y(0)=1,
+\]
+de $t=0$ a $2$ con el método de Runge-Kutta de cuarto orden y $h=0.5$. Compare con la solución analítica $y=e^{t^4/4-1.1t}$ y con el método de Euler con el mismo paso.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.1, inciso d), p. 584.}
+\begin{solution}
+\[\begin{aligned}&t_{0}=0:\quad k_1=-1.1,\quad k_2=-0.786172,\quad k_3=-0.871249,\quad k_4=-0.550266\\ &y_{1}=1+\tfrac{0.5}{6}\left[-1.1+2(-0.786172)+2(-0.871249)+(-0.550266)\right]=0.586241\\[4pt] &t_{1}=0.5:\quad k_1=-0.571585,\quad k_2=-0.300643,\quad k_3=-0.346576,\quad k_4=-0.041295\\ &y_{2}=0.586241+\tfrac{0.5}{6}\left[-0.571585+2(-0.300643)+2(-0.346576)+(-0.041295)\right]=0.427298\\[4pt] &t_{2}=1:\quad k_1=-0.04273,\quad k_2=0.355425,\quad k_3=0.440344,\quad k_4=1.472994\\ &y_{3}=0.427298+\tfrac{0.5}{6}\left[-0.04273+2(0.355425)+2(0.440344)+1.472994\right]=0.679115\\[4pt] &t_{3}=1.5:\quad k_1=1.544986,\quad k_2=4.537772,\quad k_3=7.724622,\quad k_4=31.335835\\ &y_{4}=0.679115+\tfrac{0.5}{6}\left[1.544986+2(4.537772)+2(7.724622)+31.335835\right]=5.462915\end{aligned}\]\[\begin{array}{rrrrrr}
+t & \text{Euler} & \text{RK4} & \text{Exacta} & |E|_{\text{Euler}} & |E|_{\text{RK4}}\\ \hline
+0 & 1 & 1 & 1 & 0 & 0\\
+0.5 & 0.45 & 0.586241 & 0.586035 & 0.136 & 0.000206\\
+1 & 0.230625 & 0.427298 & 0.427415 & 0.197 & 0.000117\\
+1.5 & 0.219094 & 0.679115 & 0.680876 & 0.462 & 0.00176\\
+2 & 0.468313 & 5.462915 & 6.049647 & 5.58 & 0.587\\
+\end{array}\]
+Con el mismo paso, RK4 es mucho más exacto que Euler. En el último intervalo el error de RK4 aumenta porque la solución crece muy rápido (el exponente $t^4/4$ se dispara) y $h=0.5$ ya es grande; aun así es unas 1 veces menor que el de Euler.
+\end{solution}
+}
+% 4. Chapra 25.2 d
+\newcommand{\rkD}{%
+Resuelva el problema
+\[
+\frac{dy}{dx}=(1+4x)\sqrt y,\qquad y(0)=1,
+\]
+de $x=0$ a $1$ con $h=0.25$, usando el método de Ralston (RK de segundo orden con $a_2=2/3$):
+\[
+k_1=f(x_i,y_i),\qquad k_2=f\!\left(x_i+\tfrac34h,\ y_i+\tfrac34k_1h\right),\qquad y_{i+1}=y_i+\left(\tfrac13k_1+\tfrac23k_2\right)h .
+\]
+Compare con la solución exacta $y=\left(1+\frac x2+x^2\right)^2$ y con el método de Heun sin iteración, cuyos resultados son $y(0.25)=1.404508$, $y(0.5)=2.23073$, $y(0.75)=3.706089$ y $y(1)=6.151785$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.2, inciso d), p. 584.}
+\begin{solution}
+\[\begin{aligned}&k_1=1,\qquad k_2=f(0.1875,\,1.1875)=1.907018\\ &y_{1}=1+\left(\tfrac13(1)+\tfrac23(1.907018)\right)(0.25)=1.40117\\[4pt] &k_1=2.36742,\qquad k_2=f(0.4375,\,1.845061)=3.735408\\ &y_{2}=1.40117+\left(\tfrac13(2.36742)+\tfrac23(3.735408)\right)(0.25)=2.221023\\[4pt] &k_1=4.470929,\qquad k_2=f(0.6875,\,3.059322)=6.559094\\ &y_{3}=2.221023+\left(\tfrac13(4.470929)+\tfrac23(6.559094)\right)(0.25)=3.686783\\[4pt] &k_1=7.680398,\qquad k_2=f(0.9375,\,5.126857)=10.755218\\ &y_{4}=3.686783+\left(\tfrac13(7.680398)+\tfrac23(10.755218)\right)(0.25)=6.119352\end{aligned}\]\[\begin{array}{rrrrrr}
+x & \text{Heun} & \text{Ralston} & \text{Exacta} & |E|_{\text{Heun}} & |E|_{\text{Ralston}}\\ \hline
+0 & 1 & 1 & 1 & 0 & 0\\
+0.25 & 1.404508 & 1.40117 & 1.410156 & 0.00565 & 0.00899\\
+0.5 & 2.23073 & 2.221023 & 2.25 & 0.0193 & 0.029\\
+0.75 & 3.706089 & 3.686783 & 3.753906 & 0.0478 & 0.0671\\
+1 & 6.151785 & 6.119352 & 6.25 & 0.0982 & 0.131\\
+\end{array}\]
+Los dos métodos son de segundo orden y usan dos evaluaciones de $f$ por paso. Ralston eligió $a_2=2/3$ para minimizar una cota del error de truncamiento; en este problema su error en $x=1$ es mayor que el de Heun.
+\end{solution}
+}
+% 5. Chapra 25.4 (primer paso)
+\newcommand{\rkE}{%
+Considere el problema
+\[
+\frac{d^2y}{dx^2}+0.6\frac{dy}{dx}+8y=0,\qquad y(0)=4,\qquad y'(0)=0 .
+\]
+a) Escríbalo como un sistema de dos ecuaciones de primer orden, con $z=dy/dx$.
+
+b) Calcule a mano el primer paso ($x=0$ a $x=0.5$) con el método de Euler y con el método de Runge-Kutta de cuarto orden, con $h=0.5$.
+
+c) Compare con la solución exacta $y(0.5)$, donde $y=e^{-0.3x}\left(4\cos\omega x+\dfrac{1.2}{\omega}\sin\omega x\right)$, con $\omega=\sqrt{7.91}$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.4, p. 584 (en el libro se pide resolver de $x=0$ a 5 con RK4; aquí se pide el primer paso).}
+\begin{solution}
+a) $\dfrac{dy}{dx}=z$, \quad $\dfrac{dz}{dx}=-0.6z-8y$, \quad $y(0)=4$, $z(0)=0$.
+
+b) Euler:\[\mathbf f(0,\ (4,\ 0))=(0,\ -32),\qquad (y,z)_{\text{nuevo}}=(4,\ 0)+0.5(0,\ -32)=(4,\ -16)\]RK4 (cada $\mathbf k$ tiene una componente para $y$ y otra para $z$):\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (4,\ 0))=(0,\ -32)\\ &\mathbf y+\tfrac h2\mathbf k_1=(4,\ -8)\ \Rightarrow\ \mathbf k_2=(-8,\ -27.2)\\ &\mathbf y+\tfrac h2\mathbf k_2=(2,\ -6.8)\ \Rightarrow\ \mathbf k_3=(-6.8,\ -11.92)\\ &\mathbf y+h\mathbf k_3=(0.6,\ -5.96)\ \Rightarrow\ \mathbf k_4=(-5.96,\ -1.224)\\ &(y,z)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(1.036667,\ -9.288667)\end{aligned}\]
+c) Exacta: $\omega=2.812472$, $y(0.5)=0.926277$. Error de RK4: 0.11; error de Euler: 3.07.
+
+Euler no mueve $y$ en el primer paso, porque la pendiente inicial es $z(0)=0$; RK4 usa pendientes dentro del intervalo y capta la caída de $y$. Si se continúa con RK4 hasta $x=5$ se obtiene una oscilación amortiguada (periodo $2\pi/\omega\approx2.23$), con $y(5)=0.3782$ frente a $0.1616$ exacto: con $h=0.5$ RK4 sigue la forma, pero el paso es grande frente al periodo.
+\end{solution}
+}
+% 6. Chapra 25.7
+\newcommand{\rkF}{%
+Use los métodos de a) Euler y b) Runge-Kutta de cuarto orden para resolver el sistema
+\[
+\frac{dy}{dx}=-2y+5e^{-x},\qquad \frac{dz}{dx}=-\frac{yz^2}{2},
+\]
+en el rango de $x=0$ a $0.4$, con un tamaño de paso de $0.1$, con $y(0)=2$ y $z(0)=4$. Muestre el primer paso de cada método.
+
+c) Verifique que la solución exacta es $y=5e^{-x}-3e^{-2x}$ y $\dfrac1z=\dfrac14+\dfrac12\left[5\left(1-e^{-x}\right)-\dfrac32\left(1-e^{-2x}\right)\right]$, y compare.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.7, p. 584 (en el libro la primera ecuación aparece con $e^{-t}$; como la variable es $x$, se usa $e^{-x}$).}
+\begin{solution}
+a) Primer paso de Euler:\[\mathbf f(0,\ (2,\ 4))=(1,\ -16),\qquad (y,z)_{\text{nuevo}}=(2,\ 4)+0.1(1,\ -16)=(2.1,\ 2.4)\]b) Primer paso de RK4:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (2,\ 4))=(1,\ -16)\\ &\mathbf y+\tfrac h2\mathbf k_1=(2.05,\ 3.2)\ \Rightarrow\ \mathbf k_2=(0.656147,\ -10.496)\\ &\mathbf y+\tfrac h2\mathbf k_2=(2.032807,\ 3.4752)\ \Rightarrow\ \mathbf k_3=(0.690532,\ -12.275123)\\ &\mathbf y+h\mathbf k_3=(2.069053,\ 2.772488)\ \Rightarrow\ \mathbf k_4=(0.386081,\ -7.952084)\\ &(y,z)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(2.067991,\ 2.841761)\end{aligned}\]\[\begin{array}{rrrrrrr}
+x & y\ \text{Euler} & z\ \text{Euler} & y\ \text{RK4} & z\ \text{RK4} & y\ \text{exacta} & z\ \text{exacta}\\ \hline
+0 & 2 & 4 & 2 & 4 & 2 & 4\\
+0.1 & 2.1 & 2.4 & 2.067991 & 2.841761 & 2.067995 & 2.841276\\
+0.2 & 2.132419 & 1.7952 & 2.082687 & 2.193792 & 2.082694 & 2.1934\\
+0.3 & 2.1153 & 1.451588 & 2.057649 & 1.787394 & 2.057656 & 1.787108\\
+0.4 & 2.062649 & 1.22873 & 2.003606 & 1.512622 & 2.003613 & 1.512409\\
+\end{array}\]
+c) La primera ecuación es lineal: $y=5e^{-x}-3e^{-2x}$ cumple $y'=-5e^{-x}+6e^{-2x}=-2y+5e^{-x}$ y $y(0)=2$. En la segunda, con $u=1/z$: $u'=-z'/z^2=y/2$, así que $u=\frac14+\frac12\int_0^xy\,dx$, que es la expresión dada.
+
+RK4 tiene errores menores que $10^{-5}$ en $y$ y de $5\times10^{-4}$ en $z$; Euler, de centésimas en $y$ y de décimas en $z$. Las ecuaciones están acopladas: el error de $y$ afecta a $z$.
+\end{solution}
+}
+% 7. Burden 5.9 1a
+\newcommand{\rkG}{%
+Use el método de Runge-Kutta de cuarto orden para sistemas para aproximar la solución de
+\[
+\begin{aligned}
+u_1'&=3u_1+2u_2-(2t^2+1)e^{2t}, & u_1(0)&=1,\\
+u_2'&=4u_1+u_2+(t^2+2t-4)e^{2t}, & u_2(0)&=1,
+\end{aligned}
+\qquad 0\le t\le1,\quad h=0.2,
+\]
+y compare con la solución exacta $u_1=\frac13e^{5t}-\frac13e^{-t}+e^{2t}$, $u_2=\frac13e^{5t}+\frac23e^{-t}+t^2e^{2t}$. Muestre el primer paso.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1a del conjunto 5.9, p. 337.}
+\begin{solution}
+Primer paso:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (1,\ 1))=(4,\ 1)\\ &\mathbf y+\tfrac h2\mathbf k_1=(1.4,\ 1.1)\ \Rightarrow\ \mathbf k_2=(5.154169,\ 2.070884)\\ &\mathbf y+\tfrac h2\mathbf k_2=(1.515417,\ 1.207088)\ \Rightarrow\ \mathbf k_3=(5.714597,\ 2.63964)\\ &\mathbf y+h\mathbf k_3=(2.142919,\ 1.527928)\ \Rightarrow\ \mathbf k_4=(7.873443,\ 4.788709)\\ &(u_1,u_2)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(2.120366,\ 1.506992)\end{aligned}\]\[\begin{array}{rrrrrrr}
+t & u_1\ \text{RK4} & u_1\ \text{exacta} & |E_1| & u_2\ \text{RK4} & u_2\ \text{exacta} & |E_2|\\ \hline
+0 & 1 & 1 & 0 & 1 & 1 & 0\\
+0.2 & 2.12037 & 2.12501 & 0.00464 & 1.50699 & 1.51159 & 0.0046\\
+0.4 & 4.44123 & 4.46512 & 0.0239 & 3.24224 & 3.26599 & 0.0237\\
+0.6 & 9.73913 & 9.83236 & 0.0932 & 8.16342 & 8.2563 & 0.0929\\
+0.8 & 22.67656 & 23.00264 & 0.326 & 21.34353 & 21.66888 & 0.325\\
+1 & 55.66118 & 56.73748 & 1.08 & 56.0305 & 57.10536 & 1.07\\
+\end{array}\]
+El error relativo en $t=1$ es de 1.897~\% en $u_1$. El error absoluto crece con $t$ porque la solución tiene el término $e^{5t}$, que crece muy rápido; con $h=0.2$, $5h=1$, y el paso ya no es pequeño frente a esa escala.
+\end{solution}
+}
+% 8. Burden 5.9 3a
+\newcommand{\rkH}{%
+Reduzca la ecuación de segundo orden
+\[
+y''-2y'+y=te^t-t,\qquad 0\le t\le1,\qquad y(0)=y'(0)=0,
+\]
+a un sistema de primer orden y aproxime su solución con el método de Runge-Kutta de cuarto orden y $h=0.1$. Compare con la solución exacta $y=\frac16t^3e^t-te^t+2e^t-t-2$. Muestre el primer paso.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3a del conjunto 5.9, p. 337.}
+\begin{solution}
+Con $u_1=y$ y $u_2=y'$: \ $u_1'=u_2$, \ $u_2'=2u_2-u_1+te^t-t$, \ $u_1(0)=u_2(0)=0$.
+
+Primer paso:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (0,\ 0))=(0,\ 0)\\ &\mathbf y+\tfrac h2\mathbf k_1=(0,\ 0)\ \Rightarrow\ \mathbf k_2=(0,\ 0.00256355)\\ &\mathbf y+\tfrac h2\mathbf k_2=(0,\ 0.00012818)\ \Rightarrow\ \mathbf k_3=(0.00012818,\ 0.00281991)\\ &\mathbf y+h\mathbf k_3=(0.00001282,\ 0.00028199)\ \Rightarrow\ \mathbf k_4=(0.00028199,\ 0.01106826)\\ &(u_1,u_2)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(0.00000897,\ 0.00036392)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+0 & 0 & 0 & 0\\
+0.1 & 0.00000897 & 0.00000894 & 3.29\times10^{-8}\\
+0.2 & 0.00015352 & 0.0001535 & 1.78\times10^{-8}\\
+0.3 & 0.00083427 & 0.00083434 & 6.92\times10^{-8}\\
+0.4 & 0.00283205 & 0.00283231 & 2.58\times10^{-7}\\
+0.5 & 0.00742968 & 0.00743027 & 5.88\times10^{-7}\\
+0.6 & 0.01656149 & 0.0165626 & 1.11\times10^{-6}\\
+0.7 & 0.03299617 & 0.03299805 & 1.88\times10^{-6}\\
+0.8 & 0.06055896 & 0.06056194 & 2.98\times10^{-6}\\
+0.9 & 0.1044007 & 0.1044052 & 4.5\times10^{-6}\\
+1 & 0.17132224 & 0.1713288 & 6.56\times10^{-6}\\
+\end{array}\]
+Los errores no pasan de $10^{-5}$: con $h=0.1$, RK4 reproduce la solución con unas cinco cifras decimales correctas. Observe que la solución crece muy despacio al principio ($y\approx t^4/12$ cerca de $t=0$), porque $y$, $y'$, $y''$ y $y'''$ valen cero en $t=0$.
+\end{solution}
+}
+% 9. Burden 5.9 4a
+\newcommand{\rkI}{%
+Reduzca la ecuación
+\[
+y''-3y'+2y=6e^{-t},\qquad 0\le t\le1,\qquad y(0)=y'(0)=2,
+\]
+a un sistema de primer orden y aproxime su solución con el método de Runge-Kutta de cuarto orden y $h=0.1$. Compare con la solución exacta $y=2e^{2t}-e^t+e^{-t}$. Muestre el primer paso.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 4a del conjunto 5.9, p. 338.}
+\begin{solution}
+Con $u_1=y$ y $u_2=y'$: \ $u_1'=u_2$, \ $u_2'=3u_2-2u_1+6e^{-t}$, \ $u_1(0)=u_2(0)=2$.
+
+Primer paso:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (2,\ 2))=(2,\ 8)\\ &\mathbf y+\tfrac h2\mathbf k_1=(2.1,\ 2.4)\ \Rightarrow\ \mathbf k_2=(2.4,\ 8.707377)\\ &\mathbf y+\tfrac h2\mathbf k_2=(2.12,\ 2.435369)\ \Rightarrow\ \mathbf k_3=(2.435369,\ 8.773483)\\ &\mathbf y+h\mathbf k_3=(2.243537,\ 2.877348)\ \Rightarrow\ \mathbf k_4=(2.877348,\ 9.573996)\\ &(u_1,u_2)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(2.242468,\ 2.875595)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+0 & 2 & 2 & 0\\
+0.1 & 2.2424681 & 2.242472 & 3.92\times10^{-6}\\
+0.2 & 2.5809674 & 2.5809774 & 1\times10^{-5}\\
+0.3 & 3.035178 & 3.035197 & 1.9\times10^{-5}\\
+0.4 & 3.6295453 & 3.6295772 & 3.19\times10^{-5}\\
+0.5 & 4.3943231 & 4.394373 & 5\times10^{-5}\\
+0.6 & 5.3668519 & 5.3669267 & 7.47\times10^{-5}\\
+0.7 & 6.5931242 & 6.5932325 & 0.000108\\
+0.8 & 8.1296994 & 8.1298529 & 0.000154\\
+0.9 & 10.0460478 & 10.0462615 & 0.000214\\
+1 & 12.4274167 & 12.4277098 & 0.000293\\
+\end{array}\]
+Los errores son del orden de $10^{-4}$ y crecen con $t$ junto con el término $2e^{2t}$; el error relativo se mantiene por debajo de $0.003\%$. También se puede comparar $u_2$ con $y'=4e^{2t}-e^t-e^{-t}$.
+\end{solution}
+}
+% 10. Chapra 25.24
+\newcommand{\rkJ}{%
+Dadas las condiciones iniciales $y(0)=1$ y $y'(0)=0$, resuelva el problema de valor inicial
+\[
+\frac{d^2y}{dt^2}+4y=0
+\]
+de $t=0$ a $4$ con a) el método de Euler y b) el método de Runge-Kutta de cuarto orden, ambos con $h=0.125$. Compare con la solución exacta $y=\cos2t$.
+
+c) La cantidad $E=y^2+\frac14\left(y'\right)^2$ (proporcional a la energía del oscilador) es constante en la solución exacta. Calcule cómo cambia en cada método y demuestre que Euler la multiplica por $1+4h^2$ en cada paso.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.24, pp. 585--586 (inciso c agregado).}
+\begin{solution}
+Con $z=y'$: \ $y'=z$, \ $z'=-4y$, \ $y(0)=1$, $z(0)=0$. Primer paso de Euler: $y_1=1+0.125(0)=1$, $z_1=0+0.125(-4)=-0.5$.
+\[\begin{array}{rrrrrr}
+t & y\ \text{Euler} & y\ \text{RK4} & \cos2t & E\ \text{Euler} & E\ \text{RK4}\\ \hline
+1 & -0.483383 & -0.416083 & -0.416147 & 1.62417 & 0.999973\\
+2 & -1.156852 & -0.653722 & -0.653644 & 2.637928 & 0.999946\\
+3 & 1.903502 & 0.960078 & 0.96017 & 4.284445 & 0.999919\\
+4 & 0.038682 & -0.14524 & -0.1455 & 6.958667 & 0.999892\\
+\end{array}\]
+c) Euler: $y_{i+1}=y_i+hz_i$, $z_{i+1}=z_i-4hy_i$. Entonces
+\[
+y_{i+1}^2+\tfrac14z_{i+1}^2=y_i^2+2hy_iz_i+h^2z_i^2+\tfrac14\left(z_i^2-8hy_iz_i+16h^2y_i^2\right)=\left(1+4h^2\right)\left(y_i^2+\tfrac14z_i^2\right).
+\]
+Con $h=0.125$, el factor es $1.0625$ y en 32 pasos $E$ crece a $1.0625^{32}=6.959$: Euler «crea» energía y la amplitud de la oscilación crece (a $\sqrt{6.959}\approx2.64$). RK4 conserva $E$ casi exactamente (pierde un poco más de $10^{-4}$ en $t=4$: en RK4 la energía decae muy lentamente) y sigue a $\cos2t$ con errores menores que $3\times10^{-4}$. Para sistemas oscilatorios sin amortiguamiento, Euler no sirve aunque $h$ sea pequeño en apariencia.
+\end{solution}
+}
+% 11. Burden 5.9 2a
+\newcommand{\rkK}{%
+Use el método de Runge-Kutta de cuarto orden para sistemas para aproximar la solución de
+\[
+u_1'=u_1-u_2+2,\quad u_1(0)=-1;\qquad u_2'=-u_1+u_2+4t,\quad u_2(0)=0;\qquad 0\le t\le1,\quad h=0.1,
+\]
+y compare con la solución exacta $u_1=-\frac12e^{2t}+t^2+2t-\frac12$, $u_2=\frac12e^{2t}+t^2-\frac12$. Muestre el primer paso.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 2a del conjunto 5.9, p. 337.}
+\begin{solution}
+Primer paso:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (-1,\ 0))=(1,\ 1)\\ &\mathbf y+\tfrac h2\mathbf k_1=(-0.95,\ 0.05)\ \Rightarrow\ \mathbf k_2=(1,\ 1.2)\\ &\mathbf y+\tfrac h2\mathbf k_2=(-0.95,\ 0.06)\ \Rightarrow\ \mathbf k_3=(0.99,\ 1.21)\\ &\mathbf y+h\mathbf k_3=(-0.901,\ 0.121)\ \Rightarrow\ \mathbf k_4=(0.978,\ 1.422)\\ &(u_1,u_2)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(-0.9007,\ 0.1207)\end{aligned}\]\[\begin{array}{rrrrrr}
+t & u_1\ \text{RK4} & u_1\ \text{exacta} & u_2\ \text{RK4} & u_2\ \text{exacta} & \max|E|\\ \hline
+0 & -1 & -1 & 0 & 0 & 0\\
+0.2 & -0.805909 & -0.8059123 & 0.285909 & 0.2859123 & 3.37\times10^{-6}\\
+0.4 & -0.6527604 & -0.6527705 & 0.7727604 & 0.7727705 & 1.01\times10^{-5}\\
+0.6 & -0.600036 & -0.6000585 & 1.520036 & 1.5200585 & 2.25\times10^{-5}\\
+0.8 & -0.7364715 & -0.7365162 & 2.6164715 & 2.6165162 & 4.47\times10^{-5}\\
+1 & -1.1944446 & -1.194528 & 4.1944446 & 4.194528 & 8.34\times10^{-5}\\
+\end{array}\]
+Los errores son del orden de $10^{-5}$. Observe que $u_1+u_2$ cumple $(u_1+u_2)'=2+4t$, cuya solución es $2t+2t^2-1$: RK4 la reproduce exactamente (salvo redondeo), porque integra sin error un polinomio de grado bajo.
+\end{solution}
+}
+% 12. Chapra 25.1 (adaptado): mismo trabajo
+\newcommand{\rkL}{%
+Para el problema $\dfrac{dy}{dt}=yt^3-1.1y$, $y(0)=1$, cuya solución exacta es $y=e^{t^4/4-1.1t}$, se quiere calcular $y(2)$ gastando exactamente 16 evaluaciones de $f$.
+
+a) ¿Qué tamaño de paso corresponde a 16 evaluaciones con Euler (1 evaluación por paso), con los métodos RK de segundo orden (2 por paso) y con RK4 (4 por paso)?
+
+b) Calcule $y(2)$ con Euler, Heun, punto medio, Ralston y RK4 con esos pasos, y ordene los métodos por su error.
+
+c) ¿Qué conclusión se obtiene sobre la eficiencia de los métodos de orden alto?
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.1, p. 584 (adaptado: comparación con el mismo número de evaluaciones de $f$).}
+\begin{solution}
+a) De $t=0$ a $2$: Euler con 16 pasos, $h=0.125$; RK2 con 8 pasos, $h=0.25$; RK4 con 4 pasos, $h=0.5$.
+
+b) Exacta: $y(2)=e^{4-2.2}=e^{1.8}=6.049647$.
+\[
+\begin{array}{lcccc} \text{Método} & h & \text{Evaluaciones} & y(2) & |E|\\ \hline
+\text{RK4} & 0.5 & 16 & 5.462915 & 0.5867\\ \text{Heun} & 0.25 & 16 & 4.858355 & 1.1913\\ \text{Ralston} & 0.25 & 16 & 4.486564 & 1.5631\\ \text{Punto medio} & 0.25 & 16 & 4.151633 & 1.898\\ \text{Euler} & 0.125 & 16 & 2.380238 & 3.6694
+\end{array}
+\]
+c) Con el mismo costo, RK4 tiene el menor error y Euler el mayor (unas 6 veces el de RK4). En este problema la solución crece muy rápido al final y todos los métodos tienen errores grandes en $t=2$, pero el orden alto compensa el mayor número de evaluaciones por paso. Entre los RK2, el más exacto aquí es Heun; cuál RK2 es mejor depende del problema.
+\end{solution}
+}
+% 13. Burden 5.2 11 (adaptado a RK4)
+\newcommand{\rkM}{%
+Considere otra vez el problema $y'=-y+t+1$, \ $0\le t\le5$, \ $y(0)=1$, con solución exacta $y=e^{-t}+t$.
+
+a) Demuestre que el método RK4 con paso $h$ da $w_i=t_i+R(h)^i$, donde
+\[
+R(h)=1-h+\frac{h^2}{2}-\frac{h^3}{6}+\frac{h^4}{24}.
+\]
+(Sugerencia: escriba $w_i=t_i+c_i$ y calcule las cuatro pendientes en función de $c_i$.)
+
+b) Use a) para calcular $y(5)$ con $h=1$, $0.5$, $0.25$, $0.2$ y $0.1$, el error en cada caso y el orden observado. Compare $R(h)$ con $e^{-h}$.
+
+c) ¿Para qué valores de $h$ es estable RK4 en el problema $y'=-y$? Compárelo con el límite de Euler.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 11 del conjunto 5.2, p. 275 (adaptado: método RK4 en lugar de Euler).}
+\begin{solution}
+a) Con $w_i=t_i+c_i$, $f(t,w)=-w+t+1=1-c$ si $w=t+c$. Entonces $k_1=1-c_i$; $w_i+\frac h2k_1=\left(t_i+\frac h2\right)+c_i-\frac h2c_i$, así que $k_2=1-c_i\left(1-\frac h2\right)$; del mismo modo $k_3=1-c_i\left(1-\frac h2+\frac{h^2}{4}\right)$ y $k_4=1-c_i\left(1-h+\frac{h^2}{2}-\frac{h^3}{4}\right)$. Al sustituir,
+\[
+w_{i+1}=t_i+c_i+\frac h6\left(k_1+2k_2+2k_3+k_4\right)=t_i+h+c_i\left(1-h+\frac{h^2}{2}-\frac{h^3}{6}+\frac{h^4}{24}\right),
+\]
+es decir, $c_{i+1}=R(h)\,c_i$ y, como $c_0=1$, $w_i=t_i+R(h)^i$. $R(h)$ son los cinco primeros términos de la serie de $e^{-h}$.
+
+b) Exacta: $y(5)=5.006737947$.
+\[
+\begin{array}{cccccc} h & R(h) & e^{-h} & w=5+R^{5/h} & |E| & p\\ \hline
+1 & 0.375 & 0.36787944 & 5.007415771 & 0.000678 & \\ 0.5 & 0.60677083 & 0.60653066 & 5.006764675 & 2.67\times10^{-5} & 4.66\\ 0.25 & 0.77880859 & 0.77880078 & 5.006739299 & 1.35\times10^{-6} & 4.31\\ 0.2 & 0.81873333 & 0.81873075 & 5.006738478 & 5.31\times10^{-7} & 4.19\\ 0.1 & 0.9048375 & 0.90483742 & 5.006737978 & 3.05\times10^{-8} & 4.12
+\end{array}
+\]
+con $p=\ln\bigl(E(h_{\text{ant}})/E(h)\bigr)/\ln(h_{\text{ant}}/h)$. El orden observado se acerca a 4 cuando $h$ disminuye: al dividir $h$ entre 2 el error se divide aproximadamente entre 16.
+
+c) Para $y'=-y$, RK4 multiplica la solución por $R(h)$ en cada paso: es estable si $|R(h)|<1$. Para $h>0$, $R(h)$ tiene un mínimo positivo y vuelve a valer 1 en $h\approx2.785$ (raíz de $-1+\frac h2-\frac{h^2}{6}+\frac{h^3}{24}=0$), así que RK4 es estable para $0<h<2.785$, frente a $0<h<2$ de Euler. Los métodos de mayor orden permiten pasos algo mayores, pero también tienen un límite.
+\end{solution}
+}
+% 14. Burden 5.9 3c
+\newcommand{\rkN}{%
+Considere la ecuación de tercer orden
+\[
+y'''+2y''-y'-2y=e^t,\qquad 0\le t\le3,\qquad y(0)=1,\quad y'(0)=2,\quad y''(0)=0 .
+\]
+a) Escríbala como un sistema de tres ecuaciones de primer orden.
+
+b) Verifique que $y=\frac{43}{36}e^t+\frac14e^{-t}-\frac49e^{-2t}+\frac16te^t$ es la solución exacta (compruebe al menos las condiciones iniciales).
+
+c) Calcule a mano el primer paso de RK4 con $h=0.2$ y luego, con Python, la solución hasta $t=3$. Compare con la solución exacta.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3c del conjunto 5.9, p. 337.}
+\begin{solution}
+a) Con $u_1=y$, $u_2=y'$, $u_3=y''$:
+\[
+u_1'=u_2,\qquad u_2'=u_3,\qquad u_3'=-2u_3+u_2+2u_1+e^t,\qquad (u_1,u_2,u_3)(0)=(1,2,0).
+\]
+b) $y(0)=\frac{43}{36}+\frac14-\frac49=\frac{43+9-16}{36}=1$. $y'=\frac{43}{36}e^t-\frac14e^{-t}+\frac89e^{-2t}+\frac16(1+t)e^t$, y $y'(0)=\frac{43}{36}-\frac{9}{36}+\frac{32}{36}+\frac{6}{36}=2$. $y''=\frac{43}{36}e^t+\frac14e^{-t}-\frac{16}9e^{-2t}+\frac16(2+t)e^t$, y $y''(0)=\frac{43+9-64+12}{36}=0$. Al sustituir, los términos $e^{-t}$ y $e^{-2t}$ (soluciones de la homogénea, con raíces $r=-1,-2$) y $\frac{43}{36}e^t$ ($r=1$) se anulan, y $\frac16te^t$ produce el término $e^t$ (resonancia con la raíz $r=1$).
+
+c) Primer paso:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (1,\ 2,\ 0))=(2,\ 0,\ 5)\\ &\mathbf y+\tfrac h2\mathbf k_1=(1.2,\ 2,\ 0.5)\ \Rightarrow\ \mathbf k_2=(2,\ 0.5,\ 4.505171)\\ &\mathbf y+\tfrac h2\mathbf k_2=(1.2,\ 2.05,\ 0.450517)\ \Rightarrow\ \mathbf k_3=(2.05,\ 0.450517,\ 4.654137)\\ &\mathbf y+h\mathbf k_3=(1.41,\ 2.090103,\ 0.930827)\ \Rightarrow\ \mathbf k_4=(2.090103,\ 0.930827,\ 4.269851)\\ &(u_1,u_2,u_3)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(1.406337,\ 2.094395,\ 0.919616)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{RK4} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+1 & 3.731627 & 3.731704 & 7.75\times10^{-5}\\
+2 & 11.314246 & 11.314529 & 0.000284\\
+3 & 34.043957 & 34.045172 & 0.00121\\
+\end{array}\]
+En $t=3$: RK4 da $34.043957$ y la exacta es $34.045172$ (error relativo 0.0036~\%). El error absoluto crece con $t$ porque la solución crece como $te^t$, pero el error relativo se mantiene pequeño.
+\end{solution}
+}
+% 15. Burden 5.9 10
+\newcommand{\rkO}{%
+Dos especies compiten por el mismo alimento. Si $x_1(t)$ y $x_2(t)$ son sus poblaciones, se supone que
+\[
+\frac{dx_1}{dt}=x_1\left(4-0.0003x_1-0.0004x_2\right),\qquad \frac{dx_2}{dt}=x_2\left(2-0.0002x_1-0.0001x_2\right).
+\]
+a) Encuentre todos los puntos de equilibrio (soluciones constantes) con $x_1,x_2\ge0$.
+
+b) Si cada especie tiene inicialmente 10\,000 individuos, resuelva el sistema con RK4 y $h=0.1$ para $0\le t\le4$. Presente los valores cada 0.5 unidades de tiempo.
+
+c) ¿Hay una solución estable a la que tiendan las poblaciones? ¿Coexisten las dos especies?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 10 del conjunto 5.9, pp. 338--339.}
+\begin{solution}
+a) $x_1'=0$ si $x_1=0$ o $0.0003x_1+0.0004x_2=4$; $x_2'=0$ si $x_2=0$ o $0.0002x_1+0.0001x_2=2$. Los equilibrios son
+\[
+(0,0),\qquad (0,\ 20\,000),\qquad (13\,333.3,\ 0),\qquad (8000,\ 4000),
+\]
+donde el último resulta de resolver $0.0003x_1+0.0004x_2=4$ y $0.0002x_1+0.0001x_2=2$ simultáneamente.
+
+b) Primer paso: $\mathbf f(0,10^4,10^4)=(-30000, -10000)$; las dos poblaciones empiezan disminuyendo, porque la suma de la competencia supera las tasas de natalidad.
+\[\begin{array}{rrr}
+t & x_1 & x_2\\ \hline
+0 & 10000 & 10000\\
+0.5 & 4552.6 & 9065.4\\
+1 & 2801.5 & 10558.6\\
+1.5 & 1454 & 12956.3\\
+2 & 532 & 15657.8\\
+2.5 & 130.2 & 17827.5\\
+3 & 23.5 & 19072.8\\
+3.5 & 3.6 & 19637\\
+4 & 0.5 & 19863.2\\
+\end{array}\]
+(con \texttt{solve\_ivp} y tolerancias de $10^{-12}$ los valores difieren en menos de 0.1~\%).
+
+c) La especie 1 se extingue y la especie 2 tiende a $20\,000$: el equilibrio $(0,\,20\,000)$ es estable. El equilibrio de coexistencia $(8000,\,4000)$ existe, pero es inestable: cualquier pequeña perturbación aleja las poblaciones de él (es un punto de silla). El equilibrio $(13\,333,\,0)$ también es estable, así que el resultado depende de las condiciones iniciales: con otras poblaciones iniciales podría ganar la especie 1. En este modelo las dos especies no pueden coexistir de forma estable.
+\end{solution}
+}
+% 16. Burden 5.9 9
+\newcommand{\rkP}{%
+En un modelo depredador-presa (Lotka-Volterra), $x_1(t)$ es la población de presas y $x_2(t)$ la de depredadores:
+\[
+\frac{dx_1}{dt}=k_1x_1-k_2x_1x_2,\qquad \frac{dx_2}{dt}=k_3x_1x_2-k_4x_2 ,
+\]
+con $k_1=3$, $k_2=0.002$, $k_3=0.0006$ y $k_4=0.5$. Las poblaciones iniciales son 1000 presas y 500 depredadores.
+
+a) Resuelva el sistema para $0\le t\le4$ con RK4 y $h=0.1$. Presente los valores cada 0.5 unidades de tiempo y describa el fenómeno.
+
+b) ¿Existe una solución estable (constante)? Si existe, ¿para qué valores de $x_1$ y $x_2$?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 9 del conjunto 5.9, p. 338.}
+\begin{solution}
+a) Primer paso: $\mathbf f(0,1000,500)=(3000-1000,\ 300-250)=(2000,\ 50)$, así que al principio crecen las dos poblaciones.
+\[\begin{array}{rrr}
+t & x_1\ \text{(presas)} & x_2\ \text{(depredadores)}\\ \hline
+0 & 1000 & 500\\
+0.5 & 2590.7 & 646.7\\
+1 & 4392.9 & 1512.2\\
+1.5 & 1745.1 & 3200.2\\
+2 & 288.1 & 3175.1\\
+2.5 & 72.1 & 2585.6\\
+3 & 32.2 & 2042.5\\
+3.5 & 23.5 & 1603.4\\
+4 & 25.4 & 1257.7\\
+\end{array}\]
+(los valores coinciden con \texttt{solve\_ivp} con un error menor que una unidad). Las presas crecen rápido (el mayor valor en los nodos es de unas 4393 en $t\approx1$); con tantas presas los depredadores aumentan, y entonces las presas caen casi a cero; después, sin alimento, los depredadores disminuyen. El proceso es cíclico: los picos de los depredadores van retrasados respecto a los de las presas.
+
+b) Las soluciones constantes cumplen $x_1(k_1-k_2x_2)=0$ y $x_2(k_3x_1-k_4)=0$. Además de $(0,0)$, la solución de equilibrio es
+\[
+x_1=\frac{k_4}{k_3}=\frac{0.5}{0.0006}=833.3,\qquad x_2=\frac{k_1}{k_2}=\frac{3}{0.002}=1500 .
+\]
+Si las poblaciones empiezan exactamente ahí, permanecen constantes. Con otras condiciones iniciales las poblaciones oscilan alrededor de ese punto sin acercarse a él (ciclos cerrados): el equilibrio es estable en el sentido de que las trayectorias no se alejan indefinidamente, pero no es asintóticamente estable.
+\end{solution}
+}
+% 17. Chapra 25.14
+\newcommand{\rkQ}{%
+Escriba en Python una función \texttt{rk4(f, x0, y0, xf, h)} para el método clásico de Runge-Kutta de cuarto orden, con validación de los datos de entrada, que sirva tanto para una EDO como para un sistema (\texttt{y0} escalar o vector). Pruébela con:
+
+a) $y'=-2x^3+12x^2-20x+8.5$, $y(0)=1$, de $x=0$ a $4$ con $h=0.5$. Explique por qué el resultado coincide con la solución exacta $y=-0.5x^4+4x^3-10x^2+8.5x+1$.
+
+b) $y'=4e^{0.8x}-0.5y$, $y(0)=2$, de $x=0$ a $0.5$ con $h=0.5$. Muestre las cuatro pendientes y compare con el valor verdadero $3.751521$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.14, p. 584 (ejemplo 25.7, pp. 571--572).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-rk4.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-rk4-salida.txt}
+a) Como $f$ solo depende de $x$, RK4 equivale a la regla de Simpson 1/3 en cada intervalo, que integra exactamente polinomios de hasta tercer grado; $f$ es cúbica, así que los resultados son exactos (el error de truncamiento local depende de $y^{(5)}$, que es cero para una cuártica).
+
+b) Las pendientes coinciden con las del ejemplo 25.7 del libro ($k_1=3$, $k_2=3.510611$, $k_3=3.446785$, $k_4=4.105603$, pendiente promedio $\phi=3.503399$) y el error es de $1.8\times10^{-4}$ con un solo paso de $h=0.5$. El libro tiene dos erratas en este ejemplo: escribe $2+3.071785(0.5)$ en lugar de $2+3.446785(0.5)=3.723392$, y da $y(0.5)=3.751669$, cuando $2+3.503399(0.5)=3.751700$.
+\end{solution}
+}
+% 18. Chapra 25.15
+\newcommand{\rkR}{%
+Escriba en Python un programa que resuelva sistemas de EDO de primer orden con el método de Runge-Kutta de cuarto orden. La función del sistema debe recibir $x$ y el vector $\mathbf y$ y devolver el vector de derivadas. Úselo para resolver
+\[
+\frac{dy_1}{dx}=-0.5y_1,\qquad \frac{dy_2}{dx}=4-0.3y_2-0.1y_1,\qquad y_1(0)=4,\quad y_2(0)=6,
+\]
+de $x=0$ a $2$ con $h=0.5$, y compare la primera variable con su solución exacta.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.15, p. 584 (ejemplo 25.10, pp. 575--576).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-rk4-sistemas.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-rk4-sistemas-salida.txt}
+Los valores coinciden con la tabla del ejemplo 25.10 del libro. La clave al programar sistemas es calcular \emph{todas} las componentes de $\mathbf k_1$ antes de avanzar al punto medio, luego todas las de $\mathbf k_2$, y así sucesivamente: con arreglos de NumPy eso ocurre automáticamente. La solución exacta $y_1=4e^{-0.5x}$ da $y_1(2)=1.471518$, y RK4 se equivoca en $6\times10^{-5}$ con pasos de $0.5$.
+\end{solution}
+}
+% 19. Chapra 25.5
+\newcommand{\rkS}{%
+Resuelva el problema
+\[
+\frac{dy}{dt}=y\sin^3t,\qquad y(0)=1,
+\]
+de $t=0$ a $3$ con $h=0.1$, con tres métodos de Runge-Kutta de segundo orden: a) Heun sin corrector, b) punto medio y c) Ralston. Escriba en Python una sola función \texttt{rk2(f, t0, y0, tf, h, a2)} que implemente la familia RK2 en función del parámetro $a_2$ ($a_1=1-a_2$, $p_1=q_{11}=1/(2a_2)$). Obtenga la solución analítica y compare el error máximo de cada método.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.5, p. 584 (familia RK2: ecuaciones 25.33 a 25.35, sección 25.3.1).}
+\begin{solution}
+Solución analítica: $\dfrac{dy}{y}=\sin^3t\,dt$ y $\int\sin^3t\,dt=\int(1-\cos^2t)\sin t\,dt=-\cos t+\dfrac{\cos^3t}{3}$, así que
+\[
+y=\exp\left(-\cos t+\frac{\cos^3t}{3}+\frac23\right).
+\]
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-rk2-seno.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-rk2-seno-salida.txt}
+Los tres métodos son de segundo orden y con $h=0.1$ tienen errores máximos de 0.005 a 0.008, que se acumulan sobre todo donde la solución crece más rápido ($t$ entre 1.5 y 2.5); en este problema el punto medio es el más exacto. La solución crece mientras $\sin t>0$ y se estabiliza cerca de $t=\pi$. Ninguno de los tres es mejor en todos los problemas: Ralston se diseñó para minimizar una cota del error de truncamiento, no el error de un problema particular.
+\end{solution}
+}
+% 20. Chapra 25.3
+\newcommand{\rkT}{%
+Utilice los métodos de a) Euler y b) Heun sin iteración para resolver
+\[
+\frac{d^2y}{dt^2}-0.5t+y=0,\qquad y(0)=2,\qquad y'(0)=0,
+\]
+de $t=0$ a $4$ con $h=0.1$. Escriba un programa en Python que convierta la ecuación en un sistema de primer orden y aplique los dos métodos. Compare las soluciones con la solución exacta $y=0.5t+2\cos t-0.5\sin t$ (verifíquela).
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.3, p. 584 (en el libro la variable aparece como $x$ en el intervalo; se usa $t$).}
+\begin{solution}
+Con $z=y'$: $y'=z$, $z'=0.5t-y$. Verificación: $y''=-2\cos t+0.5\sin t$ y $y''-0.5t+y=-2\cos t+0.5\sin t-0.5t+0.5t+2\cos t-0.5\sin t=0$; además $y(0)=2$ y $y'(0)=0.5-0.5=0$.
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-sistema-euler-heun.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-sistema-euler-heun-salida.txt}
+Heun sigue la solución con errores de hasta una centésima. Euler acumula un error de décimas y su oscilación crece: para la parte oscilatoria ($y''+y=0$) cada paso de Euler multiplica la «energía» por $1+h^2$, así que la amplitud aumenta poco a poco aunque la solución verdadera tiene amplitud constante. En Heun el factor es $1+h^4/4$, prácticamente 1.
+\end{solution}
+}
+% 21. Burden 5.4 28
+\newcommand{\rkU}{%
+El agua sale de un tanque cónico invertido por un orificio circular en el vértice a una tasa
+\[
+\frac{dx}{dt}=-0.6\pi r^2\sqrt{2g}\,\frac{\sqrt x}{A(x)},
+\]
+donde $r$ es el radio del orificio, $x$ la altura del nivel del líquido medida desde el vértice del cono y $A(x)$ el área de la sección transversal del tanque a la altura $x$. Suponga $r=0.1$ ft, $g=32.1$ ft/s$^2$, y que el tanque tiene un nivel inicial de 8 ft y un volumen inicial de $512\pi/3$ ft$^3$. Escriba un programa en Python que use RK4 para hallar:
+
+a) El nivel del agua después de 10 min, con $h=20$ s.
+
+b) Cuándo quedará vacío el tanque, con una precisión de 1 min.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 28 del conjunto 5.4, p. 292.}
+\begin{solution}
+Geometría: $V=\frac13\pi R^2(8)=\frac{512\pi}{3}$ da $R=8$ ft en $x=8$; por semejanza, el radio a la altura $x$ es $x$ y $A(x)=\pi x^2$. Entonces $\dfrac{dx}{dt}=-kx^{-3/2}$, con $k=0.6r^2\sqrt{2g}=0.048075$, cuya solución exacta es $x^{5/2}=8^{5/2}-\frac52kt$.
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-tanque-conico.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-runge-kutta/codigo/U6-tanque-conico-salida.txt}
+El tanque se vacía en unos 25.1 min. Cerca de $x=0$ la pendiente $-kx^{-3/2}$ crece sin límite, así que RK4 no puede dar el último paso (aparecen raíces de números negativos); por eso el programa se detiene en el último nodo con agua, que queda a menos de un paso (20 s) del vaciado: suficiente para la precisión de 1 min que se pide.
+\end{solution}
+}
+% 22. Chapra 25.16
+\newcommand{\rkV}{%
+El movimiento de un sistema masa-resorte amortiguado está descrito por
+\[
+m\frac{d^2x}{dt^2}+c\frac{dx}{dt}+kx=0,
+\]
+donde $x$ es el desplazamiento desde la posición de equilibrio (m), $t$ el tiempo (s), $m=20$ kg la masa y $c$ el coeficiente de amortiguamiento (N$\cdot$s/m). La constante del resorte es $k=20$ N/m, la velocidad inicial es cero y el desplazamiento inicial es $x=1$ m. El coeficiente $c$ toma tres valores: 5 (subamortiguado), 40 (amortiguamiento crítico) y 200 (sobreamortiguado).
+
+a) Escriba la ecuación como un sistema de primer orden y verifique la clasificación de los tres casos.
+
+b) Resuelva con RK4 y $h=0.1$ s de $t=0$ a $15$ s para los tres valores de $c$. Presente $x$ en $t=0$, 2, 4, 6, 10 y 15 s y describa las tres respuestas.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.16, pp. 584--585.}
+\begin{solution}
+a) Con $v=dx/dt$: \ $x'=v$, \ $v'=-(cv+kx)/m$, \ $x(0)=1$, $v(0)=0$. El amortiguamiento crítico es $c_c=2\sqrt{km}=2\sqrt{400}=40$ N$\cdot$s/m: con $c=5$, $\zeta=c/c_c=0.125<1$ (subamortiguado); con $c=40$, $\zeta=1$ (crítico); con $c=200$, $\zeta=5>1$ (sobreamortiguado). La frecuencia natural es $\omega_n=\sqrt{k/m}=1$ rad/s.
+
+b)
+\[\begin{array}{rrrr}
+t\ (\text{s}) & c=5 & c=40 & c=200\\ \hline
+0 & 1 & 1 & 1\\
+2 & -0.2231 & 0.406 & 0.8255\\
+4 & -0.4669 & 0.0916 & 0.6745\\
+6 & 0.4275 & 0.0174 & 0.5511\\
+10 & -0.2691 & 0.0005 & 0.3679\\
+15 & -0.0898 & 4.8945e-06 & 0.222\\
+\end{array}\]
+Con $c=5$ la masa oscila con periodo $2\pi/\omega_d\approx6.33$ s y amplitud que decae como $e^{-0.125t}$; con $c=40$ vuelve al equilibrio sin oscilar y en el menor tiempo posible; con $c=200$ tampoco oscila, pero regresa muy lentamente (dominado por $e^{-0.101t}$), porque el amortiguador frena demasiado. Las tres soluciones numéricas coinciden con las analíticas con errores menores que $10^{-4}$ (el mayor, en el caso sobreamortiguado, porque tiene una componente rápida $e^{-9.9t}$ y $h=0.1$ no es pequeño frente a ella).
+\end{solution}
+}
+% 23. Chapra 25.19
+\newcommand{\rkW}{%
+Si el arrastre es proporcional al cuadrado de la velocidad, la velocidad de un paracaidista se modela con
+\[
+\frac{dv}{dt}=g-\frac{c_d}{m}v^2,
+\]
+con $g=9.81$ m/s$^2$, $c_d=0.225$ kg/m (coeficiente de arrastre de segundo orden) y $m=90$ kg. Parte del reposo desde una altura de 1 km.
+
+a) Plantee el sistema para la velocidad $v$ y la distancia recorrida $x$, y resuélvalo con el método de Euler y con RK4, ambos con $h=0.5$ s.
+
+b) Determine, con cada método (interpolando linealmente entre nodos), en qué momento choca con el suelo, y compare con la solución exacta $v=v_t\tanh\left(\sqrt{gc_d/m}\,t\right)$, $x=\dfrac m{c_d}\ln\cosh\left(\sqrt{gc_d/m}\,t\right)$, con $v_t=\sqrt{gm/c_d}$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.19, p. 585 (se fijó $h=0.5$ s y la velocidad inicial cero).}
+\begin{solution}
+a) $\dfrac{dx}{dt}=v$, \ $\dfrac{dv}{dt}=9.81-0.0025v^2$, \ $x(0)=v(0)=0$. Primer paso de Euler: $x_1=0$, $v_1=4.905$. Primer paso de RK4:\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (0,\ 0))=(0,\ 9.81)\\ &\mathbf y+\tfrac h2\mathbf k_1=(0,\ 2.4525)\ \Rightarrow\ \mathbf k_2=(2.4525,\ 9.794963)\\ &\mathbf y+\tfrac h2\mathbf k_2=(0.613125,\ 2.448741)\ \Rightarrow\ \mathbf k_3=(2.448741,\ 9.795009)\\ &\mathbf y+h\mathbf k_3=(1.22437,\ 4.897505)\ \Rightarrow\ \mathbf k_4=(4.897505,\ 9.750036)\\ &(x,v)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(1.224999,\ 4.894998)\end{aligned}\]\[\begin{array}{rrrrrrr}
+t & v\ \text{Euler} & v\ \text{RK4} & v\ \text{exacta} & x\ \text{Euler} & x\ \text{RK4} & x\ \text{exacta}\\ \hline
+0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & 41.794 & 40.995 & 40.995 & 102.975 & 111.825 & 111.825\\
+10 & 58.133 & 57.405 & 57.405 & 357.542 & 366.24 & 366.24\\
+15 & 61.791 & 61.511 & 61.511 & 658.793 & 665.997 & 665.997\\
+20 & 62.486 & 62.404 & 62.404 & 969.774 & 976.338 & 976.338\\
+\end{array}\]
+b) Velocidad terminal: $v_t=\sqrt{9.81(90)/0.225}=62.642$ m/s. Tiempo de llegada al suelo ($x=1000$ m): Euler 20.48 s; RK4 20.38 s; exacto 20.38 s.
+
+Euler subestima la distancia recorrida al principio (usa la velocidad al inicio de cada intervalo, que es la menor mientras el paracaidista acelera), así que llega más tarde. RK4 coincide con la solución exacta en varias cifras con el mismo paso.
+\end{solution}
+}
+% 24. Chapra 28.46 (a y d)
+\newcommand{\rkX}{%
+La ecuación siguiente describe el movimiento de un sistema masa-resorte con amortiguamiento del aire y resorte cúbico:
+\[
+m\frac{d^2x}{dt^2}+a\left|\frac{dx}{dt}\right|\frac{dx}{dt}+bx^3=0,
+\]
+donde $x$ es el desplazamiento desde la posición de equilibrio, $m=1$ kg, $a=5$ N/(m/s)$^2$ y $b=5$ N/m$^3$. Las condiciones iniciales son $x(0)=1$ m y $dx/dt(0)=0.5$ m/s.
+
+a) Resuelva con RK4 y $h=0.05$ s, para $0\le t\le8$ s, la ecuación lineal similar $\ \dfrac{d^2x}{dt^2}+2\dfrac{dx}{dt}+5x=0$.
+
+b) Resuelva con el mismo método la ecuación completamente no lineal.
+
+c) Compare el desplazamiento y la velocidad de los dos modelos y describa el retrato de fase (velocidad contra desplazamiento) de cada uno.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.46, casos a) y d), pp. 650--651 (se fijaron el método y el paso).}
+\begin{solution}
+Con $v=dx/dt$: a) $x'=v$, $v'=-2v-5x$; b) $x'=v$, $v'=-5|v|v-5x^3$. Primer paso de b):\[\begin{aligned}&\mathbf k_1=\mathbf f(0,\ (1,\ 0.5))=(0.5,\ -6.25)\\ &\mathbf y+\tfrac h2\mathbf k_1=(1.0125,\ 0.34375)\ \Rightarrow\ \mathbf k_2=(0.34375,\ -5.780674)\\ &\mathbf y+\tfrac h2\mathbf k_2=(1.008594,\ 0.355483)\ \Rightarrow\ \mathbf k_3=(0.355483,\ -5.761859)\\ &\mathbf y+h\mathbf k_3=(1.017774,\ 0.211907)\ \Rightarrow\ \mathbf k_4=(0.211907,\ -5.495902)\\ &(x,v)_{\text{nuevo}}=\mathbf y+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4)=(1.017586,\ 0.209742)\end{aligned}\]\[\begin{array}{rrrrr}
+t & x\ \text{lineal} & v\ \text{lineal} & x\ \text{no lineal} & v\ \text{no lineal}\\ \hline
+0 & 1 & 0.5 & 1 & 0.5\\
+1 & 0.0978 & -0.9965 & 0.4729 & -0.4486\\
+2 & -0.1653 & 0.2374 & 0.1849 & -0.1826\\
+4 & 0.0109 & -0.0512 & -0.0298 & -0.0664\\
+6 & 0.0011 & 0.0047 & -0.128 & -0.0335\\
+8 & -0.0004 & 0.0001 & -0.1589 & 0.0041\\
+\end{array}\]
+(con \texttt{solve\_ivp} y tolerancias de $10^{-12}$ las diferencias son menores que $10^{-5}$ en el modelo lineal y que $2\times10^{-4}$ en el no lineal, cuyo término $|v|v$ no es suave en $v=0$).
+
+c) El modelo lineal es subamortiguado ($\zeta=1/\sqrt5\approx0.45$): oscila con frecuencia amortiguada $\omega_d=2$ rad/s y la amplitud decae como $e^{-t}$; en $t=8$ s ya es menor que $10^{-3}$ m. En el retrato de fase es una espiral que se cierra rápidamente hacia el origen. En el modelo no lineal, la fuerza del resorte ($5x^3$) y el amortiguamiento cuadrático se debilitan mucho para desplazamientos y velocidades pequeños: la masa cruza el equilibrio una sola vez en los 8 s (en $t\approx3.55$ s), llega a $x\approx-0.159$ m en $t\approx7.75$ s y regresa muy despacio. Su retrato de fase es una espiral que gira muy lentamente y se aprieta poco a poco hacia el origen: el sistema no lineal tarda mucho más en detenerse.
+\end{solution}
+}
+% 25. Chapra 28.47
+\newcommand{\rkY}{%
+Un sistema masa-resorte forzado, con amortiguamiento del aire, tiene la ecuación de movimiento
+\[
+m\frac{d^2x}{dt^2}+a\left|\frac{dx}{dt}\right|\frac{dx}{dt}+kx=F_0\sin\omega t,
+\]
+con $m=2$ kg, $a=5$ N/(m/s)$^2$, $k=6$ N/m, $F_0=2.5$ N y $\omega=0.5$ rad/s. Las condiciones iniciales son $x(0)=1$ m y $dx/dt(0)=0$. Resuelva la ecuación con RK4 y $h=0.05$ s para $0<t<15$ s. Presente el desplazamiento, la velocidad y la fuerza cada 2 s, y explique la respuesta.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.47, p. 651 (se fijaron el método y el paso).}
+\begin{solution}
+Sistema: $x'=v$, \ $v'=\left[2.5\sin(0.5t)-5|v|v-6x\right]/2$, \ $x(0)=1$, $v(0)=0$.
+\[\begin{array}{rrrr}
+t & x & v & F=2.5\sin0.5t\\ \hline
+0 & 1 & 0 & 0\\
+2 & 0.0556 & 0.1123 & 2.1037\\
+4 & 0.5612 & -0.0751 & 2.2732\\
+6 & 0.0559 & -0.1936 & 0.3528\\
+8 & -0.2939 & -0.1875 & -1.892\\
+10 & -0.4619 & 0.0768 & -2.3973\\
+12 & -0.1505 & 0.1805 & -0.6985\\
+14 & 0.2566 & 0.2007 & 1.6425\\
+\end{array}\]
+(los valores coinciden con \texttt{solve\_ivp} en al menos cinco decimales). Al principio domina la condición inicial: la masa regresa desde $x=1$ con una oscilación rápida (frecuencia natural $\sqrt{k/m}=\sqrt3\approx1.73$ rad/s) que el amortiguamiento cuadrático apaga en pocos segundos. Después la masa sigue lentamente a la fuerza: como $\omega=0.5$ rad/s es mucho menor que la frecuencia natural, la respuesta es cuasiestática, $x\approx F(t)/k=0.417\sin(0.5t)$, en fase con la fuerza y con velocidades pequeñas.
+\end{solution}
+}
+% 26. Burden 5.4 29
+\newcommand{\rkZ}{%
+La reacción química irreversible en la que dos moléculas de dicromato de potasio sólido (K$_2$Cr$_2$O$_7$), dos de agua y tres átomos de azufre sólido se combinan para producir tres moléculas de dióxido de azufre gaseoso, cuatro de hidróxido de potasio sólido (KOH) y dos de óxido crómico sólido se representa como
+\[
+2\,\mathrm{K_2Cr_2O_7}+2\,\mathrm{H_2O}+3\,\mathrm{S}\longrightarrow4\,\mathrm{KOH}+2\,\mathrm{Cr_2O_3}+3\,\mathrm{SO_2}.
+\]
+Si inicialmente hay $n_1$ moléculas de K$_2$Cr$_2$O$_7$, $n_2$ de H$_2$O y $n_3$ de S, la cantidad $x(t)$ de KOH cumple
+\[
+\frac{dx}{dt}=k\left(n_1-\frac x2\right)^2\left(n_2-\frac x2\right)^2\left(n_3-\frac{3x}{4}\right)^3,\qquad x(0)=0,
+\]
+con $k=6.22\times10^{-19}$, $n_1=n_2=2\times10^3$ y $n_3=3\times10^3$. Use RK4 para determinar cuántas unidades de KOH se habrán formado después de 0.2 s. Pruebe con $h=0.02$, $0.01$ y $0.005$ s y decida qué resultado es confiable.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 29 del conjunto 5.4, p. 293 (se fijaron los pasos).}
+\begin{solution}
+Pendiente inicial: $f(0,0)=6.22\times10^{-19}(2000)^4(3000)^3=268704$ unidades/s. Resultados en $t=0.2$ s:
+\[
+\begin{array}{cc} h\ (\mathrm{s}) & x(0.2)\\ \hline
+0.02 & 2703.02\\ 0.01 & 2098.83\\ 0.005 & 2080.06
+\end{array}
+\]
+Con $h=0.02$ el resultado es absurdo: la pendiente inicial es tan grande ($\approx269$ unidades/s, con una escala de tiempo de pocas centésimas de segundo) que un paso de 0.02 s sobrepasa la zona de reacción. Con $h=0.01$ el error es de unas 19 unidades (1~\%) y con $h=0.005$ baja a menos de una unidad: se forman unas $\boxed{2079}$ unidades de KOH (la referencia de \texttt{solve\_ivp} da 2079.41). La reacción se frena porque el factor $(n_3-3x/4)^3$ y los demás disminuyen a medida que se consumen los reactivos.
+\end{solution}
+}
+% 27. Chapra 28.10
+\newcommand{\rkAA}{%
+La reacción $A\to B$ tiene lugar en dos reactores en serie, bien mezclados pero no en estado estable. Los balances de masa son
+\[
+\begin{aligned}
+\frac{dC_{A1}}{dt}&=\frac1\tau\left(C_{A0}-C_{A1}\right)-kC_{A1}, & \frac{dC_{B1}}{dt}&=-\frac1\tau C_{B1}+kC_{A1},\\
+\frac{dC_{A2}}{dt}&=\frac1\tau\left(C_{A1}-C_{A2}\right)-kC_{A2}, & \frac{dC_{B2}}{dt}&=\frac1\tau\left(C_{B1}-C_{B2}\right)+kC_{A2},
+\end{aligned}
+\]
+donde $C_{A0}=20$ es la concentración de $A$ a la entrada del primer reactor, $\tau=5$ min el tiempo de residencia de cada reactor y $k=0.12$ min$^{-1}$ la constante de reacción. Todas las concentraciones valen cero al inicio. Encuentre las concentraciones durante los primeros 10 minutos de operación con RK4 y $h=0.5$ min, y compárelas con los valores de estado estable.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.10, p. 644 (en el libro la cuarta ecuación aparece con $-kC_{A2}$; aquí se usa $+kC_{A2}$, porque $B$ se produce en el segundo reactor; se fijaron el método y el paso).}
+\begin{solution}
+Primer paso: $\mathbf f(0,\mathbf 0)=(4,0,0,0)$; solo $C_{A1}$ empieza a cambiar, y las demás concentraciones arrancan con retraso.
+\[\begin{array}{rrrrr}
+t\ (\text{min}) & C_{A1} & C_{B1} & C_{A2} & C_{B2}\\ \hline
+0 & 0 & 0 & 0 & 0\\
+2 & 5.9088 & 0.6848 & 1.0566 & 0.1744\\
+4 & 9.0245 & 1.9889 & 2.86 & 0.9642\\
+6 & 10.6674 & 3.3087 & 4.4681 & 2.2794\\
+8 & 11.5337 & 4.4284 & 5.6625 & 3.8389\\
+10 & 11.9905 & 5.3028 & 6.475 & 5.4049\\
+\end{array}\]
+Estado estable (derivadas iguales a cero): $C_{A1}=\dfrac{C_{A0}}{1+k\tau}=12.5$, $C_{B1}=k\tau C_{A1}=7.5$, $C_{A2}=\dfrac{C_{A1}}{1+k\tau}=7.8125$, $C_{B2}=12.1875$ (note que $C_{A2}+C_{B2}=C_{A0}$ y $C_{A1}+C_{B1}=C_{A0}$: se conserva la masa). A los 10 min el primer reactor ya está cerca del estado estable, mientras que el segundo todavía no, porque recibe la salida del primero con retraso. Los resultados de RK4 coinciden con \texttt{solve\_ivp} en cuatro decimales.
+\end{solution}
+}
+% 28. Chapra 25.25
+\newcommand{\rkAB}{%
+Use las ecuaciones siguientes para calcular la velocidad y la posición de un balón de fútbol pateado verticalmente hacia arriba con una velocidad inicial de 40 m/s:
+\[
+\frac{dy}{dt}=v,\qquad \frac{dv}{dt}=-g-\frac{c_d}{m}\,v\,|v|,
+\]
+donde $y$ es la altura (m), $v$ la velocidad hacia arriba (m/s), $g=9.81$ m/s$^2$, $m$ la masa (kg) y $c_d=\frac12\rho AC_d$ el coeficiente de arrastre (kg/m), con $\rho$ la densidad del aire, $A$ el área de la sección transversal y $C_d$ el coeficiente de arrastre adimensional. Use $d=22$ cm (diámetro), $m=0.4$ kg, $\rho=1.3$ kg/m$^3$ y $C_d=0.52$.
+
+a) Calcule $c_d$ y resuelva con RK4 y $h=0.05$ s.
+
+b) Determine (interpolando entre nodos) la altura máxima y el instante en que se alcanza, y el instante y la velocidad con que el balón vuelve al suelo. Compare con el caso sin arrastre.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.25, p. 586 (se fijaron el método y el paso).}
+\begin{solution}
+a) $A=\pi(0.22)^2/4=0.03801$ m$^2$ y $c_d=\frac12(1.3)(0.03801)(0.52)=0.012848$ kg/m. El término $v|v|$ hace que el arrastre siempre se oponga al movimiento.
+\[\begin{array}{rrr}
+t\ (\text{s}) & y\ (\text{m}) & v\ (\text{m/s})\\ \hline
+0 & 0 & 40\\
+1 & 22.574 & 11.893\\
+2 & 28.478 & 0.633\\
+3 & 24.39 & -8.417\\
+4 & 12.896 & -13.904\\
+5 & -2.355 & -16.227\\
+\end{array}\]
+b) Altura máxima ($v=0$): $t\approx2.064$ s, $y_{\max}\approx28.5$ m. Regreso al suelo ($y=0$): $t\approx4.85$ s, con $v\approx-16.01$ m/s.
+
+Sin arrastre: $y_{\max}=40^2/(2g)=81.55$ m en $t=40/g=4.077$ s, y el balón volvería a los $8.15$ s con 40 m/s. El arrastre reduce la altura a cerca de la tercera parte y el balón regresa con menos de la mitad de la velocidad inicial (la velocidad terminal es $\sqrt{mg/c_d}=17.48$ m/s). La altura máxima coincide con la fórmula exacta de la subida, $y_{\max}=\frac{m}{2c_d}\ln\left(1+\frac{c_dv_0^2}{mg}\right)=28.5$ m.
+\end{solution}
+}
+% 29. Chapra 28.3 y 28.35
+\newcommand{\rkAC}{%
+Cuando se cierra el interruptor de un circuito RLC alimentado por una fuente $E(t)$, la carga $q$ del capacitor y la corriente $i$ cumplen
+\[
+L\frac{di}{dt}+Ri+\frac qC-E(t)=0,\qquad i=\frac{dq}{dt},
+\]
+con $q(0)=i(0)=0$. Suponga $L=1$ H, $C=0.25$ F y $E(t)=E_0\sin\omega t$, con $E_0=1$ V y $\omega^2=3.5$ s$^{-2}$.
+
+a) Con $R=0$ la solución analítica es $q(t)=-1.8708\sin2t+2\sin(1.8708t)$. Resuelva el sistema con RK4 y $h=0.1$ s hasta $t=100$ s y compare $q$ con la solución analítica en $t=10$, 50 y 100 s. Repita con $h=0.05$ s.
+
+b) Repita el cálculo con $R=0.025\ \Omega$ y describa el efecto de la resistencia.
+\Fuente{Chapra y Canale, 7.ª ed., sección 28.3, pp. 637--638, y problema 28.35, p. 649 (se fijaron el método y los pasos).}
+\begin{solution}
+Sistema: $q'=i$, \ $i'=\left[E_0\sin\omega t-Ri-q/C\right]/L$. Frecuencia natural $p=1/\sqrt{LC}=2$ rad/s y de la fuente $\omega=\sqrt{3.5}=1.8708$ rad/s, muy cercanas: la respuesta presenta pulsaciones (batidos) con periodo $2\pi/(p-\omega)\approx48.6$ s y amplitud de hasta casi 4 C.
+
+a) (la analítica se evaluó con $\sqrt{3.5}$ completo; con $1.8708$ los valores cambian en la cuarta cifra)
+\[
+\begin{array}{cccc} t\ (\mathrm s) & q\ \text{RK4},\ h=0.1 & q\ \text{RK4},\ h=0.05 & q\ \text{analítica}\\ \hline
+10 & -1.98969 & -1.98957 & -1.98956\\ 50 & -0.34893 & -0.35067 & -0.35079\\ 100 & -0.33962 & -0.34114 & -0.34126
+\end{array}
+\]
+Con $h=0.1$ el error crece con el tiempo (en $t=100$ s es de $0.0016$), porque es un intervalo largo con muchas oscilaciones y RK4 acumula pequeños errores de fase; con $h=0.05$ el error se divide aproximadamente entre 16 ($0.00013$), como corresponde a un método de cuarto orden.
+
+b) Con $R=0.025\ \Omega$: $q(10)=-1.8891$, $q(50)=-0.8376$, $q(100)=-1.4965$ C (con \texttt{solve\_ivp}: -1.889, -0.8384, -1.4967). La resistencia disipa energía: la respuesta libre a la frecuencia natural se amortigua (como $e^{-Rt/(2L)}=e^{-0.0125t}$) y las pulsaciones se atenúan, de modo que a largo plazo solo queda la oscilación forzada con la frecuencia de la fuente, de amplitud cercana a $E_0/\left[L(p^2-\omega^2)\right]=2$ C. En $t=100$ s la parte libre todavía conserva cerca del 30~\% de su amplitud inicial ($e^{-1.25}\approx0.29$), así que las pulsaciones aún se notan, pero mucho más débiles que con $R=0$.
+\end{solution}
+}

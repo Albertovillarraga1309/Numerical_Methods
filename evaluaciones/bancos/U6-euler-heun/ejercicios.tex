@@ -1,0 +1,830 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U6/gen_euler_heun.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Burden 5.2 1a y 1d
+\newcommand{\eulA}{%
+Use el método de Euler para aproximar la solución de cada problema de valor inicial y compare cada valor con la solución exacta que se indica.
+
+a) $y'=te^{3t}-2y$, \ $0\le t\le1$, \ $y(0)=0$, con $h=0.5$. \ Exacta: $y=\frac15te^{3t}-\frac1{25}e^{3t}+\frac1{25}e^{-2t}$.
+
+b) $y'=\cos2t+\sin3t$, \ $0\le t\le1$, \ $y(0)=1$, con $h=0.25$. \ Exacta: $y=\frac12\sin2t-\frac13\cos3t+\frac43$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1 (a y d) del conjunto 5.2, p. 273; soluciones exactas del ejercicio 3, p. 274.}
+\begin{solution}
+Euler: $y_{i+1}=y_i+f(t_i,y_i)\,h$ (ángulos en radianes).
+
+a)\[\begin{aligned}y_{1}&=0+(0.5)(0)=0\qquad(t_{1}=0.5)\\ y_{2}&=0+(0.5)(2.240845)=1.120422\qquad(t_{2}=1)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Euler} & \text{Exacta} & |E|\\ \hline
+0 & 0 & 0 & 0\\
+0.5 & 0 & 0.283617 & 0.284\\
+1 & 1.120422 & 3.219099 & 2.1\\
+\end{array}\]
+b)\[\begin{aligned}y_{1}&=1+(0.25)(1)=1.25\qquad(t_{1}=0.25)\\ y_{2}&=1.25+(0.25)(1.559221)=1.639805\qquad(t_{2}=0.5)\\ y_{3}&=1.639805+(0.25)(1.537797)=2.024255\qquad(t_{3}=0.75)\\ y_{4}&=2.024255+(0.25)(0.84881)=2.236457\qquad(t_{4}=1)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Euler} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+0.25 & 1.25 & 1.32915 & 0.0791\\
+0.5 & 1.639805 & 1.73049 & 0.0907\\
+0.75 & 2.024255 & 2.041472 & 0.0172\\
+1 & 2.236457 & 2.11798 & 0.118\\
+\end{array}\]
+En a) el error es grande porque $h=0.5$ es un paso muy grande para una solución que crece como $e^{3t}$: Euler usa la pendiente del inicio del intervalo, que subestima el crecimiento. En b) el paso es menor y la solución varía con más suavidad, así que los errores son de centésimas a una décima.
+\end{solution}
+}
+% 2. Burden 5.2 2a y 2b
+\newcommand{\eulB}{%
+Use el método de Euler para aproximar la solución de cada problema y calcule el error real en cada nodo.
+
+a) $y'=e^{t-y}$, \ $0\le t\le1$, \ $y(0)=1$, con $h=0.5$. \ Exacta: $y=\ln\left(e^t+e-1\right)$.
+
+b) $y'=\dfrac{1+t}{1+y}$, \ $1\le t\le2$, \ $y(1)=2$, con $h=0.5$. \ Exacta: $y=\sqrt{t^2+2t+6}-1$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 2 (a y b) del conjunto 5.2, p. 274; soluciones exactas del ejercicio 4, p. 274.}
+\begin{solution}
+Euler: $y_{i+1}=y_i+f(t_i,y_i)\,h$.
+
+a)\[\begin{aligned}y_{1}&=1+(0.5)(0.367879)=1.18394\qquad(t_{1}=0.5)\\ y_{2}&=1.18394+(0.5)(0.504625)=1.436252\qquad(t_{2}=1)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Euler} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+0.5 & 1.18394 & 1.214023 & 0.0301\\
+1 & 1.436252 & 1.48988 & 0.0536\\
+\end{array}\]
+b)\[\begin{aligned}y_{1}&=2+(0.5)(0.666667)=2.333333\qquad(t_{1}=1.5)\\ y_{2}&=2.333333+(0.5)(0.75)=2.708333\qquad(t_{2}=2)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Euler} & \text{Exacta} & |E|\\ \hline
+1 & 2 & 2 & 0\\
+1.5 & 2.333333 & 2.354102 & 0.0208\\
+2 & 2.708333 & 2.741657 & 0.0333\\
+\end{array}\]
+Con solo dos pasos los errores son de algunas centésimas. En a) Euler sobrestima la solución porque la pendiente $e^{t-y}$ disminuye a lo largo del primer intervalo y Euler usa la del inicio.
+\end{solution}
+}
+% 3. Chapra 25.1 a y b
+\newcommand{\eulC}{%
+Resuelva el problema de valor inicial
+\[
+\frac{dy}{dt}=yt^3-1.1y,\qquad y(0)=1,
+\]
+en el intervalo de $t=0$ a $2$: a) analíticamente; b) con el método de Euler con $h=0.5$ y con $h=0.25$. Compare los resultados en una tabla.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.1, incisos a) y b), p. 584.}
+\begin{solution}
+a) La ecuación es separable: $\dfrac{dy}{y}=(t^3-1.1)\,dt\Rightarrow \ln y=\dfrac{t^4}{4}-1.1t+C$. Con $y(0)=1$, $C=0$:
+\[
+y(t)=e^{t^4/4-1.1t}.
+\]
+b) Euler con $h=0.5$:\[\begin{aligned}y_{1}&=1+(0.5)(-1.1)=0.45\qquad(t_{1}=0.5)\\ y_{2}&=0.45+(0.5)(-0.43875)=0.230625\qquad(t_{2}=1)\\ y_{3}&=0.230625+(0.5)(-0.023063)=0.219094\qquad(t_{3}=1.5)\\ y_{4}&=0.219094+(0.5)(0.498438)=0.468313\qquad(t_{4}=2)\end{aligned}\]
+Con $h=0.25$ se hacen 8 pasos de la misma forma. Resultados:
+\[\begin{array}{rrrr}
+t & \text{Euler h=0.25} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+0.25 & 0.725 & 0.760314 & 0.0353\\
+0.5 & 0.528457 & 0.586035 & 0.0576\\
+0.75 & 0.399646 & 0.474308 & 0.0747\\
+1 & 0.331893 & 0.427415 & 0.0955\\
+1.25 & 0.323596 & 0.465498 & 0.142\\
+1.5 & 0.392613 & 0.680876 & 0.288\\
+1.75 & 0.615911 & 1.521545 & 0.906\\
+2 & 1.271761 & 6.049647 & 4.78\\
+\end{array}\]
+\[
+\begin{array}{rrrr} t & \text{Euler } h=0.5 & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\ 0.5 & 0.45 & 0.586035 & 0.136\\ 1 & 0.230625 & 0.427415 & 0.197\\ 1.5 & 0.219094 & 0.680876 & 0.462\\ 2 & 0.468313 & 6.049647 & 5.58
+\end{array}
+\]
+La solución baja hasta un mínimo cerca de $t=(1.1)^{1/3}=1.03$ y luego crece rápidamente por el término $t^4$. Euler sigue la forma general, pero en $t=2$ el error es enorme: al reducir $h$ a la mitad pasa de $5.58$ a $4.78$. Todavía no se reduce a la mitad, como correspondería a un método de primer orden, porque estos pasos son grandes frente a la rapidez con que crece $e^{t^4/4}$; el comportamiento $E\propto h$ aparece con pasos más pequeños (con $h=0.03125$ y $0.015625$ los errores son $1.5$ y $0.835$).
+\end{solution}
+}
+% 4. Burden 5.4 1a y 1c
+\newcommand{\eulD}{%
+Use el método de Heun sin iteración del corrector (Euler modificado) para aproximar la solución de cada problema y compare con los valores exactos:
+\[
+k_1=f(t_i,y_i),\qquad y^0_{i+1}=y_i+k_1h,\qquad k_2=f(t_{i+1},y^0_{i+1}),\qquad y_{i+1}=y_i+\frac{k_1+k_2}{2}\,h
+\]
+a) $y'=te^{3t}-2y$, \ $0\le t\le1$, \ $y(0)=0$, con $h=0.5$. \ Exacta: $y=\frac15te^{3t}-\frac1{25}e^{3t}+\frac1{25}e^{-2t}$.
+
+b) $y'=1+y/t$, \ $1\le t\le2$, \ $y(1)=2$, con $h=0.25$. \ Exacta: $y=t\ln t+2t$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1 (a y c) del conjunto 5.4, p. 291 (Burden llama «método de Euler modificado» al método de Heun de Chapra).}
+\begin{solution}
+a)\[\begin{aligned}&k_1=f(0,\,0)=0,\qquad y^0_{1}=0+(0.5)(0)=0\\ &k_2=f(0.5,\,0)=2.240845\\ &y_{1}=0+\frac{0+(2.240845)}{2}(0.5)=0.560211\\[4pt] &k_1=f(0.5,\,0.560211)=1.120422,\qquad y^0_{2}=0.560211+(0.5)(1.120422)=1.120422\\ &k_2=f(1,\,1.120422)=17.844692\\ &y_{2}=0.560211+\frac{1.120422+(17.844692)}{2}(0.5)=5.30149\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Heun} & \text{Exacta} & |E|\\ \hline
+0 & 0 & 0 & 0\\
+0.5 & 0.560211 & 0.283617 & 0.277\\
+1 & 5.30149 & 3.219099 & 2.08\\
+\end{array}\]
+b)\[\begin{aligned}&k_1=f(1,\,2)=3,\qquad y^0_{1}=2+(0.25)(3)=2.75\\ &k_2=f(1.25,\,2.75)=3.2\\ &y_{1}=2+\frac{3+(3.2)}{2}(0.25)=2.775\\[4pt] &k_1=f(1.25,\,2.775)=3.22,\qquad y^0_{2}=2.775+(0.25)(3.22)=3.58\\ &k_2=f(1.5,\,3.58)=3.386667\\ &y_{2}=2.775+\frac{3.22+(3.386667)}{2}(0.25)=3.600833\\[4pt] &k_1=f(1.5,\,3.600833)=3.400556,\qquad y^0_{3}=3.600833+(0.25)(3.400556)=4.450972\\ &k_2=f(1.75,\,4.450972)=3.543413\\ &y_{3}=3.600833+\frac{3.400556+(3.543413)}{2}(0.25)=4.468829\\[4pt] &k_1=f(1.75,\,4.468829)=3.553617,\qquad y^0_{4}=4.468829+(0.25)(3.553617)=5.357234\\ &k_2=f(2,\,5.357234)=3.678617\\ &y_{4}=4.468829+\frac{3.553617+(3.678617)}{2}(0.25)=5.372859\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Heun} & \text{Exacta} & |E|\\ \hline
+1 & 2 & 2 & 0\\
+1.25 & 2.775 & 2.778929 & 0.00393\\
+1.5 & 3.600833 & 3.608198 & 0.00736\\
+1.75 & 4.468829 & 4.479328 & 0.0105\\
+2 & 5.372859 & 5.386294 & 0.0134\\
+\end{array}\]
+En a) Heun casi no mejora a Euler con el mismo paso (Euler da $|E|\approx2.1$ en $t=1$): $h=0.5$ es demasiado grande para una solución que crece como $e^{3t}$ y ningún método de segundo orden puede seguirla con dos pasos. En b), donde la solución es suave, los errores son de centésimas o menos.
+\end{solution}
+}
+% 5. Burden 5.4 5 (1b y 1d)
+\newcommand{\eulE}{%
+Use el método del punto medio para aproximar la solución de cada problema y compare con los valores exactos:
+\[
+k_1=f(t_i,y_i),\qquad y_{i+1/2}=y_i+k_1\frac h2,\qquad k_2=f\!\left(t_i+\tfrac h2,\,y_{i+1/2}\right),\qquad y_{i+1}=y_i+k_2h
+\]
+a) $y'=1+(t-y)^2$, \ $2\le t\le3$, \ $y(2)=1$, con $h=0.5$. \ Exacta: $y=t+\dfrac1{1-t}$.
+
+b) $y'=\cos2t+\sin3t$, \ $0\le t\le1$, \ $y(0)=1$, con $h=0.25$. \ Exacta: $y=\frac12\sin2t-\frac13\cos3t+\frac43$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 5 del conjunto 5.4 (método del punto medio aplicado a los problemas b y d del ejercicio 1), pp. 291--292.}
+\begin{solution}
+a)\[\begin{aligned}&k_1=f(2,\,1)=2,\qquad y_{0+1/2}=1+(0.25)(2)=1.5\\ &k_2=f(2.25,\,1.5)=1.5625\\ &y_{1}=1+(0.5)(1.5625)=1.78125\\[4pt] &k_1=f(2.5,\,1.78125)=1.516602,\qquad y_{1+1/2}=1.78125+(0.25)(1.516602)=2.1604\\ &k_2=f(2.75,\,2.1604)=1.347628\\ &y_{2}=1.78125+(0.5)(1.347628)=2.455064\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Punto medio} & \text{Exacta} & |E|\\ \hline
+2 & 1 & 1 & 0\\
+2.5 & 1.78125 & 1.833333 & 0.0521\\
+3 & 2.455064 & 2.5 & 0.0449\\
+\end{array}\]
+b) Aquí $f$ no depende de $y$, así que $k_2=f(t_i+h/2)$: el método es la regla del punto medio para integrales.\[\begin{aligned}&k_1=f(0,\,1)=1,\qquad y_{0+1/2}=1+(0.125)(1)=1.125\\ &k_2=f(0.125,\,1.125)=1.335185\\ &y_{1}=1+(0.25)(1.335185)=1.333796\\[4pt] &k_1=f(0.25,\,1.333796)=1.559221,\qquad y_{1+1/2}=1.333796+(0.125)(1.559221)=1.528699\\ &k_2=f(0.375,\,1.528699)=1.633956\\ &y_{2}=1.333796+(0.25)(1.633956)=1.742285\\[4pt] &k_1=f(0.5,\,1.742285)=1.537797,\qquad y_{2+1/2}=1.742285+(0.125)(1.537797)=1.93451\\ &k_2=f(0.625,\,1.93451)=1.269408\\ &y_{3}=1.742285+(0.25)(1.269408)=2.059637\\[4pt] &k_1=f(0.75,\,2.059637)=0.84881,\qquad y_{3+1/2}=2.059637+(0.125)(0.84881)=2.165739\\ &k_2=f(0.875,\,2.165739)=0.315674\\ &y_{4}=2.059637+(0.25)(0.315674)=2.138556\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Punto medio} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+0.25 & 1.333796 & 1.32915 & 0.00465\\
+0.5 & 1.742285 & 1.73049 & 0.0118\\
+0.75 & 2.059637 & 2.041472 & 0.0182\\
+1 & 2.138556 & 2.11798 & 0.0206\\
+\end{array}\]
+Los errores son de centésimas, menores que los de Euler con el mismo paso (en b), Euler da un error de hasta $0.12$).
+\end{solution}
+}
+% 6. Chapra 25.2 a, b y c
+\newcommand{\eulF}{%
+Resuelva el problema siguiente en el intervalo de $x=0$ a $1$, con un tamaño de paso de $0.25$:
+\[
+\frac{dy}{dx}=(1+4x)\sqrt y,\qquad y(0)=1.
+\]
+a) Analíticamente. b) Con el método de Euler. c) Con el método de Heun sin iteración del corrector. Compare los errores de b) y c).
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.2, incisos a), b) y c), p. 584.}
+\begin{solution}
+a) Separando variables: $\dfrac{dy}{\sqrt y}=(1+4x)\,dx\Rightarrow 2\sqrt y=x+2x^2+C$; con $y(0)=1$, $C=2$:
+\[
+y=\left(1+\frac x2+x^2\right)^2.
+\]
+b) Euler:\[\begin{aligned}y_{1}&=1+(0.25)(1)=1.25\qquad(x_{1}=0.25)\\ y_{2}&=1.25+(0.25)(2.236068)=1.809017\qquad(x_{2}=0.5)\\ y_{3}&=1.809017+(0.25)(4.034991)=2.817765\qquad(x_{3}=0.75)\\ y_{4}&=2.817765+(0.25)(6.71448)=4.496385\qquad(x_{4}=1)\end{aligned}\]
+c) Heun:\[\begin{aligned}&k_1=f(0,\,1)=1,\qquad y^0_{1}=1+(0.25)(1)=1.25\\ &k_2=f(0.25,\,1.25)=2.236068\\ &y_{1}=1+\frac{1+(2.236068)}{2}(0.25)=1.404508\\[4pt] &k_1=f(0.25,\,1.404508)=2.370239,\qquad y^0_{2}=1.404508+(0.25)(2.370239)=1.997068\\ &k_2=f(0.5,\,1.997068)=4.23953\\ &y_{2}=1.404508+\frac{2.370239+(4.23953)}{2}(0.25)=2.23073\\[4pt] &k_1=f(0.5,\,2.23073)=4.480688,\qquad y^0_{3}=2.23073+(0.25)(4.480688)=3.350902\\ &k_2=f(0.75,\,3.350902)=7.322187\\ &y_{3}=2.23073+\frac{4.480688+(7.322187)}{2}(0.25)=3.706089\\[4pt] &k_1=f(0.75,\,3.706089)=7.700482,\qquad y^0_{4}=3.706089+(0.25)(7.700482)=5.63121\\ &k_2=f(1,\,5.63121)=11.865085\\ &y_{4}=3.706089+\frac{7.700482+(11.865085)}{2}(0.25)=6.151785\end{aligned}\]\[\begin{array}{rrrrrr}
+x & \text{Euler} & \text{Heun} & \text{Exacta} & |E|_{\text{Euler}} & |E|_{\text{Heun}}\\ \hline
+0 & 1 & 1 & 1 & 0 & 0\\
+0.25 & 1.25 & 1.404508 & 1.410156 & 0.16 & 0.00565\\
+0.5 & 1.809017 & 2.23073 & 2.25 & 0.441 & 0.0193\\
+0.75 & 2.817765 & 3.706089 & 3.753906 & 0.936 & 0.0478\\
+1 & 4.496385 & 6.151785 & 6.25 & 1.75 & 0.0982\\
+\end{array}\]
+En $x=1$ el error de Euler es unas 18 veces el de Heun: con el mismo paso, el método de segundo orden es mucho más exacto, a cambio de evaluar $f$ dos veces por paso.
+\end{solution}
+}
+% 7. Burden 5.2 11a
+\newcommand{\eulG}{%
+Considere el problema de valor inicial
+\[
+y'=-y+t+1,\qquad 0\le t\le5,\qquad y(0)=1,
+\]
+cuya solución exacta es $y(t)=e^{-t}+t$.
+
+a) Calcule a mano los dos primeros pasos de Euler con $h=0.2$.
+
+b) Demuestre que los valores de Euler con paso $h$ son $w_i=t_i+(1-h)^i$. (Sugerencia: escriba $w_i=t_i+c_i$ y encuentre una relación entre $c_{i+1}$ y $c_i$.)
+
+c) Use b) para aproximar $y(5)$ con $h=0.2$, $0.1$ y $0.05$. Calcule el error en cada caso y el cociente entre errores consecutivos. ¿Qué orden de convergencia muestra el método?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 11a del conjunto 5.2, p. 275 (incisos a y b agregados).}
+\begin{solution}
+a) $w_1=1+0.2(-1+0+1)=1$; \ $w_2=1+0.2(-1+0.2+1)=1.04$. (Exactos: $y(0.2)=1.018731$, $y(0.4)=1.07032$.)
+
+b) Con $w_i=t_i+c_i$:
+\[
+t_{i+1}+c_{i+1}=t_i+c_i+h\bigl(-(t_i+c_i)+t_i+1\bigr)=t_i+h+c_i(1-h)\ \Rightarrow\ c_{i+1}=(1-h)c_i .
+\]
+Como $c_0=w_0-t_0=1$, $c_i=(1-h)^i$ y $w_i=t_i+(1-h)^i$.
+
+c) En $t=5$, $i=5/h$ y $y(5)=5+e^{-5}=5.00673795$:
+\[
+\begin{array}{cccc} h & w=5+(1-h)^{5/h} & E=y(5)-w & E(2h)/E(h)\\ \hline
+0.2 & 5.00377789 & 0.00296 & \\ 0.1 & 5.00515378 & 0.001584 & 1.869\\ 0.05 & 5.00592053 & 0.0008174 & 1.938
+\end{array}
+\]
+El error se reduce aproximadamente a la mitad cuando $h$ se divide entre dos: Euler es de primer orden, $E=O(h)$. Observe que $(1-h)^{5/h}\to e^{-5}$ cuando $h\to0$, así que el método converge a la solución exacta.
+\end{solution}
+}
+% 8. Burden 5.2 1c y 3c
+\newcommand{\eulH}{%
+Considere el problema $y'=1+y/t$, \ $1\le t\le2$, \ $y(1)=2$, cuya solución exacta es $y=t\ln t+2t$.
+
+a) Aproxime la solución con el método de Euler y $h=0.25$.
+
+b) El error de Euler cumple la cota (teorema 5.9 de Burden y Faires)
+\[
+|y(t_i)-w_i|\le\frac{hM}{2L}\left[e^{L(t_i-a)}-1\right],
+\]
+donde $L$ es una constante de Lipschitz de $f$ respecto a $y$ (se puede tomar $L=\max|\partial f/\partial y|$) y $M=\max|y''(t)|$ en $[a,b]$. Determine $L$ y $M$ para este problema y compare el error real en cada nodo con la cota.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 1c y 3c del conjunto 5.2, pp. 273--274 (cota: teorema 5.9, ecuación 5.10, p. 271).}
+\begin{solution}
+a)\[\begin{aligned}y_{1}&=2+(0.25)(3)=2.75\qquad(t_{1}=1.25)\\ y_{2}&=2.75+(0.25)(3.2)=3.55\qquad(t_{2}=1.5)\\ y_{3}&=3.55+(0.25)(3.366667)=4.391667\qquad(t_{3}=1.75)\\ y_{4}&=4.391667+(0.25)(3.509524)=5.269048\qquad(t_{4}=2)\end{aligned}\]
+b) $\partial f/\partial y=1/t\le1$ en $[1,2]$, así que $L=1$. Como $y'=\ln t+3$ y $y''=1/t$, $M=\max_{[1,2]}1/t=1$. La cota queda $\dfrac{0.25}{2}\left(e^{t_i-1}-1\right)$:
+\[\begin{array}{rrrrr}
+t_i & w_i & y(t_i) & |y(t_i)-w_i| & \text{Cota}\\ \hline
+1 & 2 & 2 & 0 & 0\\
+1.25 & 2.75 & 2.778929 & 0.02893 & 0.0355\\
+1.5 & 3.55 & 3.608198 & 0.0582 & 0.08109\\
+1.75 & 4.391667 & 4.479328 & 0.08766 & 0.1396\\
+2 & 5.269048 & 5.386294 & 0.1172 & 0.2148\\
+\end{array}\]
+El error real siempre es menor que la cota, como garantiza el teorema. La cota crece exponencialmente con $t$ y es pesimista (aquí, unas 1.8 veces el error real en $t=2$), pero muestra que el error global de Euler es proporcional a $h$.
+\end{solution}
+}
+% 9. Burden 5.4 27
+\newcommand{\eulI}{%
+Para el problema de valor inicial
+\[
+y'=-y+t+1,\qquad 0\le t\le1,\qquad y(0)=1\qquad(\text{exacta: }y=e^{-t}+t),
+\]
+a) demuestre que el método del punto medio y el método de Heun sin iteración (Euler modificado) dan las mismas aproximaciones para cualquier $h$. ¿Por qué ocurre esto?
+
+b) Calcule los valores con $h=0.2$ y compárelos con la solución exacta.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 27 del conjunto 5.4, p. 292 (inciso b agregado).}
+\begin{solution}
+a) Sea $k_1=f(t_i,w_i)=-w_i+t_i+1$.
+
+Heun: $k_2=f(t_i+h,\,w_i+hk_1)=-(w_i+hk_1)+t_i+h+1=k_1-hk_1+h$, así que
+\[
+w_{i+1}=w_i+\frac h2(k_1+k_2)=w_i+hk_1-\frac{h^2}{2}k_1+\frac{h^2}{2}.
+\]
+Punto medio: $k_2=f\!\left(t_i+\tfrac h2,\,w_i+\tfrac h2k_1\right)=k_1-\tfrac h2k_1+\tfrac h2$, así que
+\[
+w_{i+1}=w_i+hk_2=w_i+hk_1-\frac{h^2}{2}k_1+\frac{h^2}{2}.
+\]
+Son idénticos. La razón es que $f$ es lineal en $t$ y en $y$, con $\partial f/\partial t=1$ y $\partial f/\partial y=-1$ constantes: cualquier método de Runge-Kutta de segundo orden reproduce exactamente la serie de Taylor de segundo orden, $w_{i+1}=w_i+hf+\frac{h^2}{2}\left(f_t+f\,f_y\right)$, porque la evaluación de $f$ en cualquier punto intermedio es exacta (no hay términos de orden superior). Si $f$ no es lineal, los métodos difieren en términos de orden $h^3$.
+
+b) Al sustituir $w_i=t_i+c_i$ se obtiene $c_{i+1}=\left(1-h+\tfrac{h^2}{2}\right)c_i=0.82\,c_i$, es decir, $w_i=t_i+(0.82)^i$:
+\[\begin{array}{rrrr}
+t & \text{Heun = punto medio} & \text{Exacta} & |E|\\ \hline
+0 & 1 & 1 & 0\\
+0.2 & 1.02 & 1.018731 & 0.00127\\
+0.4 & 1.0724 & 1.07032 & 0.00208\\
+0.6 & 1.151368 & 1.148812 & 0.00256\\
+0.8 & 1.252122 & 1.249329 & 0.00279\\
+1 & 1.37074 & 1.367879 & 0.00286\\
+\end{array}\]
+El factor $1-h+h^2/2$ coincide con los tres primeros términos de la serie de $e^{-h}$; por eso los errores son de solo $10^{-4}$.
+\end{solution}
+}
+% 10. Burden 5.4 3d y 7d
+\newcommand{\eulJ}{%
+Aproxime la solución de
+\[
+y'=-5y+5t^2+2t,\qquad 0\le t\le1,\qquad y(0)=\tfrac13,
+\]
+con $h=0.1$, usando a) el método de Heun sin iteración y b) el método del punto medio. Compare con la solución exacta $y=t^2+\frac13e^{-5t}$ y con el método de Euler. Muestre el primer paso de cada método.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 3d y 7d del conjunto 5.4, pp. 291--292.}
+\begin{solution}
+Primer paso de Heun:\[\begin{aligned}&k_1=f(0,\,0.333333)=-1.666667,\qquad y^0_{1}=0.333333+(0.1)(-1.666667)=0.166667\\ &k_2=f(0.1,\,0.166667)=-0.583333\\ &y_{1}=0.333333+\frac{-1.666667+(-0.583333)}{2}(0.1)=0.220833\end{aligned}\]Primer paso del punto medio:\[\begin{aligned}&k_1=f(0,\,0.333333)=-1.666667,\qquad y_{0+1/2}=0.333333+(0.05)(-1.666667)=0.25\\ &k_2=f(0.05,\,0.25)=-1.1375\\ &y_{1}=0.333333+(0.1)(-1.1375)=0.219583\end{aligned}\]\[\begin{array}{rrrrrrrr}
+t & \text{Euler} & \text{Heun} & \text{Punto medio} & \text{Exacta} & |E|_{\text{Euler}} & |E|_{\text{Heun}} & |E|_{\text{Punto medio}}\\ \hline
+0 & 0.333333 & 0.333333 & 0.333333 & 0.333333 & 0 & 0 & 0\\
+0.1 & 0.166667 & 0.220833 & 0.219583 & 0.212177 & 0.0455 & 0.00866 & 0.00741\\
+0.2 & 0.108333 & 0.174271 & 0.17224 & 0.162626 & 0.0543 & 0.0116 & 0.00961\\
+0.3 & 0.114167 & 0.176419 & 0.1739 & 0.164377 & 0.0502 & 0.012 & 0.00952\\
+0.4 & 0.162083 & 0.216512 & 0.213687 & 0.205112 & 0.043 & 0.0114 & 0.00858\\
+0.5 & 0.241042 & 0.28782 & 0.284805 & 0.277362 & 0.0363 & 0.0105 & 0.00744\\
+0.6 & 0.345521 & 0.386138 & 0.383003 & 0.376596 & 0.0311 & 0.00954 & 0.00641\\
+0.7 & 0.47276 & 0.508836 & 0.505627 & 0.500066 & 0.0273 & 0.00877 & 0.00556\\
+0.8 & 0.62138 & 0.654272 & 0.651017 & 0.646105 & 0.0247 & 0.00817 & 0.00491\\
+0.9 & 0.79069 & 0.82142 & 0.818135 & 0.813703 & 0.023 & 0.00772 & 0.00443\\
+1 & 0.980345 & 1.009638 & 1.006335 & 1.002246 & 0.0219 & 0.00739 & 0.00409\\
+\end{array}\]
+Los dos métodos de segundo orden tienen errores de una centésima o menos, unas cinco veces menores que los de Euler. Aquí el punto medio es algo mejor que Heun. Con $h=0.1$, $\lambda h=-0.5$: el término transitorio $e^{-5t}$ se amortigua bien con los tres métodos (Euler multiplica ese término por $1-0.5=0.5$ en cada paso y los métodos de segundo orden por $1-0.5+0.125=0.625$, frente a $e^{-0.5}=0.607$ exacto).
+\end{solution}
+}
+% 11. Burden 5.4 3a, 7a y 17a
+\newcommand{\eulK}{%
+Considere $y'=\dfrac yt-\left(\dfrac yt\right)^2$, \ $1\le t\le2$, \ $y(1)=1$, cuya solución exacta es $y=\dfrac{t}{1+\ln t}$.
+
+a) Aproxime la solución con $h=0.1$ con el método de Heun sin iteración y con el método del punto medio. Compare con la solución exacta.
+
+b) Use los resultados de a) e interpolación lineal para aproximar $y(1.25)$ y $y(1.93)$, y compare con los valores exactos.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 3a, 7a y 17a del conjunto 5.4, pp. 291--292.}
+\begin{solution}
+a) Primer paso de Heun:\[\begin{aligned}&k_1=f(1,\,1)=0,\qquad y^0_{1}=1+(0.1)(0)=1\\ &k_2=f(1.1,\,1)=0.082645\\ &y_{1}=1+\frac{0+(0.082645)}{2}(0.1)=1.004132\end{aligned}\]\[\begin{array}{rrrrrr}
+t & \text{Heun} & \text{Punto medio} & \text{Exacta} & |E|_{\text{Heun}} & |E|_{\text{Punto medio}}\\ \hline
+1 & 1 & 1 & 1 & 0 & 0\\
+1.1 & 1.004132 & 1.004535 & 1.004282 & 0.000149 & 0.000253\\
+1.2 & 1.014714 & 1.015326 & 1.014952 & 0.000239 & 0.000373\\
+1.3 & 1.02952 & 1.030247 & 1.029814 & 0.000294 & 0.000433\\
+1.4 & 1.047204 & 1.047998 & 1.047534 & 0.00033 & 0.000464\\
+1.5 & 1.066909 & 1.067743 & 1.067262 & 0.000353 & 0.00048\\
+1.6 & 1.088064 & 1.088921 & 1.088433 & 0.000369 & 0.000489\\
+1.7 & 1.110275 & 1.111148 & 1.110655 & 0.00038 & 0.000493\\
+1.8 & 1.133266 & 1.134148 & 1.133654 & 0.000388 & 0.000495\\
+1.9 & 1.156835 & 1.157724 & 1.157228 & 0.000394 & 0.000495\\
+2 & 1.180834 & 1.181727 & 1.181232 & 0.000398 & 0.000495\\
+\end{array}\]
+b) Interpolación lineal entre los nodos vecinos; por ejemplo, $y(1.25)\approx\frac12\left[w(1.2)+w(1.3)\right]$:
+\[
+\begin{array}{ccccc} t & \text{Heun} & \text{Punto medio} & \text{Exacta} & |E|_{\text{Heun}}\\ \hline
+1.25 & 1.022117 & 1.022786 & 1.021957 & 0.00016\\ 1.93 & 1.164035 & 1.164925 & 1.16439 & 0.000355
+\end{array}
+\]
+Los errores en los nodos son del orden de $10^{-4}$; al interpolar se agrega el error de la recta entre nodos, del orden de $\frac{h^2}{8}|y''|$, que aquí es comparable al del método.
+\end{solution}
+}
+% 12. Burden 5.4 4c y 8c
+\newcommand{\eulL}{%
+Aproxime la solución de
+\[
+y'=\frac{y^2+y}{t},\qquad 1\le t\le3,\qquad y(1)=-2,
+\]
+con $h=0.2$, mediante a) el método de Heun sin iteración y b) el método del punto medio. Compare con la solución exacta $y=\dfrac{2t}{1-2t}$. ¿Cuál de los dos métodos es mejor en este problema?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 4c y 8c del conjunto 5.4, pp. 291--292.}
+\begin{solution}
+Primer paso de Heun:\[\begin{aligned}&k_1=f(1,\,-2)=2,\qquad y^0_{1}=-2+(0.2)(2)=-1.6\\ &k_2=f(1.2,\,-1.6)=0.8\\ &y_{1}=-2+\frac{2+(0.8)}{2}(0.2)=-1.72\end{aligned}\]Primer paso del punto medio:\[\begin{aligned}&k_1=f(1,\,-2)=2,\qquad y_{0+1/2}=-2+(0.1)(2)=-1.8\\ &k_2=f(1.1,\,-1.8)=1.309091\\ &y_{1}=-2+(0.2)(1.309091)=-1.738182\end{aligned}\]\[\begin{array}{rrrrrr}
+t & \text{Heun} & \text{Punto medio} & \text{Exacta} & |E|_{\text{Heun}} & |E|_{\text{Punto medio}}\\ \hline
+1 & -2 & -2 & -2 & 0 & 0\\
+1.2 & -1.72 & -1.738182 & -1.714286 & 0.00571 & 0.0239\\
+1.4 & -1.561273 & -1.57976 & -1.555556 & 0.00572 & 0.0242\\
+1.6 & -1.459539 & -1.475908 & -1.454545 & 0.00499 & 0.0214\\
+1.8 & -1.388905 & -1.403127 & -1.384615 & 0.00429 & 0.0185\\
+2 & -1.337044 & -1.349457 & -1.333333 & 0.00371 & 0.0161\\
+2.2 & -1.297365 & -1.308307 & -1.294118 & 0.00325 & 0.0142\\
+2.4 & -1.266033 & -1.275781 & -1.263158 & 0.00288 & 0.0126\\
+2.6 & -1.240669 & -1.249436 & -1.238095 & 0.00257 & 0.0113\\
+2.8 & -1.219717 & -1.227671 & -1.217391 & 0.00233 & 0.0103\\
+3 & -1.202119 & -1.20939 & -1.2 & 0.00212 & 0.00939\\
+\end{array}\]
+La solución exacta tiende a $-1$ y los dos métodos la siguen bien. El error mayor está en los primeros pasos, donde la solución cambia más rápido. En este problema el punto medio tiene errores mayores que Heun; los dos son de segundo orden y cuál es mejor depende del problema.
+\end{solution}
+}
+% 13. Burden 5.2 12
+\newcommand{\eulM}{%
+Considere el problema $y'=-10y$, \ $0\le t\le2$, \ $y(0)=1$, cuya solución es $y=e^{-10t}$.
+
+a) ¿Qué ocurre cuando se aplica el método de Euler con $h=0.1$? Calcule los primeros pasos.
+
+b) Repita con $h=0.05$, $h=0.15$ y $h=0.25$ (tres o cuatro pasos de cada uno).
+
+c) Demuestre que Euler aplicado a $y'=-\lambda y$ ($\lambda>0$) da $w_i=(1-\lambda h)^i$ y deduzca para qué valores de $h$ la aproximación decae a cero, como la solución verdadera.
+
+d) ¿Contradice este comportamiento la cota de error del teorema 5.9, $|y(t_i)-w_i|\le\frac{hM}{2L}\left[e^{L(t_i-a)}-1\right]$?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 12 del conjunto 5.2, p. 275 (incisos b, c y d agregados).}
+\begin{solution}
+c) $w_{i+1}=w_i+h(-\lambda w_i)=(1-\lambda h)w_i\Rightarrow w_i=(1-\lambda h)^iw_0=(1-\lambda h)^i$. La aproximación tiende a cero si y solo si $|1-\lambda h|<1$, es decir, $0<h<2/\lambda$. Si además se quiere que no oscile (que sea positiva, como la solución), se necesita $h<1/\lambda$. Aquí $\lambda=10$: estable para $h<0.2$ y sin oscilación para $h<0.1$.
+
+a) Con $h=0.1$ el factor es $1-10(0.1)=0$: $w_1=w_2=\dots=0$. La aproximación cae a cero en un solo paso; no explota, pero no sigue la curva ($y(0.1)=0.3679$).
+
+b)
+\[
+\begin{array}{ccl} h & 1-10h & w_1,\ w_2,\ w_3,\ w_4\\ \hline
+0.05 & 0.5 & 0.5,\ 0.25,\ 0.125,\ 0.0625\quad(\text{exacta: } 0.6065, 0.3679, 0.2231, 0.1353)\\
+0.15 & -0.5 & -0.5,\ 0.25,\ -0.125,\ 0.0625\quad(\text{oscila, pero decae})\\
+0.25 & -1.5 & -1.5,\ 2.25,\ -3.375,\ 5.0625\quad(\text{oscila y crece: inestable})
+\end{array}
+\]
+Con $h=0.25$, en $t=2$ (8 pasos) se obtiene $(-1.5)^8=25.6289$, cuando el valor verdadero es $e^{-20}\approx2\times10^{-9}$.
+
+d) No. Para este problema $L=|\partial f/\partial y|=10$ y $M=\max|y''|=\max100e^{-10t}=100$, así que la cota en $t=2$ con $h=0.1$ es $\frac{0.1(100)}{20}\left(e^{20}-1\right)\approx2.43\times10^{8}$: es enorme y cualquier aproximación la cumple. El teorema garantiza convergencia cuando $h\to0$, pero no dice nada útil para pasos grandes; el criterio práctico es el de estabilidad, $h<2/\lambda$.
+\end{solution}
+}
+% 14. Burden 5.2 15
+\newcommand{\eulN}{%
+Cuando se usa aritmética de $n$ cifras, cada paso de Euler agrega un error de redondeo $\delta_i$, con $|\delta_i|<\delta$. Entonces el error cumple (teorema 5.10 de Burden y Faires)
+\[
+|y(t_i)-u_i|\le\frac1L\left(\frac{hM}{2}+\frac\delta h\right)\left[e^{L(t_i-a)}-1\right]+|\delta_0|e^{L(t_i-a)} .
+\]
+Sea $E(h)=\dfrac{hM}{2}+\dfrac\delta h$ y considere el problema $y'=-y+1$, \ $0\le t\le1$, \ $y(0)=0$ (exacta: $y=1-e^{-t}$).
+
+a) Calcule el valor de $h$ que minimiza $E(h)$, suponiendo $\delta=5\times10^{-(n+1)}$ con aritmética de $n=3$ cifras significativas.
+
+b) Con el $h$ óptimo, use la desigualdad anterior para calcular el error mínimo que se puede garantizar en $t=1$ (tome $|\delta_0|=\delta$).
+
+c) Calcule $y(1)$ con Euler y $h=0.1$, $0.01$ y $0.001$, redondeando el resultado de cada operación a 3 cifras significativas. Compare los errores reales con la cota de cada $h$ y explique los resultados.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 15 del conjunto 5.2, p. 275 (teorema 5.10 y ecuación 5.14, p. 273; se fijó $n=3$ y se agregó $h=0.001$).}
+\begin{solution}
+a) $f(t,y)=1-y$: $L=|\partial f/\partial y|=1$; $y''=-e^{-t}$, así que $M=1$. Con $n=3$, $\delta=5\times10^{-4}$.
+\[
+E'(h)=\frac M2-\frac{\delta}{h^2}=0\ \Rightarrow\ h=\sqrt{\frac{2\delta}{M}}=\sqrt{10^{-3}}=0.0316.
+\]
+Para pasos menores, el redondeo domina y la cota crece.
+
+b) $E(0.0316)=0.0316$, y en $t=1$:
+\[
+|y(1)-u|\le 0.0316\,(e-1)+5\times10^{-4}e=0.0557.
+\]
+c) Exacta: $y(1)=1-e^{-1}=0.632121$. Por ejemplo, con $h=0.001$ y $u=0.500$: $1-u=0.5$, $h(1-u)=0.0005$ y $0.500+0.0005=0.5005$, que con 3 cifras queda $0.500$ (o $0.501$, según la regla de redondeo): el incremento se pierde.
+\[
+\begin{array}{ccccc} h & u(1)\ (3\text{ cifras}) & |\text{error}| & \text{Cota} & |\text{error}|\ \text{sin redondeo}\\ \hline
+0.1 & 0.652 & 0.0199 & 0.0959 & 0.0192\\ 0.01 & 0.634 & 0.00188 & 0.0959 & 0.00185\\ 0.001 & 0.5 & 0.132 & 0.861 & 0.000184
+\end{array}
+\]
+Con $h=0.1$ y $h=0.01$ domina el error de truncamiento y el resultado casi no cambia por el redondeo. Con $h=0.001$ el incremento de cada paso es menor que la mitad de la última cifra que se conserva y la aproximación se estanca en $0.5$: el error es unas 70 veces mayor que con $h=0.01$. Reducir $h$ más allá del óptimo empeora el resultado. Los errores reales siempre quedan por debajo de la cota. En doble precisión ($\delta\approx10^{-16}$) el $h$ óptimo es del orden de $10^{-8}$, así que en la práctica el redondeo rara vez limita a Euler.
+\end{solution}
+}
+% 15. Burden 5.2 9
+\newcommand{\eulO}{%
+Dado el problema de valor inicial
+\[
+y'=\frac2t\,y+t^2e^t,\qquad 1\le t\le2,\qquad y(1)=0,
+\]
+con solución exacta $y=t^2\left(e^t-e\right)$:
+
+a) Use el método de Euler con $h=0.1$ y compare con los valores exactos.
+
+b) Use los resultados de a) e interpolación lineal para aproximar $y(1.04)$, $y(1.55)$ y $y(1.97)$, y compare con los valores exactos.
+
+c) Use la cota $|y(t_i)-w_i|\le\frac{hM}{2L}\left[e^{L(t_i-a)}-1\right]$ para calcular el valor de $h$ necesario para que $|y(t_i)-w_i|\le0.1$ en todo el intervalo.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 9 del conjunto 5.2, pp. 274--275 (cota: ecuación 5.10, p. 271).}
+\begin{solution}
+a) Primeros pasos:\[\begin{aligned}y_{1}&=0+(0.1)(2.718282)=0.271828\qquad(t_{1}=1.1)\\ y_{2}&=0.271828+(0.1)(4.129274)=0.684756\qquad(t_{2}=1.2)\end{aligned}\]\[\begin{array}{rrrr}
+t & \text{Euler} & \text{Exacta} & |E|\\ \hline
+1 & 0 & 0 & 0\\
+1.1 & 0.271828 & 0.34592 & 0.0741\\
+1.2 & 0.684756 & 0.866643 & 0.182\\
+1.3 & 1.276978 & 1.607215 & 0.33\\
+1.4 & 2.093548 & 2.62036 & 0.527\\
+1.5 & 3.187445 & 3.967666 & 0.78\\
+1.6 & 4.620818 & 5.720962 & 1.1\\
+1.7 & 6.466396 & 7.963873 & 1.5\\
+1.8 & 8.80912 & 10.793625 & 1.98\\
+1.9 & 11.747997 & 14.323082 & 2.58\\
+2 & 15.398236 & 18.683097 & 3.28\\
+\end{array}\]
+b)
+\[
+\begin{array}{cccc} t & \text{interpolado} & \text{exacto} & |E|\\ \hline
+1.04 & 0.108731 & 0.119987 & 0.0113\\ 1.55 & 3.904131 & 4.788635 & 0.885\\ 1.97 & 14.303164 & 17.279298 & 2.98
+\end{array}
+\]
+c) $\partial f/\partial y=2/t\le2$ en $[1,2]$, así que $L=2$. Como $y''=(t^2+4t+2)e^t-2e$ es creciente, $M=y''(2)=14e^2-2e=98.0102$. La cota es máxima en $t=2$:
+\[
+\frac{hM}{2L}\left(e^{2}-1\right)\le0.1\ \Rightarrow\ h\le\frac{0.4}{M\left(e^2-1\right)}=0.000639.
+\]
+Es una exigencia muy fuerte (más de 1000 pasos), porque la cota es pesimista: con $h=0.1$ el error real en $t=2$ ya es de 3.28, mientras que con $h=1/1600$ (que cumple la condición) el error real en $t=2$ sería de 0.0229.
+\end{solution}
+}
+% 16. Chapra 25.6 (adaptado)
+\newcommand{\eulP}{%
+Considere el problema
+\[
+\frac{dy}{dt}=-2y+t^2,\qquad y(0)=1,\qquad 0\le t\le3.
+\]
+a) Verifique que $y=\frac{t^2}{2}-\frac t2+\frac14+\frac34e^{-2t}$ es la solución exacta.
+
+b) Calcule $y(3)$ con el método de Euler y con el método del punto medio, con $h=0.5$, $0.25$ y $0.125$.
+
+c) Para cada método calcule el error en $t=3$, el cociente entre errores consecutivos y el orden observado $p\approx\log_2\bigl(E(h)/E(h/2)\bigr)$. ¿Coincide con el orden teórico?
+
+d) Con $h=0.5$, ¿qué tiene de particular el método de Euler en este problema?
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.6, p. 584 (en el libro se pide RK de tercer orden; aquí se usan Euler y punto medio para estudiar el orden).}
+\begin{solution}
+a) $y'=t-\frac12-\frac32e^{-2t}$ y $-2y+t^2=-t^2+t-\frac12-\frac32e^{-2t}+t^2=t-\frac12-\frac32e^{-2t}$. Además $y(0)=\frac14+\frac34=1$. Exacta: $y(3)=3.251859$.
+
+b) y c)
+\[
+\begin{array}{c|ccc|ccc}
+ & \multicolumn{3}{c|}{\text{Euler}} & \multicolumn{3}{c}{\text{Punto medio}}\\
+h & y(3) & |E| & p & y(3) & |E| & p\\ \hline
+0.5 & 3.125 & 0.127 &  & 3.323242 & 0.0714 & \\ 0.25 & 3.187698 & 0.0642 & 0.98 & 3.263044 & 0.0112 & 2.67\\ 0.125 & 3.219534 & 0.0323 & 0.99 & 3.254231 & 0.00237 & 2.24
+\end{array}
+\]
+Al reducir $h$, el orden observado se acerca a 1 en Euler y a 2 en el punto medio, como predice la teoría (error global $O(h)$ y $O(h^2)$). Con pasos grandes la estimación del orden todavía no es exacta porque los términos de orden superior pesan.
+
+d) Con $h=0.5$, $1-2h=0$: Euler da $y_{i+1}=y_i(1-2h)+h\,t_i^2=0.5\,t_i^2$, es decir, «olvida» el valor anterior en cada paso. Es el límite de la zona sin oscilaciones ($h<1/\lambda=0.5$); con $h>1$ ($|1-2h|>1$) Euler sería inestable.
+\end{solution}
+}
+% 17. Chapra 25.2 (adaptado): Heun iterado
+\newcommand{\eulQ}{%
+Para el problema $\dfrac{dy}{dx}=(1+4x)\sqrt y$, $y(0)=1$, cuya solución exacta es $y=\left(1+\frac x2+x^2\right)^2$, aplique el método de Heun \emph{con iteración del corrector} con $h=0.25$ de $x=0$ a $1$:
+\[
+y^0_{i+1}=y_i+f(x_i,y_i)h,\qquad y^{j}_{i+1}=y_i+\frac{f(x_i,y_i)+f\!\left(x_{i+1},y^{j-1}_{i+1}\right)}{2}\,h,
+\]
+iterando hasta que $|\varepsilon_a|=\left|\dfrac{y^j_{i+1}-y^{j-1}_{i+1}}{y^j_{i+1}}\right|100\%\le0.01\%$.
+
+a) Muestre las iteraciones del primer paso.
+
+b) El corrector iterado converge a la solución de la ecuación implícita del trapecio, $y_{i+1}=y_i+\frac h2\left[f(x_i,y_i)+f(x_{i+1},y_{i+1})\right]$. En este problema esa ecuación se puede resolver exactamente: con $s=\sqrt{y_{i+1}}$ resulta una ecuación cuadrática en $s$. Resuélvala en el primer paso y compare con a).
+
+c) Complete la tabla hasta $x=1$ y compare los errores con los de Heun sin iteración. ¿Mejora la solución al iterar?
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.2, p. 584 (adaptado: corrector iterado; criterio de la ecuación 25.17, p. 562).}
+\begin{solution}
+a) $k_1=f(0,1)=1$, $y^0_1=1+1(0.25)=1.25$. Iteraciones del corrector:
+\[
+\begin{array}{lll}
+y^{0}_1=1.25 & y^{1}_1=1.4045085 & y^{2}_1=1.4212799\\ y^{3}_1=1.4230436 & y^{4}_1=1.4232285 & y^{5}_1=1.4232478
+\end{array}
+\]
+Se necesitaron 5 iteraciones del corrector para llegar a $|\varepsilon_a|\le0.01\%$.
+
+b) Con $C=y_0+\frac h2f(x_0,y_0)=1+0.125(1)=1.125$ y $b=\frac h2(1+4x_1)=0.125(2)=0.25$, la ecuación $s^2=C+bs$ da
+\[
+s=\frac{b+\sqrt{b^2+4C}}{2}=1.1930005,\qquad y_1=s^2=1.4232501,
+\]
+el mismo valor al que convergen las iteraciones.
+
+c)
+\[\begin{array}{rrrrrrr}
+x & \text{Iteraciones} & \text{Heun iterado} & \text{Heun 1 iter.} & \text{Exacta} & |E|\ \text{iterado} & |E|\ \text{1 iter.}\\ \hline
+0.25 & 5 & 1.423248 & 1.404508 & 1.410156 & 0.0131 & 0.00565\\
+0.5 & 5 & 2.288823 & 2.23073 & 2.25 & 0.0388 & 0.0193\\
+0.75 & 5 & 3.835344 & 3.706089 & 3.753906 & 0.0814 & 0.0478\\
+1 & 5 & 6.395058 & 6.151785 & 6.25 & 0.145 & 0.0982\\
+\end{array}\]
+Iterar el corrector cuesta varias evaluaciones de $f$ por paso y converge a la solución del trapecio implícito, que tiene su propio error de truncamiento de orden $h^2$. En este problema no mejora el resultado en $x=1$; para mejorar de verdad hay que reducir $h$ o usar un método de mayor orden (RK4).
+\end{solution}
+}
+% 18. Chapra 25.11 y 25.12
+\newcommand{\eulR}{%
+Escriba en Python una función \texttt{euler(f, x0, y0, xf, h)} que integre $y'=f(x,y)$ con el método de Euler desde $x_0$ hasta $x_f$ y devuelva los nodos y las aproximaciones. Documente el programa con comentarios y valide los datos de entrada ($h>0$ y $x_f-x_0$ múltiplo de $h$). Pruébela con:
+
+a) $y'=-2x^3+12x^2-20x+8.5$, $y(0)=1$, de $x=0$ a $4$ con $h=0.5$; la solución exacta es $y=-0.5x^4+4x^3-10x^2+8.5x+1$. Muestre el error relativo porcentual en cada nodo.
+
+b) La velocidad de un paracaidista, $\dfrac{dv}{dt}=g-\dfrac cmv$, con $g=9.81$ m/s$^2$, $m=68.1$ kg, $c=12.5$ kg/s y $v(0)=0$, de $t=0$ a $12$ s con $h=2$ s. Compare con $v=\dfrac{gm}{c}\left(1-e^{-ct/m}\right)$.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 25.11 y 25.12, p. 584 (datos de los ejemplos 25.1, p. 553, y 1.1--1.2, pp. 11--13).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-euler-heun/codigo/U6-euler.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-euler-heun/codigo/U6-euler-salida.txt}
+Los valores coinciden con los del libro (tabla 25.1: $y(0.5)=5.25$, $y(1)=5.875$; ejemplo 1.2: $v(2)=19.62$ y $v(4)=32.04$ m/s). En a) los errores globales son grandes porque $h=0.5$ es grande para un polinomio de cuarto grado; en b) Euler sobrestima la velocidad, porque usa la aceleración del inicio de cada intervalo, que es la mayor.
+\end{solution}
+}
+% 19. Chapra 25.13
+\newcommand{\eulS}{%
+Escriba en Python una función para el método de Heun con corrector iterativo: \texttt{heun(f, x0, y0, xf, h, iter\_max, es)}, donde \texttt{iter\_max} es el número máximo de aplicaciones del corrector y \texttt{es} una tolerancia opcional (en \%) para el error aproximado del corrector. Pruébela con
+\[
+y'=4e^{0.8x}-0.5y,\qquad y(0)=2,\qquad 0\le x\le4,\qquad h=1,
+\]
+usando 1 y 15 iteraciones del corrector, y compare con la solución exacta $y=\frac{4}{1.3}\left(e^{0.8x}-e^{-0.5x}\right)+2e^{-0.5x}$ mediante el error relativo porcentual.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.13, p. 584 (tabla 25.2 del ejemplo 25.5, p. 562).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-euler-heun/codigo/U6-heun-iterado.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-euler-heun/codigo/U6-heun-iterado-salida.txt}
+Los resultados coinciden con la tabla 25.2 del libro (solo difiere la última cifra de $y(4)$ con una iteración: $83.3377673$ frente a $83.3377674$, por redondeo). Con una iteración el error crece hasta cerca de 10~\%; con 15 iteraciones baja a unos 3~\%, pero no desaparece: el corrector converge a la solución de la ecuación implícita del trapecio, que conserva un error de truncamiento de orden $h^2$. Con $h=1$ ese error todavía es apreciable.
+\end{solution}
+}
+% 20. Burden 5.2 16
+\newcommand{\eulT}{%
+En un circuito con resistencia $R$, inductancia $L$ y capacitancia $C$ en paralelo, alimentado con un voltaje $E(t)$, la corriente $i$ cumple
+\[
+\frac{di}{dt}=C\frac{d^2E}{dt^2}+\frac1R\frac{dE}{dt}+\frac1LE .
+\]
+Suponga $C=0.3$ F, $R=1.4\ \Omega$, $L=1.7$ H y $E(t)=e^{-0.06\pi t}\sin(2t-\pi)$. Si $i(0)=0$, escriba un programa en Python que use el método de Euler para hallar la corriente en $t=0.1j$, $j=0,1,\dots,100$. Muestre los valores en $t=0,1,2,\dots,10$ s. Como el lado derecho no depende de $i$, la solución exacta se obtiene integrando: compárela con la de Euler.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 16 del conjunto 5.2, pp. 275--276.}
+\begin{solution}
+Derivadas del voltaje (con $a=0.06\pi$ y $\theta=2t-\pi$): $E'=e^{-at}(2\cos\theta-a\sin\theta)$ y $E''=e^{-at}\left[(a^2-4)\sin\theta-4a\cos\theta\right]$.
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-euler-heun/codigo/U6-rlc-paralelo.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-euler-heun/codigo/U6-rlc-paralelo-salida.txt}
+La corriente oscila con la frecuencia de la fuente (periodo $\pi$ s) y una amplitud que decae lentamente. Como $f$ solo depende de $t$, Euler es la regla del rectángulo izquierdo aplicada a $di/dt$; con $h=0.1$ el error llega a una décima de amperio (casi siempre negativo: Euler va «retrasado» respecto a la fuente). Como Euler es de primer orden, con $h=0.01$ el error máximo baja unas diez veces, a $0.012$ A.
+\end{solution}
+}
+% 21. Chapra 25.17
+\newcommand{\eulU}{%
+Si se drena el agua de un tanque cilíndrico vertical abriendo una válvula en la base, el nivel baja según
+\[
+\frac{dy}{dt}=-k\sqrt y,
+\]
+donde $y$ es la profundidad del agua (m), $t$ el tiempo (min) y $k$ una constante que depende de la forma del orificio y de las áreas del tanque y del orificio. Si $k=0.06$ y el nivel inicial es de 3 m, escriba un programa en Python que use el método de Euler con un paso de 0.5 min para determinar cuánto tarda en vaciarse el tanque. Compare con la solución analítica.
+\Fuente{Chapra y Canale, 7.ª ed., problema 25.17, p. 585 (en el libro se pide una hoja de Excel).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-euler-heun/codigo/U6-tanque-euler.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-euler-heun/codigo/U6-tanque-euler-salida.txt}
+Solución analítica: $\dfrac{dy}{\sqrt y}=-k\,dt\Rightarrow2\sqrt y=2\sqrt{y_0}-kt$, así que $y=\left(\sqrt{y_0}-\frac{kt}{2}\right)^2$ y el tanque se vacía en $t=2\sqrt{y_0}/k=57.74$ min. Euler da un tiempo un poco menor, porque usa en cada paso la pendiente del inicio, que es la de mayor magnitud (la velocidad de descenso disminuye a medida que baja el nivel). Cerca de $y=0$ la función $\sqrt y$ no es derivable, así que el último paso se trata con interpolación.
+\end{solution}
+}
+% 22. Chapra 28.4
+\newcommand{\eulV}{%
+La concentración $c$ (mg/m$^3$) de una sustancia conservativa (que no reacciona) en un reactor completamente mezclado cumple
+\[
+V\frac{dc}{dt}=Q\left(c_{\text{ent}}-c\right),
+\]
+donde la concentración de entrada varía como $c_{\text{ent}}=c_b\left(1-e^{-0.12t}\right)$. Con $c_b=40$ mg/m$^3$, $Q=6$ m$^3$/min, $V=100$ m$^3$ y $c(0)=20$ mg/m$^3$, escriba un programa en Python que use el método de Heun sin iteración con $h=2$ min para calcular $c$ de $t=0$ a $100$ min. Muestre la tabla de $c_{\text{ent}}$ y $c$ cada 10 min y explique la forma de la curva.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.4, p. 643.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U6-euler-heun/codigo/U6-reactor-heun.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U6-euler-heun/codigo/U6-reactor-heun-salida.txt}
+La solución exacta se obtuvo como la de una ecuación lineal de primer orden $c'+ac=a\,c_{\text{ent}}$ con $a=Q/V=0.06$ min$^{-1}$, y solo se usa para verificar. Al principio la entrada está casi limpia ($c_{\text{ent}}<c$), así que la concentración del reactor baja hasta un mínimo; después la entrada supera a $c$ y la concentración sube hacia $c_b=40$ mg/m$^3$, con un retraso que depende del tiempo de residencia $V/Q\approx16.7$ min. El error de Heun con $h=2$ min es de centésimas de mg/m$^3$.
+\end{solution}
+}
+% 23. Chapra 28.42
+\newcommand{\eulW}{%
+La tasa de enfriamiento de un cuerpo se expresa como
+\[
+\frac{dT}{dt}=-k\left(T-T_a\right),
+\]
+donde $T$ es la temperatura del cuerpo (°C), $T_a$ la del medio (°C) y $k$ una constante (min$^{-1}$). Una bola de metal calentada a 90 °C se sumerge en agua que se mantiene a $T_a=20$ °C, con $k=0.25$ min$^{-1}$.
+
+a) Use el método de Euler y el método de Heun sin iteración, con $h=0.5$ min, para calcular la temperatura hasta $t=8$ min. Muestre los dos primeros pasos de cada método.
+
+b) Con cada método, estime (con interpolación lineal entre nodos) el tiempo que tarda la bola en enfriarse a 40 °C y compárelo con el valor exacto.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.42, p. 650.}
+\begin{solution}
+a) Euler: $T_1=90+0.5(-0.25)(70)=81.25$; $T_2=81.25+0.5(-0.25)(61.25)=73.5938$.
+
+Heun: $k_1=-0.25(70)=-17.5$, $T^0_1=90-8.75=81.25$, $k_2=-0.25(61.25)=-15.3125$, $T_1=90+\frac{-17.5-15.3125}{2}(0.5)=81.7969$; del mismo modo $T_2=74.5551$.
+
+En general, $T_i-20=70\,r^i$, con $r=1-kh=0.875$ en Euler y $r=1-kh+\frac{(kh)^2}{2}=0.8828125$ en Heun (exacto: $e^{-kh}=0.8824969$).
+\[\begin{array}{rrrrrr}
+t & \text{Euler} & \text{Heun} & \text{Exacta} & |E|_{\text{Euler}} & |E|_{\text{Heun}}\\ \hline
+0 & 90 & 90 & 90 & 0 & 0\\
+1 & 73.5938 & 74.5551 & 74.5161 & 0.922 & 0.039\\
+2 & 61.0327 & 62.5179 & 62.4571 & 1.42 & 0.0608\\
+3 & 51.4157 & 53.1367 & 53.0657 & 1.65 & 0.071\\
+4 & 44.0526 & 45.8253 & 45.7516 & 1.7 & 0.0738\\
+5 & 38.4153 & 40.1272 & 40.0553 & 1.64 & 0.0718\\
+6 & 34.0992 & 35.6863 & 35.6191 & 1.52 & 0.0672\\
+7 & 30.7947 & 32.2252 & 32.1642 & 1.37 & 0.061\\
+8 & 28.2647 & 29.5278 & 29.4735 & 1.21 & 0.0544\\
+\end{array}\]
+b) Exacto: $20+70e^{-0.25t}=40\Rightarrow t=4\ln3.5=5.0111$ min.
+
+Euler: $T(4.5)=41.046$ y $T(5)=38.4153$; interpolando, $t\approx4.699$ min.
+
+Heun: $T(5)=40.1272$ y $T(5.5)=37.7685$; interpolando, $t\approx5.027$ min.
+
+Euler subestima el tiempo de enfriamiento (enfría «demasiado rápido», porque usa la pendiente del inicio de cada intervalo, que es la mayor); Heun da un resultado muy cercano al exacto.
+\end{solution}
+}
+% 24. Chapra 28.37 y 28.38
+\newcommand{\eulX}{%
+En un circuito RL sencillo, la ley de voltajes de Kirchhoff exige (si se cumple la ley de Ohm)
+\[
+L\frac{di}{dt}+Ri=0 .
+\]
+a) Con $L=1$ H, $R=1.5\ \Omega$ e $i(0)=0.5$ A, resuelva analíticamente y con los métodos de Euler y de Heun sin iteración con $h=0.25$ s, de $t=0$ a $2$ s. ¿Para qué valores de $h$ es estable Euler en este circuito?
+
+b) Las resistencias reales no siempre siguen la ley de Ohm. Suponga que la caída de voltaje es no lineal, de modo que
+\[
+L\frac{di}{dt}+R\left[\frac iI-\left(\frac iI\right)^3\right]=0,
+\]
+con $I=1$ A y los mismos datos. Resuelva con Heun ($h=0.25$ s) y compare con la solución exacta $i=\left[1+\left(\dfrac{1}{i_0^2}-1\right)e^{2Rt/L}\right]^{-1/2}$. Compare la corriente con la del caso lineal.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 28.37 y 28.38, pp. 649--650 (se fijaron los métodos y el paso).}
+\begin{solution}
+a) $\dfrac{di}{dt}=-\dfrac RLi=-1.5i\Rightarrow i=0.5e^{-1.5t}$.
+
+Euler: $i_{k+1}=(1-1.5h)i_k=0.625\,i_k$. \ Heun: $i_{k+1}=\left(1-1.5h+\frac{(1.5h)^2}{2}\right)i_k=0.695312\,i_k$ (exacto: $e^{-0.375}=0.687289$).
+\[\begin{array}{rrrrrr}
+t & \text{Euler} & \text{Heun} & \text{Exacta} & |E|_{\text{Euler}} & |E|_{\text{Heun}}\\ \hline
+0 & 0.5 & 0.5 & 0.5 & 0 & 0\\
+0.25 & 0.3125 & 0.347656 & 0.343645 & 0.0311 & 0.00401\\
+0.5 & 0.195312 & 0.24173 & 0.236183 & 0.0409 & 0.00555\\
+0.75 & 0.12207 & 0.168078 & 0.162326 & 0.0403 & 0.00575\\
+1 & 0.076294 & 0.116867 & 0.111565 & 0.0353 & 0.0053\\
+1.25 & 0.047684 & 0.081259 & 0.076677 & 0.029 & 0.00458\\
+1.5 & 0.029802 & 0.0565 & 0.0527 & 0.0229 & 0.0038\\
+1.75 & 0.018626 & 0.039285 & 0.03622 & 0.0176 & 0.00307\\
+2 & 0.011642 & 0.027316 & 0.024894 & 0.0133 & 0.00242\\
+\end{array}\]
+Euler es estable si $|1-hR/L|<1$, es decir, $h<2L/R=1.333$ s (y no oscila si $h<L/R=0.667$ s).
+
+b) $\dfrac{di}{dt}=-1.5\left(i-i^3\right)$. Primer paso de Heun:\[\begin{aligned}&k_1=f(0,\,0.5)=-0.5625,\qquad i^0_{1}=0.5+(0.25)(-0.5625)=0.359375\\ &k_2=f(0.25,\,0.359375)=-0.469442\\ &i_{1}=0.5+\frac{-0.5625+(-0.469442)}{2}(0.25)=0.371007\end{aligned}\]\[\begin{array}{rrrrr}
+t & i\ \text{Heun} & i\ \text{exacta} & |E| & i\ \text{lineal}\\ \hline
+0 & 0.5 & 0.5 & 0 & 0.5\\
+0.25 & 0.371007 & 0.36883 & 0.00218 & 0.343645\\
+0.5 & 0.266916 & 0.263112 & 0.0038 & 0.236183\\
+0.75 & 0.188806 & 0.18423 & 0.00458 & 0.162326\\
+1 & 0.132396 & 0.127768 & 0.00463 & 0.111565\\
+1.25 & 0.092438 & 0.088195 & 0.00424 & 0.076677\\
+1.5 & 0.064403 & 0.06074 & 0.00366 & 0.0527\\
+1.75 & 0.044824 & 0.041787 & 0.00304 & 0.03622\\
+2 & 0.031181 & 0.028733 & 0.00245 & 0.024894\\
+\end{array}\]
+La resistencia no lineal ofrece una caída menor que $Ri$ (porque se resta $i^3$), así que la corriente se extingue más despacio que en el caso lineal; para corrientes pequeñas, $i^3\ll i$ y las dos soluciones tienden a decaer como $e^{-1.5t}$. La solución exacta se obtiene con la sustitución $u=i^{-2}$, que convierte la ecuación (de Bernoulli) en $u'=3(u-1)$.
+\end{solution}
+}
+% 25. Chapra 28.22
+\newcommand{\eulY}{%
+Uno de los modelos más simples de crecimiento de una población supone que la tasa de cambio de la población $p$ es proporcional a la población:
+\[
+\frac{dp}{dt}=Gp,
+\]
+donde $G$ es la tasa de crecimiento (anual). En $t=0$ una isla tiene 6000 habitantes. Si $G=0.075$ por año:
+
+a) Use el método de Heun sin iteración con $h=0.5$ años para predecir la población en $t=20$ años. (Sugerencia: muestre que cada paso multiplica la población por un factor constante.)
+
+b) Si se grafica $\ln p$ contra $t$, ¿qué pendiente tiene la recta que forman los resultados de Heun? Compárela con $G$ y con la solución exacta.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.22, p. 646.}
+\begin{solution}
+a) $k_1=Gp_i$, $p^0_{i+1}=p_i(1+Gh)$, $k_2=Gp_i(1+Gh)$, así que
+\[
+p_{i+1}=p_i+\frac h2\left[Gp_i+Gp_i(1+Gh)\right]=p_i\left(1+Gh+\frac{(Gh)^2}{2}\right)=1.038203125\,p_i .
+\]
+Con 40 pasos: $p(20)\approx6000(1.038203125)^{40}=26880.9$ habitantes. Exacta: $6000e^{0.075(20)}=6000e^{1.5}=26890.1$; error relativo 0.0342~\%.
+\[
+\begin{array}{c|ccccc} t\ (\text{años}) & 0 & 5 & 10 & 15 & 20\\ \hline p\ \text{Heun} & 6000 & 8729.2 & 12699.8 & 18476.6 & 26880.9\\ p\ \text{exacta} & 6000 & 8729.9 & 12702 & 18481.3 & 26890.1\end{array}
+\]
+b) $\ln p_i=\ln6000+i\ln r$, así que en la gráfica semilogarítmica los puntos están exactamente sobre una recta de pendiente $\dfrac{\ln r}{h}=0.0749829$ por año, prácticamente igual a $G=0.075$ (la solución exacta, $\ln p=\ln6000+Gt$, es una recta de pendiente $G$). El crecimiento es exponencial: la población se duplica cada $\ln2/G\approx9.2$ años, sin ningún límite, lo cual no es realista a largo plazo.
+\end{solution}
+}
+% 26. Chapra 28.23
+\newcommand{\eulZ}{%
+El modelo de crecimiento exponencial falla cuando hay factores que inhiben el crecimiento (falta de alimento, de espacio, contaminación). En ese caso se supone que la tasa de crecimiento disminuye con la población, $G=G'(p_{\max}-p)$, y el modelo queda
+\[
+\frac{dp}{dt}=G'(p_{\max}-p)\,p,
+\]
+donde $G'$ es una tasa de crecimiento dependiente de la población (por persona-año) y $p_{\max}$ la población máxima sostenible. Para la isla del ejercicio anterior ($p(0)=6000$ habitantes), con $G'=10^{-5}$ por persona-año y $p_{\max}=20\,000$ habitantes:
+
+a) Calcule a mano los dos primeros pasos del método de Heun sin iteración con $h=0.5$ años.
+
+b) Use Python para predecir la población en $t=20$ años con el mismo método y compare con la solución exacta
+\[
+p(t)=\frac{p_{\max}}{1+\left(\dfrac{p_{\max}}{p_0}-1\right)e^{-G'p_{\max}t}} .
+\]
+c) Interprete la forma de la curva $p(t)$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.23, pp. 646--647 (en el libro el valor $10^{-5}$ aparece asignado a $G$; corresponde a $G'$).}
+\begin{solution}
+a)\[\begin{aligned}&k_1=f(0,\,6000)=840,\qquad p^0_{1}=6000+(0.5)(840)=6420\\ &k_2=f(0.5,\,6420)=871.84\\ &p_{1}=6000+\frac{840+(871.84)}{2}(0.5)=6427.96\\[4pt] &k_1=f(0.5,\,6427.96)=872.41,\qquad p^0_{2}=6427.96+(0.5)(872.41)=6864.16\\ &k_2=f(1,\,6864.16)=901.67\\ &p_{2}=6427.96+\frac{872.41+(901.67)}{2}(0.5)=6871.48\end{aligned}\]
+b)
+\[
+\begin{array}{c|ccccc} t\ (\text{años}) & 0 & 5 & 10 & 15 & 20\\ \hline p\ \text{Heun} & 6000 & 10759.7 & 15196.3 & 17914.5 & 19177.5\\ p\ \text{exacta} & 6000 & 10762 & 15200.1 & 17918.4 & 19180.3\end{array}
+\]
+El error de Heun en $t=20$ es de 2.8 habitantes.
+
+c) La curva es una «S» (curva logística): al principio $p\ll p_{\max}$ y el crecimiento es casi exponencial con tasa $G'p_{\max}=0.2$ por año; la pendiente es máxima cuando $p=p_{\max}/2=10\,000$ (en $t=\ln\left(\frac{p_{\max}}{p_0}-1\right)/0.2=4.24$ años), y después el crecimiento se frena y $p$ tiende a $20\,000$ habitantes, el estado estable.
+\end{solution}
+}
+% 27. Chapra 28.45
+\newcommand{\eulAA}{%
+Un paracaidista de 68.1 kg salta con velocidad inicial cero y cae con una fuerza de arrastre lineal, de modo que
+\[
+\frac{dv}{dt}=g-\frac cm\,v,\qquad g=9.81\ \text{m/s}^2,\qquad c=12.5\ \text{kg/s}.
+\]
+Después de caer durante 13 s abre el paracaídas; suponga que en ese instante el coeficiente de arrastre aumenta en forma instantánea a un valor constante de 55 kg/s. Calcule la velocidad del paracaidista de $t=0$ a $30$ s con el método de Heun sin iteración del corrector, con un tamaño de paso de 2 s. Compare con la solución exacta y comente el efecto del cambio brusco del coeficiente.
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.45, p. 650 (datos de los ejemplos 1.1 y 1.2, pp. 11--13).}
+\begin{solution}
+Primeros pasos:\[\begin{aligned}&k_1=f(0,\,0)=9.81,\qquad v^0_{1}=0+(2)(9.81)=19.62\\ &k_2=f(2,\,19.62)=6.2087\\ &v_{1}=0+\frac{9.81+(6.2087)}{2}(2)=16.0187\\[4pt] &k_1=f(2,\,16.0187)=6.8697,\qquad v^0_{2}=16.0187+(2)(6.8697)=29.7581\\ &k_2=f(4,\,29.7581)=4.3478\\ &v_{2}=16.0187+\frac{6.8697+(4.3478)}{2}(2)=27.2362\end{aligned}\]
+En el paso de $t=12$ a $t=14$ la pendiente inicial $k_1$ usa $c=12.5$ y la final $k_2$ usa $c=55$, porque el cambio ocurre dentro del intervalo.
+\[\begin{array}{rrrr}
+t & \text{Heun} & \text{Exacta} & |E|\\ \hline
+0 & 0 & 0 & 0\\
+2 & 16.019 & 16.422 & 0.403\\
+4 & 27.236 & 27.798 & 0.561\\
+6 & 35.092 & 35.678 & 0.587\\
+8 & 40.592 & 41.137 & 0.545\\
+10 & 44.445 & 44.919 & 0.474\\
+12 & 47.142 & 47.539 & 0.396\\
+14 & 18.167 & 28.37 & 10.2\\
+16 & 16.296 & 15.372 & 0.924\\
+18 & 15.007 & 12.788 & 2.22\\
+20 & 14.118 & 12.274 & 1.84\\
+22 & 13.505 & 12.172 & 1.33\\
+24 & 13.083 & 12.152 & 0.932\\
+26 & 12.792 & 12.148 & 0.645\\
+28 & 12.592 & 12.147 & 0.445\\
+30 & 12.453 & 12.147 & 0.307\\
+\end{array}\]
+Solución exacta: para $t<13$, $v=\frac{gm}{c_1}\left(1-e^{-c_1t/m}\right)$; para $t\ge13$, $v=v_{t2}+\left(v(13)-v_{t2}\right)e^{-c_2(t-13)/m}$, con $v_{t2}=gm/c_2=12.147$ m/s y $v(13)=48.529$ m/s.
+
+Antes de abrir el paracaídas Heun es bastante exacto (errores de algunas décimas de m/s). El paso que contiene la apertura promedia dos pendientes muy distintas y produce un error de unos 1 m/s en $t=14$ s; después la velocidad decae hacia la nueva velocidad terminal de unos 12 m/s y el error se amortigua. Para seguir mejor el cambio brusco conviene que un nodo coincida con $t=13$ s (o usar un paso menor cerca de ese instante).
+\end{solution}
+}
+% 28. Burden 5.2 17
+\newcommand{\eulAB}{%
+En un modelo de la producción de inconformistas en una sociedad, $x(t)$ es la población total y $x_n(t)$ el número de inconformistas en el año $t$. Si todos los hijos de dos inconformistas son inconformistas, una proporción fija $r$ de los demás hijos también lo es, las tasas de natalidad y mortalidad son las constantes $b$ y $d$ y las parejas se forman al azar, se tiene
+\[
+\frac{dx}{dt}=(b-d)x,\qquad \frac{dx_n}{dt}=(b-d)x_n+rb\,(x-x_n).
+\]
+a) Si $p(t)=x_n(t)/x(t)$ es la proporción de inconformistas, demuestre que $\dfrac{dp}{dt}=rb\,(1-p)$.
+
+b) Con $p(0)=0.01$, $b=0.02$, $d=0.015$ y $r=0.1$, aproxime $p(t)$ de $t=0$ a $t=50$ años con el método de Euler y $h=1$ año.
+
+c) Resuelva exactamente la ecuación de a) y compare con b) en $t=50$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 17 del conjunto 5.2, p. 276.}
+\begin{solution}
+a) Por la regla del cociente:
+\[
+\frac{dp}{dt}=\frac{x_n'x-x_nx'}{x^2}=\frac{\left[(b-d)x_n+rb(x-x_n)\right]x-x_n(b-d)x}{x^2}=rb\,\frac{x-x_n}{x}=rb\,(1-p).
+\]
+b) $rb=0.002$. Euler: $p_{i+1}=p_i+0.002(1-p_i)$, es decir, $1-p_{i+1}=0.998\,(1-p_i)$. Entonces $1-p_i=0.99(0.998)^i$:
+\[
+p_1=0.01198,\quad p_2=0.013956,\quad\dots,\quad p_{50}=1-0.99(0.998)^{50}=0.104301.
+\]
+c) $\dfrac{dp}{1-p}=rb\,dt\Rightarrow1-p=(1-p_0)e^{-rbt}$, así que $p(t)=1-0.99e^{-0.002t}$ y $p(50)=1-0.99e^{-0.1}=0.104211$.
+
+Error de Euler: $8.97\times10^{-5}$. Es muy pequeño porque la solución es casi lineal en 50 años ($rb\,t=0.1$). Note que $d$ no interviene en $p$: la proporción no depende del crecimiento de la población, y a largo plazo $p\to1$ (toda la sociedad sería inconformista).
+\end{solution}
+}
+% 29. Chapra 28.3
+\newcommand{\eulAC}{%
+Un balance de masa para un producto químico completamente mezclado en un reactor se escribe así:
+\[
+V\frac{dc}{dt}=F-Qc-kVc^2,
+\]
+donde $V=12$ m$^3$ es el volumen, $c$ la concentración (g/m$^3$), $F=175$ g/min la tasa de alimentación, $Q=1$ m$^3$/min el caudal y $k=0.15$ m$^3$/(g$\cdot$min) la constante de una reacción de segundo orden. Si $c(0)=0$:
+
+a) Calcule a mano los dos primeros pasos del método del punto medio con $h=0.5$ min.
+
+b) Use Python para resolver la ecuación con el mismo método hasta que la concentración alcance un nivel estable. Presente $c$ cada minuto.
+
+c) Calcule analíticamente la concentración de estado estable y compárela con b).
+\Fuente{Chapra y Canale, 7.ª ed., problema 28.3, p. 643 (sin la pregunta adicional).}
+\begin{solution}
+a)\[\begin{aligned}&k_1=f(0,\,0)=14.5833,\qquad c_{0+1/2}=0+(0.25)(14.5833)=3.6458\\ &k_2=f(0.25,\,3.6458)=12.2857\\ &c_{1}=0+(0.5)(12.2857)=6.1428\\[4pt] &k_1=f(0.5,\,6.1428)=8.4112,\qquad c_{1+1/2}=6.1428+(0.25)(8.4112)=8.2457\\ &k_2=f(0.75,\,8.2457)=3.6976\\ &c_{2}=6.1428+(0.5)(3.6976)=7.9916\end{aligned}\]
+b)
+\[\begin{array}{rrr}
+t\ (\text{min}) & c\ \text{punto medio} & c\ \text{referencia}\\ \hline
+0 & 0 & 0\\
+1 & 7.9916 & 8.6644\\
+2 & 9.0941 & 9.5362\\
+3 & 9.4117 & 9.5837\\
+4 & 9.5218 & 9.5861\\
+5 & 9.5621 & 9.5863\\
+6 & 9.5771 & 9.5863\\
+7 & 9.5828 & 9.5863\\
+8 & 9.585 & 9.5863\\
+9 & 9.5858 & 9.5863\\
+10 & 9.5861 & 9.5863\\
+\end{array}\]
+(la referencia se calculó con \texttt{solve\_ivp} con tolerancias de $10^{-12}$). Después de unos 3 minutos la concentración ya no cambia en las primeras cifras.
+
+c) En estado estable $dc/dt=0$: $kVc^2+Qc-F=0\Rightarrow1.8c^2+c-175=0$, cuya raíz positiva es
+\[
+c=\frac{-1+\sqrt{1+4(1.8)(175)}}{2(1.8)}=9.5863\ \text{g/m}^3 ,
+\]
+al que tiende b). La otra raíz es negativa y no tiene sentido físico. Cerca del estado estable, $f(c)\approx\lambda(c-c_s)$ con $\lambda=-(Q+2kVc_s)/V=-2.959$ min$^{-1}$: la solución exacta se acerca a $c_s$ como $e^{\lambda t}$ (factor $e^{\lambda h}=0.228$ por paso), mientras que el punto medio multiplica la diferencia por $1+\lambda h+(\lambda h)^2/2=0.615$. Por eso, con $h=0.5$, el método llega al estado estable más despacio: en $t=10$ min todavía le faltan unas 2 diezmilésimas.
+\end{solution}
+}

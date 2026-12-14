@@ -1,0 +1,3 @@
+a) Nivel a los 10 min: RK4 = 6.52863 ft,  exacto = 6.52863 ft
+b) Último nodo con agua: t = 1500 s = 25.00 min, x = 0.8846 ft
+   Tiempo exacto de vaciado: 1506 s = 25.10 min
