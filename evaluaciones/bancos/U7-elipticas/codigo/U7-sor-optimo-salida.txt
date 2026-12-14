@@ -1,0 +1,14 @@
+caso  rho_J    omega   iter. GS  iter. SOR
+  a   0.8090  1.2596      30        14
+  b   0.8090  1.2596      29        14
+  c   0.9511  1.5279     126        30
+  d   0.9511  1.5279     127        31
+
+Caso c: iteraciones según omega
+  omega = 1.20: 85 iteraciones
+  omega = 1.40: 52 iteraciones
+  omega = 1.50: 36 iteraciones
+  omega = 1.56: 30 iteraciones
+  omega = 1.60: 34 iteraciones
+  omega = 1.70: 44 iteraciones
+  omega = 1.80: 70 iteraciones

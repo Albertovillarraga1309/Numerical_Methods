@@ -1,0 +1,915 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U7/gen_parabolicas.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Chapra 30.3 a (primeros pasos)
+\newcommand{\paA}{%
+Considere una barra delgada y aislada de 10 cm de largo, de aluminio ($k=0.835$ cm$^2$/s), con $\Delta x=2$ cm (nodos interiores en $x=2,4,6,8$ cm). En $t=0$ la barra está a 0~°C y los extremos se fijan en $T(0)=100$~°C y $T(10)=50$~°C. Con el método explícito
+\[
+T_i^{l+1}=T_i^l+\lambda\left(T_{i+1}^l-2T_i^l+T_{i-1}^l\right),\qquad \lambda=\frac{k\,\Delta t}{(\Delta x)^2}
+\]
+a) calcule $\lambda$ para $\Delta t=0.05$ s y verifique que el método es estable;
+
+b) calcule a mano la temperatura de los cuatro nodos interiores en $t=0.05$ s y en $t=0.1$ s;
+
+c) compare los valores en $t=0.1$ s con los que se obtienen con un solo paso de $\Delta t=0.1$ s, que son $T_1=2.0875$, $T_2=0$, $T_3=0$ y $T_4=1.04375$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.3, inciso a), p. 689 (ejemplo 30.1, p. 680; aquí se piden los dos primeros pasos).}
+\begin{solution}
+a) $\lambda=\dfrac{0.835(0.05)}{2^2}=0.0104375\le\dfrac12$: el método es estable.
+
+b) Primer paso ($t=0.05$ s) y segundo paso ($t=0.1$ s):\[\begin{aligned}T_{1}^{1}&=0+0.010438\left[0-2(0)+100\right]=1.04375\\ T_{2}^{1}&=0+0.010438\left[0-2(0)+0\right]=0\\ T_{3}^{1}&=0+0.010438\left[0-2(0)+0\right]=0\\ T_{4}^{1}&=0+0.010438\left[50-2(0)+0\right]=0.521875\\ T_{1}^{2}&=1.04375+0.010438\left[0-2(1.04375)+100\right]=2.065712\\ T_{2}^{2}&=0+0.010438\left[0-2(0)+1.04375\right]=0.010894\\ T_{3}^{2}&=0+0.010438\left[0.521875-2(0)+0\right]=0.005447\\ T_{4}^{2}&=0.521875+0.010438\left[50-2(0.521875)+0\right]=1.032856\end{aligned}\]
+c) Con $\Delta t=0.05$ s el calor ya llegó en $t=0.1$ s a los nodos 2 y 3 (en dos pasos la información avanza dos nodos), mientras que con un solo paso de $0.1$ s esos nodos siguen en cero. Los nodos 1 y 4 dan valores muy parecidos (2.0657 frente a 2.0875 y 1.0329 frente a 1.04375). Con el paso menor el error de truncamiento temporal, $O(\Delta t)$, es menor.
+\end{solution}
+}
+% 2. Burden 12.2 estabilidad
+\newcommand{\paB}{%
+Para la ecuación $\dfrac{\partial u}{\partial t}=\alpha^2\dfrac{\partial^2u}{\partial x^2}$ el método explícito (diferencias hacia adelante en $t$) es estable si $\lambda=\alpha^2k/h^2\le\frac12$, donde $h$ es el paso en $x$ y $k$ el paso en $t$. Calcule $\lambda$ y diga si el método es estable en cada caso:
+
+a) $\alpha^2=1$, $h=0.4$, $k=0.1$; \ b) $\alpha^2=1$, $h=0.4$, $k=0.05$; \ c) $\alpha^2=1$, $h=\pi/10$, $k=0.05$;
+
+d) $\alpha^2=4/\pi^2$, $h=0.2$, $k=0.04$; \ e) $\alpha^2=1/\pi^2$, $h=0.1$, $k=0.04$.
+
+f) Para la barra de aluminio de Chapra y Canale ($k=0.835$ cm$^2$/s, $\Delta x=2$ cm), ¿cuál es el mayor $\Delta t$ estable? ¿Qué $\Delta t$ corresponde a $\lambda=0.735$, el valor con que el libro ilustra la inestabilidad?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 5 y 6 del conjunto 12.2, pp. 736--737 (solo el cálculo de $\lambda$), y Chapra y Canale, 7.ª ed., ecuación 30.6 y figura 30.5, p. 681.}
+\begin{solution}
+\[
+\begin{array}{cccccc} & \alpha^2 & h & k & \lambda=\alpha^2k/h^2 & \text{¿estable?}\\ \hline
+a) & 1 & 0.4 & 0.1 & 0.625 & no\\ b) & 1 & 0.4 & 0.05 & 0.3125 & sí\\ c) & 1 & \pi/10 & 0.05 & 0.5066 & no\\ d) & 4/\pi^2 & 0.2 & 0.04 & 0.4053 & sí\\ e) & 1/\pi^2 & 0.1 & 0.04 & 0.4053 & sí
+\end{array}
+\]
+En c) $\lambda$ supera $1/2$ por muy poco: el método es inestable en teoría, pero el crecimiento de los errores es tan lento que en pocos pasos casi no se nota. En a) el error crece rápido y la solución pierde sentido.
+
+f) $\Delta t\le\dfrac12\dfrac{(\Delta x)^2}{k}=\dfrac{4}{2(0.835)}=2.3952$ s. Con $\lambda=0.735$, $\Delta t=\dfrac{0.735(4)}{0.835}=3.521$ s, mayor que el límite: la solución oscila con amplitud creciente (figura 30.5 del libro).
+\end{solution}
+}
+% 3. Burden 12.2 ej. 2
+\newcommand{\paC}{%
+Aproxime la solución de
+\[
+\frac{\partial u}{\partial t}-\frac1{16}\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<1,\ t>0;\qquad u(0,t)=u(1,t)=0,\qquad u(x,0)=2\sin2\pi x,
+\]
+con el método implícito (diferencias hacia atrás en $t$),
+\[
+-\lambda w_{i-1}^{l+1}+(1+2\lambda)\,w_i^{l+1}-\lambda w_{i+1}^{l+1}=w_i^l
+\]
+usando $h=1/3$ y $k=0.05$ hasta $t=0.1$ (dos pasos). Compare con la solución exacta,
+\[
+u(x,t)=2e^{-(\pi^2/4)t}\sin2\pi x .
+\]
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 2 del conjunto 12.2, p. 736.}
+\begin{solution}
+$\lambda=\dfrac{(1/16)(0.05)}{(1/3)^2}=0.028125$. Los nodos interiores son $x_1=1/3$ y $x_2=2/3$, con $w_1^0=2\sin(2\pi/3)=1.732051$ y $w_2^0=-1.732051$. En cada paso se resuelve
+\[
+\begin{bmatrix}1.05625 & -0.028125\\ -0.028125 & 1.05625\end{bmatrix}\begin{bmatrix}w_1^{l+1}\\ w_2^{l+1}\end{bmatrix}=\begin{bmatrix}w_1^{l}\\ w_2^{l}\end{bmatrix}
+\]
+(los extremos valen cero).
+\[\begin{array}{rrrrr}
+t & w_1 & u(1/3,t) & w_2 & u(2/3,t)\\ \hline
+0.05 & 1.59728 & 1.531023 & -1.59728 & -1.531023\\
+0.1 & 1.472996 & 1.353327 & -1.472996 & -1.353327\\
+\end{array}\]
+Por la antisimetría del dato inicial respecto a $x=1/2$, $w_2=-w_1$, y el sistema se reduce a $(1+3\lambda)w_1^{l+1}=w_1^l$. El método implícito es estable, pero su error en el tiempo es $O(k)$: con $k=0.05$ el error es de algunos centésimos.
+\end{solution}
+}
+% 4. Burden 12.2 ej. 4
+\newcommand{\paD}{%
+Aproxime la solución de
+\[
+\frac{\partial u}{\partial t}-\frac1{16}\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<1,\ t>0;\qquad u(0,t)=u(1,t)=0,\qquad u(x,0)=2\sin2\pi x,
+\]
+con el método de Crank-Nicolson,
+\[
+-\lambda w_{i-1}^{l+1}+2(1+\lambda)\,w_i^{l+1}-\lambda w_{i+1}^{l+1}=\lambda w_{i-1}^l+2(1-\lambda)\,w_i^l+\lambda w_{i+1}^l
+\]
+usando $h=1/3$ y $k=0.05$ hasta $t=0.1$. Compare con la solución exacta,
+\[
+u(x,t)=2e^{-(\pi^2/4)t}\sin2\pi x ,
+\]
+y con el método implícito simple, que da $w(1/3,\,0.1)=1.472996$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 4 del conjunto 12.2, p. 736.}
+\begin{solution}
+$\lambda=0.028125$. Con los extremos en cero, el sistema de cada paso es
+\[
+\begin{bmatrix}2.05625 & -0.028125\\ -0.028125 & 2.05625\end{bmatrix}\begin{bmatrix}w_1^{l+1}\\ w_2^{l+1}\end{bmatrix}=\begin{bmatrix}1.94375 & 0.028125\\ 0.028125 & 1.94375\end{bmatrix}\begin{bmatrix}w_1^{l}\\ w_2^{l}\end{bmatrix}.
+\]
+\[\begin{array}{rrrr}
+t & w_1 & u(1/3,t) & |E|\\ \hline
+0.05 & 1.591825 & 1.531023 & 0.0608\\
+0.1 & 1.462951 & 1.353327 & 0.11\\
+\end{array}\]
+($w_2=-w_1$ por antisimetría). En $t=0.1$ el error de Crank-Nicolson es $0.11$, apenas menor que el del implícito simple ($0.12$). Crank-Nicolson es de segundo orden en el tiempo, pero aquí casi todo el error es espacial: con $h=1/3$ hay solo dos nodos interiores para representar una onda senoidal completa, y ese error es el mismo en los dos métodos.
+\end{solution}
+}
+% 5. Burden 12.2 ej. 1
+\newcommand{\paE}{%
+Aproxime la solución de
+\[
+\frac{\partial u}{\partial t}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<2,\ t>0;\qquad u(0,t)=u(2,t)=0,\qquad u(x,0)=\sin\frac\pi2x,
+\]
+con el método implícito (diferencias hacia atrás) usando $m=4$ subintervalos en $x$ y $N=2$ pasos hasta $T=0.1$. Escriba el sistema tridiagonal del primer paso, resuélvalo y compare con la solución exacta $u(x,t)=e^{-(\pi^2/4)t}\sin\frac\pi2x$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1 del conjunto 12.2, p. 736.}
+\begin{solution}
+$h=2/4=0.5$, $k=0.1/2=0.05$, $\lambda=k/h^2=0.2$. Nodos interiores $x=0.5,1,1.5$, con $w^0=(0.707107,\allowbreak\ 1,\allowbreak\ 0.707107)$. Primer paso:
+\[
+\begin{bmatrix}1.4 & -0.2 & 0\\ -0.2 & 1.4 & -0.2\\ 0 & -0.2 & 1.4\end{bmatrix}\begin{bmatrix}w_1^1\\ w_2^1\\ w_3^1\end{bmatrix}=\begin{bmatrix}0.707107\\ 1\\ 0.707107\end{bmatrix}
+\]
+\[\begin{array}{rrrr}
+x & t & w & u\ \text{exacta}\\ \hline
+0.5 & 0.05 & 0.632952 & 0.625037\\
+1 & 0.05 & 0.895129 & 0.883936\\
+1.5 & 0.05 & 0.632952 & 0.625037\\
+0.5 & 0.1 & 0.566574 & 0.552493\\
+1 & 0.1 & 0.801256 & 0.781344\\
+1.5 & 0.1 & 0.566574 & 0.552493\\
+\end{array}\]
+Los resultados coinciden con los del libro. (En la respuesta del libro, el valor exacto en $(0.5,\,0.05)$ aparece como 0.652037; el correcto es 0.625037, igual al de $x=1.5$ por simetría.)
+\end{solution}
+}
+% 6. Burden 12.2 ej. 3
+\newcommand{\paF}{%
+Aproxime la solución de
+\[
+\frac{\partial u}{\partial t}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<2,\ t>0;\qquad u(0,t)=u(2,t)=0,\qquad u(x,0)=\sin\frac\pi2x,
+\]
+con el método de Crank-Nicolson usando $m=4$ y $N=2$ pasos hasta $T=0.1$. Escriba el sistema del primer paso, resuélvalo y compare con la solución exacta $u(x,t)=e^{-(\pi^2/4)t}\sin\frac\pi2x$ y con el método implícito simple, que da $w(1,\,0.1)=0.801256$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3 del conjunto 12.2, p. 736.}
+\begin{solution}
+$\lambda=0.2$. Primer paso (lado derecho con los valores iniciales):
+\[
+\begin{bmatrix}2.4 & -0.2 & 0\\ -0.2 & 2.4 & -0.2\\ 0 & -0.2 & 2.4\end{bmatrix}\begin{bmatrix}w_1^1\\ w_2^1\\ w_3^1\end{bmatrix}=\begin{bmatrix}1.331371\\ 1.882843\\ 1.331371\end{bmatrix}
+\]
+\[\begin{array}{rrrrr}
+x & t & w & u\ \text{exacta} & |E|\\ \hline
+0.5 & 0.05 & 0.628848 & 0.625037 & 0.00381\\
+1 & 0.05 & 0.889326 & 0.883936 & 0.00539\\
+1.5 & 0.05 & 0.628848 & 0.625037 & 0.00381\\
+0.5 & 0.1 & 0.559251 & 0.552493 & 0.00676\\
+1 & 0.1 & 0.7909 & 0.781344 & 0.00956\\
+1.5 & 0.1 & 0.559251 & 0.552493 & 0.00676\\
+\end{array}\]
+Coinciden con la respuesta del libro. Aquí Crank-Nicolson da un error del mismo orden que el implícito: con $h=0.5$ domina el error espacial, $O(h^2)$, que es igual en los dos métodos; la ventaja de Crank-Nicolson en el tiempo se nota cuando $h$ es pequeño.
+\end{solution}
+}
+% 7. Chapra 30.2 (derivada en los extremos)
+\newcommand{\paG}{%
+Una barra delgada y aislada lateralmente de 10 cm, de aluminio ($k=0.835$ cm$^2$/s), está inicialmente a 50~°C. En los extremos no se fija la temperatura sino la derivada: $\partial T/\partial x=1$~°C/cm en $x=0$ y $\partial T/\partial x=0$ en $x=10$ cm. Use el método explícito con $\Delta x=2$ cm y $\Delta t=0.1$ s (seis nodos, $x=0,2,\dots,10$, todos incógnita).
+
+a) Con un nodo imaginario fuera de cada extremo, deduzca las ecuaciones de los nodos $i=0$ e $i=5$.
+
+b) Calcule a mano las temperaturas de los seis nodos en $t=0.1$ s y en $t=0.2$ s.
+
+c) Con un programa, avance hasta $t=30$ s. ¿Qué le pasa a la temperatura media de la barra? Interprete el resultado físicamente.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.2, p. 689 (ejemplo 30.1, p. 680; derivada en la frontera, sección 30.2.2, p. 681).}
+\begin{solution}
+a) $\lambda=0.835(0.1)/2^2=0.020875$. En $x=0$ la diferencia centrada $\dfrac{T_1-T_{-1}}{2\Delta x}=1$ da $T_{-1}=T_1-2\Delta x(1)=T_1-4$; en $x=10$, $T_6=T_4$. Al sustituir en la fórmula explícita:
+\[
+T_0^{l+1}=T_0^l+\lambda\left(2T_1^l-2T_0^l-4\right),\qquad T_5^{l+1}=T_5^l+\lambda\left(2T_4^l-2T_5^l\right).
+\]
+b) Con $T_i^0=50$ solo cambia el nodo 0 en el primer paso: $T_0^1=50+\lambda(100-100-4)=49.9165$; los demás siguen en 50. En el segundo paso:
+\[\begin{array}{rrrr}
+i & x & T(0.1) & T(0.2)\\ \hline
+0 & 0 & 49.9165 & 49.836486\\
+1 & 2 & 50 & 49.998257\\
+2 & 4 & 50 & 50\\
+3 & 6 & 50 & 50\\
+4 & 8 & 50 & 50\\
+5 & 10 & 50 & 50\\
+\end{array}\]
+c) Temperaturas a lo largo del tiempo:
+\[\begin{array}{rrrrrrr}
+t\ (\text{s}) & T_0 & T_1 & T_2 & T_3 & T_4 & T_5\\ \hline
+0 & 50 & 50 & 50 & 50 & 50 & 50\\
+10 & 46.838 & 48.435 & 49.33 & 49.75 & 49.914 & 49.954\\
+20 & 45.454 & 47.172 & 48.359 & 49.098 & 49.489 & 49.609\\
+30 & 44.385 & 46.148 & 47.454 & 48.336 & 48.842 & 49.005\\
+\end{array}\]
+La pendiente positiva en $x=0$ significa que la barra es más caliente hacia adentro: el flujo $q=-k'\,\partial T/\partial x$ es negativo, es decir, el calor sale de la barra por el extremo izquierdo a ritmo constante, y el extremo derecho está aislado. Por eso no hay estado estacionario: la barra se enfría indefinidamente. Con el promedio por trapecios de los nodos, la temperatura media baja 0.0835~°C/s, que es justo $k\,(\partial T/\partial x)/L=0.835(1)/10=0.0835$~°C/s: el balance de calor de la barra se cumple exactamente en el esquema numérico.
+\end{solution}
+}
+% 8. Chapra 30.4
+\newcommand{\paH}{%
+Repita el ejemplo 30.2 de Chapra y Canale (método implícito simple,
+\[
+-\lambda T_{i-1}^{l+1}+(1+2\lambda)\,T_i^{l+1}-\lambda T_{i+1}^{l+1}=T_i^l
+\]
+barra de aluminio de 10 cm, $k=0.835$ cm$^2$/s, $\Delta x=2$ cm, $\Delta t=0.1$ s, temperatura inicial 0~°C, $T(0)=100$~°C), pero ahora con el extremo derecho aislado: $\partial T/\partial x=0$ en $x=10$ cm.
+
+a) ¿Cuántas incógnitas hay en cada paso? Escriba el sistema tridiagonal del primer paso.
+
+b) Resuélvalo para $t=0.1$ s y $t=0.2$ s y compare con el ejemplo 30.2, donde $T(10)=50$~°C y en $t=0.1$ s se obtiene $T_1=2.0047$, $T_2=0.0406$, $T_3=0.0209$, $T_4=1.0023$.
+
+c) ¿A qué temperatura tiende la barra cuando $t\to\infty$?
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.4, p. 690 (ejemplo 30.2, p. 683).}
+\begin{solution}
+a) $\lambda=0.020875$. Ahora el nodo $x=10$ también es incógnita: cinco incógnitas, $T_1,\dots,T_5$. Para el nodo 5 se usa el nodo imaginario $T_6=T_4$, de modo que su ecuación es $-2\lambda T_4^{l+1}+(1+2\lambda)T_5^{l+1}=T_5^l$. Primer paso:
+\[\begin{bmatrix}1.04175 & -0.020875 & 0 & 0 & 0\\ -0.020875 & 1.04175 & -0.020875 & 0 & 0\\ 0 & -0.020875 & 1.04175 & -0.020875 & 0\\ 0 & 0 & -0.020875 & 1.04175 & -0.020875\\ 0 & 0 & 0 & -0.04175 & 1.04175\end{bmatrix}\begin{bmatrix}T_1\\ T_2\\ T_3\\ T_4\\ T_5\end{bmatrix}=\begin{bmatrix}2.0875\\ 0\\ 0\\ 0\\ 0\end{bmatrix}\]
+b)\[\begin{array}{rrrrrr}
+t & T_1 & T_2 & T_3 & T_4 & T_5\\ \hline
+0.1 & 2.0046 & 0.0402 & 0.0008 & 1.62\times10^{-5} & 6.47\times10^{-7}\\
+0.2 & 3.9305 & 0.1174 & 0.0031 & 0.0001 & 3.76\times10^{-6}\\
+\end{array}\]
+Los nodos 1 y 2 casi no cambian respecto al ejemplo 30.2, porque en los primeros instantes solo los afecta el extremo caliente. La diferencia está en la mitad derecha: en el ejemplo 30.2 el borde a 50~°C calentaba el nodo 4 ($T_4=1.0023$) y, a través de él, el nodo 3 ($T_3=0.0209$); ahora ese extremo está aislado y los nodos 3, 4 y 5 quedan prácticamente en cero al comienzo.
+
+c) Con un extremo a 100~°C y el otro aislado, en estado estacionario $T''=0$ con $T(0)=100$ y $T'(10)=0$, es decir, $T=100$~°C en toda la barra. Con Python, después de 600 s el nodo 5 vale 100~°C.
+\end{solution}
+}
+% 9. Burden 12.2 ej. 5a
+\newcommand{\paI}{%
+Use el método explícito (diferencias hacia adelante) para aproximar la solución de
+\[
+\frac{\partial u}{\partial t}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<2,\ t>0;\qquad u(0,t)=u(2,t)=0,\qquad u(x,0)=\sin2\pi x .
+\]
+a) Con $h=0.4$ y $k=0.1$ calcule $\lambda$ y el primer paso a mano.
+
+b) Con un programa, obtenga la solución en $t=0.5$ con $k=0.1$ y con $k=0.05$, y compárela con la solución exacta $u(x,t)=e^{-4\pi^2t}\sin2\pi x$.
+
+c) Los valores iniciales en los nodos forman un vector propio de la matriz del método, con valor propio $\mu=1-4\lambda\sin^2(2\pi h/2)$. Use ese hecho para explicar los resultados.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 5a del conjunto 12.2, p. 736 (respuesta en p. 855).}
+\begin{solution}
+a) $\lambda=k/h^2=0.1/0.16=0.625>\frac12$. Nodos interiores $x=0.4,0.8,1.2,1.6$ con $w^0=(0.587785,\allowbreak\ -0.951057,\allowbreak\ 0.951057,\allowbreak\ -0.587785)$. Por ejemplo,
+\[
+w_1^1=w_1^0+\lambda(w_2^0-2w_1^0+0)=-0.741357,
+\]
+\[
+w^1=(-0.741357,\allowbreak\ 1.19954,\allowbreak\ -1.19954,\allowbreak\ 0.741357).
+\]
+
+b) En $t=0.5$ la solución exacta es $e^{-4\pi^2(0.5)}\sin2\pi x\approx2.68\times10^{-9}\sin2\pi x$, prácticamente cero:
+\[\begin{array}{rrr}
+x & k=0.1 & k=0.05\\ \hline
+0.4 & -1.876122 & 0\\
+0.8 & 3.03563 & -1.38\times10^{-9}\\
+1.2 & -3.03563 & 1.38\times10^{-9}\\
+1.6 & 1.876122 & 0\\
+\end{array}\]
+Con $k=0.1$ ($\lambda=0.625$) el resultado no tiene sentido: crece hasta valores de orden 3 (el libro da $w(0.8,\,0.5)=3.035630$). Con $k=0.05$ ($\lambda=0.3125\le\frac12$) los valores son del orden de $10^{-9}$ y el libro los reporta como 0.
+
+c) Como $w^0$ es un vector propio, $w^j=\mu^j w^0$. Con $\sin^2(0.4\pi)=0.904508$: para $k=0.1$, $\mu=-1.2613$ y $|\mu|>1$, así que el vector se amplifica y cambia de signo en cada paso ($\mu^5=-3.1918$). Para $k=0.05$, $\mu=-0.1306$, que amortigua. El método es estable si $|\mu|\le1$ para todos los modos, lo que exige $\lambda\le\frac12$.
+\end{solution}
+}
+% 10. Burden 12.2 ej. 7a y 9a
+\newcommand{\paJ}{%
+Repita el problema $u_t=u_{xx}$, $0<x<2$, $u(0,t)=u(2,t)=0$, $u(x,0)=\sin2\pi x$, con $h=0.4$ y $k=0.1$ ($\lambda=0.625$), pero ahora con el método implícito simple y con el de Crank-Nicolson.
+
+a) Calcule el primer paso de ambos métodos.
+
+b) Obtenga la solución en $t=0.5$ y compárela con la exacta, $u=e^{-4\pi^2t}\sin2\pi x\approx0$, y con la del método explícito, que con este $\lambda$ crece sin control.
+
+c) El factor por paso de este modo es $\dfrac{1}{1+4\lambda s}$ en el implícito y $\dfrac{1-2\lambda s}{1+2\lambda s}$ en Crank-Nicolson, con $s=\sin^2(0.4\pi)$. Calcúlelos y compárelos con el factor exacto $e^{-4\pi^2k}$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 7a y 9a del conjunto 12.2, p. 737 (respuestas en pp. 855--856).}
+\begin{solution}
+a) Nodos $x=0.4,0.8,1.2,1.6$ y $B=\operatorname{tridiag}(-1,2,-1)$:
+\[
+\text{implícito: }(I+\lambda B)\,w^1=w^0,\qquad \text{Crank-Nicolson: }(2I+\lambda B)\,w^1=(2I-\lambda B)\,w^0 .
+\]
+\[
+w^1_{\text{impl}}=(0.180232,\allowbreak\ -0.291621,\allowbreak\ 0.291621,\allowbreak\ -0.180232),
+\]
+\[
+w^1_{\text{CN}}=(-0.036039,\allowbreak\ 0.058312,\allowbreak\ -0.058312,\allowbreak\ 0.036039).
+\]
+b)\[\begin{array}{rrr}
+x & \text{implícito} & \text{Crank-Nicolson}\\ \hline
+0.4 & 0.001593 & -5.09\times10^{-7}\\
+0.8 & -0.002578 & 8.24\times10^{-7}\\
+1.2 & 0.002578 & -8.24\times10^{-7}\\
+1.6 & -0.001593 & 5.09\times10^{-7}\\
+\end{array}\]
+Los dos métodos son estables y sus resultados son pequeños, como la solución exacta (del orden de $10^{-9}$). Coinciden con el libro: $-0.00258$ y $8.2\times10^{-7}$ en $x=0.8$.
+
+c) $s=0.904508$: implícito $0.3066$, Crank-Nicolson $-0.0613$, exacto $0.0193$. El implícito amortigua demasiado poco este modo de alta frecuencia y por eso su error es el mayor. Crank-Nicolson lo amortigua más, pero con un factor negativo: la solución cambia de signo en cada paso (oscilación amortiguada), algo que la solución exacta no hace. Ninguno de los dos es inestable, pero con un $\lambda$ grande la precisión para modos rápidos es pobre.
+\end{solution}
+}
+% 11. Chapra 30.1 (punto medio)
+\newcommand{\paK}{%
+En el método de líneas, la ecuación de calor de la barra del ejemplo 30.1 de Chapra y Canale (10 cm, $k=0.835$ cm$^2$/s, $\Delta x=2$ cm, temperatura inicial 0~°C, $T(0)=100$~°C, $T(10)=50$~°C) se escribe como un sistema de EDO para los nodos interiores:
+\[
+\frac{dT_i}{dt}=\frac{k}{(\Delta x)^2}\left(T_{i+1}-2T_i+T_{i-1}\right),\qquad i=1,\dots,4 .
+\]
+El método explícito del ejemplo 30.1 es el método de Euler aplicado a este sistema.
+
+a) Resuelva el sistema con el método del punto medio y $\Delta t=0.1$ s: calcule a mano el paso a $t=0.1$ s.
+
+b) Con un programa, calcule $T(2,\,10)$ y compárelo con el método explícito y con la solución analítica, $T(2,\,10)=64.8018$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.1, p. 689 (ejemplo 30.1, p. 680; método de líneas, sección 30.2.3, p. 681).}
+\begin{solution}
+a) Con $\lambda=k\Delta t/\Delta x^2=0.020875$, el punto medio da primero los valores en $t=0.05$:
+\[
+T_i^{1/2}=T_i^0+\frac\lambda2\left(T_{i+1}^0-2T_i^0+T_{i-1}^0\right)\ \Rightarrow\ T^{1/2}=(1.04375,\allowbreak\ 0,\allowbreak\ 0,\allowbreak\ 0.521875),
+\]
+y luego usa la pendiente en ese punto: $T_i^1=T_i^0+\lambda\left(T_{i+1}^{1/2}-2T_i^{1/2}+T_{i-1}^{1/2}\right)$:
+\[
+T^1=(2.043923,\allowbreak\ 0.021788,\allowbreak\ 0.010894,\allowbreak\ 1.021962).
+\]
+A diferencia del método explícito ($T^1=(2.0875,\ 0,\ 0,\ 1.04375)$), en un paso el calor ya llega a los nodos 2 y 3, y los nodos 1 y 4 reciben algo menos, porque la pendiente se evalúa a mitad del paso, cuando ya se calentaron.
+
+b) $T(2,\,10)$: punto medio 64.7293, explícito 64.8513, analítico 64.8018. El punto medio da prácticamente el valor al que tienden todos los métodos con $\Delta x=2$ cm cuando $\Delta t\to0$ (64.73, tabla 30.1): su error en el tiempo, $O(\Delta t^2)$, ya es despreciable y la diferencia con el valor analítico es error espacial. El explícito, de primer orden en el tiempo, conserva un error temporal de algo más de una décima. El punto medio es de segundo orden en $t$, pero su región de estabilidad sobre el eje real negativo es la misma que la de Euler, así que también exige $\lambda\le\frac12$.
+\end{solution}
+}
+% 12. Chapra figura 30.5 (inestabilidad)
+\newcommand{\paL}{%
+La figura 30.5 de Chapra y Canale muestra la solución del ejemplo 30.1 (barra de aluminio de 10 cm, $k=0.835$ cm$^2$/s, $\Delta x=2$ cm, temperatura inicial 0~°C, $T(0)=100$~°C, $T(10)=50$~°C) con el método explícito y $\lambda=0.735$.
+
+a) ¿Qué $\Delta t$ corresponde a ese $\lambda$?
+
+b) Calcule a mano los dos primeros pasos.
+
+c) Con un programa, avance doce pasos y describa el comportamiento del nodo $x=2$ cm. ¿Por qué ocurre?
+\Fuente{Chapra y Canale, 7.ª ed., figura 30.5 y ecuación 30.6, p. 681 (ejemplo 30.1, p. 680).}
+\begin{solution}
+a) $\Delta t=\lambda(\Delta x)^2/k=0.735(4)/0.835=3.521$ s.
+
+b) $T^1_i=T^0_i+0.735\left(T^0_{i+1}-2T^0_i+T^0_{i-1}\right)$:
+\[
+T^1=(73.5,\allowbreak\ 0,\allowbreak\ 0,\allowbreak\ 36.75),\qquad T^2=(38.955,\allowbreak\ 54.0225,\allowbreak\ 27.0113,\allowbreak\ 19.4775).
+\]
+c)\[\begin{array}{rr}
+l & T_1^l\\ \hline
+1 & 73.5\\
+2 & 38.95\\
+3 & 94.9\\
+4 & 45.87\\
+5 & 117.55\\
+6 & 29.71\\
+7 & 162.67\\
+8 & -34.65\\
+9 & 279.47\\
+10 & -223.52\\
+11 & 598.5\\
+12 & -750.77\\
+\end{array}\]
+El nodo 1 sube por encima de 100~°C (la temperatura máxima en la barra), luego baja y oscila con amplitud creciente: la solución pierde sentido físico. Con $\lambda>\frac12$ el coeficiente de $T_i^l$ en la fórmula explícita, $1-2\lambda=-0.47$, es negativo, y el modo de mayor frecuencia de la malla se amplifica en cada paso por el factor $1-4\lambda\sin^2(4\pi/10)=-1.6593$, de valor absoluto mayor que 1.
+\end{solution}
+}
+% 13. Chapra 30.3
+\newcommand{\paM}{%
+Para la barra del ejemplo 30.1 de Chapra y Canale (aluminio, 10 cm, $k=0.835$ cm$^2$/s, $\Delta x=2$ cm, temperatura inicial 0~°C, $T(0)=100$~°C y $T(10)=50$~°C):
+
+a) Use el método explícito con $\Delta t=0.05$ s hasta $t=0.2$ s y compare con el resultado del ejemplo 30.1 ($\Delta t=0.1$ s), que en $t=0.2$ s da $T=(4.0878,\ 0.043577,\ 0.021788,\ 2.0439)$.
+
+b) Escriba la ecuación como un sistema de EDO (método de líneas) y resuélvalo con el método de Heun sin iteración del corrector y $\Delta t=0.001$ s. Tome ese resultado como valor verdadero y calcule el error relativo porcentual de los dos cálculos explícitos en cada nodo.
+
+c) ¿Por qué el error relativo es tan grande en los nodos 2 y 3?
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.3, pp. 689--690 (ejemplo 30.1, p. 680).}
+\begin{solution}
+a) Con $\Delta t=0.05$ s, $\lambda=0.0104375$ y se hacen cuatro pasos.
+
+b) Heun: $\mathbf k_1=\mathbf f(\mathbf T^l)$, $\mathbf T^0_{l+1}=\mathbf T^l+\Delta t\,\mathbf k_1$, $\mathbf T^{l+1}=\mathbf T^l+\frac{\Delta t}2\left[\mathbf k_1+\mathbf f(\mathbf T^0_{l+1})\right]$, con $f_i=\frac{k}{\Delta x^2}(T_{i+1}-2T_i+T_{i-1})$; son 200 pasos.
+\[\begin{array}{rrrrrr}
+x & \Delta t=0.1 & \Delta t=0.05 & \text{Heun} & \varepsilon_t\ (\%)\ \Delta t=0.1 & \varepsilon_t\ (\%)\ \Delta t=0.05\\ \hline
+2 & 4.087847 & 4.046528 & 4.006591 & 2.03 & 1\\
+4 & 0.043577 & 0.063786 & 0.083044 & 47.53 & 23.19\\
+6 & 0.021788 & 0.032229 & 0.042377 & 48.58 & 23.95\\
+8 & 2.043923 & 2.023265 & 2.003304 & 2.03 & 1\\
+\end{array}\]
+(Con Heun y $\Delta t=0.0005$ los valores cambian menos de $1\times10^{-7}$: la referencia es confiable.) Al reducir $\Delta t$ a la mitad, el error en los nodos 1 y 4 baja aproximadamente a la mitad, como corresponde a un método de primer orden en el tiempo.
+
+c) En $t=0.2$ s el calor apenas empieza a llegar a los nodos 2 y 3: sus temperaturas verdaderas son muy pequeñas y cualquier error absoluto es grande en términos relativos. Además, el método explícito solo propaga la información un nodo por paso; con $\Delta t=0.1$ el nodo 2 recibe calor por primera vez en el segundo paso, cuando en la realidad (y en Heun) empezó a calentarse desde el primer instante.
+\end{solution}
+}
+% 14. Chapra ej. 30.4 y tabla 30.1
+\newcommand{\paN}{%
+La ecuación de calor $\partial T/\partial t=k\,\partial^2T/\partial x^2$ en una barra de longitud $L$, inicialmente a 0~°C, con $T(0,t)=0$ y $T(L,t)=\bar T$ tiene la solución
+\[
+T(x,t)=\bar T\,\frac xL+\sum_{n=1}^{\infty}\frac{2\bar T}{n\pi}(-1)^n\sin\left(\frac{n\pi x}L\right)\exp\left(-\frac{n^2\pi^2kt}{L^2}\right).
+\]
+a) Use superposición para obtener la solución de la barra de los ejemplos 30.1 a 30.3 de Chapra y Canale ($L=10$ cm, $k=0.835$ cm$^2$/s, $T(0)=100$~°C, $T(10)=50$~°C, inicialmente a 0~°C) y calcule $T(2,\,10)$. ¿Cuántos términos de la serie se necesitan?
+
+b) Con un programa, calcule $T(2,\,10)$ con los métodos explícito, implícito simple y Crank-Nicolson, con $\Delta x=2$ cm y $\Delta t=10,\ 5,\ 2,\ 1,\ 0.5$ y $0.2$ s.
+
+c) Analice los resultados: estabilidad, orden de cada método y por qué ninguno converge al valor analítico cuando $\Delta t\to0$.
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 30.4, tabla 30.1 y ecuación 30.17, pp. 685--686 (la ecuación 30.17 del libro escribe la suma desde $n=0$; el término $n=0$ no está definido y la suma empieza en $n=1$).}
+\begin{solution}
+a) La ecuación es lineal: $T=T_A+T_B$, donde $T_A$ tiene $T_A(0)=0$, $T_A(10)=50$ (la fórmula con $\bar T=50$) y $T_B$ tiene $T_B(0)=100$, $T_B(10)=0$, que es la misma fórmula con $\bar T=100$ evaluada en $L-x$. Así,
+\[
+T(2,\,10)=T_A(2,\,10;\,\bar T=50)+T_A(8,\,10;\,\bar T=100)=64.8018.
+\]
+Los términos decaen como $e^{-n^2\pi^2kt/L^2}=e^{-0.8241\,n^2}$: con 3 términos el resultado ya no cambia en el cuarto decimal.
+
+b)\[\begin{array}{rrrrr}
+\Delta t & \lambda & \text{Explícito} & \text{Implícito} & \text{Crank-Nicolson}\\ \hline
+10 & 2.0875 & 208.75 & 53.01 & 79.77\\
+5 & 1.04375 & -9.13 & 58.49 & 64.79\\
+2 & 0.4175 & 67.12 & 62.22 & 64.87\\
+1 & 0.20875 & 65.91 & 63.49 & 64.77\\
+0.5 & 0.104375 & 65.33 & 64.12 & 64.74\\
+0.2 & 0.04175 & 64.97 & 64.49 & 64.73\\
+\end{array}\]
+Coinciden con la tabla 30.1 del libro.
+
+c) El explícito es inestable cuando $\lambda>\frac12$ ($\Delta t=10$ y $5$ s) y da resultados absurdos; los implícitos son estables con cualquier $\Delta t$. El implícito simple, de primer orden en el tiempo, se acerca lentamente y por debajo; Crank-Nicolson, de segundo orden, da resultados aceptables desde $\Delta t=5$ s. Cuando $\Delta t\to0$ los tres tienden a 64.73 y no a 64.8: queda el error espacial de $\Delta x=2$ cm, que solo disminuye si también se refina la malla en $x$.
+\end{solution}
+}
+% 15. Burden 12.2 ej. 15 y 16
+\newcommand{\paO}{%
+Considere la ecuación de calor con una fuente que depende de $x$:
+\[
+\frac{\partial u}{\partial t}-\frac{\partial^2u}{\partial x^2}=F(x),\qquad 0<x<l,\ t>0;\qquad u(0,t)=u(l,t)=0,\qquad u(x,0)=f(x).
+\]
+a) Modifique las ecuaciones de los métodos implícito simple y de Crank-Nicolson para incluir $F(x)$.
+
+b) Aplíquelas, con un programa, a $F(x)=2$, $l=1$, $f(x)=\sin\pi x+x(1-x)$, $h=0.1$ y $k=0.01$, y compare en $t=0.25$ con la solución exacta $u(x,t)=e^{-\pi^2t}\sin\pi x+x(1-x)$.
+
+c) ¿A qué función tiende $u$ cuando $t\to\infty$? ¿La reproducen los métodos numéricos?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 15 y 16 del conjunto 12.2, pp. 737--738.}
+\begin{solution}
+a) Con $\lambda=k/h^2$ y $F_i=F(x_i)$:
+\[
+\text{implícito:}\quad -\lambda w_{i-1}^{j+1}+(1+2\lambda)w_i^{j+1}-\lambda w_{i+1}^{j+1}=w_i^j+kF_i,
+\]
+\[
+\text{Crank-Nicolson:}\quad -\frac\lambda2 w_{i-1}^{j+1}+(1+\lambda)w_i^{j+1}-\frac\lambda2 w_{i+1}^{j+1}=\frac\lambda2 w_{i-1}^j+(1-\lambda)w_i^j+\frac\lambda2 w_{i+1}^j+kF_i .
+\]
+La matriz del sistema no cambia; solo se suma $kF_i$ al lado derecho.
+
+b) $\lambda=0.01/0.01=1$, 25 pasos:
+\[\begin{array}{rrrr}
+x & \text{implícito} & \text{CN} & u\ \text{exacta}\\ \hline
+0.1 & 0.119926 & 0.116689 & 0.116206\\
+0.2 & 0.216922 & 0.210766 & 0.209847\\
+0.3 & 0.288346 & 0.279874 & 0.278609\\
+0.4 & 0.332101 & 0.322141 & 0.320654\\
+0.5 & 0.346841 & 0.336369 & 0.334805\\
+0.6 & 0.332101 & 0.322141 & 0.320654\\
+0.7 & 0.288346 & 0.279874 & 0.278609\\
+0.8 & 0.216922 & 0.210766 & 0.209847\\
+0.9 & 0.119926 & 0.116689 & 0.116206\\
+\end{array}\]
+Error máximo: implícito $0.012$, Crank-Nicolson $0.00156$.
+
+c) La parte transitoria $e^{-\pi^2t}\sin\pi x$ desaparece y $u\to x(1-x)$, que cumple $-u''=2$ con $u(0)=u(1)=0$. Los métodos la reproducen sin error en los nodos: en estado estacionario las ecuaciones se reducen a $-(w_{i+1}-2w_i+w_{i-1})/h^2=2$, y la diferencia centrada es exacta para un polinomio de grado 2.
+\end{solution}
+}
+% 16. Burden 12.2 ej. 13 y 14
+\newcommand{\paP}{%
+En el método explícito para $u_t=\alpha^2u_{xx}$ con extremos en cero, $\mathbf w^{(j+1)}=A\mathbf w^{(j)}$, donde $A$ es la matriz tridiagonal de orden $m-1$ con $1-2\lambda$ en la diagonal y $\lambda$ en las dos diagonales vecinas.
+
+a) Demuestre que los valores propios de $A$ son $\mu_i=1-4\lambda\sin^2\left(\dfrac{i\pi}{2m}\right)$, $i=1,\dots,m-1$, con vectores propios $v^{(i)}_j=\sin(ij\pi/m)$.
+
+b) Deduzca la condición de estabilidad del método.
+
+c) En el método implícito, $B\mathbf w^{(j+1)}=\mathbf w^{(j)}$ con $1+2\lambda$ en la diagonal y $-\lambda$ fuera de ella, y los valores propios de $B$ son $1+4\lambda\sin^2(i\pi/2m)$. ¿Qué concluye sobre su estabilidad?
+
+d) Compruebe con NumPy los valores propios de $A$ para $m=5$ con $\lambda=0.3125$ y $\lambda=0.625$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 13 y 14 del conjunto 12.2, p. 737 (respuesta del 13 en p. 857).}
+\begin{solution}
+a) Para una fila interior $j$:
+\[
+\lambda\sin\frac{i(j-1)\pi}{m}+(1-2\lambda)\sin\frac{ij\pi}{m}+\lambda\sin\frac{i(j+1)\pi}{m}=\left[1-2\lambda+2\lambda\cos\frac{i\pi}m\right]\sin\frac{ij\pi}m,
+\]
+usando $\sin(a-b)+\sin(a+b)=2\sin a\cos b$. Como $1-\cos\theta=2\sin^2(\theta/2)$, el corchete es $1-4\lambda\sin^2(i\pi/2m)=\mu_i$. Las filas primera y última también cumplen la igualdad porque $\sin(0)=0$ y $\sin(im\pi/m)=0$ hacen el papel de los extremos nulos.
+
+b) El error se propaga como $\mathbf e^{(j)}=A^j\mathbf e^{(0)}$; como $A$ es simétrica, el método es estable si $|\mu_i|\le1$ para todo $i$. Siempre $\mu_i\le1$; la condición $\mu_i\ge-1$ exige $4\lambda\sin^2(i\pi/2m)\le2$, y como el seno puede acercarse a 1 (modo $i=m-1$) se pide $\lambda\le\frac12$.
+
+c) $\mathbf w^{(j+1)}=B^{-1}\mathbf w^{(j)}$ y los valores propios de $B^{-1}$ son $1/\left(1+4\lambda\sin^2(i\pi/2m)\right)\in(0,1)$ para todo $\lambda>0$: el método implícito es incondicionalmente estable.
+
+d)\[\begin{array}{rrr}
+i & \mu_i\ (\lambda=0.3125) & \mu_i\ (\lambda=0.625)\\ \hline
+1 & 0.880636 & 0.761271\\
+2 & 0.568136 & 0.136271\\
+3 & 0.181864 & -0.636271\\
+4 & -0.130636 & -1.261271\\
+\end{array}\]
+\texttt{numpy.linalg.eigvals} da los mismos valores. Con $\lambda=0.625$, $\mu_4=-1.2613$: el modo más oscilante se amplifica, que es lo que se observa en el ejercicio 5a de Burden.
+\end{solution}
+}
+% 17. Burden 12.2 ej. 6a, 8a y 10a
+\newcommand{\paQ}{%
+Aproxime la solución de
+\[
+\frac{\partial u}{\partial t}-\frac4{\pi^2}\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<4,\ t>0;
+\]
+\[
+u(0,t)=u(4,t)=0,\qquad u(x,0)=\sin\frac{\pi x}4\left(1+2\cos\frac{\pi x}4\right),
+\]
+con $h=0.2$ y $k=0.04$ hasta $t=0.4$, usando los métodos explícito, implícito simple y de Crank-Nicolson. La solución exacta es $u(x,t)=e^{-t}\sin\frac{\pi x}2+e^{-t/4}\sin\frac{\pi x}4$.
+
+a) Calcule $\lambda$ y verifique la estabilidad del método explícito.
+
+b) Compare los tres métodos con la solución exacta en $t=0.4$ y explique el orden de los errores.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 6a, 8a y 10a del conjunto 12.2, p. 737.}
+\begin{solution}
+a) $\lambda=\alpha^2k/h^2=\dfrac{4}{\pi^2}\cdot\dfrac{0.04}{0.04}=0.405285\le\frac12$: el explícito es estable. Observe que $\sin\frac{\pi x}4\cdot2\cos\frac{\pi x}4=\sin\frac{\pi x}2$, así que el dato inicial es la suma de dos modos, cada uno de los cuales decae con su propia rapidez.
+
+b) En $t=0.4$ (diez pasos):
+\[\begin{array}{rrrrr}
+x & \text{explícito} & \text{implícito} & \text{CN} & u\ \text{exacta}\\ \hline
+1 & 1.306734 & 1.317963 & 1.312434 & 1.310137\\
+2 & 0.90457 & 0.905471 & 0.905023 & 0.904837\\
+3 & -0.02748 & -0.037433 & -0.032539 & -0.030503\\
+\end{array}\]
+Error máximo en los nodos: explícito 0.0034, implícito 0.0078, Crank-Nicolson 0.0023. Los dos primeros son de orden $O(k+h^2)$ y sus errores temporales tienen signos opuestos: el explícito amortigua los modos un poco más que la solución exacta y el implícito un poco menos, y en este caso el implícito queda más lejos. Crank-Nicolson, de orden $O(k^2+h^2)$, es el más exacto con el mismo costo por paso que el implícito.
+\end{solution}
+}
+% 18. Chapra 30.8 y 30.9
+\newcommand{\paR}{%
+Escriba en Python una función para el método explícito de la ecuación de calor en una barra,
+\[
+T_i^{l+1}=T_i^l+\lambda\left(T_{i+1}^l-2T_i^l+T_{i-1}^l\right),\qquad \lambda=\frac{k\,\Delta t}{(\Delta x)^2}
+\]
+que reciba la longitud, $\Delta x$, $\Delta t$, el tiempo final, $k$, la temperatura inicial y, para cada extremo, una condición de Dirichlet (temperatura fija) o de derivada fija (con un nodo imaginario). La función debe rechazar un $\lambda>\frac12$.
+
+a) Pruébela con el ejemplo 30.1 de Chapra y Canale: barra de aluminio de 10 cm, $k=0.835$ cm$^2$/s, $\Delta x=2$ cm, $\Delta t=0.1$ s, inicialmente a 0~°C, $T(0)=100$~°C y $T(10)=50$~°C. El libro obtiene, en $t=0.2$ s, $T=(4.0878,\ 0.043577,\ 0.021788,\ 2.0439)$.
+
+b) Úsela para el problema 30.2: la barra está inicialmente a 50~°C, $\partial T/\partial x=1$ en $x=0$ y $\partial T/\partial x=0$ en $x=10$. Reporte la temperatura de los extremos y la media hasta $t=30$ s.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 30.8 y 30.9, p. 690 (ejemplo 30.1, p. 680, y problema 30.2, p. 689).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-explicito.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-explicito-salida.txt}
+a) Se reproduce el ejemplo 30.1. Las operaciones con rebanadas, \texttt{T[2:] - 2*T[1:-1] + T[:-2]}, calculan la segunda diferencia de todos los nodos interiores a la vez. Las temperaturas de Dirichlet quedan fijas porque los nodos extremos solo se actualizan cuando la condición es de derivada.
+
+b) La media baja 0.835~°C cada 10 s, es decir, 0.0835~°C/s $=k\,(\partial T/\partial x)/L$: el calor sale por el extremo izquierdo a ritmo constante y no hay estado estacionario. Con $\Delta t=3$ s la función se niega a calcular, porque $\lambda=0.626>\frac12$.
+\end{solution}
+}
+% 19. Chapra 30.10 y 30.11
+\newcommand{\paS}{%
+Escriba en Python una función que resuelva la ecuación de calor en una barra con extremos a temperatura fija mediante el método implícito simple,
+\[
+-\lambda T_{i-1}^{l+1}+(1+2\lambda)\,T_i^{l+1}-\lambda T_{i+1}^{l+1}=T_i^l
+\]
+o el de Crank-Nicolson,
+\[
+-\lambda T_{i-1}^{l+1}+2(1+\lambda)\,T_i^{l+1}-\lambda T_{i+1}^{l+1}=\lambda T_{i-1}^l+2(1-\lambda)\,T_i^l+\lambda T_{i+1}^l
+\]
+resolviendo en cada paso el sistema tridiagonal con el algoritmo de Thomas.
+
+a) Pruébela con los ejemplos 30.2 y 30.3 de Chapra y Canale (barra de aluminio de 10 cm, $k=0.835$ cm$^2$/s, $\Delta x=2$ cm, $\Delta t=0.1$ s, inicialmente a 0~°C, $T(0)=100$~°C, $T(10)=50$~°C). El libro obtiene:
+\[
+\begin{array}{ll}
+\text{implícito, } t=0.1\text{ s:} & (2.0047,\ 0.0406,\ 0.0209,\ 1.0023)\\
+\text{Crank-Nicolson, } t=0.1\text{ s:} & (2.0450,\ 0.0210,\ 0.0107,\ 1.0225)\\
+\text{Crank-Nicolson, } t=0.2\text{ s:} & (4.0073,\ 0.0826,\ 0.0422,\ 2.0036)
+\end{array}
+\]
+
+b) ¿Cuántas operaciones requiere cada paso? Compárelo con resolver el sistema por eliminación de Gauss.
+\Fuente{Chapra y Canale, 7.ª ed., problemas 30.10 y 30.11, p. 690 (ejemplos 30.2 y 30.3, pp. 683--685).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-implicito-cn.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-implicito-cn-salida.txt}
+a) Se reproducen los ejemplos 30.2 y 30.3. En Crank-Nicolson el lado derecho usa los valores del paso anterior, incluidos los extremos, y a la primera y última ecuación se les suma además $\lambda T_a$ y $\lambda T_b$ del nuevo nivel de tiempo. (En la matriz impresa del ejemplo 30.3 aparece $-0.20875$ en la segunda fila; el valor correcto es $-0.020875$.)
+
+b) El algoritmo de Thomas hace del orden de $8n$ operaciones por paso (descomposición, sustitución hacia adelante y hacia atrás), frente a unas $2n^3/3$ de la eliminación de Gauss sobre la matriz llena. Como la matriz no cambia entre pasos, podría incluso guardarse la descomposición y repetir solo las sustituciones. Por eso los métodos implícitos, aunque resuelven un sistema en cada paso, cuestan casi lo mismo por paso que el explícito y permiten pasos de tiempo mucho mayores.
+\end{solution}
+}
+% 20. Chapra 30.5
+\newcommand{\paT}{%
+Repita el ejemplo 30.3 de Chapra y Canale (Crank-Nicolson para la barra de aluminio de 10 cm, $k=0.835$ cm$^2$/s, $\Delta t=0.1$ s, inicialmente a 0~°C, $T(0)=100$~°C y $T(10)=50$~°C), pero con $\Delta x=1$ cm. Escriba un programa que:
+
+a) calcule las temperaturas en $t=0.1$ s, $0.2$ s y $10$ s con $\Delta x=2$ cm y con $\Delta x=1$ cm;
+
+b) compare $T(2,\,10)$ con la solución analítica (ecuación 30.17 por superposición), $T(2,\,10)=64.8018$, y explique el efecto de reducir $\Delta x$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.5, p. 690 (ejemplos 30.3 y 30.4, pp. 685--686).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-cn-dx1.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-cn-dx1-salida.txt}
+Con $\Delta x=1$ cm hay 9 nodos interiores y $\lambda=0.835(0.1)/1=0.0835$, cuatro veces mayor que con $\Delta x=2$ cm (Crank-Nicolson sigue siendo estable). En $t=0.1$ s la temperatura en $x=2$ cm es mucho menor que con $\Delta x=2$ cm: ese nodo ya no es vecino del extremo caliente, y el calor tiene que atravesar el nodo $x=1$ cm.
+
+En $t=10$ s, $T(2,\,10)$ pasa de 64.7305 ($\Delta x=2$ cm) a 64.7863 ($\Delta x=1$ cm), frente a 64.8018 exacto: el error baja de 0.0713 a 0.0155, a menos de la cuarta parte, coherente con un error espacial $O(\Delta x^2)$. Esto confirma lo que dice el ejemplo 30.4: con $\Delta x$ fijo los métodos tienden a 64.73, y para acercarse al valor analítico hay que refinar también la malla en $x$.
+\end{solution}
+}
+% 21. Chapra 30.13
+\newcommand{\paU}{%
+La forma adimensional de la conducción de calor en una barra aislada es $\dfrac{\partial u}{\partial \bar t}=\dfrac{\partial^2u}{\partial\bar x^2}$, con $\bar x=x/L$, $\bar t=t/(\rho CL^2/k)$ y $u=(T-T_0)/(T_L-T_0)$, donde $T_0$ y $T_L$ son las temperaturas de los extremos. Las condiciones son $u(0,\bar t)=0$, $u(1,\bar t)=1$ y $u(\bar x,0)=0$ para $0<\bar x<1$.
+
+a) Escriba un programa que la resuelva con Crank-Nicolson, $\Delta\bar x=0.05$, $\Delta\bar t$ inicial de $0.001$ y aumentando $\Delta\bar t$ un 10~\% en cada paso, hasta $\bar t=1$.
+
+b) Compare $u(0.5,\bar t)$ con la solución exacta (ecuación 30.17 con $L=1$, $k=1$ y $\bar T=1$) y tabule el error máximo a lo largo del tiempo (en lugar de la gráfica que pide el libro).
+
+c) ¿Qué ventaja tiene aumentar el paso? ¿Por qué no sería posible con el método explícito?
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.13, p. 690 (ecuación 30.17, p. 685).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-adimensional.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-adimensional-salida.txt}
+a) Como $\Delta\bar t$ cambia en cada paso, $\lambda=\Delta\bar t/\Delta\bar x^2$ también cambia y la matriz se arma de nuevo en cada paso. El último paso se recorta para terminar exactamente en $\bar t=1$.
+
+b) La solución se acerca al estado estacionario $u=\bar x$ ($u(0.5)=0.5$). El error es mayor al comienzo, cuando el cambio brusco entre $u=0$ y el extremo $u=1$ está mal resuelto por la malla, y luego disminuye a medida que la solución se suaviza.
+
+c) Se llega a $\bar t=1$ en 49 pasos en lugar de 1000. El error final, $6.63\times10^{-6}$, es mayor que con el paso fijo de 0.001 ($6.03\times10^{-7}$), pero de sobra suficiente: el paso es pequeño cuando la solución cambia rápido y grande cuando ya casi no cambia. Al final $\lambda$ llega a varias decenas; el método explícito exige $\lambda\le\frac12$, es decir, $\Delta\bar t\le0.00125$ durante toda la simulación, y no podría aumentar el paso.
+\end{solution}
+}
+% 22. Burden 12.2 ej. 5b, 7b y 9b
+\newcommand{\paV}{%
+Escriba un programa que aproxime la solución de
+\[
+\frac{\partial u}{\partial t}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<\pi,\ t>0;\qquad u(0,t)=u(\pi,t)=0,\qquad u(x,0)=\sin x,
+\]
+con $h=\pi/10$ y $k=0.05$, por los métodos explícito, implícito simple y de Crank-Nicolson.
+
+a) Compare los tres en $t=0.5$, en $x=3\pi/10$, $6\pi/10$ y $9\pi/10$, con la solución exacta $u(x,t)=e^{-t}\sin x$.
+
+b) Calcule $\lambda$. ¿Es estable el método explícito? Avance más pasos y explique lo que observa.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicios 5b, 7b y 9b del conjunto 12.2, pp. 736--737 (respuestas en pp. 855--856).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-tres-metodos.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-tres-metodos-salida.txt}
+a) Los resultados coinciden con las respuestas del libro (por ejemplo, en $x=3\pi/10$: 0.4986092 con el implícito y 0.4926589 con Crank-Nicolson). La única diferencia es el explícito en $x=3\pi/10$: el libro da 0.4864832 y el programa 0.4864823, al parecer dos cifras transpuestas en la respuesta del libro, pues los otros dos valores coinciden en todas las cifras. El explícito queda por debajo de la solución exacta, el implícito por encima y Crank-Nicolson es el más cercano, con un error unas diez veces menor.
+
+b) $\lambda=0.05/(\pi/10)^2=0.5066>\frac12$, así que no se cumple la condición $\lambda\le\frac12$. Sin embargo, esa condición es suficiente para cualquier $m$; la condición exacta para esta malla es que todos los factores $\mu_i=1-4\lambda\sin^2(i\pi/2m)$ cumplan $|\mu_i|\le1$. El modo más oscilante, $i=9$, tiene $\mu_9=1-4(0.5066)\sin^2(9\pi/20)=-0.9768$, de valor absoluto menor que 1: con $m=10$ el método es estable si $\lambda\le\dfrac1{2\sin^2(9\pi/20)}=0.5125$. Por eso, al avanzar hasta $t=15$, $\max|w|$ sigue decayendo como $e^{-t}$. Con una malla más fina ($m$ mayor) el límite se acerca a $\frac12$ y $\lambda=0.5066$ sí sería inestable.
+\end{solution}
+}
+% 23. Chapra 30.16
+\newcommand{\paW}{%
+Una barra horizontal de 1 m, aislada lateralmente y con el extremo derecho aislado, está inicialmente a 0~°C. Su extremo izquierdo ($x=0$) intercambia calor por convección con el aire a $T_a=50$~°C:
+\[
+-k'\frac{\partial T}{\partial x}\bigg|_{x=0}=h\,(T_a-T_0),
+\]
+con $k'=10$ W/(m$\cdot$°C) (conductividad), $h=25$ W/(m$^2\cdot$°C) (coeficiente de convección) y $T_0$ la temperatura de la barra en $x=0$. La temperatura cumple $\partial T/\partial t=k\,\partial^2T/\partial x^2$ con $k=2\times10^{-5}$ m$^2$/s.
+
+a) Con $\Delta x=1$ cm, deduzca la ecuación del nodo $x=0$ usando un nodo imaginario.
+
+b) ¿Qué $\Delta t$ máximo permitiría el método explícito?
+
+c) Con Crank-Nicolson y $\Delta t=60$ s, calcule la temperatura en $x=0$, 10, 25, 50 y 100 cm después de 1, 6, 24 y 72 horas. (El libro no fija el tiempo final; se eligen estos instantes.) Verifique el resultado con $\Delta t=10$ s.
+
+d) Interprete el resultado.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.16, p. 690.}
+\begin{solution}
+a) La diferencia centrada da $\dfrac{T_1-T_{-1}}{2\Delta x}=-\dfrac{h}{k'}(T_a-T_0)$, de donde $T_{-1}=T_1+2\Delta x\,\beta\,(T_a-T_0)$ con $\beta=h/k'=2.5$ m$^{-1}$. En la ecuación del nodo 0:
+\[
+\frac{dT_0}{dt}=\frac{k}{\Delta x^2}\left[2T_1-(2+2\Delta x\beta)\,T_0+2\Delta x\beta\,T_a\right]=\frac{k}{\Delta x^2}\left[2T_1-2.05\,T_0+2.5\right].
+\]
+En $x=1$ m (aislado), $T_{101}=T_{99}$. Hay 101 incógnitas.
+
+b) El coeficiente de $T_0$ en la fórmula explícita es $1-\lambda(2+2\Delta x\beta)$, que no debe ser negativo: $\Delta t\le\dfrac{\Delta x^2}{k(2+2\Delta x\beta)}=2.439$ s, algo menor que el límite $\Delta x^2/(2k)=2.5$ s de los nodos interiores. Para simular días harían falta cientos de miles de pasos; con Crank-Nicolson y $\Delta t=60$ s ($\lambda=12$) basta con unos miles.
+
+c) Temperaturas (°C):
+\[\begin{array}{rrrrrr}
+t\ (\text{h}) & x=0\ \text{cm} & x=10\ \text{cm} & x=25\ \text{cm} & x=50\ \text{cm} & x=100\ \text{cm}\\ \hline
+1 & 23.12 & 16.91 & 9.69 & 2.97 & 0.19\\
+6 & 35.82 & 32.38 & 27.67 & 21.34 & 15.98\\
+24 & 47.39 & 46.76 & 45.89 & 44.72 & 43.72\\
+72 & 49.97 & 49.96 & 49.95 & 49.94 & 49.93\\
+\end{array}\]
+Con $\Delta t=10$ s los valores cambian menos de 0.01~°C.
+
+d) La barra se calienta desde el extremo convectivo. El extremo $x=0$ no salta a 50~°C, como ocurriría con una temperatura fija: el aire entrega calor a razón $h(T_a-T_0)$, que disminuye a medida que $T_0$ se acerca a $T_a$. El calor avanza por difusión con una escala de tiempo $L^2/k=5\times10^4$ s, unas 14 horas, y como el extremo derecho está aislado la barra entera tiende a 50~°C; a las 72 horas ya está entre 49.9 y 50~°C.
+\end{solution}
+}
+% 24. Chapra 30.7
+\newcommand{\paX}{%
+La ecuación de advección-difusión con reacción describe la concentración $c$ (mg/m$^3$) a lo largo de un reactor rectangular:
+\[
+\frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}-U\frac{\partial c}{\partial x}-kc,
+\]
+con $t$ en minutos, $D$ el coeficiente de difusión (m$^2$/min), $U$ la velocidad (m/min) y $k$ la tasa de reacción (min$^{-1}$).
+
+a) Desarrolle un esquema explícito (diferencias centradas en $x$, hacia adelante en $t$).
+
+b) Aplíquelo a un tanque de 10 m con $k=0.15$, $D=100$, $U=1$, $\Delta x=1$ m y $\Delta t=0.005$ min, concentración de entrada 100 y concentración inicial 0, de $t=0$ a $t=100$ min. Suponga $c(0,t)=100$ en la entrada y $\partial c/\partial x=0$ en la salida (el libro no precisa las condiciones de frontera). Reporte el perfil final.
+
+c) Revise la estabilidad: el criterio $\Delta t\le\dfrac{(\Delta x)^2}{2D+k(\Delta x)^2}$ de la sección 32.1 de Chapra y Canale, ¿se cumple?
+
+d) Compare el perfil final con la solución analítica del estado estacionario.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.7, p. 690 (sección 32.1, pp. 711--714).}
+\begin{solution}
+a)
+\[
+c_i^{l+1}=c_i^l+\Delta t\left[D\,\frac{c_{i+1}^l-2c_i^l+c_{i-1}^l}{\Delta x^2}-U\,\frac{c_{i+1}^l-c_{i-1}^l}{2\Delta x}-kc_i^l\right],
+\]
+con $c_0=100$ fijo y, en la salida, el nodo imaginario $c_{11}=c_9$.
+
+b) Perfil (mg/m$^3$):
+\[\begin{array}{rrrrr}
+x & t=0.5 & t=1 & t=100 & \text{analítica}\\ \hline
+0 & 100 & 100 & 100 & 100\\
+1 & 93.95 & 97.49 & 98.7 & 98.7\\
+2 & 88.26 & 95.18 & 97.55 & 97.55\\
+3 & 82.6 & 92.96 & 96.52 & 96.52\\
+4 & 77.82 & 91.09 & 95.63 & 95.63\\
+5 & 73.04 & 89.3 & 94.88 & 94.88\\
+6 & 69.59 & 87.97 & 94.26 & 94.26\\
+7 & 66.11 & 86.71 & 93.78 & 93.78\\
+8 & 64.3 & 86.01 & 93.43 & 93.43\\
+9 & 62.45 & 85.36 & 93.22 & 93.23\\
+10 & 62.47 & 85.33 & 93.15 & 93.16\\
+\end{array}\]
+Con $D=100$ m$^2$/min la mezcla es muy rápida ($L^2/D=1$ min): en un par de minutos se alcanza el estado estacionario, que se mantiene hasta $t=100$.
+
+c) $\dfrac{(\Delta x)^2}{2D+k(\Delta x)^2}=\dfrac1{200.15}=0.0049963$ min, de modo que $\Delta t=0.005$ lo excede por muy poco. Aun así la simulación no se vuelve inestable: el radio espectral de la matriz de iteración, con estas condiciones de frontera, es 0.98794 $<1$. El criterio del libro es una condición suficiente (garantiza coeficientes no negativos); la advección ($U\Delta x/(2D)=0.005$) apenas modifica el límite real. Pero el margen es mínimo: con $\Delta t=0.00505$ el radio espectral ya es 1.0078 y la solución diverge.
+
+d) En estado estacionario $Dc''-Uc'-kc=0$, con raíces $r=\dfrac{U\pm\sqrt{U^2+4kD}}{2D}$ ($r_1=0.04405$, $r_2=-0.03405$), $c(0)=100$ y $c'(10)=0$. La simulación coincide con esa solución a menos de 0.00136 mg/m$^3$; la diferencia es el error de la discretización en $x$. La concentración baja solo hasta 93.2 en la salida porque la dispersión es tan fuerte que el tanque está casi completamente mezclado.
+\end{solution}
+}
+% 25. Chapra 32.1
+\newcommand{\paY}{%
+En la sección 32.1 de Chapra y Canale se estudia un reactor alargado en el que una sustancia entra con concentración $c_{en}$, se dispersa, es arrastrada por el flujo y decae con cinética de primer orden:
+\[
+\frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}-U\frac{\partial c}{\partial x}-kc,\qquad
+Uc_{en}=Uc_0-D\frac{\partial c_0}{\partial x}\ \text{(entrada)},\qquad \frac{\partial c}{\partial x}(L)=0\ \text{(salida)},
+\]
+con $D=2$, $U=1$, $k=0.2$, $c_{en}=100$ y $L=10$. Con diferencias centradas y nodos imaginarios en los extremos, el estado estacionario da un sistema tridiagonal con
+\[
+\text{entrada: }\left(\frac{2D}{U\Delta x}+\frac{k\Delta x}{U}+2+\frac{\Delta xU}{D}\right)c_0-\frac{2D}{U\Delta x}c_1=\left(2+\frac{\Delta xU}D\right)c_{en},
+\]
+\[
+\text{interior: }-\left(\frac{D}{U\Delta x}+\frac12\right)c_{i-1}+\left(\frac{2D}{U\Delta x}+\frac{k\Delta x}{U}\right)c_i-\left(\frac{D}{U\Delta x}-\frac12\right)c_{i+1}=0,
+\]
+\[
+\text{salida: }-\frac{2D}{U\Delta x}c_{n-1}+\left(\frac{2D}{U\Delta x}+\frac{k\Delta x}{U}\right)c_n=0 .
+\]
+a) Verifique que con $\Delta x=2.5$ se obtiene $c=(76.44,\ 52.47,\ 36.06,\ 25.05,\ 19.09)$, como en el libro.
+
+b) Repita el cálculo con $\Delta x=1.25$ y compare.
+
+c) Simule el transitorio (reactor inicialmente sin la sustancia) con el método explícito y $\Delta x=1.25$. ¿Qué $\Delta t$ es estable según el criterio $\Delta t\le\dfrac{(\Delta x)^2}{2D+k(\Delta x)^2}$? Dé los perfiles en $t=0.4$, $0.8$, $1.6$ y $3.2$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 32.1, p. 720 (sección 32.1, pp. 711--714, ecuaciones 32.5, 32.7 y 32.10).}
+\begin{solution}
+a) Con $\Delta x=2.5$: $D/(U\Delta x)=0.8$ y $k\Delta x/U=0.5$, y el sistema es el del libro (diagonal $5.35,\,2.1,\dots$; lado derecho $325$). Su solución es $(76.44,\allowbreak\ 52.47,\allowbreak\ 36.06,\allowbreak\ 25.05,\allowbreak\ 19.09)$.
+
+b) Con $\Delta x=1.25$ hay 9 incógnitas ($x=0,1.25,\dots,10$); $D/(U\Delta x)=1.6$, $k\Delta x/U=0.25$:
+\[\begin{bmatrix}6.075 & -3.2 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\ -2.1 & 3.45 & -1.1 & 0 & 0 & 0 & 0 & 0 & 0\\ 0 & -2.1 & 3.45 & -1.1 & 0 & 0 & 0 & 0 & 0\\ 0 & 0 & -2.1 & 3.45 & -1.1 & 0 & 0 & 0 & 0\\ 0 & 0 & 0 & -2.1 & 3.45 & -1.1 & 0 & 0 & 0\\ 0 & 0 & 0 & 0 & -2.1 & 3.45 & -1.1 & 0 & 0\\ 0 & 0 & 0 & 0 & 0 & -2.1 & 3.45 & -1.1 & 0\\ 0 & 0 & 0 & 0 & 0 & 0 & -2.1 & 3.45 & -1.1\\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & -3.2 & 3.45\end{bmatrix}\begin{bmatrix}c_0\\ c_1\\ c_2\\ c_3\\ c_4\\ c_5\\ c_6\\ c_7\\ c_8\end{bmatrix}=\begin{bmatrix}262.5\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\end{bmatrix}\]\[\begin{array}{rrr}
+x & c\ (\Delta x=1.25) & c\ (\Delta x=2.5)\\ \hline
+0 & 76.53 & 76.44\\
+1.25 & 63.26 & \\
+2.5 & 52.3 & 52.47\\
+3.75 & 43.26 & \\
+5 & 35.83 & 36.06\\
+6.25 & 29.79 & \\
+7.5 & 25.03 & 25.05\\
+8.75 & 21.63 & \\
+10 & 20.07 & 19.09\\
+\end{array}\]
+En los puntos comunes los resultados difieren en menos de 0.98: la malla de $\Delta x=2.5$ ya era razonable. Ambas cumplen el criterio de estabilidad estática $\Delta x\le2D/U=4$.
+
+c) $\Delta t\le\dfrac{1.5625}{4+0.2(1.5625)}=0.3623$; se usa $\Delta t=0.1$. En los extremos se usan los mismos nodos imaginarios: $c_{-1}=c_1+\dfrac{2\Delta xU}{D}(c_{en}-c_0)$ y $c_{n+1}=c_{n-1}$.
+\[\begin{array}{rrrrrr}
+x & t=0.4 & t=0.8 & t=1.6 & t=3.2 & \text{estac.}\\ \hline
+0 & 42.68 & 53.16 & 63.28 & 71.26 & 76.53\\
+1.25 & 12.19 & 25.82 & 41.3 & 54.32 & 63.26\\
+2.5 & 1.76 & 9.14 & 23.52 & 39.46 & 52.3\\
+3.75 & 0.1 & 2.28 & 11.44 & 27.01 & 43.26\\
+5 & 0 & 0.39 & 4.68 & 17.23 & 35.83\\
+6.25 & 0 & 0.04 & 1.6 & 10.17 & 29.79\\
+7.5 & 0 & 0.00277 & 0.45 & 5.53 & 25.03\\
+8.75 & 0 & 7.93\times10^{-5} & 0.1 & 2.85 & 21.63\\
+10 & 0 & 0 & 0.03 & 1.8 & 20.07\\
+\end{array}\]
+Al comienzo solo sube la concentración cerca de la entrada; el frente avanza con el flujo y se dispersa, y hacia $t\approx20$ el perfil prácticamente coincide con el estado estacionario (diferencia máxima de 0.05; en $t=40$ es menor que $10^{-6}$). Es el comportamiento de la figura 32.3 del libro.
+\end{solution}
+}
+% 26. Burden 12.2 ej. 18
+\newcommand{\paZ}{%
+La temperatura $u(x,t)$ de una barra delgada con generación interna de calor (por ejemplo, por resistencia eléctrica) se modela, según Burden y Faires, con
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{Kr}{\rho C}=K\frac{\partial u}{\partial t},\qquad 0<x<l,\ t>0,
+\]
+con $l=1.5$ cm, $K=1.04$ cal/(cm$\cdot$°C$\cdot$s), $\rho=10.6$ g/cm$^3$, $C=0.056$ cal/(g$\cdot$°C) y $r=5.0$ cal/(cm$^3\cdot$s). Los extremos están a 0~°C y $u(x,0)=\sin(\pi x/l)$.
+
+a) Escriba la ecuación en la forma $u_t=\alpha^2u_{xx}+S$ y calcule $\lambda$ para $h=0.15$ y $k=0.0225$. ¿Puede usarse el método explícito?
+
+b) Aproxime la temperatura con los métodos implícito y de Crank-Nicolson (con el término fuente, como en el ejercicio 15 de Burden) en $t=0.225$, $0.45$ y $1.125$ s.
+
+c) ¿A qué distribución tiende la temperatura? Calcule la temperatura máxima de estado estacionario.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 18 del conjunto 12.2, p. 738 (el libro no fija los tiempos de salida).}
+\begin{solution}
+a) Al dividir entre $K$: $u_t=\dfrac1K u_{xx}+\dfrac{r}{\rho C}$, con $\alpha^2=1/K=0.9615$ y $S=r/(\rho C)=5/0.5936=8.4232$~°C/s. $\lambda=\alpha^2k/h^2=\dfrac{0.0225}{1.04(0.0225)}=0.9615$, mayor que $\frac12$: el explícito sería inestable; hay que usar un método implícito.
+
+b) Se suma $kS$ al lado derecho de cada ecuación. Temperaturas (°C) en algunos nodos:
+\[\begin{array}{rrrrr}
+t & \text{método} & u(0.3) & u(0.75) & u(1.2)\\ \hline
+0.225 & \text{implícito} & 1.2077 & 1.8366 & 1.2077\\
+0.225 & \text{CN} & 1.2233 & 1.8624 & 1.2233\\
+0.45 & \text{implícito} & 1.4268 & 2.2085 & 1.4268\\
+0.45 & \text{CN} & 1.439 & 2.2293 & 1.439\\
+1.125 & \text{implícito} & 1.5667 & 2.4466 & 1.5667\\
+1.125 & \text{CN} & 1.5687 & 2.4499 & 1.5687\\
+\end{array}\]
+El pulso inicial senoidal se disipa mientras la generación de calor eleva la temperatura; los dos métodos dan resultados muy parecidos.
+
+c) En estado estacionario $u''=-\dfrac{Kr}{\rho C}$ con $u(0)=u(l)=0$:
+\[
+u(x)=\frac{Kr}{2\rho C}\,x(l-x),\qquad u_{\max}=u(l/2)=\frac{Kr\,l^2}{8\rho C}=2.4638~\text{°C}.
+\]
+Después de 200 pasos ($t=4.5$ s) los dos métodos coinciden con esta parábola en los nodos (la diferencia centrada es exacta para un polinomio de grado 2).
+\end{solution}
+}
+% 27. Burden 12.2 ej. 19
+\newcommand{\paAA}{%
+Sagar y Payne analizan un cilindro sometido alternadamente a calentamiento y enfriamiento con la ecuación
+\[
+\frac{\partial^2T}{\partial r^2}+\frac1r\frac{\partial T}{\partial r}=\frac1{4K}\frac{\partial T}{\partial t},\qquad \frac12<r<1,\ t>0,
+\]
+donde $r$ es la distancia radial y $K$ un coeficiente de difusividad.
+
+a) Aproxime $T(r,10)$ con el método implícito modificado para incluir el término $\frac1r\frac{\partial T}{\partial r}$, con $K=0.1$, $k=\Delta t=0.5$ y $h=\Delta r=0.1$, si $T(1,t)=100+40t$, $T(\frac12,t)=t$ para $0\le t\le10$ y $T(r,0)=200(r-0.5)$.
+
+b) Con esa distribución calcule la deformación $I=\displaystyle\int_{0.5}^1\alpha T(r,10)\,r\,dr$, con $\alpha=10.7$, por la regla del trapecio compuesta con $n=5$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 19 del conjunto 12.2, pp. 738--739 (respuesta en p. 859).}
+\begin{solution}
+a) Con diferencias centradas para $T_{rr}$ y $T_r$ en el nivel $j+1$ y $\mu=4Kk/h^2=20$:
+\[
+-\mu\left(1-\frac h{2r_i}\right)T_{i-1}^{j+1}+(1+2\mu)\,T_i^{j+1}-\mu\left(1+\frac h{2r_i}\right)T_{i+1}^{j+1}=T_i^j,\qquad r_i=0.6,\,0.7,\,0.8,\,0.9,
+\]
+donde $T_0^{j+1}=t_{j+1}$ y $T_5^{j+1}=100+40t_{j+1}$ pasan al lado derecho. La matriz (igual en todos los pasos) es
+\[
+\begin{bmatrix}41 & -21.6667 & 0 & 0\\ -18.5714 & 41 & -21.4286 & 0\\ 0 & -18.75 & 41 & -21.25\\ 0 & 0 & -18.8889 & 41\end{bmatrix}.
+\]
+Ya no es simétrica: el término $\frac1r\frac{\partial T}{\partial r}$ pesa más al vecino exterior. Tras 20 pasos:
+\[\begin{array}{rr}
+r & T(r,10)\\ \hline
+0.5 & 10\\
+0.6 & 137.6753\\
+0.7 & 245.9678\\
+0.8 & 340.2861\\
+0.9 & 424.1537\\
+1 & 500\\
+\end{array}\]
+Coincide con el libro: $137.6753$, $245.9678$, $340.2862$ y $424.1537$.
+
+b) $I\approx\dfrac{0.1}2\left[f(0.5)+2\displaystyle\sum_{i=1}^4f(r_i)+f(1)\right]$ con $f=10.7\,T\,r$: $I=1242.537$, igual al del libro (1242.537).
+\end{solution}
+}
+% 28. Chapra ej. 30.5 (IDA, primer medio paso)
+\newcommand{\paAB}{%
+La placa de aluminio de $40\times40$ cm de los ejemplos 29.1 y 29.2 de Chapra y Canale ($k=0.835$ cm$^2$/s, $\Delta x=\Delta y=10$ cm, $3\times3$ nodos interiores) está a 0~°C en $t=0$, y sus bordes se llevan de inmediato a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha). Se resuelve $\dfrac{\partial T}{\partial t}=k\left(\dfrac{\partial^2T}{\partial x^2}+\dfrac{\partial^2T}{\partial y^2}\right)$ con el método implícito de dirección alternante (IDA) y $\Delta t=10$ s. En el primer medio paso ($t=5$ s) la derivada en $x$ es explícita y la de $y$ implícita:
+\[
+-\lambda T_{i,j-1}^{l+1/2}+2(1+\lambda)\,T_{i,j}^{l+1/2}-\lambda T_{i,j+1}^{l+1/2}=\lambda T_{i-1,j}^{l}+2(1-\lambda)\,T_{i,j}^{l}+\lambda T_{i+1,j}^{l},\qquad \lambda=\frac{k\,\Delta t}{(\Delta x)^2}.
+\]
+a) Calcule $\lambda$ y escriba el sistema tridiagonal de la columna $i=1$ (nodos $(1,1)$, $(1,2)$ y $(1,3)$).
+
+b) Resuélvalo.
+
+c) ¿Por qué el método conduce a sistemas tridiagonales? ¿Qué tamaño tendría el sistema de Crank-Nicolson aplicado directamente a la placa?
+
+d) El método explícito en dos dimensiones es estable si $\Delta t\le\dfrac18\,\dfrac{(\Delta x)^2+(\Delta y)^2}{k}$. ¿Cuál es el límite aquí?
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 30.5 y ecuación 30.20, pp. 687--689 (criterio explícito, p. 687).}
+\begin{solution}
+a) $\lambda=0.835(10)/10^2=0.0835$ y $2(1+\lambda)=2.167$. En $t=0$ los nodos interiores valen 0, así que el lado derecho solo tiene los bordes: el vecino izquierdo de la columna 1 es el borde a 75~°C ($\lambda\cdot75=6.2625$), y en $(1,3)$ se suma además el borde superior ($\lambda\cdot100=8.35$):
+\[\begin{bmatrix}2.167 & -0.0835 & 0\\ -0.0835 & 2.167 & -0.0835\\ 0 & -0.0835 & 2.167\end{bmatrix}\begin{bmatrix}T_{1,1}\\ T_{1,2}\\ T_{1,3}\end{bmatrix}=\begin{bmatrix}6.2625\\ 6.2625\\ 14.6125\end{bmatrix}\]
+b) $T_{1,1}=3.016$, $T_{1,2}=3.2708$, $T_{1,3}=6.8692$~°C, como en el libro.
+
+c) En cada medio paso solo una dirección es implícita: las incógnitas de una ecuación están en la misma columna (primer medio paso) o en la misma fila (segundo), y se resuelve un sistema tridiagonal de 3 incógnitas por línea, con el algoritmo de Thomas. Crank-Nicolson directo daría un sistema de $9\times9$ (en general $n^2\times n^2$) que ya no es tridiagonal, porque cada nodo se acopla con vecinos en las dos direcciones.
+
+d) $\Delta t\le\dfrac{100+100}{8(0.835)}=29.94$ s, es decir, $\lambda\le\frac14$. Con $\Delta t=10$ s ($\lambda=0.0835$) aquí también serviría el explícito; la ventaja del IDA es que es incondicionalmente estable y permite pasos grandes en mallas finas.
+\end{solution}
+}
+% 29. Chapra ej. 30.5 (IDA, paso completo)
+\newcommand{\paAC}{%
+Para la placa del ejemplo 30.5 de Chapra y Canale (aluminio, $40\times40$ cm, $\Delta x=10$ cm, $k=0.835$ cm$^2$/s, inicialmente a 0~°C; bordes a 100~°C arriba, 0~°C abajo, 75~°C a la izquierda y 50~°C a la derecha; $\Delta t=10$ s, $\lambda=0.0835$):
+
+a) Escriba las ecuaciones de los dos medios pasos del método IDA y explique por qué se alterna la dirección implícita.
+
+b) Con Python, complete el primer paso (los nueve nodos en $t=5$ y $t=10$ s).
+
+c) El libro obtiene, para la segunda columna en $t=5$ s, $T_{2,1}=0.1274$, $T_{2,2}=0.2900$, $T_{2,3}=4.1291$. Compare con su resultado y explique la diferencia.
+
+d) Compare el costo por paso con el de Crank-Nicolson aplicado directamente a una placa de $n\times n$ nodos interiores.
+\Fuente{Chapra y Canale, 7.ª ed., ejemplo 30.5, ecuaciones 30.19 a 30.22 y figura 30.11, pp. 687--689.}
+\begin{solution}
+a) Primer medio paso ($x$ explícita, $y$ implícita):
+\[
+-\lambda T_{i,j-1}^{l+1/2}+2(1+\lambda)T_{i,j}^{l+1/2}-\lambda T_{i,j+1}^{l+1/2}=\lambda T_{i-1,j}^{l}+2(1-\lambda)T_{i,j}^{l}+\lambda T_{i+1,j}^{l};
+\]
+segundo medio paso ($x$ implícita, $y$ explícita):
+\[
+-\lambda T_{i-1,j}^{l+1}+2(1+\lambda)T_{i,j}^{l+1}-\lambda T_{i+1,j}^{l+1}=\lambda T_{i,j-1}^{l+1/2}+2(1-\lambda)T_{i,j}^{l+1/2}+\lambda T_{i,j+1}^{l+1/2}.
+\]
+Cada medio paso, por sí solo, trata una dirección de forma explícita y otra implícita; al alternarlas, el sesgo de un medio paso se compensa en el siguiente y el método completo es de segundo orden e incondicionalmente estable.
+
+b) Con la formulación anterior (filas de arriba hacia abajo, columnas $i=1,2,3$):
+\[
+T^{5}=\begin{bmatrix}6.8692 & 3.859 & 5.8658\\ 3.2708 & 0.1489 & 2.2302\\ 3.016 & 0.0057 & 2.0126\end{bmatrix},\qquad T^{10}=\begin{bmatrix}12.99 & 8.0529 & 11.1378\\ 6.0633 & 0.6681 & 4.1424\\ 5.5813 & 0.3693 & 3.7292\end{bmatrix}.
+\]
+c) La primera columna coincide con el libro, pero en la segunda el libro da valores mayores. El libro, al armar el lado derecho de la columna 2, usa como vecino izquierdo los valores de la columna 1 ya calculados en $t=5$ s (y lo mismo en el segundo medio paso, fila por fila), en lugar de los de $t=0$ que indica la ecuación 30.20. Con esa variante se reproducen todas las cifras del ejemplo ($T_{2,1}=0.1274$ y, en $t=10$ s, $T_{1,2}=6.1683$) y de la figura 30.12. Las dos versiones son estables y tienden al mismo estado estacionario; en $t=300$ s difieren en menos de 0.35~°C.
+
+d) El IDA resuelve $2n$ sistemas tridiagonales de orden $n$ por paso, del orden de $16n^2$ operaciones con Thomas: proporcional al número de nodos, como un método explícito. Crank-Nicolson directo exige resolver un sistema de $n^2$ incógnitas con matriz de banda (ancho $n$), de unas $n^4$ operaciones por eliminación, o un método iterativo en cada paso.
+\end{solution}
+}
+% 30. Chapra 30.12
+\newcommand{\paAD}{%
+Escriba en Python un programa para el método implícito de dirección alternante (IDA) en una placa cuadrada con bordes a temperatura fija, que resuelva en cada medio paso los sistemas tridiagonales con el algoritmo de Thomas.
+
+a) Pruébelo duplicando el ejemplo 30.5 de Chapra y Canale: placa de aluminio de $40\times40$ cm ($k=0.835$ cm$^2$/s), $\Delta x=10$ cm, $\Delta t=10$ s, inicialmente a 0~°C, con bordes a 100~°C (arriba), 0~°C (abajo), 75~°C (izquierda) y 50~°C (derecha). Muestre las temperaturas en $t=100$, $200$ y $300$ s (figura 30.12 del libro).
+
+b) Agregue una opción para calcular cada línea con los valores más recientes de la línea anterior, como hace el libro, y compare las dos versiones.
+
+c) Avance hasta $t=3000$ s y compare con la solución de estado estacionario del ejemplo 29.1, que con Liebmann y $\varepsilon_s=1$~\% da $T_{11}=43.00$ y $T_{33}=69.71$.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.12, p. 690 (ejemplo 30.5 y figura 30.12, pp. 688--689; ejemplo 29.1, p. 666).}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-parabolicas/codigo/U7-ida.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-parabolicas/codigo/U7-ida-salida.txt}
+a) y b) Con la opción \texttt{recientes=True} se reproduce la figura 30.12 (por ejemplo, 60.76, 52.57 y 53.02 en la fila superior en $t=100$ s). El IDA estándar, que usa en el lado derecho solo valores del nivel de tiempo anterior, da temperaturas algo menores al principio, porque el calor de los bordes tarda un medio paso más en pasar de una línea a la siguiente; la diferencia se reduce con el tiempo.
+
+c) En $t=3000$ s la placa ya está en estado estacionario: $T_{11}=42.86$ y $T_{33}=69.64$, que son los valores exactos del sistema de Laplace de la placa. El ejemplo 29.1 da 43.00 y 69.71 porque Liebmann se detuvo con $\varepsilon_s=1$~\%. La solución transitoria tiende a la de la ecuación de Laplace con los mismos bordes.
+\end{solution}
+}
+% 31. Chapra 30.6
+\newcommand{\paAE}{%
+Repita el ejemplo 30.5 de Chapra y Canale (método IDA, placa de aluminio de $40\times40$ cm, $k=0.835$ cm$^2$/s, $\Delta x=10$ cm, $\Delta t=10$ s, inicialmente a 0~°C) para la placa del problema 29.2: borde superior a 120~°C, izquierdo a 60~°C, derecho a 50~°C e inferior a 0~°C.
+
+a) Calcule las temperaturas en $t=100$, $200$, $300$ y $600$ s.
+
+b) ¿Cuánto tarda la placa en llegar a menos de 0.5~°C del estado estacionario en todos los nodos? Compare el estado final con la solución de la ecuación de Laplace.
+
+c) Estime con la escala de tiempo $L^2/k$ si el resultado es razonable.
+\Fuente{Chapra y Canale, 7.ª ed., problema 30.6, p. 690 (ejemplo 30.5, pp. 688--689; problema 29.2, p. 676).}
+\begin{solution}
+a) Con el IDA estándar (ecuaciones 30.20 y 30.22), temperaturas en °C (fila superior primero, columnas $i=1,2,3$):
+\[
+\begin{array}{cc}
+t=100\text{ s} & t=200\text{ s}\\[2pt]
+\begin{bmatrix}61.98 & 58.36 & 58.79\\ 36.51 & 27 & 32.76\\ 23.71 & 13.32 & 20.52\end{bmatrix} & \begin{bmatrix}74.49 & 75.1 & 70.97\\ 50.62 & 45.7 & 46.39\\ 32.16 & 24.41 & 28.63\end{bmatrix}\\[6pt]
+t=300\text{ s} & t=600\text{ s}\\[2pt]
+\begin{bmatrix}78.46 & 80.65 & 74.89\\ 55.87 & 53.05 & 51.59\\ 35.66 & 29.31 & 32.09\end{bmatrix} & \begin{bmatrix}80.6 & 83.67 & 77.02\\ 58.85 & 57.26 & 54.57\\ 37.74 & 32.24 & 34.17\end{bmatrix}
+\end{array}
+\]
+b) La diferencia máxima con el estado estacionario baja de 0.5~°C a los 530 s. El estado final coincide con la solución directa de la ecuación de Laplace (la del problema 29.2):
+\[
+T_{\infty}=\begin{bmatrix}80.71 & 83.84 & 77.14\\ 59.02 & 57.5 & 54.73\\ 37.86 & 32.41 & 34.29\end{bmatrix}.
+\]
+c) $L^2/k=40^2/0.835\approx1900$ s. El modo más lento decae como $e^{-2\pi^2kt/L^2}$, con constante de tiempo $L^2/(2\pi^2k)\approx97$ s; reducir una diferencia inicial de unos 100~°C a 0.5~°C requiere unas $\ln(200)\approx5.3$ constantes de tiempo, del orden de 500 s, coherente con el resultado. (Con una malla tan gruesa el modo más lento de la malla decae algo más rápido que el continuo.)
+\end{solution}
+}

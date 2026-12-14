@@ -1,0 +1,522 @@
+%!TEX encoding = UTF-8
+% Generado por verificacion/U7/gen_hiperbolicas.py; no edite este archivo a mano: cambie el script y vuelva a ejecutarlo.
+% 1. Sauer 8.2 ej. 1
+\newcommand{\hiA}{%
+a) Clasifique la ecuación $u_{tt}=c^2u_{xx}$ ($c>0$) con el discriminante $B^2-4AC$.
+
+b) Compruebe que las funciones dadas son soluciones de la ecuación de onda y cumplen las condiciones iniciales y de frontera indicadas en $0\le x\le1$, $0\le t\le1$:
+
+(i) $u(x,t)=\sin\pi x\cos4\pi t$, con $u_{tt}=16u_{xx}$, $u(x,0)=\sin\pi x$, $u_t(x,0)=0$, $u(0,t)=u(1,t)=0$;
+
+(ii) $u(x,t)=e^{-x-2t}$, con $u_{tt}=4u_{xx}$, $u(x,0)=e^{-x}$, $u_t(x,0)=-2e^{-x}$, $u(0,t)=e^{-2t}$, $u(1,t)=e^{-1-2t}$;
+
+(iii) $u(x,t)=\ln(1+x+t)$, con $u_{tt}=u_{xx}$, $u(x,0)=\ln(1+x)$, $u_t(x,0)=1/(1+x)$, $u(0,t)=\ln(1+t)$, $u(1,t)=\ln(2+t)$.
+
+c) ¿Cuántas condiciones iniciales necesita la ecuación de onda y por qué?
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., ejercicio 1 de la sección 8.2, p. 396 (clasificación, p. 393).}
+\begin{solution}
+a) Escrita como $c^2u_{xx}-u_{tt}=0$: $A=c^2$, $B=0$, $C=-1$, y $B^2-4AC=4c^2>0$: es hiperbólica.
+
+b) (i) $u_{tt}=-16\pi^2\sin\pi x\cos4\pi t$ y $u_{xx}=-\pi^2\sin\pi x\cos4\pi t$, de modo que $u_{tt}=16u_{xx}$. En $t=0$: $u=\sin\pi x$ y $u_t=-4\pi\sin\pi x\sin0=0$; en $x=0$ y $x=1$, $\sin\pi x=0$.
+
+(ii) $u_{tt}=4e^{-x-2t}$ y $u_{xx}=e^{-x-2t}$: $u_{tt}=4u_{xx}$. $u(x,0)=e^{-x}$, $u_t=-2e^{-x-2t}\Rightarrow u_t(x,0)=-2e^{-x}$; $u(0,t)=e^{-2t}$, $u(1,t)=e^{-1-2t}$.
+
+(iii) $u_t=u_x=\dfrac1{1+x+t}$ y $u_{tt}=u_{xx}=-\dfrac1{(1+x+t)^2}$. $u(x,0)=\ln(1+x)$, $u_t(x,0)=1/(1+x)$, $u(0,t)=\ln(1+t)$, $u(1,t)=\ln(2+t)$.
+
+c) Dos: la ecuación es de segundo orden en $t$, así que, como en una EDO de segundo orden, se necesitan la posición inicial $u(x,0)=f(x)$ y la velocidad inicial $u_t(x,0)=g(x)$. La ecuación de calor, de primer orden en $t$, solo necesita $u(x,0)$.
+\end{solution}
+}
+% 2. Sauer 8.2 ej. 3 y 4
+\newcommand{\hiB}{%
+a) Compruebe que $u_1(x,t)=\sin\alpha x\cos c\alpha t$ y $u_2(x,t)=e^{x+ct}$ son soluciones de $u_{tt}=c^2u_{xx}$.
+
+b) Demuestre que si $s(x)$ es dos veces diferenciable, $u(x,t)=s(\alpha x+c\alpha t)$ es solución de la ecuación de onda. ¿Qué representa físicamente? ¿Hacia dónde se desplaza?
+
+c) Muestre que también $s(x-ct)$ es solución y escriba la solución general de d'Alembert.
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., ejercicios 3 y 4 de la sección 8.2, p. 397.}
+\begin{solution}
+a) $u_1$: $(u_1)_{tt}=-c^2\alpha^2\sin\alpha x\cos c\alpha t$ y $(u_1)_{xx}=-\alpha^2\sin\alpha x\cos c\alpha t$, así que $(u_1)_{tt}=c^2(u_1)_{xx}$. $u_2$: $(u_2)_{tt}=c^2e^{x+ct}=c^2(u_2)_{xx}$.
+
+b) Con $z=\alpha x+c\alpha t$ y la regla de la cadena: $u_{tt}=c^2\alpha^2s''(z)$ y $u_{xx}=\alpha^2s''(z)$, luego $u_{tt}=c^2u_{xx}$. Como $u$ es constante sobre las rectas $x+ct=\text{cte}$, el perfil $s$ se traslada sin cambiar de forma hacia la izquierda (hacia $x$ decreciente) con velocidad $c$: es una onda viajera.
+
+c) Para $u=s(x-ct)$: $u_{tt}=c^2s''$ y $u_{xx}=s''$. Es una onda que viaja hacia la derecha. La solución general es $u(x,t)=F(x+ct)+G(x-ct)$; con $u(x,0)=f$ y $u_t(x,0)=g$ se obtiene la fórmula de d'Alembert,
+\[
+u(x,t)=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds .
+\]
+\end{solution}
+}
+% 3. Burden 12.3 ej. 1
+\newcommand{\hiC}{%
+Aproxime la solución de la ecuación de onda
+\[
+\frac{\partial^2u}{\partial t^2}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<1,\ t>0;
+\]
+\[
+u(0,t)=u(1,t)=0,\qquad u(x,0)=\sin\pi x,\quad \frac{\partial u}{\partial t}(x,0)=0,
+\]
+con el método explícito de diferencias finitas,
+\[
+w_{i,j+1}=2(1-\lambda^2)\,w_{i,j}+\lambda^2\left(w_{i+1,j}+w_{i-1,j}\right)-w_{i,j-1},\qquad \lambda=\frac{\alpha k}{h}
+\]
+usando $m=4$ subintervalos en $x$ y $N=4$ pasos hasta $T=1$. Para el primer paso use
+\[
+w_{i,1}=(1-\lambda^2)\,f(x_i)+\frac{\lambda^2}{2}\left[f(x_{i+1})+f(x_{i-1})\right]+k\,g(x_i)
+\]
+Compare en $t=1$ con la solución exacta $u(x,t)=\cos\pi t\sin\pi x$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 1 del conjunto 12.3, p. 744 (algoritmo 12.4, p. 742; respuesta en p. 859).}
+\begin{solution}
+$h=0.25$, $k=0.25$, $\alpha=1$: $\lambda=1$. Con $\lambda=1$ las fórmulas se simplifican: $w_{i,1}=\frac12\left[f(x_{i+1})+f(x_{i-1})\right]$ y $w_{i,j+1}=w_{i+1,j}+w_{i-1,j}-w_{i,j-1}$. Con $f(x_i)=(0,\allowbreak\ 0.707107,\allowbreak\ 1,\allowbreak\ 0.707107,\allowbreak\ 0)$:
+\[\begin{array}{rrrr}
+j & w_{1,j} & w_{2,j} & w_{3,j}\\ \hline
+0 & 0.707107 & 1 & 0.707107\\
+1 & 0.5 & 0.707107 & 0.5\\
+2 & 0 & 0 & 0\\
+3 & -0.5 & -0.707107 & -0.5\\
+4 & -0.707107 & -1 & -0.707107\\
+\end{array}\]
+Por ejemplo, $w_{1,1}=\frac12(1+0)=0.5$ y $w_{2,2}=w_{3,1}+w_{1,1}-w_{2,0}=0.5+0.5-1=0$. En $t=1$: $w=(-0.707107,\ -1,\ -0.707107)$, igual a la solución exacta $\cos\pi\sin\pi x_i=-\sin\pi x_i$. Con $\lambda=1$ el método es exacto en los nodos para este problema (véase el análisis de la ecuación 12.26 de Burden).
+\end{solution}
+}
+% 4. Burden 12.3 ej. 2
+\newcommand{\hiD}{%
+Aproxime la solución de
+\[
+\frac{\partial^2u}{\partial t^2}-\frac1{16\pi^2}\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<0.5,\ t>0;
+\]
+\[
+u(0,t)=u(0.5,t)=0,\qquad u(x,0)=0,\quad \frac{\partial u}{\partial t}(x,0)=\sin4\pi x,
+\]
+con el método explícito, $m=4$, $N=4$ y $T=0.5$. Calcule $\lambda$, los valores en cada paso y compare en $t=0.5$ con la solución exacta $u(x,t)=\sin t\sin4\pi x$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 2 del conjunto 12.3, p. 744 (algoritmo 12.4, p. 742).}
+\begin{solution}
+$h=0.5/4=0.125$, $k=0.5/4=0.125$ y $\alpha=1/(4\pi)$, de modo que $\lambda=\alpha k/h=1/(4\pi)=0.079577$ y $\lambda^2=0.006333$. Como $f=0$, el primer paso es $w_{i,1}=k\,g(x_i)=0.125\sin4\pi x_i$; después, $w_{i,j+1}=2(1-\lambda^2)w_{i,j}+\lambda^2(w_{i+1,j}+w_{i-1,j})-w_{i,j-1}$:
+\[\begin{array}{rrrr}
+j & w_{1,j} & w_{2,j} & w_{3,j}\\ \hline
+0 & 0 & 0 & 0\\
+1 & 0.125 & 0 & -0.125\\
+2 & 0.248417 & 0 & -0.248417\\
+3 & 0.368687 & 0 & -0.368687\\
+4 & 0.484289 & 0 & -0.484289\\
+\end{array}\]
+En $t=0.5$, la solución exacta es $\sin(0.5)\sin4\pi x=(0.479426,\ 0,\ -0.479426)$; el error en $x=0.125$ es 0.004863. El error no viene del primer paso ($kg(x_i)=0.125\sin4\pi x_i$ frente a $\sin(0.125)\sin4\pi x_i$, un error de 0.3~\%), sino de la malla espacial: con $h=0.125$ el modo $\sin4\pi x$ tiene solo 4 subintervalos por longitud de onda, y la segunda diferencia lo trata como si su frecuencia fuera $\alpha\sqrt{(4/h^2)\sin^2(2\pi h)}=\alpha\sqrt{128}\approx0.900$ en lugar de $\alpha\cdot4\pi=1$. La solución numérica se parece a $\frac{\sin(0.9t)}{0.9}\sin4\pi x$, que en $t=0.5$ da $0.4834\sin4\pi x$.
+\end{solution}
+}
+% 5. Número CFL
+\newcommand{\hiE}{%
+Para la ecuación de onda $u_{tt}=c^2u_{xx}$ el método explícito es estable si el número CFL (Courant, Friedrichs y Lewy), $\sigma=ck/h$, cumple $\sigma\le1$. Calcule $\sigma$ y diga si el método es estable:
+
+a) $c=2$, $h=0.05$, $k=0.025$; \quad b) $c=2$, $h=0.05$, $k=0.032$; \quad c) $c=6$, $h=0.05$, $k=0.008$;
+
+d) $c=2$, $h=0.1$, $k=0.05$; \quad e) $c=1$, $h=\pi/20$, $k=0.1$; \quad f) $c=1/\sqrt{LC}$ con $LC=0.03$, $h=10$, $k=0.1$.
+
+g) Interprete la condición $ck\le h$ en términos de la distancia que recorre la onda en un paso de tiempo.
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., ejemplo 8.6, teorema 8.5 y figuras 8.10 y 8.11, pp. 395--397, y Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., sección 12.3, p. 744.}
+\begin{solution}
+\[
+\begin{array}{ccccc} & c & h & k & \sigma=ck/h\\ \hline
+a) & 2 & 0.05 & 0.025 & 1\\ b) & 2 & 0.05 & 0.032 & 1.28\\ c) & 6 & 0.05 & 0.008 & 0.96\\ d) & 2 & 0.1 & 0.05 & 1\\ e) & 1 & \pi/20 & 0.1 & 0.6366\\ f) & 5.7735 & 10 & 0.1 & 0.0577
+\end{array}
+\]
+Son estables todos menos b) ($\sigma=1.28$), que es el caso inestable de la figura 8.10(b) de Sauer. En a) y d) $\sigma=1$ justo en el límite.
+
+g) En un paso de tiempo la onda recorre la distancia $ck$; la condición $ck\le h$ exige que no avance más de un nodo por paso. El valor $w_{i,j+1}$ solo usa los nodos $i-1$, $i$, $i+1$ del paso anterior, así que el dominio de dependencia numérico debe contener al dominio de dependencia de la ecuación, $[x_i-ck,\,x_i+ck]$. Si la onda avanzara más de un nodo por paso, el método no podría "ver" la información que determina la solución.
+\end{solution}
+}
+% 6. Burden 12.3 ejemplo 1
+\newcommand{\hiF}{%
+Considere
+\[
+\frac{\partial^2u}{\partial t^2}-4\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<1;
+\]
+\[
+u(0,t)=u(1,t)=0,\qquad u(x,0)=\sin\pi x,\quad \frac{\partial u}{\partial t}(x,0)=0,
+\]
+con $h=0.1$ y $k=0.05$, cuya solución exacta es $u(x,t)=\sin\pi x\cos2\pi t$.
+
+a) Calcule $\lambda$ y los valores $w_{1,1}$, $w_{5,1}$, $w_{1,2}$ y $w_{5,2}$ a mano.
+
+b) Con un programa, avance hasta $t=1$ y compare con la solución exacta.
+
+c) El error de truncamiento del método es $O(h^2+k^2)$, pero los resultados resultan exactos hasta el redondeo. ¿Por qué?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejemplo 1 y tabla 12.6, p. 743, y ecuación 12.26, pp. 743--744.}
+\begin{solution}
+a) $\alpha=2$: $\lambda=2(0.05)/0.1=1$. Con $\lambda=1$, $w_{i,1}=\frac12\left[f(x_{i+1})+f(x_{i-1})\right]$:
+\[
+w_{1,1}=\tfrac12(\sin0.2\pi+0)=0.293893,\qquad w_{5,1}=\tfrac12(\sin0.6\pi+\sin0.4\pi)=0.951057,
+\]
+y $w_{i,2}=w_{i+1,1}+w_{i-1,1}-w_{i,0}$: $w_{1,2}=0.559017+0-0.309017=0.25$, $w_{5,2}=0.809017$. Los valores exactos son $\sin\pi x\cos2\pi t$: $u(0.1,\,0.05)=0.293893$ y $u(0.5,\,0.1)=0.809017$.
+
+b) En $t=1$ ($N=20$), $w_{i,20}=\sin\pi x_i$ (tabla 12.6 del libro: 0.3090169944, 0.5877852523, \dots, 1), igual a la solución exacta $\sin\pi x\cos2\pi=\sin\pi x$.
+
+c) Con la expansión de Taylor, el error de truncamiento es $\frac1{4!}\left[k^2u_{tttt}-\alpha^2h^2u_{xxxx}\right]+\dots$ Como $u_{tt}=\alpha^2u_{xx}$, se tiene $u_{tttt}=\alpha^4u_{xxxx}$, y el primer término es $\frac{\alpha^2}{4!}\left[\alpha^2k^2-h^2\right]u_{xxxx}$, que es cero si $\lambda=\alpha k/h=1$; lo mismo ocurre con los términos de orden superior. Con $\lambda=1$ el error de truncamiento local es cero; solo quedan los errores del primer paso y de redondeo, y aquí el primer paso también es exacto porque $g=0$ y, con $\lambda=1$, $w_{i,1}=\frac12[f(x_i+h)+f(x_i-h)]$ es la fórmula de d'Alembert.
+\end{solution}
+}
+% 7. Burden 12.3 ej. 5
+\newcommand{\hiG}{%
+Aproxime la solución de
+\[
+\frac{\partial^2u}{\partial t^2}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<1;
+\]
+\[
+u(0,t)=u(1,t)=0,\qquad u(x,0)=\sin2\pi x,\quad \frac{\partial u}{\partial t}(x,0)=2\pi\sin2\pi x,
+\]
+con el método explícito, $h=0.1$ y $k=0.1$, hasta $t=0.3$, y compare con la solución exacta $u(x,t)=\sin2\pi x\,(\cos2\pi t+\sin2\pi t)$.
+
+a) Calcule el primer paso en $x=0.2$ y $x=0.5$.
+
+b) Complete el cálculo hasta $t=0.3$ (puede usar un programa) y explique de dónde viene el error, si $\lambda=1$.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 5 del conjunto 12.3, p. 745 (respuesta en p. 859).}
+\begin{solution}
+a) $\lambda=1$: $w_{i,1}=\frac12\left[f(x_{i+1})+f(x_{i-1})\right]+k\,g(x_i)$. En $x=0.2$: $\frac12(\sin0.6\pi+\sin0.2\pi)+0.1(2\pi)\sin0.4\pi=1.366987$ (exacto: 1.328438). En $x=0.5$: $w_{5,1}=0$ (exacto 0, porque $\sin\pi=0$).
+
+b)\[\begin{array}{rrr}
+x & w(x,0.3) & u(x,0.3)\\ \hline
+0.2 & 0.6729902 & 0.6106159\\
+0.5 & 0 & 0\\
+0.8 & -0.6729902 & -0.6106159\\
+\end{array}\]
+Coincide con el libro (0.6729902 frente a 0.61061587). Con $\lambda=1$ la ecuación en diferencias no introduce error de truncamiento, así que todo el error viene del primer paso: el término $kg(x_i)$ aproxima la parte de la solución debida a la velocidad inicial, $\frac1{2\pi}\sin2\pi x\,\sin2\pi t\cdot2\pi$, con $\sin(2\pi k)\approx2\pi k$, y $\sin(0.2\pi)=0.5878$ frente a $0.2\pi=0.6283$. Ese error de un 7~\% se arrastra en los pasos siguientes. Un $k$ menor, o una fórmula de primer paso más exacta para el término de $g$, lo reduce.
+\end{solution}
+}
+% 8. Burden 12.3 ej. 3
+\newcommand{\hiH}{%
+Aproxime la solución de
+\[
+\frac{\partial^2u}{\partial t^2}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<\pi;
+\]
+\[
+u(0,t)=u(\pi,t)=0,\qquad u(x,0)=\sin x,\quad \frac{\partial u}{\partial t}(x,0)=0,
+\]
+con el método explícito y (i) $h=\pi/10$, $k=0.05$; (ii) $h=\pi/20$, $k=0.1$; (iii) $h=\pi/20$, $k=0.05$. Compare en $t=0.5$, en $x=\pi/5$ y $x=\pi/2$, con la solución exacta $u(x,t)=\cos t\sin x$.
+
+a) Calcule $\lambda$ en cada caso.
+
+b) Obtenga los resultados con un programa y analice cómo influyen $h$ y $k$ en el error.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 3 del conjunto 12.3, p. 744 (respuesta en p. 859).}
+\begin{solution}
+\[\begin{array}{rrrrr}
+\text{malla} & \lambda & w(\pi/5,\,0.5) & w(\pi/2,\,0.5) & |E|\ \text{en}\ \pi/2\\ \hline
+h=\pi/10,\ k=0.05 & 0.1591549 & 0.5163933 & 0.8785407 & 0.000958\\
+h=\pi/20,\ k=0.1 & 0.6366198 & 0.5159163 & 0.8777292 & 0.000147\\
+h=\pi/20,\ k=0.05 & 0.3183099 & 0.5159602 & 0.8778039 & 0.000221\\
+\end{array}\]
+La solución exacta es $u(\pi/5,\,0.5)=0.5158301$ y $u(\pi/2,\,0.5)=0.8775826$. Los resultados coinciden con los del libro. Al pasar de $h=\pi/10$ a $h=\pi/20$ (con $k=0.05$) el error baja a cerca de la cuarta parte: domina el error espacial $O(h^2)$. Con $h=\pi/20$, pasar de $k=0.1$ a $k=0.05$ apenas cambia el error, porque con $\lambda=0.64$ y $\lambda=0.32$ el error temporal ya es pequeño frente al espacial. Los tres casos cumplen $\lambda\le1$.
+\end{solution}
+}
+% 9. Burden 12.3 ej. 4
+\newcommand{\hiI}{%
+Repita el problema $u_{tt}=u_{xx}$, $0<x<\pi$, $u(0,t)=u(\pi,t)=0$, $u(x,0)=\sin x$, $u_t(x,0)=0$, con las mismas tres mallas [(i) $h=\pi/10$, $k=0.05$; (ii) $h=\pi/20$, $k=0.1$; (iii) $h=\pi/20$, $k=0.05$], pero usando para el primer paso la aproximación
+\[
+w_{i,1}=w_{i,0}+k\,g(x_i).
+\]
+a) ¿De qué orden es el error de esta aproximación? ¿Y el de la fórmula 12.25 de Burden?
+
+b) Compare los errores en $(\pi/2,\,0.5)$ con los obtenidos con la fórmula 12.25 ($w(\pi/2,0.5)=0.8785407$, $0.8777292$ y $0.8778039$; exacto $0.8775826$).
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 4 del conjunto 12.3, p. 745 (ecuaciones 12.24 y 12.25, pp. 741--742).}
+\begin{solution}
+a) La fórmula $w_{i,1}=w_{i,0}+kg(x_i)$ sale de una diferencia hacia adelante para $u_t(x,0)$: su error es $\frac{k^2}2u_{tt}$, de orden $O(k^2)$ en el primer paso, que se propaga como un error $O(k)$ global, por debajo del $O(h^2+k^2)$ del resto del método. La fórmula 12.25 agrega el término $\frac{\alpha^2k^2}2f''(x_i)$, aproximado con diferencias centradas, y su error es $O(k^3+h^2k^2)$.
+
+b)\[\begin{array}{rrrr}
+\text{malla} & w(\pi/2,0.5)\ \text{simple} & |E|\ \text{simple} & |E|\ \text{ec. 12.25}\\ \hline
+(i) & 0.890437 & 0.0129 & 0.000958\\
+(ii) & 0.9016923 & 0.0241 & 0.000147\\
+(iii) & 0.8897709 & 0.0122 & 0.000221\\
+\end{array}\]
+Con el primer paso simple los errores son varias veces mayores y dependen sobre todo de $k$: con $k=0.1$ el error es casi el doble que con $k=0.05$. Aquí $g=0$, así que la fórmula simple deja $w_{i,1}=w_{i,0}$, como si la cuerda no se moviera durante el primer paso, cuando en realidad ya empieza a acelerar ($u_{tt}=f''=-\sin x$).
+\end{solution}
+}
+% 10. Sauer teorema 8.5 (estabilidad)
+\newcommand{\hiJ}{%
+El método explícito para $u_{tt}=c^2u_{xx}$ con extremos fijos se escribe $\mathbf w_{j+1}=A\mathbf w_j-\mathbf w_{j-1}+\sigma^2\mathbf s_j$, donde $\sigma=ck/h$ y $A$ es tridiagonal con $2-2\sigma^2$ en la diagonal y $\sigma^2$ en las dos diagonales vecinas.
+
+a) Escriba el método como una recursión de un paso, $\begin{bmatrix}\mathbf w_{j+1}\\ \mathbf w_j\end{bmatrix}=A'\begin{bmatrix}\mathbf w_j\\ \mathbf w_{j-1}\end{bmatrix}+\dots$, y diga qué condición sobre $A'$ asegura la estabilidad.
+
+b) Demuestre que los valores propios de $A$ están entre $2-4\sigma^2$ y $2$.
+
+c) Si $\lambda$ es valor propio de $A'$, demuestre que $\mu=\lambda+1/\lambda$ es valor propio de $A$. Use que, si $\lambda+1/\lambda$ es real con $|\lambda+1/\lambda|\le2$, entonces $|\lambda|=1$, para concluir que el método es estable si $\sigma\le1$.
+
+d) Compruebe con NumPy el radio espectral de $A'$ para $m=20$ ($19$ nodos interiores) y $\sigma=0.5$, $0.96$ y $1.28$.
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., teorema 8.5 y su demostración, pp. 395--396, y ejercicios 5 y 6 de la sección 8.2, p. 397.}
+\begin{solution}
+a) $A'=\begin{bmatrix}A&-I\\ I&0\end{bmatrix}$. El error se propaga como $\mathbf e_{j+1}'=A'\mathbf e_j'$; no se amplifica si todos los valores propios de $A'$ tienen módulo menor o igual que 1.
+
+b) $A=2I-\sigma^2T$, con $T=\operatorname{tridiag}(-1,2,-1)$, cuyos valores propios son $4\sin^2\frac{i\pi}{2m}\in(0,4)$. Luego los de $A$ son $2-4\sigma^2\sin^2\frac{i\pi}{2m}$, entre $2-4\sigma^2$ y $2$.
+
+c) Si $A'\begin{bmatrix}\mathbf y\\ \mathbf z\end{bmatrix}=\lambda\begin{bmatrix}\mathbf y\\ \mathbf z\end{bmatrix}$, entonces $A\mathbf y-\mathbf z=\lambda\mathbf y$ y $\mathbf y=\lambda\mathbf z$; sustituyendo $\mathbf z=\mathbf y/\lambda$: $A\mathbf y=(\lambda+1/\lambda)\mathbf y$. Si $\sigma\le1$, los valores propios $\mu$ de $A$ están en $[2-4\sigma^2,\,2]\subset[-2,\,2]$, así que $\lambda+1/\lambda=\mu$ es real con $|\mu|\le2$, y por el resultado citado $|\lambda|=1$: el error no crece. Si $\sigma>1$, algún $\mu<-2$ y la ecuación $\lambda^2-\mu\lambda+1=0$ tiene una raíz real con $|\lambda|>1$.
+
+d)\[\begin{array}{rr}
+\sigma & \rho(A')\\ \hline
+0.5 & 1\\
+0.96 & 1\\
+1.28 & 4.2796\\
+\end{array}\]
+Para $\sigma=1.28$ el menor valor propio de $A$ es $-4.5133<-2$, y el factor de crecimiento por paso es $4.2796$: es la inestabilidad de la figura 8.10(b) de Sauer.
+\end{solution}
+}
+% 11. Burden 12.3 error de truncamiento
+\newcommand{\hiK}{%
+Para el problema $u_{tt}=4u_{xx}$, $0<x<1$, $u(0,t)=u(1,t)=0$, $u(x,0)=\sin\pi x$, $u_t(x,0)=0$ (solución exacta $u=\sin\pi x\cos2\pi t$):
+
+a) A partir de las expansiones de Taylor, escriba el error de truncamiento local del método explícito y demuestre que se anula si $\lambda=\alpha k/h=1$.
+
+b) Con un programa, calcule el error máximo en $t=1$ con (i) $h=0.1$, $k=0.05$; (ii) $h=0.1$, $k=0.025$; (iii) $h=0.05$, $k=0.025$. ¿Disminuir $k$ siempre mejora el resultado?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ecuación 12.26 y análisis del ejemplo 1, pp. 743--744.}
+\begin{solution}
+a) Al sustituir la solución exacta en la ecuación en diferencias:
+\[
+\tau_{ij}=\frac{2}{4!}\left[k^2\frac{\partial^4u}{\partial t^4}-\alpha^2h^2\frac{\partial^4u}{\partial x^4}\right]+\frac{2}{6!}\left[k^4\frac{\partial^6u}{\partial t^6}-\alpha^2h^4\frac{\partial^6u}{\partial x^6}\right]+\cdots
+\]
+(dividido entre $k^2$ y $h^2$ según el término). De la ecuación, $\partial_t^4u=\alpha^4\partial_x^4u$ y $\partial_t^6u=\alpha^6\partial_x^6u$, así que el primer corchete es $\alpha^2(\alpha^2k^2-h^2)\,\partial_x^4u$ y el segundo $\alpha^2(\alpha^4k^4-h^4)\,\partial_x^6u$: todos se anulan si $\alpha k=h$.
+
+b)\[\begin{array}{rrr}
+\text{malla} & \lambda & \max|E|\\ \hline
+h=0.1,\ k=0.05 & 1 & <10^{-15}\\
+h=0.1,\ k=0.025 & 0.5 & 0.000188\\
+h=0.05,\ k=0.025 & 1 & <10^{-15}\\
+\end{array}\]
+No: con $h=0.1$, reducir $k$ a la mitad ($\lambda=0.5$) empeora el resultado, porque se pierde la cancelación exacta de los errores de $t$ y $x$ y aparece el error $O(h^2)$. Para la ecuación de onda con coeficiente constante, lo mejor es trabajar con $\lambda$ igual o cercano a 1 (en el límite de estabilidad).
+\end{solution}
+}
+% 12. Burden 12.3 ej. 6
+\newcommand{\hiL}{%
+Aproxime la solución de
+\[
+\frac{\partial^2u}{\partial t^2}-\frac{\partial^2u}{\partial x^2}=0,\qquad 0<x<1;
+\]
+\[
+u(0,t)=u(1,t)=0,\qquad u(x,0)=\begin{cases}1,&0\le x\le\frac12\\ -1,&\frac12<x\le1\end{cases},\quad \frac{\partial u}{\partial t}(x,0)=0,
+\]
+con el método explícito y $h=k=0.1$.
+
+a) Calcule a mano los dos primeros pasos.
+
+b) Con un programa avance hasta $t=1$. Compare con la solución de d'Alembert, $u(x,t)=\frac12\left[F(x-t)+F(x+t)\right]$, donde $F$ es la extensión impar y 2-periódica del dato inicial (evaluada en los nodos con los mismos valores de $f$).
+
+c) Repita con $k=0.05$ ($\lambda=0.5$) hasta $t=0.3$. ¿Qué ocurre con el salto?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 6 del conjunto 12.3, p. 745.}
+\begin{solution}
+a) $\lambda=1$; los nodos interiores son $x=0.1,\dots,0.9$, con $f=(1,\allowbreak1,\allowbreak1,\allowbreak1,\allowbreak1,\allowbreak-1,\allowbreak-1,\allowbreak-1,\allowbreak-1)$ (en $x=0.5$, $f=1$) y extremos en 0.
+\[
+w_{\cdot,1}=(0.5,\allowbreak\ 1,\allowbreak\ 1,\allowbreak\ 1,\allowbreak\ 0,\allowbreak\ 0,\allowbreak\ -1,\allowbreak\ -1,\allowbreak\ -0.5),\qquad w_{\cdot,2}=(0,\allowbreak\ 0.5,\allowbreak\ 1,\allowbreak\ 0,\allowbreak\ 0,\allowbreak\ 0,\allowbreak\ 0,\allowbreak\ -0.5,\allowbreak\ 0).
+\]
+Por ejemplo, $w_{1,1}=\frac12(f_2+f_0)=\frac12(1+0)=0.5$: el extremo fijo en cero empieza a "tirar" de la cuerda.
+
+b) Con $\lambda=1$ el esquema reproduce exactamente en los nodos la solución de d'Alembert de los datos discretos, en todos los pasos (lo comprobó el programa): el salto viaja sin deformarse, un nodo por paso, en ambas direcciones, y se refleja con signo cambiado en los extremos fijos. En $t=1$: $w=(1,\allowbreak\ 1,\allowbreak\ 1,\allowbreak\ 1,\allowbreak\ -1,\allowbreak\ -1,\allowbreak\ -1,\allowbreak\ -1,\allowbreak\ -1)$, la imagen invertida del dato inicial.
+
+c) Con $\lambda=0.5$ ya no hay cancelación exacta: en $t=0.3$, $w=(-0.075,\allowbreak\ -0.116,\allowbreak\ -0.042,\allowbreak\ -0.402,\allowbreak\ 0.207,\allowbreak\ -0.143,\allowbreak\ 0.725,\allowbreak\ 0.652,\allowbreak\ 0.185)$. El salto se suaviza y aparecen oscilaciones (dispersión numérica): los modos de alta frecuencia que forman la discontinuidad viajan a velocidades distintas en la malla. Con datos discontinuos, la elección $\lambda=1$ es la única que conserva el salto nítido.
+\end{solution}
+}
+% 13. Sauer ejemplo 8.6 (crecimiento del error)
+\newcommand{\hiM}{%
+Para el método explícito de la ecuación de onda, un error de la forma $e_{i,j}=z^j e^{\mathrm i\,i\theta}$ (con $\mathrm i^2=-1$ y $\theta$ el número de onda de la malla) satisface la misma ecuación en diferencias.
+
+a) Deduzca la ecuación característica $z^2-\left(2-4\sigma^2\sin^2\frac\theta2\right)z+1=0$, con $\sigma=ck/h$.
+
+b) Demuestre que $|z|\le1$ para todo $\theta$ si y solo si $\sigma\le1$.
+
+c) Para $\sigma=1.28$ (el caso inestable del ejemplo 8.6 de Sauer, $c=2$, $h=0.05$, $k=0.032$), calcule el factor de crecimiento del modo más oscilante ($\theta=\pi$) y estime cuántos pasos se necesitan para que un error de redondeo de $10^{-16}$ alcance un tamaño de orden 1. ¿A qué tiempo corresponde?
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., ejemplo 8.6 y figura 8.10, p. 395 (teorema 8.5, p. 395).}
+\begin{solution}
+a) Al sustituir en $e_{i,j+1}=2(1-\sigma^2)e_{i,j}+\sigma^2(e_{i+1,j}+e_{i-1,j})-e_{i,j-1}$ y dividir entre $z^{j-1}e^{\mathrm i\,i\theta}$:
+\[
+z^2=\left[2(1-\sigma^2)+2\sigma^2\cos\theta\right]z-1=\left(2-4\sigma^2\sin^2\tfrac\theta2\right)z-1 .
+\]
+b) El producto de las raíces es 1. Si $b=2-4\sigma^2\sin^2\frac\theta2$ cumple $|b|\le2$, las raíces son complejas conjugadas (o dobles) de módulo 1. Si $b<-2$, son reales y una tiene módulo mayor que 1. Como $\sin^2\frac\theta2$ llega a 1, $|b|\le2$ para todo $\theta$ exige $4\sigma^2\le4$, es decir, $\sigma\le1$.
+
+c) Con $\theta=\pi$, $b=2-4(1.28)^2=-4.5536$ y la raíz mayor en valor absoluto es $|z|=4.3222$. Para crecer de $10^{-16}$ a 1 se necesitan $n=\ln10^{16}/\ln4.3222\approx25$ pasos, es decir, $t\approx0.81$. Por eso en la figura 8.10(b) la solución empieza bien y se destruye antes de $t=1$.
+\end{solution}
+}
+% 14. Burden algoritmo 12.4
+\newcommand{\hiN}{%
+Escriba en Python el algoritmo 12.4 de Burden y Faires (método explícito para $u_{tt}-\alpha^2u_{xx}=0$ con extremos fijos en cero), con el primer paso
+\[
+w_{i,1}=(1-\lambda^2)\,f(x_i)+\frac{\lambda^2}{2}\left[f(x_{i+1})+f(x_{i-1})\right]+k\,g(x_i)
+\]
+y los siguientes con
+\[
+w_{i,j+1}=2(1-\lambda^2)\,w_{i,j}+\lambda^2\left(w_{i+1,j}+w_{i-1,j}\right)-w_{i,j-1},\qquad \lambda=\frac{\alpha k}{h}
+\]
+El programa debe advertir si $\lambda>1$. Pruébelo con:
+
+a) el ejemplo 1 ($\alpha=2$, $u(x,0)=\sin\pi x$, $u_t(x,0)=0$, $h=0.1$, $k=0.05$, hasta $t=1$; solución exacta $\sin\pi x\cos2\pi t$);
+
+b) el ejercicio 1 ($\alpha=1$, $u(x,0)=\sin\pi x$, $u_t=0$, $m=N=4$, $T=1$);
+
+c) el ejercicio 2 ($\alpha=1/(4\pi)$, $l=0.5$, $u(x,0)=0$, $u_t(x,0)=\sin4\pi x$, $m=N=4$, $T=0.5$; exacta $\sin t\sin4\pi x$).
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., algoritmo 12.4, p. 742, ejemplo 1, p. 743, y ejercicios 1 y 2 del conjunto 12.3, p. 744.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-burden.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-burden-salida.txt}
+En a) y b) $\lambda=1$ y el método es exacto hasta el redondeo (la tabla 12.6 del libro muestra lo mismo). En c) $\lambda=0.0796$ y el error, de unos $5\times10^{-3}$, se debe a la malla gruesa en $x$: con $h=0.125$ la frecuencia del modo $\sin4\pi x$ en la malla es 0.900 en lugar de 1. La matriz \texttt{w[j, i]} guarda todos los niveles de tiempo porque cada paso necesita los dos anteriores.
+\end{solution}
+}
+% 15. Sauer 8.2 problema de computadora 1
+\newcommand{\hiO}{%
+Escriba un programa para el método explícito de la ecuación de onda $u_{tt}=c^2u_{xx}$ en $[a,b]\times[0,T]$ que admita fronteras no nulas, $u(a,t)=l(t)$ y $u(b,t)=r(t)$, con el primer paso
+\[
+w_{i,1}=(1-\sigma^2)w_{i,0}+kg(x_i)+\frac{\sigma^2}2\left(w_{i-1,0}+w_{i+1,0}\right),\qquad \sigma=\frac{ck}h .
+\]
+Resuelva los tres problemas del ejercicio 1 de la sección 8.2 de Sauer en $0\le x\le1$, $0\le t\le1$ con $h=0.05$ y $k=h/c$, y calcule el error máximo en toda la malla:
+
+(a) $u_{tt}=16u_{xx}$, $u(x,0)=\sin\pi x$, $u_t(x,0)=0$, $u(0,t)=u(1,t)=0$ (exacta $\sin\pi x\cos4\pi t$);
+
+(b) $u_{tt}=4u_{xx}$, $u(x,0)=e^{-x}$, $u_t(x,0)=-2e^{-x}$, $u(0,t)=e^{-2t}$, $u(1,t)=e^{-1-2t}$ (exacta $e^{-x-2t}$);
+
+(c) $u_{tt}=u_{xx}$, $u(x,0)=\ln(1+x)$, $u_t(x,0)=1/(1+x)$, $u(0,t)=\ln(1+t)$, $u(1,t)=\ln(2+t)$ (exacta $\ln(1+x+t)$).
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., problema de computadora 1 de la sección 8.2, p. 397 (ecuaciones 8.30 y 8.32, pp. 393--394; ejercicio 1, p. 396). En lugar de la gráfica con \texttt{mesh} se pide el error.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-sauer.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-sauer-salida.txt}
+Con $k=h/c$ el número CFL es exactamente 1, de modo que la ecuación en diferencias no tiene error de truncamiento y solo cuenta el primer paso. En (a) el primer paso también es exacto, porque $g=0$ y la fórmula se reduce a $\frac12(w_{i-1,0}+w_{i+1,0})$, la de d'Alembert. En (b) y (c) el término $kg(x_i)$ aproxima $\int g$ sobre el intervalo $[x_i-ck,\,x_i+ck]$ por el punto medio y deja un pequeño error que se arrastra a toda la malla. Las fronteras se imponen copiando $l(t_j)$ y $r(t_j)$ en la primera y la última columna antes de avanzar.
+\end{solution}
+}
+% 16. Sauer 8.2 problemas de computadora 3 y 4
+\newcommand{\hiP}{%
+Para los problemas del ejercicio 2 de la sección 8.2 de Sauer, con $u_{tt}=4u_{xx}$ en $0\le x\le1$, $0\le t\le1$:
+
+(a) $u(x,0)=0$, $u_t(x,0)=2\pi\sin\pi x$, $u(0,t)=u(1,t)=0$ (exacta $\sin\pi x\sin2\pi t$);
+
+(b) $u(x,0)=x^5$, $u_t(x,0)=10x^4$, $u(0,t)=32t^5$, $u(1,t)=(1+2t)^5$ (exacta $(x+2t)^5$);
+
+(c) $u(x,0)=\sinh x$, $u_t(x,0)=0$, $u(0,t)=0$, $u(1,t)=\frac12(e-e^{-1})\cosh2t$ (exacta $\sinh x\cosh2t$),
+
+escriba un programa que haga una tabla de la aproximación y del error en $(x,t)=(1/4,\,3/4)$ para $h=2^{-p}$, $p=4,\dots,8$. Use $k=h/(2c)$ (número CFL igual a $\frac12$) y calcule el cociente entre errores sucesivos. ¿Qué orden de convergencia se observa?
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., problemas de computadora 3 y 4 de la sección 8.2, p. 398 (ejercicio 2, p. 397). El libro pide $h=ck$ (CFL igual a 1); aquí se usa CFL $=\frac12$, porque con CFL $=1$ el error depende casi solo del primer paso.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-convergencia.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-convergencia-salida.txt}
+Los cocientes se acercan a 4: al dividir $h$ (y $k$) entre 2 el error baja a la cuarta parte, como corresponde a un método $O(h^2)+O(k^2)$. En el problema (b), la solución es un polinomio de grado 5 y sus derivadas cuartas son grandes, por eso los errores absolutos son mayores. En el enunciado del libro, la condición del problema (b) aparece como $u(1,t)=(1+2t)^5$ seguida de una letra «f» sobrante.
+\end{solution}
+}
+% 17. Sauer ejemplo 8.6 (condición CFL)
+\newcommand{\hiQ}{%
+Escriba un programa que resuelva $u_{tt}=c^2u_{xx}$ en $0\le x\le1$, $0\le t\le1$, con $u(x,0)=\sin\pi x$, $u_t(x,0)=0$ y extremos fijos en cero, y que reporte $\max_i|w_{i,j}|$ en varios pasos, para
+
+a) $c=2$, $h=0.05$, $k=0.025$; \quad b) $c=2$, $h=0.05$, $k=0.032$; \quad c) $c=6$, $h=0.05$, $k=0.008$.
+
+Calcule el número CFL de cada caso y relacione los resultados con la estabilidad. Para guardar memoria, use solo tres vectores (los niveles $j-1$, $j$ y $j+1$).
+\Fuente{Sauer, \emph{Análisis numérico}, 2.ª ed., ejemplo 8.6 y figuras 8.10 y 8.11, pp. 395--397.}
+\begin{solution}
+\VerbatimInput[fontsize=\small,frame=single]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-cfl.py}\VerbatimInput[fontsize=\small,frame=lines,label=Salida]{\RaizBanco bancos/U7-hiperbolicas/codigo/U7-onda-cfl-salida.txt}
+Con CFL $=1$ y $0.96$ (casos a y c) el máximo se mantiene acotado por 1, como la solución exacta $\sin\pi x\cos c\pi t$. Con CFL $=1.28$ (caso b) el método es inestable: los errores de redondeo del modo más oscilante se multiplican en cada paso por un factor de hasta 4.32 (ejercicio sobre el análisis de von Neumann) y en $t\approx1$ el máximo llega a 936, cuando la solución exacta no pasa de 1; es la figura 8.10(b) de Sauer. En el caso c), con $c=6$, la onda oscila tres veces por unidad de tiempo (figura 8.11) y el paso tuvo que reducirse en proporción a $c$ para cumplir $ck\le h$.
+\end{solution}
+}
+% 18. Burden 12.3 ej. 7a
+\newcommand{\hiR}{%
+La presión del aire $p(x,t)$ en un tubo de órgano cumple la ecuación de onda
+\[
+\frac{\partial^2p}{\partial x^2}=\frac1{c^2}\frac{\partial^2p}{\partial t^2},\qquad 0<x<l,\ t>0,
+\]
+donde $l$ es la longitud del tubo y $c$ una constante física. Si el tubo está abierto en ambos extremos, $p(0,t)=p_0$ y $p(l,t)=p_0$. Con $c=1$, $l=1$, $p_0=0.9$ y condiciones iniciales $p(x,0)=p_0\cos2\pi x$, $\dfrac{\partial p}{\partial t}(x,0)=0$:
+
+a) Explique cómo modificar el algoritmo explícito para fronteras distintas de cero.
+
+b) Aproxime $p(0.5,\,0.5)$ y $p(0.5,\,1)$ con $h=k=0.1$.
+
+c) Interprete el resultado.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 7a del conjunto 12.3, p. 745 (respuesta en p. 859).}
+\begin{solution}
+a) En cada nivel de tiempo se fijan $w_{0,j}=p_0$ y $w_{m,j}=p_0$; las fórmulas de los nodos interiores no cambian, porque ya usan $w_{0,j}$ y $w_{m,j}$ como vecinos.
+
+b) $\lambda=ck/h=1$, así que $w_{i,1}=\frac12(f_{i+1}+f_{i-1})$ y $w_{i,j+1}=w_{i+1,j}+w_{i-1,j}-w_{i,j-1}$. Valores en $x=0.5$:
+\[\begin{array}{rr}
+t & w(0.5,t)\\ \hline
+0 & -0.9\\
+0.1 & -0.7281\\
+0.2 & -0.2781\\
+0.3 & 0.2781\\
+0.4 & 0.7281\\
+0.5 & 0.9\\
+0.6 & 1.0719\\
+0.7 & 1.5219\\
+0.8 & 2.0781\\
+0.9 & 2.5281\\
+1 & 2.7\\
+\end{array}\]
+$p(0.5,\,0.5)\approx0.9$ y $p(0.5,\,1)\approx2.7$, como en el libro.
+
+c) El dato inicial no es compatible con un estado de equilibrio: en el centro del tubo la presión empieza en $-0.9$ (pues $\cos\pi=-1$) y en los extremos se mantiene en $p_0=0.9$. La perturbación $p-p_0$ viaja y se refleja en los extremos abiertos; en $t=1$ la onda reflejada llega al centro y la presión alcanza $2.7=3p_0$. Con $\lambda=1$ estos valores son exactos en los nodos.
+\end{solution}
+}
+% 19. Burden 12.3 ej. 7b
+\newcommand{\hiS}{%
+Para el tubo de órgano del problema anterior ($p_{xx}=p_{tt}/c^2$, $c=1$, $l=1$, $p_0=0.9$, $p(x,0)=p_0\cos2\pi x$, $p_t(x,0)=0$), suponga ahora que el tubo está cerrado en $x=l$:
+\[
+p(0,t)=p_0,\qquad \frac{\partial p}{\partial x}(l,t)=0 .
+\]
+a) Modifique el método explícito para la condición en $x=l$ usando un nodo imaginario $w_{m+1,j}$.
+
+b) Aproxime $p(0.5,\,0.5)$ y $p(0.5,\,1)$ con $h=k=0.1$.
+
+c) El libro da $p(0.5,\,0.5)\approx0.9$ y $p(0.5,\,1)\approx0.9187927$. Compare con su resultado y con una malla mucho más fina ($h=k=0.001$).
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 7b del conjunto 12.3, p. 745 (respuesta en p. 859).}
+\begin{solution}
+a) La diferencia centrada $\frac{w_{m+1,j}-w_{m-1,j}}{2h}=0$ da $w_{m+1,j}=w_{m-1,j}$. El nodo $x=l$ pasa a ser incógnita:
+\[
+w_{m,j+1}=2(1-\lambda^2)w_{m,j}+2\lambda^2w_{m-1,j}-w_{m,j-1},\qquad w_{m,1}=(1-\lambda^2)f(l)+\lambda^2f(x_{m-1})+kg(l).
+\]
+b) Con $\lambda=1$: $p(0.5,\,0.5)\approx0.9$ y $p(0.5,\,1)\approx0.9$.
+
+c) El primer valor coincide con el libro; el segundo no: obtenemos 0.9 y no 0.9187927. Con la malla fina ($h=k=0.001$) el resultado es 0.9, lo que confirma 0.9. No fue posible reproducir la cifra del libro con las variantes razonables de la condición de frontera (nodo imaginario o $w_{m,j}=w_{m-1,j}$); conviene tomarla con reserva. Físicamente, en el extremo cerrado la onda se refleja sin cambiar de signo, a diferencia del extremo abierto, y por eso en $t=1$ el centro vuelve a $p_0$ en lugar de llegar a $3p_0$.
+\end{solution}
+}
+% 20. Burden 12.3 ej. 8 (voltaje)
+\newcommand{\hiT}{%
+En una línea de transmisión sin pérdidas de longitud $l$, el voltaje cumple
+\[
+\frac{\partial^2V}{\partial x^2}=LC\,\frac{\partial^2V}{\partial t^2},\qquad 0<x<l,\ t>0,
+\]
+donde $L$ es la inductancia y $C$ la capacitancia por unidad de longitud. La línea mide 200 ft, $C=0.1$ F/ft, $L=0.3$ H/ft, y
+\[
+V(0,t)=V(200,t)=0,\qquad V(x,0)=110\sin\frac{\pi x}{200},\qquad \frac{\partial V}{\partial t}(x,0)=0 .
+\]
+a) Escriba la ecuación en la forma $V_{tt}=\alpha^2V_{xx}$ y calcule $\lambda$ para $h=10$ y $k=0.1$.
+
+b) Aproxime el voltaje en $t=0.2$ y $t=0.5$ y compárelo con la solución exacta
+\[
+V=110\sin\frac{\pi x}{200}\cos\frac{\pi\alpha t}{200}.
+\]
+
+c) ¿Cuál es el periodo de oscilación del voltaje? ¿Es razonable el intervalo de tiempo pedido?
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 8 del conjunto 12.3, pp. 745--746.}
+\begin{solution}
+a) $\alpha^2=1/(LC)=1/0.03=33.3333$, $\alpha=5.7735$ ft/s, y $\lambda=\alpha k/h=0.05774\le1$: estable.
+
+b) Voltaje (V) en algunos puntos:
+\[\begin{array}{rrrr}
+x\ (\text{ft}) & V(x,0.2) & V(x,0.5) & \text{exacta},\ t=0.5\\ \hline
+50 & 77.769 & 77.702 & 77.7018\\
+100 & 109.9819 & 109.8872 & 109.8869\\
+150 & 77.769 & 77.702 & 77.7018\\
+\end{array}\]
+El error máximo es 0.00023~V: con $\lambda$ tan pequeño, el error de truncamiento en el tiempo es despreciable y queda el error espacial $O(h^2)$.
+
+c) El periodo es $T=2\pi\big/\left(\frac{\pi\alpha}{200}\right)=\frac{400}{\alpha}=69.3$ s. En 0.5 s el voltaje apenas cambia (en el centro baja de 110 a 109.89~V): para ver una oscilación completa habría que simular unos 70 s, y con $\lambda=0.058$ podría usarse un paso unas 17 veces mayor sin perder la estabilidad.
+\end{solution}
+}
+% 21. Burden 12.3 ej. 8 (corriente)
+\newcommand{\hiU}{%
+En la misma línea de transmisión ($l=200$ ft, $LC=0.03$), la corriente cumple $i_{xx}=LC\,i_{tt}$ con
+\[
+i(0,t)=i(200,t)=0,\qquad i(x,0)=5.5\cos\frac{\pi x}{200},\qquad \frac{\partial i}{\partial t}(x,0)=0 .
+\]
+a) Verifique si las condiciones iniciales y de frontera son compatibles en $x=0$ y $x=200$. ¿Qué consecuencia tiene?
+
+b) Aproxime la corriente en $t=0.2$ y $t=0.5$ con $h=10$ y $k=0.1$, y describa lo que ocurre cerca de los extremos.
+
+c) Si la línea está en cortocircuito en ambos extremos ($V=0$), ¿qué condición de frontera debe cumplir la corriente? Use las ecuaciones de la línea, $\dfrac{\partial V}{\partial x}=-L\dfrac{\partial i}{\partial t}$ y $\dfrac{\partial i}{\partial x}=-C\dfrac{\partial V}{\partial t}$, y resuelva con esa condición.
+\Fuente{Burden y Faires, \emph{Numerical Analysis}, 9.ª ed., ejercicio 8 del conjunto 12.3, pp. 745--746.}
+\begin{solution}
+a) En $x=0$, $i(0,0)=5.5$, pero la condición de frontera exige $i(0,t)=0$; en $x=200$, $i(200,0)=-5.5$ frente a 0. Los datos son incompatibles: la solución exacta es discontinua en las esquinas $(0,0)$ y $(200,0)$, y desde ellas salen saltos de corriente que viajan hacia el interior con velocidad $\alpha=5.774$ ft/s. (La serie de Fourier en senos de $\cos(\pi x/200)$ converge lentamente, como la de una función con saltos.)
+
+b) Corriente (A) en los nodos más cercanos a los extremos y en el centro:
+\[\begin{array}{rrr}
+x\ (\text{ft}) & i(x,0.2) & i(x,0.5)\\ \hline
+10 & 5.3948 & 5.2006\\
+20 & 5.2299 & 5.2239\\
+100 & 0 & 0\\
+180 & -5.2299 & -5.2239\\
+190 & -5.3948 & -5.2006\\
+\end{array}\]
+En el centro la corriente es nula desde el inicio ($\cos\frac\pi2=0$) y sigue así. En los nodos junto a los extremos el método ya mueve la corriente, aunque en 0.5 s el frente real solo recorre $\alpha t\approx2.9$ ft, menos de un paso de malla: el esquema reparte el salto en varios nodos y la solución cerca de los extremos es poco confiable.
+
+c) Si $V(0,t)=0$ para todo $t$, entonces $\partial V/\partial t=0$ en $x=0$ y, por la segunda ecuación, $\partial i/\partial x=0$ en $x=0$; igual en $x=200$. La condición correcta para la corriente es de derivada nula, y la corriente inicial $5.5\cos\frac{\pi x}{200}$ sí la cumple. Con nodos imaginarios en los dos extremos ($w_{-1,j}=w_{1,j}$, $w_{m+1,j}=w_{m-1,j}$) y $h=10$, $k=0.1$, la corriente en $t=0.5$ es $i(0,\,0.5)=5.4944$ y $i(10,\,0.5)=5.4267$, frente a la solución exacta $5.5\cos\frac{\pi x}{200}\cos\frac{\pi\alpha t}{200}$, que da 5.4943 y 5.4267. Con datos compatibles el método funciona bien; el enunciado del libro, con $i=0$ en los extremos, describe una línea en circuito abierto, que no es compatible con el voltaje dado.
+\end{solution}
+}

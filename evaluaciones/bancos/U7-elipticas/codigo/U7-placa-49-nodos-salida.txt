@@ -1,0 +1,17 @@
+Problema 29.4: Liebmann en 15 iteraciones
+Diferencia máxima con la solución directa: 0.063
+Solución directa en los puntos x, y = 10, 20, 30 cm:
+ 78.882   76.586   69.829
+ 63.402   56.250   52.407
+ 42.671   32.605   33.618
+Con 9 nodos (malla de 10 cm):
+ 78.571   76.116   69.643
+ 63.170   56.250   52.455
+ 42.857   33.259   33.929
+
+Problema 29.5 (borde inferior aislado), x = 10, 20, 30 cm;
+filas y = 30, 20, 10 y 0 cm:
+ 83.502   82.929   74.289
+ 75.872   72.733   64.128
+ 72.614   68.042   60.292
+ 71.707   66.724   59.283
