@@ -27,3 +27,10 @@ En Overleaf: Main document = `proyecto-integrador/guia-proyecto.tex`, Compiler =
 separadas por comas), `datosextra`, `validacion`, `cupos` (por defecto 2) y las marcas `ia`, `gemelo`,
 `exigente`. Las marcas agregan solas los recuadros de la sección 3 y los descriptores de las rúbricas.
 La tabla de fuentes de datos solo muestra las fuentes que usan las opciones. Use `\,\%` para el signo %.
+
+## Rúbricas
+Formato de rúbrica del docente: cinco niveles (Excelente, Satisfactorio, Aceptable, Insuficiente, Deficiente),
+50 puntos por rúbrica y nota = puntos / 10. Cada criterio de w puntos vale w, 0,8w, 0,6w y 0,4w; el nivel
+Deficiente (no presenta) vale w/5 en USTA (nota mínima 1,0) y 0 en Unillanos (nota mínima 0,0).
+`secciones/rubricas.tex` se **genera** con `python3 proyecto-integrador/rubricas_data.py proyecto-integrador/secciones/rubricas.tex`
+(el mismo archivo alimenta las guías .docx); el formato de la tabla está en `secciones/rubricas-formato.tex`.
