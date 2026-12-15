@@ -1,0 +1,125 @@
+% ==================================================================
+%  estilo-proyecto.tex · preámbulo de la guía del proyecto integrador
+%  Orden: macros de opciones -> programa (fija \universidad) -> config.tex
+%  -> estilos/institucion-<U>.tex -> escalas/escala-<U>.tex -> opciones.
+% ==================================================================
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{pgfkeys}
+\usepackage[letterpaper,margin=2.2cm,headheight=30pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.4em}
+
+\makeatletter
+% ---------------- Programa: datos fijos (universidad, nombre, formato) ----
+\input{proyecto-integrador/programas/\programa/programa}
+\input{config}            % \providecommand: no cambia lo que fijó el programa
+\input{estilos/institucion-\universidad}
+\input{proyecto-integrador/escalas/escala-\universidad}
+\hypersetup{colorlinks=true, linkcolor=ColorPrimario, urlcolor=ColorPrimario}
+
+% ---------------- Fuentes de datos abiertos (registro común) --------------
+\newcommand{\fuenteDatos}[4]{% clave, nombre, enlace, descripción
+  \csdef{fd@nombre@#1}{#2}\csdef{fd@url@#1}{#3}\csdef{fd@desc@#1}{#4}}
+\input{proyecto-integrador/fuentes-datos}
+\def\fd@usadas{}
+\newcommand{\appFuente}[1]{\xappto\filasFuentes{\noexpand\filaFuente{#1}}}
+\newcommand{\registrarFuente}[1]{%
+  \ifcsdef{fd@nombre@#1}{}{\PackageError{proyecto}{Fuente de datos desconocida: #1}{Defínala en fuentes-datos.tex}}%
+  \xifinlist{#1}{\fd@usadas}{}{\listxadd{\fd@usadas}{#1}}}
+
+% ---------------- Opciones de proyecto -----------------------------------
+%  \opcion{titulo=..., pregunta=..., problema=..., producto=..., alcance=...,
+%          metodos={\metodo{..}{..} ...}, propio=..., planteamientos={\planteamiento{A}{..} ...},
+%          datos={clave1,clave2}, datosextra=..., validacion=..., ia, gemelo, exigente}
+\newcounter{numopciones}
+\newbool{hayIA}\newbool{hayGemelo}\newbool{hayExigente}
+\pgfkeys{/op/.is family, /op,
+  titulo/.store in=\op@titulo, pregunta/.store in=\op@pregunta,
+  problema/.store in=\op@problema, producto/.store in=\op@producto,
+  alcance/.store in=\op@alcance, metodos/.store in=\op@metodos,
+  propio/.store in=\op@propio, planteamientos/.store in=\op@plant,
+  datos/.store in=\op@datos, datosextra/.store in=\op@datosextra,
+  validacion/.store in=\op@validacion, cupos/.store in=\op@cupos,
+  ia/.code={\global\booltrue{hayIA}}, gemelo/.code={\global\booltrue{hayGemelo}},
+  exigente/.code={\global\booltrue{hayExigente}},
+}
+\newcommand{\op@reset}{\def\op@titulo{}\def\op@pregunta{}\def\op@problema{}\def\op@producto{}%
+  \def\op@alcance{}\def\op@metodos{}\def\op@propio{}\def\op@plant{}\def\op@datos{}%
+  \def\op@datosextra{}\def\op@validacion{}\def\op@cupos{2}}
+\newcommand{\opcion}[1]{%
+  \stepcounter{numopciones}%
+  \csgdef{op@raw@\thenumopciones}{#1}%
+  \begingroup\op@reset\pgfkeys{/op,#1}%
+    \global\cslet{op@tit@\thenumopciones}\op@titulo
+    \global\cslet{op@cup@\thenumopciones}\op@cupos
+    \expandafter\forcsvlist\expandafter\registrarFuente\expandafter{\op@datos}%
+  \endgroup}
+\newcommand{\metodo}[2]{\item \textbf{#1:} #2}
+\newcommand{\planteamiento}[2]{\item \textbf{Planteamiento #1:} #2}
+\newcommand{\campo}[2]{\ifdefempty{#2}{}{\par\textbf{#1:} #2\par}}
+\newcommand{\itemFuente}[1]{\item \textbf{\csuse{fd@nombre@#1}:} \csuse{fd@desc@#1} \url{\csuse{fd@url@#1}}}
+\newcommand{\imprimirOpcion}[1]{%
+  \begingroup\op@reset
+  \letcs\op@tmp{op@raw@#1}\edef\x{\noexpand\pgfkeys{/op,\expandonce\op@tmp}}\x
+  \subsection*{Opción #1. \op@titulo}\addcontentsline{toc}{subsection}{Opción #1. \op@titulo}
+  \campo{Pregunta orientadora}{\op@pregunta}
+  \campo{Problema o necesidad}{\op@problema}
+  \campo{Producto esperado}{\op@producto}
+  \campo{Alcance mínimo}{\op@alcance}
+  \textbf{Métodos numéricos involucrados:}
+  \begin{itemize}\op@metodos\end{itemize}
+  \campo{Implementación propia exigida}{\op@propio}
+  \textbf{Planteamientos posibles (uno por grupo):}
+  \begin{itemize}\op@plant\end{itemize}
+  \ifboolexpr{test{\ifdefempty{\op@datos}} and test{\ifdefempty{\op@datosextra}}}{}{%
+    \textbf{Datos sugeridos de respaldo:}
+    \begin{itemize}\expandafter\forcsvlist\expandafter\itemFuente\expandafter{\op@datos}%
+      \ifdefempty{\op@datosextra}{}{\item \textbf{Otras fuentes:} \op@datosextra}\end{itemize}}
+  \campo{Validación mínima}{\op@validacion}
+  \endgroup}
+\newcounter{iop}
+\newcommand{\paraCadaOpcion}[1]{\setcounter{iop}{0}%
+  \whileboolexpr{test{\ifnumless{\value{iop}}{\value{numopciones}}}}{\stepcounter{iop}#1}}
+
+\input{proyecto-integrador/programas/\programa/opciones}
+
+% Filas de tablas armadas antes de la tabla (los bucles no pueden cruzar celdas)
+\newcommand{\filaResumen}[1]{#1 & \csuse{op@tit@#1} & \csuse{op@cup@#1} grupos \\}
+\def\filasResumen{}
+\paraCadaOpcion{\xappto\filasResumen{\noexpand\filaResumen{\theiop}}}
+\newcommand{\filaFuente}[1]{\csuse{fd@nombre@#1} & \csuse{fd@desc@#1} & \url{\csuse{fd@url@#1}} \\}
+\def\filasFuentes{}
+\forlistloop{\appFuente}{\fd@usadas}
+\newcommand{\hayFuentes}[1]{\ifdefempty{\fd@usadas}{}{#1}}
+
+% ---------------- Apariencia ----------------------------------------------
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{2}
+\titleformat{\section}{\Large\bfseries\color{ColorPrimario}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{ColorPrimario}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ColorPrimario!80!black}}{}{0em}{}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\encab}{\rowcolor{ColorPrimario!15}}
+\newtcolorbox{recuadro}[2][yellow!8!white]{colback=#1, colframe=ColorPrimario!70!black,
+  fonttitle=\bfseries, title={#2}, breakable}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\includegraphics[height=22pt]{\logoPequeno}}
+\fancyhead[R]{\small Métodos Numéricos $\cdot$ \nombrePrograma\ $\cdot$ Proyecto integrador}
+\fancyfoot[C]{\small\siglaUniversidad\ $\cdot$ \nombrePrograma\ $\cdot$ Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\linea}{\rule{4cm}{0.4pt}}
+\makeatother
