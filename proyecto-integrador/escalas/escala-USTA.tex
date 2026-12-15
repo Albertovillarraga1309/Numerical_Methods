@@ -1,11 +1,9 @@
 % Escala de las rúbricas del proyecto integrador · USTA
-% Decidido por el docente (2026-12-15): cada criterio se califica de 1,0 a 5,0.
+% Decidido por el docente (2026-12-15): nota de 1,0 a 5,0. Rúbricas de 50 puntos,
+% nota = puntos/10; el nivel Deficiente (no presenta) vale la quinta parte del criterio,
+% de modo que la rúbrica en Deficiente suma 10 puntos = 1,0.
 \newcommand{\escalaTexto}{de 1,0 a 5,0}
 \newcommand{\notaSinEvidencia}{1,0}
-\newcommand{\nivelAlto}{5,0}\newcommand{\nivelMedio}{3,5}\newcommand{\nivelBajo}{2,0}
-\newcommand{\reglaNota}{la nota del entregable es el puntaje calculado. Como ningún criterio
-  baja de 1,0, la nota queda entre 1,0 y 5,0. Si el grupo no entrega, la nota es 1,0.}
-\newcommand{\ejemplosNota}{%
-  Todos los criterios en 1,0 (sin evidencia) & 1,0 \\
-  Puntaje calculado 3,7 & 3,7 \\
-  Sin entrega & 1,0 \\}
+\newcommand{\ptsDef}[1]{\the\numexpr#1/5\relax}
+\newcommand{\totalDef}{10}
+\newcommand{\pctDef}{20\,\%}

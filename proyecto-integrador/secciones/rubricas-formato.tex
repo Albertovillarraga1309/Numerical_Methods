@@ -1,0 +1,17 @@
+% Formato de las rúbricas (página horizontal, 5 niveles con puntos)
+\newcommand{\pts}[1]{\par\hfill\textbf{#1 pts}}
+\newenvironment{rubrica}[2]{% #1 título, #2 nivel (1 sección, 2 subsección)
+  \clearpage\begin{landscape}
+  \ifnum#2=1 \section{#1}\else\subsection{#1}\fi
+  \small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\def\totalW{0}%
+  \begin{longtable}{L{3.3cm}L{4.4cm}L{4.4cm}L{4.4cm}L{4.4cm}L{2.2cm}}
+  \toprule\encab \textbf{Criterio} & \textbf{Excelente} & \textbf{Satisfactorio} & \textbf{Aceptable} &
+     \textbf{Insuficiente} & \textbf{Deficiente} \\\midrule\endhead}
+ {\encab \textbf{Total} & \textbf{50 pts} & \textbf{40 pts} & \textbf{30 pts} & \textbf{20 pts} & \textbf{\totalDef\ pts} \\\bottomrule
+  \end{longtable}\normalsize
+  Nota = total de puntos / 10.
+  \end{landscape}}
+\newcommand{\crit}[6]{% nombre, puntos máximos w, Excelente, Satisfactorio, Aceptable, Insuficiente
+  \textbf{#1}\par{\footnotesize (#2 pts)} & #3\pts{#2} & #4\pts{\the\numexpr#2*4/5\relax} &
+  #5\pts{\the\numexpr#2*3/5\relax} & #6\pts{\the\numexpr#2*2/5\relax} &
+  No presenta la actividad.\pts{\ptsDef{#2}} \\\midrule}
