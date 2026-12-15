@@ -33,6 +33,24 @@ Plantilla única para Electrónica (Unillanos), Sistemas y Mecatrónica (USTA); 
 ./compilar-proyecto.sh   # -> pdf/proyecto-integrador/
 ```
 
+## Publicación automática para Moodle (GitHub Pages)
+Cada vez que llegan cambios a `main` (por ejemplo, con **Menu → GitHub → Push Overleaf changes to GitHub**
+en Overleaf), GitHub Actions compila todo con `compilar-sitio.sh` y publica los PDF en enlaces fijos:
+```
+https://albertovillarraga1309.github.io/Numerical_Methods/                       ← índice con todos los enlaces
+https://albertovillarraga1309.github.io/Numerical_Methods/unidad2/diapositivas-USTA.pdf
+https://albertovillarraga1309.github.io/Numerical_Methods/unidad2/guia-UNILLANOS.pdf
+https://albertovillarraga1309.github.io/Numerical_Methods/curso-completo-USTA.pdf
+https://albertovillarraga1309.github.io/Numerical_Methods/proyecto-integrador/guia-proyecto-sistemas.pdf
+```
+En Moodle se agrega cada enlace **una sola vez** como recurso *URL*; después siempre muestra la última versión.
+- Overleaf no sincroniza solo: el clic de *Push* es el único paso manual.
+- Tarda unos 15–25 min en compilar y publicar (pestaña **Actions** del repositorio).
+- **Copia fija de un semestre:** Actions → *Publicar PDF* → *Run workflow* → escribir el semestre (p. ej. `2027-1`).
+  Queda un Release `material-2027-1` con todos los PDF de ese momento.
+- Las evaluaciones (`evaluaciones/`: talleres, parciales, solucionarios) **no** se publican en la página.
+- Activación (una sola vez): Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
 ## Estructura
 ```
 config.tex          ← interruptor: universidad y unidades

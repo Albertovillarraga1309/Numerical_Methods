@@ -1,5 +1,7 @@
 build/
 pdf/
+sitio/
+release/
 *.aux
 *.log
 *.nav
