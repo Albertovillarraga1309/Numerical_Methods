@@ -1,0 +1,91 @@
+% ==================================================================
+%  Opciones de proyecto · Ingeniería Mecatrónica · USTA
+%  ÚNICO ARCHIVO QUE SE CAMBIA CADA SEMESTRE.
+%  Una \opcion{...} por proyecto (normalmente 4). Campos: titulo, pregunta,
+%  problema, producto, alcance, metodos, propio, planteamientos, datos (claves de
+%  fuentes-datos.tex), datosextra, validacion, cupos (por defecto 2) y las marcas
+%  ia, gemelo, exigente, que agregan los recuadros y criterios correspondientes.
+% ==================================================================
+
+\opcion{
+  titulo = {Brazo robótico plano con cinemática inversa},
+  pregunta = {¿Cómo calcular los ángulos que llevan un brazo de dos eslabones a una posición y le permiten seguir una trayectoria?},
+  problema = {La cinemática inversa de un brazo es un sistema de ecuaciones no lineales. Puede tener varias soluciones o ninguna, y cerca de las singularidades los métodos iterativos fallan.},
+  producto = {Simulación 2D del brazo de dos eslabones con animación o gráficas, trayectoria interpolada y análisis de convergencia. Prototipo físico opcional.},
+  alcance = {Simulación de un brazo de dos eslabones en el plano.},
+  metodos = {
+    \metodo{Sistemas no lineales (U2-U3)}{Newton-Raphson multivariable con el jacobiano; comparación de condiciones iniciales.}
+    \metodo{Interpolación (U4)}{Trayectoria suave entre puntos (polinomios o trazadores cúbicos).}
+    \metodo{Errores (U1)}{Residuo, error de posición e iteraciones.}
+  },
+  propio = {Newton-Raphson multivariable programado por el grupo; después se compara con scipy.optimize.fsolve.},
+  planteamientos = {
+    \planteamiento{A}{Newton-Raphson con distintas condiciones iniciales y regiones de convergencia.}
+    \planteamiento{B}{Otro método iterativo justificado (p.\,ej. punto fijo o descenso de gradiente) o comparación de configuraciones codo arriba/abajo.}
+  },
+  datosextra = {No requiere datos externos: los datos son las longitudes de los eslabones y los puntos objetivo.},
+  validacion = {Comprobar cada solución con la cinemática directa; reportar residuo, error de posición, iteraciones y los casos fuera del alcance o cercanos a singularidades.},
+}
+
+\opcion{
+  titulo = {Modelo numérico de un motor DC (hacia un gemelo digital)},
+  pregunta = {¿Qué tan bien predice un modelo de ecuaciones diferenciales la velocidad de un motor DC y cómo se estiman sus parámetros a partir de datos?},
+  problema = {Para controlar un motor se necesita un modelo de su respuesta. Sus parámetros (resistencia, inductancia, constantes, fricción) no siempre se conocen y deben estimarse.},
+  producto = {Simulador de la respuesta del motor (corriente y velocidad), estimación de parámetros por mínimos cuadrados y comparación con datos medidos o con la hoja de datos.},
+  alcance = {Motor DC de imanes permanentes con parámetros de hoja de datos. La medición con encoder es opcional.},
+  metodos = {
+    \metodo{Ecuaciones diferenciales (U6)}{Modelo eléctrico-mecánico de 2.º orden resuelto con Euler y Runge-Kutta 4 programados por el grupo.}
+    \metodo{Regresión (U4)}{Estimación de parámetros a partir de la respuesta al escalón.}
+    \metodo{Errores (U1)}{Error frente a la solución analítica y frente a los datos.}
+  },
+  propio = {Euler y Runge-Kutta 4 programados por el grupo; después se compara con scipy.integrate.solve\_ivp.},
+  planteamientos = {
+    \planteamiento{A}{Efecto del paso de integración y estabilidad.}
+    \planteamiento{B}{Estimación de parámetros a partir de una respuesta medida o simulada con ruido.}
+  },
+  datosextra = {Hoja de datos de un motor comercial; mediciones propias con encoder si hay hardware disponible; si no, datos sintéticos con ruido generados a partir del modelo.},
+  validacion = {Comparar con la solución analítica de primer orden y con los datos; reportar el error en función del paso.},
+  gemelo,
+}
+
+\opcion{
+  titulo = {Control predictivo de velocidad de un motor (en simulación)},
+  pregunta = {¿Cómo calcular en cada instante el voltaje que lleva un motor a la velocidad deseada respetando los límites de voltaje, y cómo se compara con un controlador PI?},
+  problema = {El control predictivo elige la entrada resolviendo un problema de optimización con restricciones en cada paso. Es una aplicación directa de la simulación y la optimización numérica.},
+  producto = {Simulación reproducible de un controlador predictivo simplificado y de un PI sobre el mismo modelo, con curvas de velocidad y de voltaje y métricas de desempeño.},
+  alcance = {Solo simulación con un modelo de primer orden y horizonte corto (3 a 10 pasos). No se exige hardware.},
+  metodos = {
+    \metodo{Ecuaciones diferenciales (U6)}{Modelo discreto de primer orden del motor (integración con Euler o RK4).}
+    \metodo{Optimización (U2)}{Minimización del costo en un horizonte corto con restricciones (búsqueda en una rejilla de voltajes o gradiente proyectado).}
+    \metodo{Sistemas lineales (U3)}{Predicción en forma matricial en el horizonte.}
+  },
+  propio = {Simulador del motor y optimizador del horizonte programados por el grupo; las librerías de control (python-control, scipy.optimize) solo como comparación.},
+  planteamientos = {
+    \planteamiento{A}{Distintas restricciones de voltaje.}
+    \planteamiento{B}{Distintos horizontes de predicción y pesos del costo.}
+  },
+  datosextra = {Parámetros de un motor comercial (hoja de datos) o del modelo de la opción 2.},
+  validacion = {Comparar con un PI bajo las mismas condiciones: sobreimpulso, tiempo de establecimiento, error en estado estable y cumplimiento de restricciones.},
+  exigente,
+}
+
+\opcion{
+  titulo = {Robot móvil para seguimiento de trayectoria (en simulación 2D)},
+  pregunta = {¿Cómo lograr que un robot móvil siga una trayectoria planeada en el plano, con un obstáculo sencillo, y cuánto error de seguimiento comete?},
+  problema = {Un robot móvil debe planear una ruta suave y luego seguirla con velocidades limitadas. La simulación permite estudiar el problema sin depender de hardware.},
+  producto = {Simulación 2D de un robot diferencial (modelo cinemático tipo uniciclo), trayectoria interpolada, ley de seguimiento y gráficas del error de seguimiento.},
+  alcance = {Solo simulación 2D con modelo cinemático y obstáculos circulares fijos. El prototipo físico es una ampliación opcional.},
+  metodos = {
+    \metodo{Ecuaciones diferenciales (U6)}{Integración del modelo cinemático $x'=v\cos\theta$, $y'=v\sin\theta$, $\theta'=\omega$ con Euler y RK4.}
+    \metodo{Interpolación (U4)}{Trayectoria suave por puntos de paso con trazadores cúbicos.}
+    \metodo{Optimización (U2)}{Ajuste de ganancias o de la ruta que evita un obstáculo circular.}
+  },
+  propio = {Integrador RK4 y trazadores cúbicos programados por el grupo; después se comparan con scipy.},
+  planteamientos = {
+    \planteamiento{A}{Seguimiento de una ruta cerrada.}
+    \planteamiento{B}{Ruta con un obstáculo y comparación de rutas.}
+  },
+  datosextra = {No requiere datos externos: los puntos de paso y obstáculos los define el grupo.},
+  validacion = {Reportar el error de seguimiento (máximo y RMS), el cumplimiento de los límites de velocidad y el efecto del paso de integración.},
+  exigente,
+}

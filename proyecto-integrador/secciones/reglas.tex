@@ -1,0 +1,41 @@
+\section{Reglas técnicas comunes a todas las opciones}
+\begin{itemize}
+  \item \textbf{Implementación propia del método numérico.} El método central del proyecto se programa en Python
+        por el grupo, sin usar la función de librería que lo resuelve directamente. Después, ese resultado se compara
+        con una librería de referencia (NumPy, SciPy, scikit-learn, PyTorch u otra). Usar solo la librería no cumple
+        el requisito: el criterio «Implementación propia» de las rúbricas tendrá como máximo \nivelBajo.
+  \item \textbf{Datos con respaldo.} Se aceptan mediciones propias, datos abiertos o datos simulados. Toda opción que
+        use datos debe tener desde el entregable 1 una fuente de respaldo (sección~\ref{sec:opciones}) para no detener
+        el proyecto si las mediciones propias fallan. Se documenta siempre la procedencia, la licencia y el preprocesamiento.
+  \item \textbf{Hardware opcional.} La construcción física es una ampliación. El alcance mínimo de todas las opciones se
+        cumple con simulación o con datos, y el docente aprueba cualquier alcance con hardware en el entregable 1.
+  \item \textbf{Reproducibilidad.} El código se entrega con instrucciones de ejecución, versiones de las librerías y datos
+        de ejemplo, de modo que el docente pueda ejecutarlo y obtener las mismas gráficas.
+  \item \textbf{Entrega.} Todo entregable se sube al aula Moodle del curso en PDF (documento) y en un archivo .zip o
+        enlace a un repositorio (código y datos).
+\end{itemize}
+
+\ifbool{hayIA}{%
+\begin{recuadro}[ColorPrimario!6!white]{Proyectos con inteligencia artificial o reconocimiento de patrones}
+En estas opciones el riesgo es reducir el proyecto a «entrenar un modelo con una librería». Por eso se exige:
+(1) programar con NumPy al menos el cálculo de la pérdida, su gradiente y el descenso de gradiente (o el ajuste por
+mínimos cuadrados, según la opción), (2) verificar el gradiente con diferencias finitas cuando aplique, (3) mostrar la
+curva de pérdida por iteración para varias tasas de aprendizaje y (4) solo después comparar con scikit-learn o PyTorch.
+Además, los datos se separan en entrenamiento, validación y prueba antes de normalizar o seleccionar características,
+y las series de tiempo se dividen por fecha, para evitar fuga de información.
+\end{recuadro}}{}
+
+\ifbool{hayGemelo}{%
+\begin{recuadro}{Simulación no es gemelo digital}
+Un gemelo digital es un modelo que se actualiza con datos medidos del sistema físico real mientras este opera
+(retroalimentación sistema $\to$ modelo). Un modelo que solo se simula, aunque se compare una vez con mediciones, es una
+simulación validada y así debe llamarse en los entregables. El alcance mínimo de esta guía es la simulación validada;
+la actualización del modelo con datos del sistema físico es una ampliación que debe aprobarse en el entregable 1.
+\end{recuadro}}{}
+
+\ifbool{hayExigente}{%
+\begin{recuadro}[green!5!white]{Alcance acotado para las opciones más exigentes}
+Las opciones marcadas como exigentes se desarrollan en simulación 2D con un modelo cinemático o dinámico simple
+(por ejemplo, motor de primer orden o robot diferencial tipo uniciclo). No se exige hardware. Si el grupo dispone de un
+prototipo, puede usarlo como ampliación, sin que reemplace la simulación, el análisis numérico ni la validación.
+\end{recuadro}}{}

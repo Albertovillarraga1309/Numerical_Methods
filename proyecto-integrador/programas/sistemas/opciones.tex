@@ -1,0 +1,92 @@
+% ==================================================================
+%  Opciones de proyecto · Ingeniería de Sistemas · USTA
+%  ÚNICO ARCHIVO QUE SE CAMBIA CADA SEMESTRE.
+%  Una \opcion{...} por proyecto (normalmente 4). Campos: titulo, pregunta,
+%  problema, producto, alcance, metodos, propio, planteamientos, datos (claves de
+%  fuentes-datos.tex), datosextra, validacion, cupos (por defecto 2) y las marcas
+%  ia, gemelo, exigente, que agregan los recuadros y criterios correspondientes.
+% ==================================================================
+
+\opcion{
+  titulo = {Reconocimiento de imágenes con inteligencia artificial},
+  pregunta = {¿Cómo influye la tasa de aprendizaje del descenso de gradiente en la convergencia y en la exactitud de un clasificador de imágenes?},
+  problema = {Las librerías de IA entrenan modelos con una sola línea de código, pero detrás hay un problema de optimización numérica. Entenderlo permite elegir parámetros, detectar divergencia y explicar resultados.},
+  producto = {Clasificador de imágenes de dos o más clases entrenado primero con descenso de gradiente propio y luego con una librería, con curvas de pérdida, matriz de confusión y análisis de la tasa de aprendizaje.},
+  alcance = {Regresión logística o red de una capa oculta, con imágenes reducidas (p.\,ej. $32\times 32$). Las redes profundas solo como comparación final.},
+  metodos = {
+    \metodo{Optimización (U2)}{Descenso de gradiente programado por el grupo para minimizar la entropía cruzada; criterio de parada y tasa de aprendizaje.}
+    \metodo{Álgebra lineal (U3)}{Representación matricial de las imágenes y del modelo; normalización.}
+    \metodo{Derivación numérica (U5)}{Verificación del gradiente analítico con diferencias finitas (gradient check).}
+  },
+  propio = {Descenso de gradiente y gradiente de la pérdida programados en NumPy, verificados con diferencias finitas; después se compara con scikit-learn o PyTorch.},
+  planteamientos = {
+    \planteamiento{A}{Clasificación de residuos con regresión logística.}
+    \planteamiento{B}{Clasificación de componentes electrónicos u otro conjunto propio con otra representación (histogramas de color, bordes) o una red sencilla.}
+  },
+  datos = {trashnet},
+  datosextra = {Fotografías propias tomadas con el celular (mínimo 50 por clase), con autorización si aparecen personas.},
+  validacion = {Particiones de entrenamiento, validación y prueba sin imágenes duplicadas entre ellas; la normalización se calcula solo con el entrenamiento. Comparar varias tasas de aprendizaje y reportar sesgos posibles.},
+  ia,
+}
+
+\opcion{
+  titulo = {Reconocimiento de patrones para detección de anomalías},
+  pregunta = {¿Detecta mejor los comportamientos anormales de una serie de sensores un modelo basado en distancias o regresión que una regla de umbral simple?},
+  problema = {En monitoreo de sistemas (energía, servidores, máquinas) las anomalías son pocas y costosas. Se necesita un criterio cuantitativo, comparado con una regla base, para decidir cuándo alertar.},
+  producto = {Programa que prepara una serie de tiempo, define una regla de referencia, implementa un detector propio y lo evalúa con datos etiquetados de prueba (precisión, exhaustividad, F1).},
+  alcance = {Una serie o un conjunto pequeño de series con anomalías etiquetadas o inyectadas de forma controlada.},
+  metodos = {
+    \metodo{Regresión y mínimos cuadrados (U4)}{Modelo de comportamiento normal; las anomalías son residuos grandes.}
+    \metodo{Álgebra lineal (U3)}{Normalización, distancias (euclidiana, Mahalanobis) y matriz de covarianza.}
+    \metodo{Errores (U1)}{Elección del umbral y análisis de falsos positivos y negativos.}
+  },
+  propio = {Ajuste por mínimos cuadrados (ecuaciones normales) y cálculo de distancias programados por el grupo; después se compara con scikit-learn (p.\,ej. IsolationForest) como referencia.},
+  planteamientos = {
+    \planteamiento{A}{Consumo eléctrico de un hogar.}
+    \planteamiento{B}{Temperatura o vibración de una máquina.}
+  },
+  datos = {nab,ucipower,cwru},
+  validacion = {División temporal: el modelo se ajusta con el pasado y se evalúa con el futuro; el umbral se elige en validación, no en prueba.},
+  ia,
+}
+
+\opcion{
+  titulo = {Predicción de generación y consumo de energía solar},
+  pregunta = {¿Qué tan bien predice un modelo de regresión la generación solar o el consumo del día siguiente frente a una predicción ingenua (persistencia)?},
+  problema = {Planear el uso de la energía requiere estimar cuánto se generará o consumirá. Un modelo sencillo bien validado puede superar a la regla «mañana será igual que hoy».},
+  producto = {Datos documentados, modelo de regresión propio, predicciones con gráficas y MAE/RMSE en un periodo de prueba posterior al de entrenamiento.},
+  alcance = {Predicción a un paso (siguiente hora o siguiente día) para una ubicación.},
+  metodos = {
+    \metodo{Regresión lineal, polinomial y múltiple (U4)}{Ajuste por mínimos cuadrados con variables de hora, día e irradiancia.}
+    \metodo{Sistemas lineales (U3)}{Solución de las ecuaciones normales y condicionamiento.}
+    \metodo{Integración numérica (U5)}{Energía diaria a partir de la potencia o irradiancia horaria.}
+  },
+  propio = {Mínimos cuadrados resueltos con su propia eliminación de Gauss o factorización; luego se compara con scikit-learn.},
+  planteamientos = {
+    \planteamiento{A}{Generación a partir de irradiancia (Villavicencio u otra ubicación).}
+    \planteamiento{B}{Demanda de un hogar y comparación de modelos.}
+  },
+  datos = {nasa,ucipower},
+  validacion = {División temporal estricta (sin mezclar fechas); comparar siempre contra la persistencia; reportar MAE y RMSE en prueba.},
+  ia,
+}
+
+\opcion{
+  titulo = {Plataforma de monitoreo ambiental IoT},
+  pregunta = {¿Cómo presentar datos ambientales en una aplicación que muestre tendencias, complete datos faltantes y genere alertas confiables?},
+  problema = {Los datos de sensores llegan con huecos y ruido. Una plataforma útil debe reconstruir los datos faltantes, suavizar tendencias y avisar solo cuando la condición es real.},
+  producto = {Aplicación web o de escritorio (por ejemplo, con Streamlit o Dash) que lee datos reales, públicos o simulados, interpola faltantes, ajusta tendencias, predice a corto plazo y genera alertas.},
+  alcance = {Una o dos variables, una estación; el hardware IoT es opcional.},
+  metodos = {
+    \metodo{Interpolación (U4)}{Lineal, Lagrange/Newton y trazadores cúbicos para datos faltantes; comparación del error.}
+    \metodo{Regresión (U4)}{Tendencias y predicción sencilla.}
+    \metodo{Derivación numérica (U5)}{Tasa de cambio para alertas tempranas.}
+  },
+  propio = {Interpolación (Newton o trazadores) y diferencias finitas programadas por el grupo; después se comparan con scipy.interpolate.},
+  planteamientos = {
+    \planteamiento{A}{Temperatura y humedad.}
+    \planteamiento{B}{Calidad del aire y predicción sencilla.}
+  },
+  datos = {uciair,nasa},
+  validacion = {Ocultar a propósito datos conocidos, reconstruirlos con interpolación y medir el error; validar las alertas con eventos conocidos.},
+}

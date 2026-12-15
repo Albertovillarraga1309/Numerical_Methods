@@ -1,0 +1,79 @@
+% Rúbricas de los tres entregables. Los descriptores que dependen de las opciones
+% (IA, gemelo digital, opciones exigentes) se agregan solos según las marcas de opciones.tex.
+% La escala (\nivelAlto, \nivelMedio, \nivelBajo, \notaSinEvidencia) viene de escalas/escala-<U>.tex.
+\newenvironment{rubrica}[1]{%
+  \clearpage\section{#1}
+  \small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}
+  \begin{longtable}{L{2.8cm}cL{4.3cm}L{4.1cm}L{3.9cm}}
+  \toprule\encab \textbf{Criterio} & \textbf{Peso} & \textbf{\nivelAlto\ Excelente} &
+     \textbf{\nivelMedio\ Satisfactorio} & \textbf{\nivelBajo\ Insuficiente} \\\midrule\endhead}
+ {\end{longtable}\normalsize
+  \notaSinEvidencia{} = no presenta evidencia del criterio. Se permiten valores intermedios.\par}
+\newcommand{\criterio}[5]{\textbf{#1} & #2\,\% & #3 & #4 & #5 \\\midrule}
+
+% ---- textos que cambian según las opciones del semestre ----
+\newcommand{\txtAlcanceE}{Objetivos medibles y alcance explícito (incluido y excluido)%
+  \ifbool{hayExigente}{; alcance acotado a simulación 2D cuando no hay hardware}{}%
+  \ifbool{hayGemelo}{; distingue simulación validada de gemelo digital}{}}
+\newcommand{\txtDatosE}{Fuente principal y de respaldo identificadas, con enlace, licencia y variables;
+  referencia de comparación y error a reportar definidos%
+  \ifbool{hayIA}{; plan de partición entrenamiento/validación/prueba sin fuga de información}{}}
+\newcommand{\txtPropioE}{Método central programado por el grupo, correcto, comentado, con criterio de parada;
+  comparado con la librería de referencia%
+  \ifbool{hayIA}{; en IA: pérdida, gradiente y descenso de gradiente programados en NumPy y verificados}{}}
+\newcommand{\txtDatosDos}{Procedencia, limpieza y preparación documentadas%
+  \ifbool{hayIA}{; particiones sin fuga (división temporal en series; normalización ajustada solo con entrenamiento)}{}}
+\newcommand{\txtProducto}{Producto cumple el alcance aprobado y demuestra su funcionamiento%
+  \ifbool{hayGemelo}{; lo denomina con precisión (simulación validada o gemelo digital con retroalimentación real)}{}%
+  \ifbool{hayExigente}{; en simulación 2D cumple restricciones y reporta error de seguimiento}{}}
+
+\begin{rubrica}{Rúbrica del entregable 1 (semana 6)}
+\criterio{Problema y pregunta}{15}{Contexto delimitado y pregunta coherente y verificable}
+  {Problema comprensible con alguna delimitación pendiente}{Problema ambiguo o pregunta no verificable}
+\criterio{Objetivos y alcance}{15}{\txtAlcanceE}
+  {Objetivos pertinentes con límites parcialmente definidos}{Objetivos confusos o alcance no realizable en 16 semanas}
+\criterio{Modelo y método numérico}{25}{Variables, unidades, ecuaciones y supuestos claros; método justificado y parte que se programará por cuenta propia identificada}
+  {Modelo y método pertinentes con omisiones menores}{Modelo incompleto o método sin relación clara con el problema}
+\criterio{Datos y plan de validación}{20}{\txtDatosE}
+  {Fuente de datos y validación adecuadas con detalles pendientes o sin fuente de respaldo}{Sin fuente de datos viable o sin referencia de comparación}
+\criterio{Plan, roles y diferenciación}{15}{Cronograma, roles, recursos, riesgos y alternativa viables; diferencia clara frente al otro grupo de la opción}
+  {Plan viable con algunas omisiones}{Plan poco viable o sin responsabilidades claras}
+\criterio{Comunicación y fuentes}{10}{Redacción clara y fuentes pertinentes citadas en APA 7}
+  {Comprensible, con errores menores de cita o redacción}{Comunicación confusa o fuentes escasas}
+\end{rubrica}
+
+\begin{rubrica}{Rúbrica del entregable 2 (semana 11)}
+\criterio{Fundamentos}{10}{Relaciona los conceptos y métodos con el problema y sus condiciones de aplicación}
+  {Fundamentación pertinente con vacíos menores}{Conceptos desarticulados o insuficientes}
+\criterio{Metodología reproducible}{15}{Datos, pasos, parámetros y criterio de parada permiten repetir el trabajo}
+  {Reproducible con detalles por completar}{Faltan pasos o datos para repetirlo}
+\criterio{Implementación propia del método}{25}{\txtPropioE}
+  {Implementación propia funcional con fallas menores o comparación incompleta}
+  {Implementación parcial con errores importantes, o solo se usan funciones de librería (máximo \nivelBajo)}
+\criterio{Datos y su manejo}{10}{\txtDatosDos}
+  {Datos adecuados con documentación incompleta}{Datos sin procedencia o con fuga de información evidente}
+\criterio{Resultados preliminares y error}{20}{Pruebas con referencia, error cuantificado e interpretado}
+  {Pruebas y comparación inicial con análisis parcial}{Resultados escasos o sin comparación útil}
+\criterio{Seguimiento y aportes}{10}{Atiende la retroalimentación; roles y plan de cierre viables}
+  {Reporta avances y pendientes con omisiones}{Avance o plan de cierre poco claros}
+\criterio{Redacción y referencias}{10}{Documento claro y coherente; citas APA 7 consistentes}
+  {Claro con errores menores}{La redacción o las referencias dificultan entender el trabajo}
+\end{rubrica}
+
+\begin{rubrica}{Rúbrica del entregable 3 (semana 16)}
+\criterio{Ponencia: estructura y resumen}{10}{Cumple la estructura; resumen de 150--200 palabras y palabras clave}
+  {Secciones completas con omisiones menores de forma}{Faltan secciones o el resumen no comunica el proyecto}
+\criterio{Implementación propia y reproducibilidad}{20}{\txtPropioE; el docente puede ejecutarlo con las instrucciones}
+  {Funcional con limitaciones documentadas}{Incompleta, incorrecta, no ejecuta, o solo usa librerías (máximo \nivelBajo)}
+\criterio{Resultados, validación y error}{20}{Comparación cuantitativa con la referencia, análisis de error, convergencia y limitaciones}
+  {Comparación con análisis parcial del error}{Resultados sin validación o con errores graves}
+\criterio{Producto y demostración}{15}{\txtProducto}
+  {Funciona en los casos principales con limitaciones}{Opera parcialmente o no cumple el alcance principal}
+\criterio{Conclusiones y recomendaciones}{10}{Sustentadas en los resultados; recomendaciones derivadas de ellos}
+  {Coherentes con alguna falta de evidencia}{Generales, sin relación clara con los resultados}
+\criterio{Citas, referencias y escritura}{5}{Texto claro; citas y referencias APA 7 coherentes}
+  {Comprensible con errores menores}{Errores frecuentes o fuentes no identificables}
+\criterio{Sustentación individual}{20}{Explica el método, sus decisiones y resultados y responde con dominio}
+  {Explica su aporte y el proyecto con algunas dudas}{Dificultades importantes para explicar o responder}
+\end{rubrica}
+La sustentación se califica por estudiante; los demás criterios, por grupo.

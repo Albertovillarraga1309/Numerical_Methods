@@ -26,6 +26,13 @@ interruptor de `config.tex` y se compilan con XeLaTeX desde la raíz:
 En Overleaf: Menu → Main document = el archivo de `material/` que se quiere compilar (por ejemplo
 `unidades/U1-errores-taylor-python/material/guia-U1.tex`), Compiler = XeLaTeX. Después se vuelve a poner `curso.tex`.
 
+## Guía del proyecto integrador
+Plantilla única para Electrónica (Unillanos), Sistemas y Mecatrónica (USTA); cada semestre solo se cambia
+`proyecto-integrador/programas/<programa>/opciones.tex`. Ver [proyecto-integrador/LEEME.md](proyecto-integrador/LEEME.md).
+```bash
+./compilar-proyecto.sh   # -> pdf/proyecto-integrador/
+```
+
 ## Estructura
 ```
 config.tex          ← interruptor: universidad y unidades
