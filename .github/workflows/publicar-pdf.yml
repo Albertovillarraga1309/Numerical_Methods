@@ -1,0 +1,120 @@
+# Compila las diapositivas, guías y material adicional (USTA y UNILLANOS) y las guías del
+# proyecto integrador, y las publica en GitHub Pages con enlaces fijos para Moodle:
+#   https://albertovillarraga1309.github.io/Numerical_Methods/unidad2/diapositivas-USTA.pdf
+#
+# Se ejecuta solo cuando llegan cambios a main (por ejemplo, "Push Overleaf changes to GitHub").
+# Copia fija de un semestre: Actions → "Publicar PDF" → Run workflow → escribir el semestre
+# (p. ej. 2027-1). Se crea un Release "material-2027-1" con todos los PDF de ese momento.
+#
+# Las evaluaciones (evaluaciones/: talleres, parciales, solucionarios) NO se publican.
+
+name: Publicar PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "curso.tex"
+      - "config.tex"
+      - "estilos/**"
+      - "unidades/**"
+      - "proyecto-integrador/**"
+      - "compilar*.sh"
+      - ".github/indice_sitio.py"
+      - ".github/workflows/publicar-pdf.yml"
+  workflow_dispatch:
+    inputs:
+      semestre:
+        description: "Guardar además una copia fija de este semestre (p. ej. 2027-1). Vacío = solo actualizar los enlaces."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# Si llegan dos cambios seguidos, se termina el que está en curso y luego se publica el último.
+concurrency:
+  group: publicar-pdf
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    name: Compilar ${{ matrix.parte }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        parte: [USTA, UNILLANOS, proyecto]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar TeX Live (XeLaTeX)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            latexmk texlive-xetex texlive-latex-extra texlive-lang-spanish texlive-science \
+            texlive-pictures texlive-fonts-extra fonts-liberation
+
+      - name: Compilar PDF
+        run: bash compilar-sitio.sh "${{ matrix.parte }}"
+
+      - name: Guardar log si falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ matrix.parte }}
+          path: build/**/*.log
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sitio-${{ matrix.parte }}
+          path: sitio/
+          if-no-files-found: error
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # crear el Release del semestre
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: sitio-*
+          merge-multiple: true
+          path: sitio
+
+      - name: Página índice con todos los enlaces
+        run: python3 .github/indice_sitio.py sitio
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v5
+
+      - name: Copia fija del semestre (Release)
+        if: ${{ inputs.semestre != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEMESTRE: ${{ inputs.semestre }}
+        run: |
+          [[ "$SEMESTRE" =~ ^[0-9]{4}-[0-9A-Za-z]+$ ]] || { echo "Semestre inválido: use, p. ej., 2027-1"; exit 1; }
+          # Los Release no admiten carpetas: unidad2/diapositivas-USTA.pdf -> unidad2-diapositivas-USTA.pdf
+          mkdir -p release
+          (cd sitio && find . -name '*.pdf' | sed 's|^\./||' | while read -r f; do
+             cp "$f" "../release/${f//\//-}"; done)
+          gh release create "material-$SEMESTRE" release/*.pdf \
+            --target "$GITHUB_SHA" \
+            --title "Material Métodos Numéricos $SEMESTRE" \
+            --notes "Copia fija de diapositivas, guías y material adicional del semestre $SEMESTRE (USTA y UNILLANOS). Sin evaluaciones."
