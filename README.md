@@ -48,7 +48,10 @@ En Moodle se agrega cada enlace **una sola vez** como recurso *URL*; después si
 - Tarda unos 15–25 min en compilar y publicar (pestaña **Actions** del repositorio).
 - **Copia fija de un semestre:** Actions → *Publicar PDF* → *Run workflow* → escribir el semestre (p. ej. `2027-1`).
   Queda un Release `material-2027-1` con todos los PDF de ese momento.
-- Las evaluaciones (`evaluaciones/`: talleres, parciales, solucionarios) **no** se publican en la página.
+- **Talleres:** se publican solo los **enunciados**, uno por temática e institución, igual para Sistemas,
+  Mecatrónica y Electrónica, p. ej. `…/unidad2/taller-metodos-cerrados-USTA.pdf`. El sorteo depende del semestre:
+  `\Semestre` en `evaluaciones/actividad.tex` (20271 = 2027-1); cada semestre se cambia ese número y salen talleres distintos.
+- Los **solucionarios, preparciales y parciales no** se publican en la página.
 - Activación (una sola vez): Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
 ## Estructura

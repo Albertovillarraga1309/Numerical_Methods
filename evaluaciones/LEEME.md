@@ -51,6 +51,18 @@ Se pueden mezclar `\Seleccionar` y `\Sortear`; el sorteo nunca repite un ejercic
 - `permitir-excluidos` deja entrar al sorteo los ejercicios excluidos del banco.
 - Use una semilla distinta para el taller, el preparcial y el parcial.
 
+## Semestre y semillas de los talleres
+
+La semilla de cada taller es `\Semestre` (en `actividad.tex`, por ejemplo `20271` = 2027-1) seguida del código del
+taller (`101` para U1, `201`–`203` para U2, …, `701`–`703` para U7): en 2027-1 el taller de métodos cerrados usa la
+semilla 20271201. Al empezar otro semestre basta con cambiar `\Semestre` (por ejemplo a `20272`) para que todos los
+talleres salgan con ejercicios distintos. También se puede pasar sin editar el archivo:
+`python3 generar.py actividades/taller-U2-metodos-cerrados.tex --semestre 20272 --grupos 6`.
+Con `\Grupo` = 0 (valor por defecto) sale la versión única del semestre, la misma para los tres programas; solo
+cambia el encabezado de la institución. Con `\Grupo` = 1, 2, … sale una versión distinta por grupo de trabajo.
+Los enunciados de los talleres (versión única) se publican solos en GitHub Pages (ver el README principal); los solucionarios, el
+preparcial y el parcial no.
+
 ## Contenido de los bancos (2026-12-14)
 
 | Banco | Total | Básico | Intermedio | Avanzado | Código | Aplicación | Excluidos |
