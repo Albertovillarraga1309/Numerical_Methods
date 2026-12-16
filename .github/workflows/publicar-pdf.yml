@@ -78,11 +78,6 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write   # crear el Release del semestre
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -99,10 +94,6 @@ jobs:
         with:
           path: sitio
 
-      - name: Publicar en GitHub Pages
-        id: despliegue
-        uses: actions/deploy-pages@v5
-
       - name: Copia fija del semestre (Release)
         if: ${{ inputs.semestre != '' }}
         env:
@@ -118,3 +109,20 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Material Métodos Numéricos $SEMESTRE" \
             --notes "Copia fija de diapositivas, guías y material adicional del semestre $SEMESTRE (USTA y UNILLANOS). Sin evaluaciones."
+
+  # El despliegue va en un job aparte (como en las plantillas oficiales de GitHub Pages):
+  # si corre en el mismo job justo después de subir el artefacto, la API todavía no lo
+  # encuentra ("No artifacts named github-pages were found").
+  desplegar:
+    needs: publicar
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v5
