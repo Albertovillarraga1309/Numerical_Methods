@@ -6,7 +6,8 @@
 # Copia fija de un semestre: Actions → "Publicar PDF" → Run workflow → escribir el semestre
 # (p. ej. 2027-1). Se crea un Release "material-2027-1" con todos los PDF de ese momento.
 #
-# Las evaluaciones (evaluaciones/: talleres, parciales, solucionarios) NO se publican.
+# De evaluaciones/ solo se publican los ENUNCIADOS de los talleres (semilla del semestre, \Semestre en
+# evaluaciones/actividad.tex). Los solucionarios, preparciales y parciales NO se publican.
 
 name: Publicar PDF
 
@@ -19,6 +20,11 @@ on:
       - "estilos/**"
       - "unidades/**"
       - "proyecto-integrador/**"
+      - "evaluaciones/actividad.tex"
+      - "evaluaciones/generar.py"
+      - "evaluaciones/actividades/taller-*.tex"
+      - "evaluaciones/bancos/**"
+      - "evaluaciones/motor/**"
       - "compilar*.sh"
       - ".github/indice_sitio.py"
       - ".github/workflows/publicar-pdf.yml"
@@ -45,7 +51,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        parte: [USTA, UNILLANOS, proyecto]
+        parte: [USTA, UNILLANOS, proyecto, talleres-USTA, talleres-UNILLANOS]
     steps:
       - uses: actions/checkout@v7
 
@@ -108,7 +114,7 @@ jobs:
           gh release create "material-$SEMESTRE" release/*.pdf \
             --target "$GITHUB_SHA" \
             --title "Material Métodos Numéricos $SEMESTRE" \
-            --notes "Copia fija de diapositivas, guías y material adicional del semestre $SEMESTRE (USTA y UNILLANOS). Sin evaluaciones."
+            --notes "Copia fija de diapositivas, guías, material adicional y enunciados de talleres del semestre $SEMESTRE (USTA y UNILLANOS). Sin solucionarios, preparciales ni parciales."
 
   # El despliegue va en un job aparte (como en las plantillas oficiales de GitHub Pages):
   # si corre en el mismo job justo después de subir el artefacto, la API todavía no lo

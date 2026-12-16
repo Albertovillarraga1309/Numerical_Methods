@@ -25,11 +25,17 @@
   \newcommand{\ReglasActividad}{Se desarrolla en grupos de máximo 3 personas.}
 \fi\fi
 
+% Grupo 0 = versión única del semestre (la que se publica, igual para todos los programas);
+% grupo 1, 2, ... = una versión distinta por grupo de trabajo.
+\providecommand{\Semestre}{20271}
+\def\FormatoSemestre#1#2#3#4#5{#1#2#3#4-#5}
+\newcommand{\VersionActividad}{\ifnum\Grupo=0 única \expandafter\FormatoSemestre\Semestre\else grupo \Grupo\fi}
+
 \pagestyle{head}
 \lhead{\footnotesize
     Profesor: Alberto Villarraga Baquero\\
     \ifprintanswers Solucionario\else Estudiantes: \underline{\hspace{4cm}}\fi\\
-    Versión: grupo \Grupo\quad Fecha: \FechaActividad\\
+    Versión: \VersionActividad\quad Fecha: \FechaActividad\\
     Página \thepage\ de \numpages}
 \chead{\footnotesize
     \UnidadAcademica\\
@@ -42,7 +48,7 @@
     {\large\bfseries \NombreTipo\ifprintanswers\ (solucionario)\fi: \TituloActividad}
   \end{center}
   \ifprintanswers
-    \noindent\textbf{Ejercicios sorteados para el grupo \Grupo.} Cada ejercicio indica su nivel.
+    \noindent\textbf{Ejercicios sorteados (versión \VersionActividad).} Cada ejercicio indica su nivel.
   \else
     \noindent\textbf{Instrucciones.} \ReglasActividad\ Resuelva los ejercicios mostrando el procedimiento, las iteraciones, las aproximaciones, el error, el criterio de parada y las conclusiones cuando aplique.
 

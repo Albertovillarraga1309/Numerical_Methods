@@ -46,7 +46,7 @@ def main(raiz: Path) -> None:
  h2{{margin-top:1.8rem;font-size:1.1rem}} ul{{padding-left:1.2rem}} small{{color:#666}}
 </style></head><body>
 <h1>Métodos Numéricos · Material en PDF</h1>
-<p>Diapositivas, guías y material adicional para la Universidad Santo Tomás (USTA) y la
+<p>Diapositivas, guías, material adicional y enunciados de talleres para la Universidad Santo Tomás (USTA) y la
 Universidad de los Llanos (UNILLANOS). Cada enlace siempre lleva a la versión más reciente.</p>
 {chr(10).join(secciones)}
 <p><small>Actualizado: {fecha}</small></p>
