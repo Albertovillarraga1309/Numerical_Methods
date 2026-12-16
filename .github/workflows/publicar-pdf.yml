@@ -52,9 +52,9 @@ jobs:
       - name: Instalar TeX Live (XeLaTeX)
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             latexmk texlive-xetex texlive-latex-extra texlive-lang-spanish texlive-science \
-            texlive-pictures texlive-fonts-extra fonts-liberation
+            texlive-pictures texlive-fonts-extra texlive-plain-generic fonts-liberation
 
       - name: Compilar PDF
         run: bash compilar-sitio.sh "${{ matrix.parte }}"
