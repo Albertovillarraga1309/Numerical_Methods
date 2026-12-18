@@ -15,7 +15,7 @@
   {El problema está identificado y es coherente; la pregunta es verificable, pero la delimitación está incompleta.}
   {El problema se entiende, pero está poco delimitado; la pregunta no es verificable o no se relaciona con los objetivos.}
   {El problema es ambiguo, no hay pregunta o no es coherente con los objetivos.}
-\crit{Objetivos y alcance}{10}
+\crit{Objetivos y alcance}{\ifbool{formatoIEEE}{5}{10}}
   {Objetivos en infinitivo, concisos, medibles y coherentes con la pregunta, sin confundirse con actividades; alcance explícito (qué incluye y qué no) y realizable en 16 semanas\ifbool{hayExigente}{; alcance acotado a simulación 2D cuando no hay hardware}{}\ifbool{hayGemelo}{; distingue simulación validada de gemelo digital}{}.}
   {Objetivos en infinitivo y coherentes, algo extensos o con alguno poco medible; alcance definido.}
   {Objetivos poco concisos o que se confunden con actividades; alcance definido solo en parte.}
@@ -30,6 +30,11 @@
   {Fuente y validación adecuadas; falta la fuente de respaldo, el presupuesto o algún rol.}
   {Fuente identificada, sin un plan de validación claro o con un plan poco viable.}
   {Sin fuente de datos viable, sin referencia de comparación ni plan.}
+\ifbool{formatoIEEE}{\crit{Plantilla IEEE y referencias}{5}
+  {Documento en la plantilla oficial IEEE de artículo de conferencia, sin alterar su formato; ecuaciones, figuras y tablas numeradas; referencias en estilo IEEE, citadas en el texto y verificables.}
+  {Usa la plantilla con alteraciones menores o con algunos errores en el estilo IEEE de las citas.}
+  {Usa la plantilla solo en parte o con alteraciones notables; estilo IEEE en pocas citas.}
+  {No usa la plantilla IEEE o las referencias no siguen el estilo IEEE.}}{}
 \crit{Puntualidad}{5}
   {Entrega en la fecha y hora establecidas.}
   {Entrega en la fecha establecida, pero después de la hora indicada.}
@@ -58,11 +63,16 @@
   {Implementación propia funcional, con fallas menores o comparación incompleta.}
   {Implementación propia parcial o con errores que afectan algunos resultados.}
   {Errores graves, o solo se usan funciones de librería.}
-\crit{Resultados preliminares y error}{10}
+\crit{Resultados preliminares y error}{\ifbool{formatoIEEE}{5}{10}}
   {Pruebas contra la referencia; error cuantificado (absoluto o relativo, por paso o por iteración) e interpretado, en tablas o gráficas claras.}
   {Comparación con la referencia y error calculado, con interpretación parcial.}
   {Resultados sin cuantificar el error o con gráficas poco claras.}
   {Resultados escasos o sin comparación útil.}
+\ifbool{formatoIEEE}{\crit{Plantilla IEEE y referencias}{5}
+  {Documento en la plantilla oficial IEEE de artículo de conferencia, sin alterar su formato; ecuaciones, figuras y tablas numeradas; referencias en estilo IEEE, citadas en el texto y verificables.}
+  {Usa la plantilla con alteraciones menores o con algunos errores en el estilo IEEE de las citas.}
+  {Usa la plantilla solo en parte o con alteraciones notables; estilo IEEE en pocas citas.}
+  {No usa la plantilla IEEE o las referencias no siguen el estilo IEEE.}}{}
 \crit{Puntualidad}{5}
   {Entrega en la fecha y hora establecidas.}
   {Entrega en la fecha establecida, pero después de la hora indicada.}
@@ -97,12 +107,12 @@
   {Escuetas, poco asociadas a los resultados o que solo repiten los resultados.}
   {Generales, sin relación clara con los resultados.}
 \crit{Referencias}{5}
-  {APA 7 o IEEE aplicado correctamente en el texto y en la lista en todo el documento; fuentes verificables, incluidas fuentes en segunda lengua.}
+  {\ifbool{formatoIEEE}{Estilo IEEE (citas numeradas entre corchetes)}{APA 7 o IEEE} aplicado correctamente en el texto y en la lista en todo el documento; fuentes verificables, incluidas fuentes en segunda lengua.}
   {Formato aplicado correctamente en el 70 \,\% al 99 \,\% de las citas.}
   {Formato aplicado correctamente en el 50 \,\% al 69 \,\% de las citas.}
   {Formato aplicado correctamente en menos del 50 \,\% de las citas.}
 \crit{Redacción, estilo y formato}{5}
-  {Redacción fluida, clara y concisa, sin errores de ortografía; transiciones claras entre secciones; ecuaciones, figuras y tablas numeradas y citadas en el texto.}
+  {Redacción fluida, clara y concisa, sin errores de ortografía; transiciones claras entre secciones; ecuaciones, figuras y tablas numeradas y citadas en el texto\ifbool{formatoIEEE}{; documento en la plantilla oficial IEEE de artículo de conferencia, sin alterar su formato}{}.}
   {Redacción clara en la mayor parte del documento, con algunos errores.}
   {Redacción clara solo en algunas partes, con varios errores.}
   {Redacción confusa y errores frecuentes que dificultan entender el trabajo.}

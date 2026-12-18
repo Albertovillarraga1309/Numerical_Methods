@@ -148,6 +148,42 @@ RUBRICAS = [
 ]
 
 EXTRAS_TEX = {"ia": "hayIA", "gemelo": "hayGemelo", "exigente": "hayExigente"}
+# Formato IEEE (booleano formatoIEEE, lo activa programas/electronica/programa.tex).
+IEEE_REFERENCIAS_TEX = r"\ifbool{formatoIEEE}{Estilo IEEE (citas numeradas entre corchetes)}{APA 7 o IEEE}"
+IEEE_FORMATO_TEX = r"\ifbool{formatoIEEE}{; documento en la plantilla oficial IEEE de artículo de conferencia, sin alterar su formato}{}"
+
+# Avances 1 y 2 de Electrónica (Unillanos): criterio extra de 5 pts por la plantilla IEEE.
+# Para seguir en 50 pts, el criterio indicado en IEEE_AJUSTE baja 5 pts (solo con formatoIEEE).
+IEEE_CRITERIO = ("Plantilla IEEE y referencias", 5,
+    "Documento en la plantilla oficial IEEE de artículo de conferencia, sin alterar su formato; ecuaciones, figuras y tablas numeradas; referencias en estilo IEEE, citadas en el texto y verificables.",
+    "Usa la plantilla con alteraciones menores o con algunos errores en el estilo IEEE de las citas.",
+    "Usa la plantilla solo en parte o con alteraciones notables; estilo IEEE en pocas citas.",
+    "No usa la plantilla IEEE o las referencias no siguen el estilo IEEE.", {})
+IEEE_AJUSTE = {"entregable 1 ": "Objetivos y alcance",
+               "entregable 2 ": "Resultados preliminares y error"}
+
+
+def ajuste_ieee(titulo):
+    """Criterio que cede 5 pts al de la plantilla IEEE en esta rúbrica, o None."""
+    for clave, crit in IEEE_AJUSTE.items():
+        if clave in titulo:
+            return crit
+    return None
+
+
+def rubricas_ieee():
+    """Rúbricas para un programa con formato IEEE (para las guías .docx)."""
+    out = []
+    for r in RUBRICAS:
+        crit = ajuste_ieee(r["titulo"])
+        if crit is None:
+            out.append(r)
+            continue
+        cs = [(c[0], c[1] - 5) + tuple(c[2:]) if c[0] == crit else c for c in r["criterios"]]
+        cs.insert(len(cs) - 1, IEEE_CRITERIO)  # antes de Puntualidad
+        assert sum(c[1] for c in cs) == 50
+        out.append(dict(r, criterios=cs))
+    return out
 
 
 def puntos(w):
@@ -169,13 +205,23 @@ def emitir_tex(ruta):
         tot = sum(c[1] for c in r["criterios"])
         assert tot == 50, (r["titulo"], tot)
         L.append(f"\\begin{{rubrica}}{{{r['titulo']}}}{{{r['nivel']}}}")
+        cede = ajuste_ieee(r["titulo"])
         for nombre, w, ex, sa, ac, ins, extra in r["criterios"]:
+            if cede and nombre == "Puntualidad":
+                n, wi, a1, a2, a3, a4, _ = IEEE_CRITERIO
+                L.append(f"\\ifbool{{formatoIEEE}}{{\\crit{{{n}}}{{{wi}}}\n  {{{a1}}}\n  {{{a2}}}\n  {{{a3}}}\n  {{{a4}}}}}{{}}")
             exs = tex_escape(ex)
             for k, v in extra.items():
                 exs = exs.rstrip(".") + f"\\ifbool{{{EXTRAS_TEX[k]}}}{{; {tex_escape(v)}}}{{}}"
+            # Solo LaTeX: Electrónica (Unillanos) exige IEEE; USTA conserva «APA 7 o IEEE».
+            if nombre == "Referencias":
+                exs = exs.replace("APA 7 o IEEE", IEEE_REFERENCIAS_TEX)
+            if nombre == "Redacción, estilo y formato" and "entregable 3" in r["titulo"] and r["nivel"] == 1:
+                exs = exs.rstrip(".") + IEEE_FORMATO_TEX
             if not exs.endswith("."):
                 exs += "."
-            L.append(f"\\crit{{{nombre}}}{{{w}}}\n  {{{exs}}}\n  {{{tex_escape(sa)}}}\n  {{{tex_escape(ac)}}}\n  {{{tex_escape(ins)}}}")
+            wt = f"\\ifbool{{formatoIEEE}}{{{w - 5}}}{{{w}}}" if cede == nombre else w
+            L.append(f"\\crit{{{nombre}}}{{{wt}}}\n  {{{exs}}}\n  {{{tex_escape(sa)}}}\n  {{{tex_escape(ac)}}}\n  {{{tex_escape(ins)}}}")
         L.append("\\end{rubrica}\n")
     open(ruta, "w").write("\n".join(L))
 
