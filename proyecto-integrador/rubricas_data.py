@@ -148,6 +148,9 @@ RUBRICAS = [
 ]
 
 EXTRAS_TEX = {"ia": "hayIA", "gemelo": "hayGemelo", "exigente": "hayExigente"}
+# Formato IEEE (booleano formatoIEEE, lo activa programas/electronica/programa.tex).
+IEEE_REFERENCIAS_TEX = r"\ifbool{formatoIEEE}{Estilo IEEE (citas numeradas entre corchetes)}{APA 7 o IEEE}"
+IEEE_FORMATO_TEX = r"\ifbool{formatoIEEE}{; documento en la plantilla oficial IEEE de artículo de conferencia, sin alterar su formato}{}"
 
 
 def puntos(w):
@@ -173,6 +176,11 @@ def emitir_tex(ruta):
             exs = tex_escape(ex)
             for k, v in extra.items():
                 exs = exs.rstrip(".") + f"\\ifbool{{{EXTRAS_TEX[k]}}}{{; {tex_escape(v)}}}{{}}"
+            # Solo LaTeX: Electrónica (Unillanos) exige IEEE; USTA conserva «APA 7 o IEEE».
+            if nombre == "Referencias":
+                exs = exs.replace("APA 7 o IEEE", IEEE_REFERENCIAS_TEX)
+            if nombre == "Redacción, estilo y formato" and "entregable 3" in r["titulo"] and r["nivel"] == 1:
+                exs = exs.rstrip(".") + IEEE_FORMATO_TEX
             if not exs.endswith("."):
                 exs += "."
             L.append(f"\\crit{{{nombre}}}{{{w}}}\n  {{{exs}}}\n  {{{tex_escape(sa)}}}\n  {{{tex_escape(ac)}}}\n  {{{tex_escape(ins)}}}")

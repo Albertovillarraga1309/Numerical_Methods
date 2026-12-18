@@ -7,6 +7,18 @@
   \item \textbf{Introducción:} contexto, problema, objetivo, alcance y organización del documento.
   \item \textbf{Desarrollo:} marco referencial, metodología, materiales y datos, implementación, resultados, análisis e interpretación.
   \item \textbf{Conclusiones} basadas en los resultados y recomendaciones que se deriven de lo observado.
-  \item \textbf{Referencias} en APA 7, solo de fuentes consultadas y verificables.
+  \item \textbf{Referencias} en \ifbool{formatoIEEE}{estilo IEEE: citas numeradas entre corchetes en el texto ([1], [2], \dots) en el orden en que aparecen, y lista final en ese mismo orden}{APA 7}, solo de fuentes consultadas y verificables.
 \end{itemize}
+\ifbool{formatoIEEE}{%
+\paragraph{Plantilla IEEE.} El documento final del entregable 3 se escribe en la plantilla oficial IEEE de artículo de
+conferencia (\emph{IEEE Conference Template}), en su versión de Word o de LaTeX (clase \texttt{IEEEtran}, opción
+\texttt{conference}), sin cambiar sus márgenes, columnas ni tipos de letra: formato de dos columnas y
+ecuaciones, figuras y tablas numeradas como lo indica la plantilla. La estructura anterior se organiza en las secciones
+del artículo (Resumen o \emph{Abstract}, palabras clave o \emph{Index Terms}, I.~Introducción, \dots, Conclusiones y
+Referencias). Las plantillas se descargan de
+\url{https://www.ieee.org/conferences/publishing/templates.html}; en Overleaf están en
+\url{https://www.overleaf.com/latex/templates/tagged/conference-paper}. Se recomienda escribir los entregables 1 y 2
+en la misma plantilla para avanzar el documento final.
+
+}{}%
 Los entregables 1 y 2 no necesitan resultados finales; el entregable 3 sí presenta evidencias reales, aunque el resultado sea parcial.
